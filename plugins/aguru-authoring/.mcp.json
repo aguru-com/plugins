@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "aguru": {
+      "type": "http",
+      "url": "https://api.aguru.com/mcp",
+      "oauth": {
+        "scopes": "user:org:read projects:read workflows:read projects:write workflows:write installations:read executions:write executions:read"
+      }
+    }
+  }
+}

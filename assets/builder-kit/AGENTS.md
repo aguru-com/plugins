@@ -14,7 +14,9 @@ schema check and the platform itself. When those disagree with your expectations
 | Expressions (`${...}`)                         | `docs/wfexpr.md`                                             |
 | Calling a third-party service (Slack, a CRM)   | `docs/connectors/README.md`, templates 07 and 08             |
 | Authenticating to an API (tokens, OAuth, keys) | `docs/credentials.md`, template 11                           |
-| Talking to a person outside the org            | `docs/scm.md`, template 03 or 04                             |
+| Talking to a person outside the org            | `docs/sca.md`, template 03 or 04                             |
+| Sending a message: `sca` or `email`            | `docs/platform-rules.md#messages-to-people-outside-the-org`  |
+| Passing one person's reply to another          | template 12                                                  |
 | Reading a document someone sends               | `docs/blocks/llm.md`, template 09                            |
 | Calling an LLM; configuring its model and key  | `docs/blocks/llm.md`, template 10 (including org setup)      |
 | Named stages, rework, several endings          | `docs/state-machine.md`, template 05                         |
@@ -24,15 +26,15 @@ schema check and the platform itself. When those disagree with your expectations
 
 ## Start from a template
 
-`templates/` holds eleven tested projects in the fictional Acme Jobs domain,
+`templates/` holds twelve tested projects in the fictional Acme Jobs domain,
 each adding one idea. Copy the nearest one, then change it.
 
 | Template                      | Start here for                                        |
 | ----------------------------- | ----------------------------------------------------- |
 | `01-http-basics`              | Calling an API; subflows and `return`                 |
 | `02-http-sync`                | Paginated reads, loops, write-back, error branches    |
-| `03-scm-collect-info`         | Asking a person for information                       |
-| `04-scm-follow-up-escalation` | Reminders, escalation, operator decisions             |
+| `03-sca-collect-info`         | Asking a person for information                       |
+| `04-sca-follow-up-escalation` | Reminders, escalation, operator decisions             |
 | `05-record-request`           | A full application as a state machine                 |
 | `06-scheduled-sweep`          | Schedules, idempotent child runs, billing             |
 | `07-connector-actions`        | Third-party connector actions and credentials         |
@@ -40,6 +42,7 @@ each adding one idea. Copy the nearest one, then change it.
 | `09-document-intake`          | A document by email, read by a model, reviewed        |
 | `10-llm-classification`       | A complete LLM project, including model and key setup |
 | `11-oauth-client-credentials` | An API behind OAuth2 client credentials; token setup  |
+| `12-cross-party-relay`        | One person's reply passed to another, kept private    |
 
 ## How to work here, in order
 
@@ -72,13 +75,19 @@ Every check of your workflow is a live run.
 
 - **Native blocks first.** Use `if`, `router`, `loop`, `wait`, `return`
   projections and small expressions. Use `js` only for multi-step logic.
+- **`sca` for conversations, `email` for one-off messages.** Any message
+  whose reply you will read or chase goes through an `sca` block. Every
+  outbound message holds only what its recipient should read: no operator
+  notes, no other person's words, no invented values. See
+  `docs/platform-rules.md#messages-to-people-outside-the-org`.
 - **A connector before hand-written `http`.** For a third-party service, look
   it up in `docs/connectors/README.md` first; copy `piece`, `version` and
   `action` exactly from its page, and read its result by the output fields
   listed there. Use `http` for your own API and for
   services with no connector.
-- **Never delete a workflow definition.** It deletes every run it had.
-  Redeploy with update-existing.
+- **Review omitted definitions before deployment.** A complete bundle replaces
+  the project: omitted definitions with runs are archived and unwired; unrun
+  definitions are deleted.
 - **Secrets by name only**: `{{ secret("name") }}`. Never write a credential
   into YAML, a test or a fixture.
 - **Every project has at least one `kind: workflow`.** Only those can be

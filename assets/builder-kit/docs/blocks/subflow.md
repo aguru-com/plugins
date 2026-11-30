@@ -34,9 +34,8 @@ Definition fields (`params`, `blocks`, `return`) are described under
 ```
 
 `candidates` keeps the call statically analysable: the analyser checks each
-for `unknown-subflow-ref`, import and the dependency graph count each as a
-dependency, the project graph draws a dashed edge to each, and wftest treats
-every candidate's blocks as reachable. At runtime a resolved value that is
+for `unknown-subflow-ref`, import counts each as a dependency, the project
+graph draws a dashed edge to each. At runtime a resolved value that is
 not a string or not in `candidates` fails the block non-retryably, even if
 it names a registered subflow; the message names the block, the value and
 the list. The resolved name is recorded on the block's input marker.
@@ -64,10 +63,6 @@ Block fields:
 | `ref` | string | yes |  |
 | `candidates` | string[] | no |  |
 | `params` | object | no |  |
-
-## In wftest
-
-It runs for real in wftest; test it with a unit test rather than a mock.
 
 
 ## Used in

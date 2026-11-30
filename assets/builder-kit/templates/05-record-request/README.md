@@ -20,7 +20,7 @@ stateDiagram-v2
 | Node      | Body                        | Does                                                       |
 | --------- | --------------------------- | ---------------------------------------------------------- |
 | `fetch`   | `acme-record-fetch` subflow | Reads the job and its contact (`http`)                     |
-| `ask`     | inline                      | Asks the contact for what is missing (`scm`)               |
+| `ask`     | inline                      | Asks the contact for what is missing (`sca`)               |
 | `write`   | inline                      | Cleans the answer (`js`), re-reads the job, writes it back |
 | `resolve` | inline                      | Asks an operator when someone changed the record (`hitl`)  |
 

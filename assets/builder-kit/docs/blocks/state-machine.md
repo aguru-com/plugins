@@ -96,10 +96,6 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 | `max-transitions` | number | yes |  |
 | `nodes` | object | yes |  |
 
-## In wftest
-
-It runs for real in wftest; test it with a unit test rather than a mock.
-
 
 ## Used in
 

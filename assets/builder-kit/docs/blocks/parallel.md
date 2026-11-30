@@ -27,7 +27,7 @@ branch-local.
 
 | Branch field | Required | Notes                                                                                             |
 | ------------ | -------- | ------------------------------------------------------------------------------------------------- |
-| `id`         | yes      | Runtime path token (`<parallel-id>.<branch-id>.<inner>`), shared by markers and wftest matchers.  |
+| `id`         | yes      | Runtime path token (`<parallel-id>.<branch-id>.<inner>`), used in execution history.              |
 | `do`         | yes      | Branch body.                                                                                      |
 | `return`     | no       | Same shapes as a [subflow `return`](../yaml.md#subflow-files), over the branch's final ctx. Absent: `null`. |
 
@@ -35,7 +35,7 @@ If any branch errors, the others are cancelled, the first error propagates,
 and `out` is not written.
 
 Ordinary leaf executions in independent branches overlap, including HTTP,
-LLM, JS and email. SCM registration/reassertion, subscription entry/completion
+LLM, JS and email. SCA registration/reassertion, subscription entry/completion
 and structural control flow run serially; their activities can hold further
 dispatch until completion. Ordinary leaves inside a subscription's `do` body
 can overlap leaves in other branches. Blocks within each branch remain sequential. Results are returned
@@ -58,7 +58,3 @@ Block fields:
 | Field | Type | Required | Default |
 | --- | --- | --- | --- |
 | `branches` | object[] | yes |  |
-
-## In wftest
-
-It runs for real in wftest; test it with a unit test rather than a mock.

@@ -23,7 +23,7 @@ blocks:
     out: contact
 
   - id: send-reminder
-    type: scm
+    type: sca
     wait: true
     with:
       stakeholder:

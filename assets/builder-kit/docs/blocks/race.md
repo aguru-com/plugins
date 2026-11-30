@@ -41,7 +41,3 @@ Block fields:
 | Field | Type | Required | Default |
 | --- | --- | --- | --- |
 | `branches` | object[] | yes |  |
-
-## In wftest
-
-It runs for real in wftest; test it with a unit test rather than a mock.

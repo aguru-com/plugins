@@ -15,16 +15,24 @@ API (or the mock), a real model and real email. Read
   run's entry. To run a subflow, start the workflow that calls it; if none
   exists, write one first (the `new-workflow` skill).
 - **Deploy first** (the `deploy` skill), so the run uses the current YAML.
+- **Credentials saved.** A start that names a credential the org does not
+  hold is refused, and `missingCredentials` lists each one. Ask the user to
+  save them (the setup table in `docs/credentials.md`) and start again. Add
+  `--allow-missing-credentials` only when the user wants the run anyway, for
+  example to test the blocks before the one that needs it; that run parks on
+  a failure hold there.
 - **Own org, own addresses.** Runs go to the user's own installation. Every
   email address, phone number and stakeholder in the params must belong to
   the user's team. Ask before any run that would message anyone else.
 - **Ask before any block that sends a message** (`email`, `sms`,
-  `whatsapp`, `scm`) on the first run of a session, naming the recipients.
+  `whatsapp`, `sca`) on the first run of a session, naming the recipients.
 - **Realistic params.** Fill every param with a value from the user's use
   case, so the run executes the blocks you are checking. Never start a run
   with blank or placeholder params.
 - **Say what you expect** before you start: the path through the workflow
-  and the result. You will compare against it.
+  and the result. When verifying a workflow, plan a live scenario for each
+  ending. For a staged workflow, include a hold-and-resume path and a
+  correction loop in the scenarios.
 
 ## Run a workflow
 
@@ -35,9 +43,9 @@ API (or the mock), a real model and real email. Read
    every few seconds, backing off to a minute, for at most 10 minutes. A
    parked run still reads `status: running`. A non-empty `activeWaitPoints`
    shows it parked, but an empty one does not show it moving: a run waiting
-   on an SCM reply or a plain `wait` duration lists nothing there. So when
+   on an SCA reply or a plain `wait` duration lists nothing there. So when
    it is still `running` after a minute, read the history (step 3) and look
-   for a started `scm`, `wait` or `hitl` block with no output; that run is
+   for a started `sca`, `wait` or `hitl` block with no output; that run is
    parked. Stop polling once it is, and when the 10 minutes are up.
 3. Read the history (`pnpm exec aguru execution show <id>`, or `GET
    /api/executions/:id/history`). Report each block in order: its input, its
@@ -57,13 +65,13 @@ API (or the mock), a real model and real email. Read
 ## When the run parks
 
 Each entry in `activeWaitPoints` names the block and signal it waits on; an
-SCM reply or a `wait` duration shows only in the history, as an unfinished
+SCA reply or a `wait` duration shows only in the history, as an unfinished
 block. Say what it waits on and what moves it:
 
 | Waiting on         | Moves it                                                     |
 | ------------------ | ------------------------------------------------------------ |
-| An SCM draft       | An operator approves it on the Approvals page                |
-| An SCM reply       | The stakeholder replies; tell the user which inbox to answer |
+| An SCA draft       | An operator approves it on the Approvals page                |
+| An SCA reply       | The stakeholder replies; tell the user which inbox to answer |
 | A `hitl` form      | An operator answers, or `POST /api/executions/:id/signals`   |
 | A `wait` signal    | `POST /api/executions/:id/signals` with that signal          |
 | A `wait` duration  | Time; say when it ends                                       |
@@ -71,6 +79,21 @@ block. Say what it waits on and what moves it:
 
 Send a signal yourself only when it is a test of the workflow's own logic and
 the user agreed. Never approve a draft or answer for a person.
+
+## Verify the workflow
+
+- **Each ending.** Run every planned ending and compare the execution
+  history and returned result with what you expected.
+- **Hold and resume (staged workflows).** Confirm the run parks at the
+  expected stage, then have the expected reply, approval, signal or other
+  event arrive. Resume checking the same execution and verify that it
+  advances to the expected next stage.
+- **Correction loop (staged workflows).** Trigger a return for correction,
+  provide the corrected input, and verify in the history that the run
+  revisits the expected stage and then advances with the corrected value.
+
+Report which checks passed and which are still pending. Call the workflow
+ready only after all applicable checks pass.
 
 ## Fixing and re-running
 
@@ -82,7 +105,7 @@ the user agreed. Never approve a draft or answer for a person.
   `{ "attemptNumber": <currentAttemptNumber from GET /api/executions/:id> }`.
   It starts from the top.
 - A parked run cannot be restarted. Cancelling it (`POST
-  /api/executions/:id/cancel`) withdraws its SCM needs and ends it, so ask
+  /api/executions/:id/cancel`) withdraws its SCA needs and ends it, so ask
   the user first.
 - Never delete a definition or a run to clean up.
 

@@ -1,4 +1,4 @@
-# 04 SCM: follow-up and escalation
+# 04 SCA: follow-up and escalation
 
 Chases a contractor for a signed completion report. Reminds them on a fixed
 schedule, emails an escalation contact when reminders run out, and hands the
@@ -21,7 +21,7 @@ job to an operator if the report never comes.
 
 | Test                     | Proves                                                   |
 | ------------------------ | -------------------------------------------------------- |
-| "registers reminders"    | The follow-up and escalation the SCM is given            |
+| "registers reminders"    | The follow-up and escalation the SCA is given            |
 | "closes the job"         | A received report is written back with its attachment id |
 | "operator decides"       | A signal answers the `hitl`                              |
 | "operator never decides" | `skip-time` past the `hitl` timeout                      |

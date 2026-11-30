@@ -30,7 +30,5 @@ under the key in `slackCredential`, and invite the bot to the channel.
 | posts the update     | The channel, the credential key and the exact text sent                    |
 | job cannot be read   | Nothing is posted                                                          |
 
-Connector blocks are not guarded in wftest: an unmocked one runs the real
-action. That is right for an offline one like `format-update`, and wrong for
-anything that reaches a provider, so mock every such block, as the tests do
-with `post-update`.
+Run with a test Slack channel to verify the posted message and the missing-job
+branch.

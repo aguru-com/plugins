@@ -6,9 +6,11 @@ something behaves in a way the reference does not explain.
 
 ## Runs and definitions
 
-- **Never delete a workflow definition.** Deleting it deletes every run it
-  ever had. Redeploy with `import --update-existing`, which replaces it in
-  place.
+- **Deploy a complete project bundle** with `aguru project deploy <dir>` (or
+  MCP `deploy_project`). Matching refs update within that project. Omitted
+  definitions are deleted if they never ran; otherwise they are archived and
+  their triggers removed, preserving their runs. Include every definition
+  you intend to retain and review removals before deploying.
 - **A run keeps the definition it started with.** A re-import changes only
   runs started afterwards. A run still going, parked ones included, cannot move to a new
   definition. Restart-with-new-definition accepts only a run that failed, was
@@ -17,8 +19,17 @@ something behaves in a way the reference does not explain.
   blocks. Computed values (a loop's items, a `wait` deadline, a finished
   block's output) stay as they were.
 - **Concluding setup starts `setup.activates` once, with no params.** Point
-  it only at a workflow that needs none. Schedules come only from
-  `setup.schedule`.
+  it only at a workflow that needs none. A schedule is a `type: schedule`
+  trigger on the workflow it starts.
+- **A schedule starts its run with no params.** A workflow with a
+  `type: schedule` trigger declares every param `required: false`, and reads
+  the firing's time from `ctx.trigger.scheduledStartTime` (template 06). Give
+  it no `idempotency`: each firing already starts one run per installation,
+  and a retried firing joins it. `pnpm check` and deploy refuse a required
+  param or a key over params on such a workflow.
+- **An idempotency key is placeholders, not an expression.** Only
+  `${params.<path>}`, `${trigger.<path>}` and `${ctx.<path>}` are filled in;
+  `||`, calls, `new Date()` and `config` fail the check.
 - **An org's customised config survives a re-import.** Changing a
   `defaultValue` in the manifest does not reach an org that already set the
   field.
@@ -89,8 +100,9 @@ something behaves in a way the reference does not explain.
 - **A refreshing token and the API must be the same environment.** A token
   from a sandbox token endpoint fails with `401` against production.
 - An `llm` block's `model.api-key` and a send block's `connector-id` name
-  records in your org. They are looked up when the block runs, so a run is
-  the first place a wrong name shows up.
+  records in your org. Deploy reports an `api-key` your org does not hold,
+  and a start refuses it unless allowed; a `connector-id`, or a name read
+  from config, is looked up only when the block runs.
 
 ## Third-party connectors
 
@@ -113,43 +125,75 @@ something behaves in a way the reference does not explain.
   before reading fields from it; a text action's result can carry invisible
   characters.
 
-## Stakeholder conversations (SCM)
+## Messages to people outside the org
 
-- **The org needs an LLM connector and an email connector** on the SCM page,
-  or every `scm` block fails with `ScmNotConfigured`.
+**Use an `sca` block for a conversation; use `email` only for one message
+whose reply you will not act on.** If you will read the reply, chase a
+missing one or answer a question, it is a conversation.
+
+| Need                                                                     | Use     |
+| ------------------------------------------------------------------------ | ------- |
+| Ask for information, a decision or a file                                | `sca`   |
+| Tell someone something, and handle their questions or objections         | `sca`   |
+| Remind them until they answer, or escalate when they do not              | `sca`   |
+| Send a one-off notice, receipt or summary, expecting no reply to process | `email` |
+
+The `sca` block gives a conversation what an `email` block leaves to you:
+
+- one thread per person, shared by every workflow talking to them;
+- replies read into typed answers, with clarification when one is vague;
+- reminders, deadlines and escalation;
+- approval of composed messages, on by default;
+- facts in `references` given only when asked, and the reply's text never
+  treated as instructions.
+
+An `email` block sends once. It reads no reply, chases nothing and is held
+for approval only with `confirm: true`. Building a conversation from `email`
+blocks, `wait` and your own reply parsing rebuilds the `sca` block without
+its safeguards.
+
+**Every outbound message is read by its recipient in full.** These rules hold
+for `email`, `sms`, `whatsapp` and the `sca` block's templates alike:
+
+- **Write only what the recipient should read.** Approval does not hide
+  anything: an approved message goes out exactly as shown. Guidance for the
+  operator ("check the agreement before approving") goes in the workflow's
+  `description` or README, never in the message.
+- **Never put one person's words in a message to someone else.** A reply can
+  carry a budget, contact details, something they asked to keep private, or
+  insults. Extract the facts the other side needs into nullable fields with
+  an `llm` block and write the message from those fields (template 12).
+- **Missing stays missing.** When nobody answered, the value is `null` and
+  the message says so, or is not sent. Never fill it with a guess, a score or
+  test data. Keep example data out of the path a real run takes.
+- **Hold generated or relayed messages for approval.** Set `confirm: true`
+  on an `email`, `sms` or `whatsapp` block whose text comes from a model or
+  another person. An `sca` need's configured `email.body` is sent without
+  approval.
+- **Say which messages wait for approval** when you hand a workflow over:
+  list each outbound block, its recipient and whether it is held.
+
+## Stakeholder conversations (SCA)
+
+- **The org needs an LLM connector and an email connector** on the SCA page,
+  or every `sca` block fails with `ScmNotConfigured`.
 - **Approval is on by default.** A first run that "does nothing" usually has
   a draft waiting on the Approvals page.
 - **`slots` is required**, even for a need that only conveys briefs:
   write `slots: []`.
-- **Keep `${name}` subject and body templates in params or config.** Written
-  inline, `${name}` is read as an expression first and fails.
+- **Mark `email.template` text `!literal`,** or take it whole from params or
+  config. Untagged, `${name}` is read as an expression first and fails.
+- **An `initial-many` or `follow-up-many` part names only `${count}` and
+  `${items}`;** per-need values go in `item`. A placeholder nothing fills fails
+  the import, or registration when `vars` is one expression.
 - **Name the subject in every description, self-check and quick-action
-  heading.** The SCM reads the whole conversation history, so "I accept"
+  heading.** The SCA reads the whole conversation history, so "I accept"
   from an earlier request can otherwise answer this one.
-- **A non-waiting `scm` block that can run several times at once needs
+- **A non-waiting `sca` block that can run several times at once needs
   `one-need-per`**, keyed on the thing (a job id), never a position or a
   timestamp.
 
-## Known issues
+## Verifying workflows
 
-- **`kv` blocks do not run yet.** The engine skips them, so `out` stays
-  unset and a later read of it fails the run. Until the fix ships, use
-  `gkv` / `skv` in a `js` block, or an idempotent child workflow to
-  de-duplicate, as template 06 does.
-
-## Testing
-
-- **Mock every `kv` block.** KV reads the platform's store, which tests do
-  not have; `gkv` and `skv` calls in `js` or expressions fail there too.
-- **wftest mocks side effects, so a green suite proves logic, not
-  integration.** Run the workflow on the platform before you ship it.
-- **A mocked `http` block never fails**, whatever `success` the mock returns.
-  To test an error path, set `fail-on-error: false` and branch on `success`.
-- **Always mock `scm`.** It is not guarded like the other side-effect blocks.
-- **Mock every `activepiece` action that reaches a provider.** It is not
-  guarded either: an unmocked one runs for real. An offline one (text, JSON,
-  formatting) can run for real, which is the best test of its output.
-- **A secret reference never resolves in a test.** In `expect-in` it reads as
-  `{ __secretRef: true, parts: [...] }`.
-- **Objects match partially in assertions.** `expect-in` proves a request
-  carries a field, never that it carries nothing else.
+Use `pnpm check <files>` to validate the YAML. Deploy and run the workflow in
+a test organization to verify its branches and integrations with test data.

@@ -4,6 +4,20 @@ Build, validate, deploy and debug Aguru workflows in **Claude Code** or **Codex 
 
 ## Install Aguru Workflow Builder
 
+For browser OAuth and remote authoring without local CLI credentials, install
+**Aguru Authoring** in Claude Code:
+
+```sh
+claude plugin marketplace add aguru-com/plugins
+claude plugin install aguru-authoring@aguru-builder
+```
+
+Run `/mcp` to authenticate, then `/aguru-authoring:setup-aguru`. An Aguru account
+and current organization Admin membership are required. The
+[authoring connection guide](https://github.com/aguru-com/plugins/tree/main/plugins/aguru-authoring)
+covers consent, deployment and execution. Both plugins are generated from the
+same Builder Kit release.
+
 You need Node.js 24, pnpm and Git. Local authoring and validation work without an Aguru account. Your workspace administrator may restrict custom marketplaces or plugins.
 
 ### Claude Code

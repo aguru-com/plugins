@@ -150,7 +150,7 @@ around it, such as an informational call after something irreversible.
   would and warns to the worker log.
 - **Cancellation is never suppressed.**
 - **`out-error` is sticky, like `out`.** Neither is written when the block's
-  `if:` is false, and a repeating `scm` `do` handler reuses one ctx across
+  `if:` is false, and a repeating `sca` `do` handler reuses one ctx across
   events (a `loop` does not), so a stale `{ message }` from an earlier event
   reads as a fresh failure. In a repeating context, pair the guard with
   something that changes per event, or clear the variable first.
@@ -181,8 +181,8 @@ with:
 - `fail-on-error: false` wins: the failure goes to `out-error` instead.
 - A held block stays `running` in the execution tree; a successful retry ends
   it normally.
-- Cancellation is never held. **wftest never holds**: a classified failure
-  fails the test at once.
+- Cancellation is never held.
+
 
 **`failure-hold:` and `confirmation:` are reserved.** The engine derives both
 from the block path. A `wait` or `hitl` listening on a name with either prefix
@@ -190,7 +190,7 @@ is rejected at import, because a signal reaches every listener registered for
 its name in the run, so it would receive the operator's decision as input. A
 templated name is checked again at runtime after it resolves, failing the run
 non-retryably rather than parking forever. A `signal` block may still _send_
-such a name (that is how a workflow cancels an SCM need), and `scm-*` signals
+such a name (that is how a workflow cancels an SCA need), and `scm-*` signals
 are not reserved: `scm-reply:<need>` is meant to be waited on.
 
 ## Output
@@ -222,16 +222,12 @@ Block fields:
 | `max-steps` | integer \| string | no |  |
 | `prompt` | string | yes |  |
 | `schema` | object \| one of several shapes \| string | no |  |
-| `max-retries` | number \| string | no |  |
+| `max-retries` | integer \| string | no |  |
 | `attachments` | object[] \| string | no |  |
 | `fail-on-error` | boolean \| string | no |  |
 | `on-config-error` | "hold" \| "fail" | no |  |
 
-## In wftest
-
-It calls out, so wftest guards it: a test that reaches it fails unless a mock, an `expect-in` event or a post-run `called` assertion approves it. See [testing.md](../testing.md#mocks).
-
 
 ## Used in
 
-[09-document-intake](../../templates/09-document-intake/README.md), [10-llm-classification](../../templates/10-llm-classification/README.md)
+[09-document-intake](../../templates/09-document-intake/README.md), [10-llm-classification](../../templates/10-llm-classification/README.md), [12-cross-party-relay](../../templates/12-cross-party-relay/README.md)

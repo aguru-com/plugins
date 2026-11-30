@@ -3,7 +3,7 @@ kind: subflow
 label: Fetch Acme Job
 description: Reads one job from the Acme Jobs API and returns the fields callers use.
 params:
-  jobId: { type: string, description: The Acme job id, as a string }
+  jobId: { type: string, description: 'The Acme job id, as a string' }
 blocks:
   - id: get-job
     type: http

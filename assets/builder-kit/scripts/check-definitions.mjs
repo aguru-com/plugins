@@ -1,10 +1,13 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
-import { parse } from 'yaml';
+import { checkConnectorBlocks } from './connector-validation.mjs';
+import { checkStartInputs } from './start-input-validation.mjs';
+import { parseWorkflowYaml } from './workflow-yaml.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SCHEMA_BY_KIND = {
+  project: 'schema/project-manifest.schema.json',
   workflow: 'schema/workflow.schema.json',
   subflow: 'schema/subflow.schema.json',
   test: 'schema/workflow-test.schema.json',
@@ -12,7 +15,8 @@ const SCHEMA_BY_KIND = {
 const MAX_ERRORS = 8;
 const CONNECTORS = JSON.parse(readFileSync(path.join(ROOT, 'schema/connectors.json'), 'utf8'));
 
-const ajv = new Ajv2020({ allErrors: true, strict: false });
+// ajv knows no `uuid` format; the `pattern` zod emits beside it still holds a literal to the shape.
+const ajv = new Ajv2020({ allErrors: true, strict: false, formats: { uuid: true } });
 const schemas = Object.fromEntries(
   Object.entries(SCHEMA_BY_KIND).map(([kind, file]) => [
     kind,
@@ -23,6 +27,9 @@ const validators = Object.fromEntries(
   Object.entries(schemas).map(([kind, schema]) => [kind, ajv.compile(schema)]),
 );
 const blockValidators = compileBlockValidators(schemas.workflow);
+const validateLlmModel = ajv.compile(
+  JSON.parse(readFileSync(path.join(ROOT, 'schema/llm-model.schema.json'), 'utf8')),
+);
 
 const isHook = process.argv.includes('--hook');
 const files = isHook ? [hookFilePath()] : process.argv.slice(2);
@@ -40,7 +47,7 @@ function hookFilePath() {
 function checkFile(file) {
   let doc;
   try {
-    doc = parse(readFileSync(file, 'utf8'), { merge: false });
+    doc = parseWorkflowYaml(readFileSync(file, 'utf8'), { merge: false });
   } catch (error) {
     return [`${file}: not valid YAML: ${error.message}`];
   }
@@ -49,50 +56,37 @@ function checkFile(file) {
   if (!Object.hasOwn(validators, kind)) {
     return [`${file}: kind must be workflow or subflow, got ${JSON.stringify(doc.kind)}`];
   }
+  // The platform ignores this legacy manifest field before strict validation.
+  if (kind === 'project') delete doc.workflows;
   const validate = validators[kind];
-  if (validate(doc)) {
-    const connectorErrors = kind === 'test' ? [] : collectBlocks(doc).flatMap(checkConnector);
-    if (connectorErrors.length === 0) return [];
-    return [`${file} uses connectors wrongly:`, ...connectorErrors.slice(0, MAX_ERRORS)];
-  }
-  const blockErrors = kind === 'test' ? [] : collectBlocks(doc).flatMap(checkBlock);
+  if (validate(doc)) return checkValidDocument(file, kind, doc);
+  const blockErrors =
+    kind === 'test' || kind === 'project' ? [] : collectBlocks(doc).flatMap(checkBlock);
   const details = blockErrors.length > 0 ? blockErrors : describeErrors(validate.errors, '');
   return [`${file} does not match ${SCHEMA_BY_KIND[kind]}:`, ...details.slice(0, MAX_ERRORS)];
 }
 
-function checkConnector(block) {
-  if (block.type !== 'activepiece' || typeof block.with?.piece !== 'string') return [];
-  const prefix = `  block ${block.id}`;
-  const { piece, version, action, input = {} } = block.with;
-  const connector = Object.hasOwn(CONNECTORS, piece) ? CONNECTORS[piece] : undefined;
-  if (!connector) return [`${prefix}: ${piece} is not installed. See docs/connectors/README.md`];
-  const problems = [];
-  if (version !== connector.version) {
-    problems.push(
-      `${prefix}: ${piece} is installed at version ${connector.version}, not ${version}`,
-    );
-  }
-  const spec = Object.hasOwn(connector.actions, action) ? connector.actions[action] : undefined;
-  if (!spec)
-    return [...problems, `${prefix}: ${piece} has no action "${action}". See ${connector.page}`];
-  problems.push(...checkConnectorAuth(block, connector, spec, prefix));
-  if (input === null || typeof input !== 'object' || Array.isArray(input)) return problems;
-  for (const [name, required] of Object.entries(spec.inputs)) {
-    if (required && !Object.hasOwn(input, name))
-      problems.push(`${prefix}: input ${name} is required`);
-  }
-  for (const name of Object.keys(input)) {
-    if (!Object.hasOwn(spec.inputs, name)) {
-      problems.push(`${prefix}: ${action} has no input "${name}". See ${connector.page}`);
-    }
-  }
-  return problems;
+function checkValidDocument(file, kind, doc) {
+  const connectorErrors =
+    kind === 'test' || kind === 'project'
+      ? []
+      : checkConnectorBlocks(doc, CONNECTORS).map(({ path, code }) => `  ${path}: ${code}`);
+  if (connectorErrors.length > 0)
+    return [`${file} uses connectors wrongly:`, ...connectorErrors.slice(0, MAX_ERRORS)];
+  const modelErrors = kind === 'project' ? checkLlmModelDefaults(doc) : [];
+  if (modelErrors.length > 0)
+    return [`${file} declares invalid LLM_MODEL defaults:`, ...modelErrors.slice(0, MAX_ERRORS)];
+  const startErrors = checkStartInputs(doc).map(
+    ({ path, code, message }) => `  ${path}: ${code}: ${message}`,
+  );
+  if (startErrors.length === 0) return [];
+  return [`${file} cannot be started as declared:`, ...startErrors.slice(0, MAX_ERRORS)];
 }
 
 function definitionKind(file, doc) {
   if (/\.test\.ya?ml$/.test(file)) return 'test';
   const isRecord = doc !== null && typeof doc === 'object' && !Array.isArray(doc);
-  if (!isRecord || doc.kind === 'project') return null;
+  if (!isRecord) return null;
   if (Object.hasOwn(validators, doc.kind)) return doc.kind;
   return Object.hasOwn(doc, 'ref') ? String(doc.kind) : null;
 }
@@ -100,13 +94,21 @@ function definitionKind(file, doc) {
 function compileBlockValidators(workflowSchema) {
   const resolve = (schema) =>
     schema.$ref ? resolve(workflowSchema.$defs[schema.$ref.replace('#/$defs/', '')]) : schema;
-  const variants = resolve(workflowSchema.properties.blocks.items).anyOf.map(resolve);
+  const blocks = resolve(workflowSchema.properties.blocks.items);
+  const variants = blocks.anyOf ?? blocks.oneOf;
+  if (!variants) throw new Error('workflow schema: blocks.items holds neither anyOf nor oneOf');
   return new Map(
-    variants.map((variant) => [
-      resolve(variant.properties.type).const,
-      ajv.compile({ ...variant, $defs: workflowSchema.$defs }),
-    ]),
+    variants.flatMap((ref) => {
+      const variant = resolve(ref);
+      const validateBlock = ajv.compile({ ...variant, $defs: workflowSchema.$defs });
+      return blockTypeNames(resolve(variant.properties.type)).map((name) => [name, validateBlock]);
+    }),
   );
+}
+
+/** A renamed block type lists its current name first, then the one it replaced. */
+function blockTypeNames(type) {
+  return type.enum ?? [type.const];
 }
 
 function collectBlocks(node) {
@@ -119,27 +121,48 @@ function collectBlocks(node) {
 function checkBlock(block) {
   const validate = blockValidators.get(block.type);
   if (!validate) {
-    const known = [...blockValidators.keys()].join(', ');
+    // A replaced name shares its validator with the current one, listed before it.
+    const validatorsSeen = new Set();
+    const known = [...blockValidators]
+      .filter(([, validator]) => validatorsSeen.size !== validatorsSeen.add(validator).size)
+      .map(([name]) => name)
+      .join(', ');
     return [`  block ${block.id}: unknown type "${block.type}". The engine accepts: ${known}`];
   }
   if (validate(block)) return [];
   return describeErrors(validate.errors, `block ${block.id}`);
 }
 
-function checkConnectorAuth(block, connector, spec, prefix) {
-  const { action, credential, auth } = block.with;
-  const authType = block.with['auth-type'];
-  const problems = [];
-  if (credential !== undefined && auth !== undefined) {
-    problems.push(`${prefix}: give credential or auth, not both`);
-  }
-  if (authType !== undefined && !connector.auth.includes(authType)) {
-    problems.push(`${prefix}: auth-type must be one of ${connector.auth.join(', ') || 'none'}`);
-  }
-  if (spec.auth && connector.auth.length > 0 && credential === undefined && auth === undefined) {
-    problems.push(`${prefix}: ${action} needs authentication: add credential or auth`);
-  }
-  return problems;
+function checkLlmModelDefaults(manifest) {
+  const { env = [], install = [], setup } = manifest.config ?? {};
+  return [
+    ...checkConfigSteps(env, 'config.env'),
+    ...checkConfigSteps(install, 'config.install'),
+    ...checkConfigSteps(setup?.steps ?? [], 'config.setup.steps'),
+  ];
+}
+
+function checkConfigSteps(steps, prefix) {
+  return steps.flatMap((step, index) =>
+    checkConfigFields(step.fields, `${prefix}.${index}.fields`),
+  );
+}
+
+function checkConfigFields(fields, prefix) {
+  return Object.entries(fields).flatMap(([name, field]) => {
+    const location = `${prefix}.${name}`;
+    const isInvalidDefault =
+      field.type === 'LLM_MODEL' &&
+      field.defaultValue !== undefined &&
+      !validateLlmModel(field.defaultValue);
+    const own = isInvalidDefault
+      ? describeErrors(validateLlmModel.errors, `${location}.defaultValue`)
+      : [];
+    const nested = field.properties
+      ? checkConfigFields(field.properties, `${location}.properties`)
+      : [];
+    return [...own, ...nested];
+  });
 }
 
 function describeErrors(errors, prefix) {

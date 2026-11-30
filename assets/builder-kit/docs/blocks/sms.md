@@ -34,7 +34,3 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 | `body` | string | yes |  |
 | `signal` | string | no |  |
 | `confirm` | boolean \| string | no |  |
-
-## In wftest
-
-It calls out, so wftest guards it: a test that reaches it fails unless a mock, an `expect-in` event or a post-run `called` assertion approves it. See [testing.md](../testing.md#mocks).

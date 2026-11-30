@@ -56,10 +56,6 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 | `stripe-secret-key` | string | no |  |
 | `metadata` | object \| string | no |  |
 
-## In wftest
-
-It calls out, so wftest guards it: a test that reaches it fails unless a mock, an `expect-in` event or a post-run `called` assertion approves it. See [testing.md](../testing.md#mocks).
-
 
 ## Used in
 

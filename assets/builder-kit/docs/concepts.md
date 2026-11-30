@@ -46,7 +46,7 @@ and subflow in a run reads it directly. An unset field reads as `undefined`.
   storing the key, declaring the field, deploying and checking a real run.
   The manifest does not provision the credential.
 - **Connectors** send and receive email, SMS and WhatsApp. A send block names
-  one with `connector-id`; the SCM uses the ones set on its configuration
+  one with `connector-id`; the SCA uses the ones set on its configuration
   page. The sender address is always the connector's.
 - **Third-party connectors** call other services (Slack, CRMs, spreadsheets
   and hundreds more) with the `activepiece` block. Each is a package
@@ -58,7 +58,7 @@ and subflow in a run reads it directly. An unset field reads as `undefined`.
 ## Runs
 
 A **run** (execution) is one start of a workflow. Runs are durable: a run can
-park for weeks on a `wait`, a `hitl` or an `scm` need, survive deploys and
+park for weeks on a `wait`, a `hitl` or an `sca` need, survive deploys and
 restarts, and continue where it stopped. Every block's input and output is
 recorded, which is what the `run` skill reads back.
 
@@ -78,18 +78,19 @@ recorded, which is what the `run` skill reads back.
 ## People in the loop
 
 - **Operators** are your users in the product. They answer `hitl` forms,
-  approve SCM drafts, confirm blocks marked `confirm`, and resolve held
+  approve SCA drafts, confirm blocks marked `confirm`, and resolve held
   failures, all from the Approvals page.
 - **Stakeholders** are people outside the org: a site contact, a contractor,
-  a customer. Workflows reach them through the SCM, which holds one
+  a customer. Workflows reach them through the SCA, which holds one
   conversation per stakeholder for every workflow that needs something from
-  them. See [scm.md](scm.md).
+  them. See [sca.md](sca.md).
 - **Cases** give a stakeholder a portal view of the work that concerns them,
-  written with the `stakeholder` block.
+  written with the `case` block.
 
 ## Schedules and starts
 
 A run starts from the product, the API, a schedule, an inbound email bound to
 a `trigger` block, or another run's `workflow` block. Completing the setup
-wizard starts its workflow once with no params and creates the schedule the
-wizard declares; see [manifest.md](manifest.md).
+wizard starts its workflow once with no params; a schedule is a
+`type: schedule` trigger on the workflow it starts, see
+[yaml.md](yaml.md#triggers).

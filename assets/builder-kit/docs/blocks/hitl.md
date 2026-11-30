@@ -51,14 +51,10 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 | --- | --- | --- | --- |
 | `signal` | string | yes |  |
 | `reason` | string | no |  |
-| `fields` | object[] \| string | no |  |
+| `fields` | one of several shapes[] \| string | no |  |
 | `timeout` | string | no |  |
-
-## In wftest
-
-It runs for real in wftest; test it with a unit test rather than a mock.
 
 
 ## Used in
 
-[04-scm-follow-up-escalation](../../templates/04-scm-follow-up-escalation/README.md), [05-record-request](../../templates/05-record-request/README.md), [09-document-intake](../../templates/09-document-intake/README.md)
+[04-sca-follow-up-escalation](../../templates/04-sca-follow-up-escalation/README.md), [05-record-request](../../templates/05-record-request/README.md), [09-document-intake](../../templates/09-document-intake/README.md)

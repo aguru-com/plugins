@@ -1,4 +1,4 @@
-ref: acme-scm-follow-up-escalation
+ref: acme-sca-follow-up-escalation
 kind: project
 label: Acme Completion Reports
 description: Chases contractors for completion reports, with escalation.

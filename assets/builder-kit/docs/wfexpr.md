@@ -2,8 +2,8 @@
 
 `wfexpr` is the expression language inside workflow YAML: interpolation,
 conditions, loop inputs, `return` projections and block parameters. It is
-deterministic workflow code with no side effects, apart from the KV calls
-below.
+deterministic workflow code with no side effects: an expression computes
+over its inputs and nothing else.
 
 Use it to read `ctx`, select values, build small arrays or objects, compare,
 and map or filter data already in hand. Multi-step logic belongs in a `js`
@@ -63,8 +63,6 @@ with:
 | `ctx`    | Everything the run accumulates: `params`, the `trigger` payload, each block's output under its `out` name, and `as` bindings. |
 | `params` | The run's inputs; the same object as `ctx.params`. Prefer `params.<field>`.                                                   |
 | `config` | The installation's resolved project configuration. Not part of `ctx`; see [Configuration](yaml.md#configuration).             |
-| `gkv`    | Installation-global KV. See [Workflow KV](#workflow-kv).                                                                      |
-| `skv`    | KV scoped to the current workflow ID.                                                                                         |
 
 Callback parameters of array methods are local to the callback. The only other
 global names are the [primitive casts](#primitive-casts).
@@ -81,33 +79,13 @@ global names are the [primitive casts](#primitive-casts).
 `ctx` and `trigger` only, with no `config`, operators or calls. See the
 [`workflow` block](yaml.md#workflow).
 
-## Workflow KV
+## Workflow state
 
-`gkv` and `skv` support `get(key)`, `has(key)` and `set(key, value)`:
-
-```yaml
-blocks:
-  - id: notify-landlord
-    type: email
-    if: "${!gkv.has('landlord-notified')}"
-
-  - id: remember-notification
-    type: log
-    with:
-      message: "${gkv.set('landlord-notified', true)}"
-```
-
-- `has` returns a boolean, `get` throws when the key is missing, and `set`
-  takes a JSON value and evaluates to `null`.
-- Each call runs as its own Temporal activity; the rest of the expression stays
-  deterministic workflow code.
-- "Global" means global to **this org's installation** of the project. Each org
-  a project is installed on has its own `gkv` namespace, so one tenant's
-  `landlord-notified` never suppresses another's send.
-- In an SCM slot `validate` expression, both key on the **need's**
-  installation, not the run's: one SCM run serves needs from callers on
-  different installations. A need with no installation fails closed — the
-  backend refuses it and the slot is refused.
+An expression cannot read or write workflow KV. Use a [`kv` block](yaml.md#kv)
+for state the run reads back, and the [ledger](ledger.md) to record a fact
+once, such as "the landlord was notified". The import gate refuses `gkv` and
+`skv` anywhere in a definition (`kv-global-reference`), including `js` code
+and SCA slot `validate`.
 
 ## Values and operators
 

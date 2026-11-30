@@ -1,7 +1,6 @@
 ref: acme-message-classifier
 kind: project
 label: Acme Message Classifier
-version: '1.0.0'
 description: Classifies a job-related message with a configured model.
 config:
   env:

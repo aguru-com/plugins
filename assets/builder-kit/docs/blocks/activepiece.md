@@ -55,10 +55,6 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 | `auth-type` | string | no |  |
 | `auth` | any | no |  |
 
-## In wftest
-
-It is **not guarded**: an unmocked block runs the real action. Let one that works offline (text, JSON, date helpers) run for real, and mock every action that reaches a provider. A credential never resolves in a test, so an unmocked action that needs one fails.
-
 ## Connectors
 
 Every installed connector, with its exact version, actions, inputs and authentication, is in [the connector list](../connectors/README.md). The schema check validates `piece`, `version`, `action` and `input` against it.

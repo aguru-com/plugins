@@ -1,4 +1,4 @@
-ref: acme-scm-collect-info
+ref: acme-sca-collect-info
 kind: project
 label: Acme Visit Details
 description: Asks a site contact for visit details over email.

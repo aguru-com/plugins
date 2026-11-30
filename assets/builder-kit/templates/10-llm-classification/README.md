@@ -2,7 +2,7 @@
 
 A complete first LLM project: save a provider key, pick the model, deploy the
 project, and classify a message. It needs no email connector, attachment or
-Acme API. Start here before adding the document and SCM steps in template 09.
+Acme API. Start here before adding the document and SCA steps in template 09.
 
 ## Save the provider key
 

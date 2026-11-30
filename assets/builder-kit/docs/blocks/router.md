@@ -39,11 +39,7 @@ Block fields:
 | --- | --- | --- | --- |
 | `branches` | object[] | yes |  |
 
-## In wftest
-
-It runs for real in wftest; test it with a unit test rather than a mock.
-
 
 ## Used in
 
-[04-scm-follow-up-escalation](../../templates/04-scm-follow-up-escalation/README.md)
+[04-sca-follow-up-escalation](../../templates/04-sca-follow-up-escalation/README.md)

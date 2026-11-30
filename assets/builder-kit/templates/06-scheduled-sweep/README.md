@@ -3,11 +3,11 @@
 Runs once a day. Finds tomorrow's visits and reminds each site contact once.
 Start here for anything that runs on a schedule over many records.
 
-- **The schedule** is `config.setup.schedule` in `manifest.yaml`.
-  When an org completes the setup wizard, the platform creates a schedule
-  that runs `config.setup.activates` every `every` (an interval, not a time of day) and
-  starts its first run at once. The workflow takes no required params,
-  since neither start passes any.
+- **The schedule** is the workflow's own `daily` trigger. It starts a run at
+  06:00 UTC for every org that has completed the setup wizard; completing the
+  wizard also starts `config.setup.activates` once, at once. The workflow
+  takes no required params, since neither start passes any, and reads
+  today from the firing's `ctx.trigger.scheduledStartTime`.
 - **One child run per job.** The sweep starts `acme-remind-contact` with a
   `workflow` block and moves on; it does not wait for the reminder.
 - **The child is idempotent.** Its `idempotency.key` is the job and visit
@@ -30,4 +30,5 @@ Start here for anything that runs on a schedule over many records.
 | "metered once it is sent"  | The need's stakeholder and brief, and meter |
 | "expired unsent"           | An unsent reminder is not metered           |
 
-The join on a repeated start is the platform's; wftest cannot show it.
+To verify the join, start the same visit twice on the platform and check
+that both starts refer to the same reminder run.

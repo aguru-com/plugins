@@ -16,23 +16,42 @@
   out: response
 ```
 
-| `with` field    | Required | Notes                                                                                               |
-| --------------- | -------- | --------------------------------------------------------------------------------------------------- |
-| `method`        | no       | `GET` (default), `POST`, `PUT`, `PATCH`, `DELETE`.                                                  |
-| `url`           | yes      | Absolute URL.                                                                                       |
-| `headers`       | no       | Header map; secret references resolve at activity time.                                             |
-| `query`         | no       | Arrays repeat the key; `null`/`undefined` are skipped; objects are sent as JSON.                    |
-| `body`          | no       | JSON by default (`content-type: application/json` unless set).                                      |
-| `body-type`     | no       | `json` (default) or `form-data`.                                                                    |
-| `response-type` | no       | `auto` (default), `json`, `text` or `attachment`. Use an explicit mode for incorrect server labels. |
-| `attach-to`     | no       | Inbox message id a stored attachment response is filed under, e.g. the trigger email's.             |
-| `redirect`      | no       | `error` (default) or `manual`; automatic following is forbidden.                                    |
-| `files`         | no       | `form-data` file parts: `{ name, file-name, url, type? }`; `url` may be `attachment:<id>`.          |
-| `fail-on-error` | no       | Default `true`: non-2xx fails the block. `false` returns the response with `success: false`.        |
-| `pagination`    | no       | See [Pagination](../yaml.md#pagination).                                                                      |
-| `confirm`       | no       | See [operator confirmation](../yaml.md#operator-confirmation).                                                |
+| `with` field         | Required | Notes                                                                                                                                         |
+| -------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `method`             | no       | `GET` (default), `POST`, `PUT`, `PATCH`, `DELETE`.                                                                                            |
+| `url`                | yes      | Absolute URL.                                                                                                                                 |
+| `headers`            | no       | Header map; secret references resolve at activity time.                                                                                       |
+| `query`              | no       | Arrays repeat the key; `null`/`undefined` are skipped; objects are sent as JSON.                                                              |
+| `body`               | no       | JSON by default (`content-type: application/json` unless set).                                                                                |
+| `body-type`          | no       | `json` (default) or `form-data`.                                                                                                              |
+| `response-type`      | no       | `auto` (default), `json`, `text` or `attachment`. Use an explicit mode for incorrect server labels.                                           |
+| `attach-to`          | no       | Inbox message id a stored attachment response is filed under, e.g. the trigger email's.                                                       |
+| `redirect`           | no       | `error` (default) or `manual`; automatic following is forbidden.                                                                              |
+| `files`              | no       | `form-data` file parts: `{ name, file-name, url, type? }`; `url` may be `attachment:<id>`.                                                    |
+| `fail-on-error`      | no       | Default `true`: non-2xx fails the block. `false` returns the response with `success: false`.                                                  |
+| `retry-max-attempts` | no       | Temporal's maximum total attempts per HTTP activity or pagination page. Defaults to 5. Set `1` for one attempt or `0` for unlimited attempts. |
+| `ledger-once`        | no       | Reserve one outbound POST or PATCH with a ledger entry. Takes `scope`, `key`, `payload` and optional `generation`.                            |
+| `pagination`         | no       | See [Pagination](../yaml.md#pagination).                                                                                                                |
+| `confirm`            | no       | See [operator confirmation](../yaml.md#operator-confirmation).                                                                                          |
 
-Output: `{ success, statusCode, statusText, headers, body }`. In `auto`, the
+Output: `{ success, statusCode, statusText, headers, body }`. With
+`fail-on-error: false`, a network failure or fetch deadline returns
+`success: false`, `statusCode: 0` and `body: null` without an activity retry.
+A write may already have reached the server. Read back the resource before
+retrying. Cancellation propagates. Invalid or blocked requests and response
+limits still fail the block.
+
+`ledger-once` checks [the ledger](../ledger.md) before preparing the HTTP request
+and uses an atomic append immediately before sending. Keep the scope, key
+and payload stable for the same business operation. A new entry permits the
+send. Reusing the entry returns status 0 with
+`skippedReason: ledger-intent-exists` and `body: null`, even when `fail-on-error`
+is true. Reconcile the operation with the upstream service from that result.
+The entry can exist even if the worker stopped before sending. Ledger errors
+stop the activity before the write. This option requires `POST` or `PATCH` without
+pagination and disables the automatic credential refresh and resend on 401.
+
+In `auto`, the
 normalized `application/json` and `application/*+json` types parse as JSON.
 `text/*`, XML (including `application/*+xml`), JavaScript, form-urlencoded,
 GraphQL and SQL decode as UTF-8 text. Other types, including missing or unknown
@@ -95,6 +114,14 @@ array. `completed: false` with `stopReason: max-pages` means more may remain.
 A failed page (under `fail-on-error: false`) stops the walk and is returned
 with partial metadata.
 
+For `GET` with explicit `response-type: attachment`, `url` also accepts the
+file-source formats `attachment:<id>` and `pdf:<URL>`. Attachment IDs resolve
+through the authenticated backend; PDF sources use the existing renderer.
+The result is a stored attachment with its byte digest, just like an HTTP
+attachment response. These sources accept neither query parameters nor
+pagination. Authored HTTP headers are not forwarded to the resolved storage
+URL. Ordinary HTTP URLs retain their normal request and response behaviour.
+
 ## Output
 
 `{ success, statusCode, statusText, headers, body }`. `body` is parsed JSON when the response says it is JSON, otherwise text. With `pagination`, also `pagination: { pagesFetched, totalItems, completed, stopReason }`, and `body` is the last page with its items replaced by all pages' items. `null` when an operator suppresses a `confirm`.
@@ -111,25 +138,23 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 
 | Field | Type | Required | Default |
 | --- | --- | --- | --- |
-| `method` | string | no |  |
+| `method` | "GET" \| "POST" \| "PUT" \| "PATCH" \| "DELETE" \| string | no |  |
 | `url` | string | yes |  |
 | `headers` | object \| string | no |  |
 | `query` | object \| string | no |  |
 | `body` | any | no |  |
-| `body-type` | string | no |  |
-| `response-type` | string | no |  |
+| `body-type` | "json" \| "form-data" \| string | no |  |
+| `response-type` | "auto" \| "text" \| "json" \| "attachment" \| string | no |  |
 | `attach-to` | string | no |  |
-| `redirect` | string | no |  |
+| `redirect` | "error" \| "manual" \| string | no |  |
 | `files` | object[] \| string | no |  |
 | `fail-on-error` | boolean \| string | no |  |
+| `retry-max-attempts` | integer \| string | no |  |
+| `ledger-once` | object | no |  |
 | `pagination` | object \| string | no |  |
 | `confirm` | boolean \| string | no |  |
-
-## In wftest
-
-It calls out, so wftest guards it: a test that reaches it fails unless a mock, an `expect-in` event or a post-run `called` assertion approves it. See [testing.md](../testing.md#mocks).
 
 
 ## Used in
 
-[01-http-basics](../../templates/01-http-basics/README.md), [02-http-sync](../../templates/02-http-sync/README.md), [04-scm-follow-up-escalation](../../templates/04-scm-follow-up-escalation/README.md), [05-record-request](../../templates/05-record-request/README.md), [06-scheduled-sweep](../../templates/06-scheduled-sweep/README.md), [07-connector-actions](../../templates/07-connector-actions/README.md), [09-document-intake](../../templates/09-document-intake/README.md), [11-oauth-client-credentials](../../templates/11-oauth-client-credentials/README.md)
+[01-http-basics](../../templates/01-http-basics/README.md), [02-http-sync](../../templates/02-http-sync/README.md), [04-sca-follow-up-escalation](../../templates/04-sca-follow-up-escalation/README.md), [05-record-request](../../templates/05-record-request/README.md), [06-scheduled-sweep](../../templates/06-scheduled-sweep/README.md), [07-connector-actions](../../templates/07-connector-actions/README.md), [09-document-intake](../../templates/09-document-intake/README.md), [11-oauth-client-credentials](../../templates/11-oauth-client-credentials/README.md)

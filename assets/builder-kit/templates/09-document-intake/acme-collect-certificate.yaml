@@ -29,7 +29,7 @@ blocks:
     out: contact
 
   - id: ask-for-certificate
-    type: scm
+    type: sca
     wait: true
     with:
       stakeholder:

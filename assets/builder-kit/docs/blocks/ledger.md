@@ -37,15 +37,15 @@ Block fields:
 | --- | --- | --- | --- |
 | `scope` | string | yes |  |
 | `fail-on-error` | boolean \| string | no |  |
-| `action` | "open" \| "append" \| "get" \| "check" \| "list" \| "claim" | yes |  |
+| `action` | "open" \| "append" \| "get" \| "check" \| "list" \| "claim" \| "recover-owner" | yes |  |
 | `key` | string | no |  |
 | `generation` | integer \| string | no |  |
 | `payload` | string \| number \| boolean \| null \| one of several shapes[] \| object | no |  |
+| `subflow` | object | no |  |
 | `keys` | string[] \| string | no |  |
 | `after` | integer \| string | no |  |
 | `limit` | integer \| string | no |  |
 | `expectedGeneration` | integer \| string | no |  |
-
-## In wftest
-
-It calls out, so wftest guards it: a test that reaches it fails unless a mock, an `expect-in` event or a post-run `called` assertion approves it. See [testing.md](../testing.md#mocks).
+| `expectedOwner` | string | no |  |
+| `expectedRunId` | string | no |  |
+| `successor` | string | no |  |

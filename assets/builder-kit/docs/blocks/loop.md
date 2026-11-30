@@ -70,15 +70,11 @@ Block fields:
 | Field | Type | Required | Default |
 | --- | --- | --- | --- |
 | `over` | string | no |  |
-| `times` | number \| string | no |  |
+| `times` | integer \| string | no |  |
 | `as` | string | yes |  |
 | `until` | string | no |  |
-| `do` | object[] | yes |  |
 | `collect` | string \| string[] | no |  |
-
-## In wftest
-
-It runs for real in wftest; test it with a unit test rather than a mock.
+| `do` | object[] | yes |  |
 
 
 ## Used in

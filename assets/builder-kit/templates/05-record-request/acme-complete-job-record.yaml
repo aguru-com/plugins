@@ -43,7 +43,7 @@ blocks:
         ask:
           blocks:
             - id: ask-contact
-              type: scm
+              type: sca
               wait: true
               with:
                 stakeholder:
@@ -71,7 +71,7 @@ blocks:
                     quick-actions:
                       heading: Is there parking on site for the job ${params.state.jobReference} visit?
                       choices:
-                        - { value: true, label: Yes, there is parking }
+                        - { value: true, label: 'Yes, there is parking' }
                         - { value: false, label: No parking on site }
                 outcomes: [[accessNotes, onSiteParking]]
                 timeout: '${config.contactTimeout || "10d"}'
