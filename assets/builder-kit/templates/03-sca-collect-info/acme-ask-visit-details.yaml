@@ -4,7 +4,7 @@ label: Ask Site Contact for Visit Details
 description: >
   Asks a job's site contact, by email, for a visit date and time of day, and
   for any access notes. The conversation itself is written and timed by the
-  platform's stakeholder communication module (SCM); this workflow declares
+  platform's Stakeholder Communications Agent (SCA); this workflow declares
   only what to collect and when to give up.
 params:
   jobReference: { type: string, description: 'The Acme job reference, e.g. JOB-0042' }
@@ -18,7 +18,7 @@ params:
       lastName: string
 blocks:
   - id: ask-visit-details
-    type: scm
+    type: sca
     wait: true
     with:
       stakeholder:

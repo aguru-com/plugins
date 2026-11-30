@@ -62,9 +62,5 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 | `signals` | string[] \| string | yes |  |
 | `workflow-def-id` | string | no |  |
 | `include-self` | boolean \| string | no |  |
-| `limit` | number \| string | no |  |
+| `limit` | integer \| string | no |  |
 | `execution-params` | object \| string | no |  |
-
-## In wftest
-
-It calls out, so wftest guards it: a test that reaches it fails unless a mock, an `expect-in` event or a post-run `called` assertion approves it. See [testing.md](../testing.md#mocks).

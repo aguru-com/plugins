@@ -14,12 +14,12 @@ Read [Native features first](#native-features-first) before choosing block types
 4. [JSON Schema dialect](#json-schema-dialect)
 5. [Templating, ctx, and secrets](#templating-ctx-and-secrets)
 6. [Leaf blocks](#leaf-blocks)
-   - [`http`](#http) · [`llm`](#llm) · [`js`](#js) · [`ledger`](#ledger) · [`kv`](#kv) · [`log`](#log) · [`stakeholder`](#stakeholder)
+   - [`http`](#http) · [`llm`](#llm) · [`js`](#js) · [`ledger`](#ledger) · [`kv`](#kv) · [`log`](#log) · [`pdf-fill`](#pdf-fill) · [`case`](#case)
    - [`email`](#email) · [`sms`](#sms) · [`whatsapp`](#whatsapp) · [operator confirmation](#operator-confirmation)
-   - [`messages`](#messages) · [`scm-attribute-message`](#scm-attribute-message) · [`signal`](#signal-outbound) · [`find-waiters`](#find-waiters)
+   - [`messages`](#messages) · [`sca-attribute-message`](#sca-attribute-message) · [`signal`](#signal-outbound) · [`find-waiters`](#find-waiters)
    - [`trigger`](#trigger) · [`billing`](#billing) · [`activepiece`](#activepiece)
 7. [Control-flow blocks](#control-flow-blocks)
-   - [`router`](#router) · [`loop`](#loop) · [`wait`](#wait) · [`scm`](#scm)
+   - [`router`](#router) · [`loop`](#loop) · [`wait`](#wait) · [`sca`](#sca)
    - [`hitl`](#hitl) · [`subflow`](#subflow) · [`state-machine`](#state-machine)
    - [`parallel`](#parallel) · [`race`](#race) · [`workflow`](#workflow)
 
@@ -35,7 +35,7 @@ Use native YAML features before adding a `type: js` block.
 | Model stages with rework                            | `state-machine`                                                       |
 | Select/default a value or compute a small predicate | A local [wfexpr expression](wfexpr.md)                                |
 | Return a constant, result object, or completion     | Subflow `return`; use `blocks: []` when no blocks are needed          |
-| Call services, request decisions, or communicate    | `http`, `hitl`, `email`, `scm`, or the appropriate effect block       |
+| Call services, request decisions, or communicate    | `http`, `hitl`, `email`, `sca`, or the appropriate effect block       |
 | Parse, normalize, or validate                       | Reuse a domain helper; use JS for multi-step computation              |
 
 Do not use JS solely to copy input/state into ctx, return `true`, rename an
@@ -56,7 +56,7 @@ params: # JSON-Schema-like shape for `params`
   username: { type: string, required: true }
 idempotency: { key: '${params.username}' }
 triggers: # what starts a run; read at import
-  inbound: { connector: inbound-email }
+  inbound: { type: connector, connector: inbound-email }
 subflows: # inline subflow registry
   helper:
     params: { id: string }
@@ -68,42 +68,52 @@ blocks: # required — top-level sequence, run in order
 return: '${ctx.result}' # projection for the run's result
 ```
 
-| Field         | Required | Notes                                                                                                                                                                                                        |
-| ------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `ref`         | yes      | Unique across the project; the start key and what a `workflow` block's `id` names. Non-empty with no `.`, since it is the namespace half of every block name ([paths](paths.md#block-names-vs-block-paths)). |
-| `kind`        | yes      | `workflow` runs on its own; `subflow` only as a callable. A def without `kind` is rejected at load.                                                                                                          |
-| `label`       | no       | See [Labels](#labels).                                                                                                                                                                                       |
-| `description` | no       | Free text, not interpolated.                                                                                                                                                                                 |
-| `params`      | no       | `name → schema` in the [dialect](#json-schema-dialect). Validated at start; a mismatch rejects the run non-retryably.                                                                                        |
-| `idempotency` | no       | `{ key }`: derives the run's workflow id from the key so a duplicate start joins or is rejected rather than doubling work. See [`workflow`](#workflow) for the key rules.                                    |
-| `triggers`    | no       | `key → trigger`: what starts a run. `kind: workflow` only. See [Triggers](#triggers).                                                                                                                        |
-| `subflows`    | no       | Inline subflow registry; see [Subflow files](#subflow-files).                                                                                                                                                |
-| `blocks`      | yes      | Top-level block sequence.                                                                                                                                                                                    |
-| `return`      | no       | Projection over the final root ctx, same shapes as a [subflow `return`](#subflow-files). Absent: the result is the whole root ctx.                                                                           |
+| Field         | Required | Notes                                                                                                                                                                                                                                 |
+| ------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ref`         | yes      | Unique across the project; the start key and what a `workflow` block's `id` names. Non-empty, at most 255 characters, with no `.`, since it is the namespace half of every block name ([paths](paths.md#block-names-vs-block-paths)). |
+| `kind`        | yes      | `workflow` runs on its own; `subflow` only as a callable. A def without `kind` is rejected at load.                                                                                                                                   |
+| `label`       | no       | See [Labels](#labels).                                                                                                                                                                                                                |
+| `description` | no       | Free text, not interpolated.                                                                                                                                                                                                          |
+| `displayName` | no       | Each run's name. `{{params.<key>}}`, `{{workflowName}}` and `{{timestamp}}` are filled in at start; a missing param leaves its segment out. `kind: workflow` only.                                                                    |
+| `params`      | no       | `name → schema` in the [dialect](#json-schema-dialect). Validated at start; a mismatch rejects the run non-retryably.                                                                                                                 |
+| `idempotency` | no       | `{ key }`: derives the run's workflow id from the key so a duplicate start joins or is rejected rather than doubling work. See [`workflow`](#workflow) for the key rules.                                                             |
+| `triggers`    | no       | `key → trigger`: what starts a run. `kind: workflow` only. See [Triggers](#triggers).                                                                                                                                                 |
+| `subflows`    | no       | Inline subflow registry; see [Subflow files](#subflow-files).                                                                                                                                                                         |
+| `blocks`      | yes      | Top-level block sequence.                                                                                                                                                                                                             |
+| `return`      | no       | Projection over the final root ctx, same shapes as a [subflow `return`](#subflow-files). Absent: the result is the whole root ctx.                                                                                                    |
 
 ### Triggers
 
 `triggers` declares every way a run starts. Import, project deploy and every
 definition save reconcile the workflow's trigger rows from it; nothing else
-creates, edits or disables one, and every trigger is always on.
+creates or edits one.
 
 ```yaml
 triggers:
   inbound: # key: the trigger's identity
+    type: connector
     connector: inbound-email
     filters:
       - { field: subject, operator: contains, value: invoice }
     filter-mode: AND
     auto-context-detection: false
   api:
+    type: api
     rate-limit: { max-requests: 100, window-ms: 60000 }
+  nightly:
+    type: schedule
+    if: ${config.isNightlyOn}
+    calendar: { hour: 2, dayOfWeek: { start: monday, end: friday } }
 ```
 
 **The key is the trigger's identity.** Keeping it keeps the trigger's id, which
 outbound RefIds and saved fire URLs carry. Renaming or removing it deletes the
 trigger, and those stop starting runs. Keys are kebab-case.
 
-**With `connector`**, inbound mail without a RefId on the connector with that
+**`type` is required** and decides which other fields apply: `connector`,
+`api` or `schedule`. A field of another type fails the save.
+
+**`type: connector`**: inbound mail without a RefId on the connector with that
 key in the importing org starts the run. An unknown key fails the save.
 
 | Field                    | Notes                                                                                                                                    |
@@ -116,9 +126,42 @@ Operators: `equals`, `contains`, `notContains`, `startsWith`, `endsWith`,
 `matches` (a regex, which must compile). Matching ignores case unless
 `case-sensitive`.
 
-**Without `connector`**, the trigger starts the run when an authenticated
-user fires it (`POST /triggers/:id/installations/:installationId/fire`).
-`rate-limit` caps fires per window across every process.
+**`type: api`**: the trigger starts the run when an authenticated user fires
+it (`POST /triggers/:id/installations/:installationId/fire`). `rate-limit`
+caps fires per window across every process.
+
+**`type: schedule`**: the trigger starts a run, with no params, on its
+`calendar` for each installation of the workflow's project that has finished
+setup and that `if` admits. The run's `trigger` carries only the
+trigger's `id`, its `type` and the firing's `scheduledStartTime`.
+
+So a workflow with a schedule trigger fails the save if any of its params is
+required (`scheduled-required-param`) or its idempotency key reads anything
+but those three trigger fields (`unresolvable-idempotency-key`). Derive a date
+from `trigger.scheduledStartTime` instead.
+
+Without its own `idempotency`, each firing starts one run per installation,
+keyed by trigger, installation and firing time, and a retried firing joins
+it. A declared key replaces that key: `nightly-${trigger.id}` resolves the same
+on every firing, so later firings join the first run, and a key without the
+installation joins one installation's run to another's. Leave `idempotency`
+out unless runs must also join across firings.
+
+| Field      | Notes                                                                                                                                                                                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `if`       | A boolean, or one `${…}` expression that may read only `config`, answered per installation at each firing. Absent: every installation. An expression that throws or yields a non-boolean starts nothing for that installation. |
+| `calendar` | Required. UTC. `minute` (0–59) and `hour` (0–23) default to 0; `dayOfMonth` (1–31), `month`, `dayOfWeek` and `year` default to every value. A time matches when every field does, `dayOfMonth` and `dayOfWeek` included.       |
+
+A calendar field takes one value, an inclusive `{ start, end }` range, or a
+list of either. Months and weekdays are lower-case names (`january`,
+`monday`). There are no seconds and no steps.
+
+A firing's runs start one at a time, a few seconds apart, and each
+installation gets one run per firing: a start the platform refuses is
+recorded on the trigger and not retried. Firings are independent, so a run
+still open when the next one is due does not hold it back. A firing missed
+while the platform was down runs when it is back within the hour, and is
+dropped after that.
 
 ### `params` shape
 
@@ -155,6 +198,8 @@ in `js` blocks:
   snapshots, history markers and the default return value.
 - An unset field reads as `undefined`; nothing checks at start that a
   referenced field exists.
+- `config.aguruEmailAddress` is supplied by the platform, undeclared: the
+  installed org's Aguru email address, absent when the org has none.
 
 ### Labels
 
@@ -171,7 +216,7 @@ label:
 
 | Field     | Required           | Notes                                                      |
 | --------- | ------------------ | ---------------------------------------------------------- |
-| `static`  | yes (in full form) | The label the UI renders.                                  |
+| `static`  | yes (in full form) | The label the UI renders; at most 255 characters.          |
 | `dynamic` | no                 | Templated label. Accepted; the engine does not resolve it. |
 
 ### Billing
@@ -234,7 +279,7 @@ return: '${ctx.profile.body}'
 - **Refs are flat across the project.** Standalone `kind: subflow` files and
   every workflow's inline `subflows:` share one namespace, resolvable from any
   entry point. The loader is last-write-wins (inline over standalone), so a
-  collision silently shadows; wftest fails the project on one.
+  collision silently shadows. Use a unique ref for each subflow.
 - **Isolation.** A subflow sees only `ctx.params` and its own block outputs,
   never the caller's ctx.
 - **Declare every param you read.** `ctx.params` is built solely from the
@@ -329,9 +374,8 @@ for an optional subflow param; say so at the `params:` declaration. It is
 wrong where `""` or `[]` is a meaningful value (`propertyIdWhitelist: []` for
 "no whitelist").
 
-The block gate is `if:`. `when:` exists only inside `router.branches`; block
-schemas are not strict, so a stray `when:` on a block is dropped silently and
-the block always runs.
+The block gate is `if:`. `when:` exists only inside `router.branches`; the
+import refuses a stray `when:` on a block, like any key the schema doesn't name.
 
 ### Shorthand
 
@@ -379,6 +423,36 @@ use a `js` block for a program body.
   arrays, objects, numbers and booleans.
 - **Embedded** (`'prefix ${expr}'`) stringifies each occurrence and
   concatenates.
+
+#### Literal text: `!literal`
+
+The `!literal` tag keeps a value's text as written, so a `${name}` placeholder
+reaches whatever fills it later (an email template's `vars`, say) instead of
+being evaluated. It marks one string, or every string in a mapping or list;
+keys, numbers and booleans are untouched. An alias inside a marked mapping or
+list is refused, since its anchored value would come in unmarked.
+
+```yaml
+subject: !literal 'Certificate requested: ${propertyAddress}'
+template: !literal
+  initial: { subject: 'Requested: ${propertyAddress}', body: '<p>${propertyAddress}</p>' }
+```
+
+Import compiles the tag into a whole template that evaluates to the text
+(definitions are stored as JSON, where no tag survives), and an export prints
+it back as `!literal`. A literal holds up to about 10,000 characters; import
+refuses a longer one. Use it only on values the engine evaluates: js `code`,
+conditions and names are never interpolated, and a literal there corrupts
+them.
+
+A field the engine resolves is judged at import: a literal must already
+satisfy the field's rule (an `http` `method` is one of its verbs, a `loop`'s
+`times` an integer, `attach-to` a uuid), and a string is admitted only as a
+template. A field that is not a string (`times`, `fail-on-error`, `headers`,
+`fields`) takes a whole-string template only: an embedded one would render a
+string.
+What a template resolves to is judged against the same rule when the block
+runs.
 
 | Key                 | Available                                                                                             |
 | ------------------- | ----------------------------------------------------------------------------------------------------- |
@@ -472,23 +546,42 @@ limits: installed connectors.
   out: response
 ```
 
-| `with` field    | Required | Notes                                                                                               |
-| --------------- | -------- | --------------------------------------------------------------------------------------------------- |
-| `method`        | no       | `GET` (default), `POST`, `PUT`, `PATCH`, `DELETE`.                                                  |
-| `url`           | yes      | Absolute URL.                                                                                       |
-| `headers`       | no       | Header map; secret references resolve at activity time.                                             |
-| `query`         | no       | Arrays repeat the key; `null`/`undefined` are skipped; objects are sent as JSON.                    |
-| `body`          | no       | JSON by default (`content-type: application/json` unless set).                                      |
-| `body-type`     | no       | `json` (default) or `form-data`.                                                                    |
-| `response-type` | no       | `auto` (default), `json`, `text` or `attachment`. Use an explicit mode for incorrect server labels. |
-| `attach-to`     | no       | Inbox message id a stored attachment response is filed under, e.g. the trigger email's.             |
-| `redirect`      | no       | `error` (default) or `manual`; automatic following is forbidden.                                    |
-| `files`         | no       | `form-data` file parts: `{ name, file-name, url, type? }`; `url` may be `attachment:<id>`.          |
-| `fail-on-error` | no       | Default `true`: non-2xx fails the block. `false` returns the response with `success: false`.        |
-| `pagination`    | no       | See [Pagination](#pagination).                                                                      |
-| `confirm`       | no       | See [operator confirmation](#operator-confirmation).                                                |
+| `with` field         | Required | Notes                                                                                                                                         |
+| -------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `method`             | no       | `GET` (default), `POST`, `PUT`, `PATCH`, `DELETE`.                                                                                            |
+| `url`                | yes      | Absolute URL.                                                                                                                                 |
+| `headers`            | no       | Header map; secret references resolve at activity time.                                                                                       |
+| `query`              | no       | Arrays repeat the key; `null`/`undefined` are skipped; objects are sent as JSON.                                                              |
+| `body`               | no       | JSON by default (`content-type: application/json` unless set).                                                                                |
+| `body-type`          | no       | `json` (default) or `form-data`.                                                                                                              |
+| `response-type`      | no       | `auto` (default), `json`, `text` or `attachment`. Use an explicit mode for incorrect server labels.                                           |
+| `attach-to`          | no       | Inbox message id a stored attachment response is filed under, e.g. the trigger email's.                                                       |
+| `redirect`           | no       | `error` (default) or `manual`; automatic following is forbidden.                                                                              |
+| `files`              | no       | `form-data` file parts: `{ name, file-name, url, type? }`; `url` may be `attachment:<id>`.                                                    |
+| `fail-on-error`      | no       | Default `true`: non-2xx fails the block. `false` returns the response with `success: false`.                                                  |
+| `retry-max-attempts` | no       | Temporal's maximum total attempts per HTTP activity or pagination page. Defaults to 5. Set `1` for one attempt or `0` for unlimited attempts. |
+| `ledger-once`        | no       | Reserve one outbound POST or PATCH with a ledger entry. Takes `scope`, `key`, `payload` and optional `generation`.                            |
+| `pagination`         | no       | See [Pagination](#pagination).                                                                                                                |
+| `confirm`            | no       | See [operator confirmation](#operator-confirmation).                                                                                          |
 
-Output: `{ success, statusCode, statusText, headers, body }`. In `auto`, the
+Output: `{ success, statusCode, statusText, headers, body }`. With
+`fail-on-error: false`, a network failure or fetch deadline returns
+`success: false`, `statusCode: 0` and `body: null` without an activity retry.
+A write may already have reached the server. Read back the resource before
+retrying. Cancellation propagates. Invalid or blocked requests and response
+limits still fail the block.
+
+`ledger-once` checks [the ledger](ledger.md) before preparing the HTTP request
+and uses an atomic append immediately before sending. Keep the scope, key
+and payload stable for the same business operation. A new entry permits the
+send. Reusing the entry returns status 0 with
+`skippedReason: ledger-intent-exists` and `body: null`, even when `fail-on-error`
+is true. Reconcile the operation with the upstream service from that result.
+The entry can exist even if the worker stopped before sending. Ledger errors
+stop the activity before the write. This option requires `POST` or `PATCH` without
+pagination and disables the automatic credential refresh and resend on 401.
+
+In `auto`, the
 normalized `application/json` and `application/*+json` types parse as JSON.
 `text/*`, XML (including `application/*+xml`), JavaScript, form-urlencoded,
 GraphQL and SQL decode as UTF-8 text. Other types, including missing or unknown
@@ -550,6 +643,14 @@ stopReason }`; `body` is the last page's with `items` replaced by the merged
 array. `completed: false` with `stopReason: max-pages` means more may remain.
 A failed page (under `fail-on-error: false`) stops the walk and is returned
 with partial metadata.
+
+For `GET` with explicit `response-type: attachment`, `url` also accepts the
+file-source formats `attachment:<id>` and `pdf:<URL>`. Attachment IDs resolve
+through the authenticated backend; PDF sources use the existing renderer.
+The result is a stored attachment with its byte digest, just like an HTTP
+attachment response. These sources accept neither query parameters nor
+pagination. Authored HTTP headers are not forwarded to the resolved storage
+URL. Ordinary HTTP URLs retain their normal request and response behaviour.
 
 ### `llm`
 
@@ -703,7 +804,7 @@ around it, such as an informational call after something irreversible.
   would and warns to the worker log.
 - **Cancellation is never suppressed.**
 - **`out-error` is sticky, like `out`.** Neither is written when the block's
-  `if:` is false, and a repeating `scm` `do` handler reuses one ctx across
+  `if:` is false, and a repeating `sca` `do` handler reuses one ctx across
   events (a `loop` does not), so a stale `{ message }` from an earlier event
   reads as a fresh failure. In a repeating context, pair the guard with
   something that changes per event, or clear the variable first.
@@ -734,8 +835,8 @@ with:
 - `fail-on-error: false` wins: the failure goes to `out-error` instead.
 - A held block stays `running` in the execution tree; a successful retry ends
   it normally.
-- Cancellation is never held. **wftest never holds**: a classified failure
-  fails the test at once.
+- Cancellation is never held.
+
 
 **`failure-hold:` and `confirmation:` are reserved.** The engine derives both
 from the block path. A `wait` or `hitl` listening on a name with either prefix
@@ -743,7 +844,7 @@ is rejected at import, because a signal reaches every listener registered for
 its name in the run, so it would receive the operator's decision as input. A
 templated name is checked again at runtime after it resolves, failing the run
 non-retryably rather than parking forever. A `signal` block may still _send_
-such a name (that is how a workflow cancels an SCM need), and `scm-*` signals
+such a name (that is how a workflow cancels an SCA need), and `scm-*` signals
 are not reserved: `scm-reply:<need>` is meant to be waited on.
 
 ### `js`
@@ -761,13 +862,18 @@ Runs a snippet in an isolated V8 heap (32 MB, 5 s). Its `return` lands in
 ```
 
 - **Globals:** `ctx` (a copy), `params` (alias of `ctx.params`), `config`,
-  `blockPath`, `gkv`, `skv`. Nothing else from ctx is a global.
+  `blockPath`, `crypto`. Nothing else from ctx is a global.
+- **Only standard JavaScript built-ins** (`JSON`, `Math`, `Date`, `Intl`, …)
+  beyond those. No `fetch`, timers, `require` or `import`, and no network or
+  filesystem; use `http` or a dedicated block. `console` exists but discards
+  its output: log through a `log` block or return the value.
+- **The body is synchronous:** `await` is a syntax error, since an unsettled
+  promise would outlive the 5 s limit. Return plain data; a promise, function
+  or class instance cannot be copied out and fails the block.
 - Non-deterministic calls (`Math.random()`, `Date.now()`) are fine: the
   result is recorded once and replayed.
-- No network or filesystem; use `http` or a dedicated block.
-- `gkv` (installation-global) and `skv` (scoped to the workflow id) expose
-  synchronous `get`, `has`, `set`; `set` takes JSON values only. Same
-  semantics as the [`kv` block](#kv).
+- No workflow KV: read and write state with a [`kv` block](#kv) before or
+  after, passing values through `ctx`.
 - `blockPath` is this block's runtime path, branch tokens and loop suffixes
   included ([paths](paths.md)). Use it to key per-position data instead of
   hard-coding a path. It changes when the block moves, so never persist it as
@@ -778,10 +884,46 @@ Runs a snippet in an isolated V8 heap (32 MB, 5 s). Its `return` lands in
   type: js
   with:
     code: |
-      if (!gkv.has("landlord-notified")) gkv.set("landlord-notified", true);
       return { key: `${blockPath}:attempted` };
   out: attempt
 ```
+
+#### Crypto
+
+The immutable `crypto` facade calls Node's standard cryptography inside the
+activity. All methods return synchronously to the snippet; no Node module,
+key object or host reference is exposed. This is a restricted API, not the
+Node `crypto` module or Web Crypto API. Text and literal keys use UTF-8;
+digest, HMAC, UUID and random-byte results are strings, comparisons are booleans.
+
+| Method                                         | Result                                                                                                                                                              |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `crypto.hash(algorithm, text, encoding?)`      | Digest of the supplied text.                                                                                                                                        |
+| `crypto.hmac(algorithm, key, text, encoding?)` | HMAC using a literal string key or `{ credential: "name-or-id" }`.                                                                                                  |
+| `crypto.randomUUID()`                          | Cryptographically random UUID v4.                                                                                                                                   |
+| `crypto.randomBytes(length, encoding?)`        | Cryptographically random bytes, encoded as a string.                                                                                                                |
+| `crypto.timingSafeEqual(a, b)`                 | Compares the strings' UTF-8 bytes with Node's constant-time comparison when lengths match; returns `false` for different byte lengths. Length itself is not hidden. |
+
+Algorithms are `sha256`, `sha384` and `sha512`. Output encoding is `hex`
+(default) or `base64`. Each text/key argument is limited to 1 MiB of UTF-8;
+random byte length is an integer from 0 to 65,536. Inputs are not coerced.
+Invalid arguments and credential failures fail the JS block non-retryably,
+without including credential-service responses in the error.
+
+Use a credential reference for a stored HMAC key: it resolves under the run's
+organization inside the activity, and only the digest enters the isolate.
+A literal key in code or context is already part of workflow history.
+
+```js
+const key = crypto.hash('sha256', JSON.stringify(params.identity));
+const signature = crypto.hmac('sha256', { credential: 'webhook-key' }, params.body, 'base64');
+return { key, signature };
+```
+
+Completed activity results replay unchanged. An activity retry can generate
+different random values or resolve a rotated credential. Use hashes of stable
+business identities for keys that must survive replacement executions.
+Deploy workers exposing this facade before importing definitions that use it.
 
 ### `ledger`
 
@@ -852,26 +994,68 @@ Records a log event to history for the execution view.
     message: 'Starting run for ${ctx.params.userId}'
 ```
 
-### `stakeholder`
+### `pdf-fill`
+
+Fills a fillable PDF form and stores the result as an inbox attachment, for
+prescribed forms whose wording must not change.
+
+```yaml
+- id: fill-notice
+  type: pdf-fill
+  with:
+    template: '${config.noticeTemplateUrl}' # https URL or attachment:<id>
+    file-name: 'Notice-${params.tenancyId}.pdf'
+    fields:
+      Text Field 109: '${ctx.tenantNames}'
+    checkboxes:
+      Check Box 37: true
+    flatten: true
+  out: notice # { attachmentId, filename, mimeType, size, sha256 }
+```
+
+| `with` field | Required | Notes                                                                                     |
+| ------------ | -------- | ----------------------------------------------------------------------------------------- |
+| `template`   | yes      | The form: an `https://` URL (through the SSRF gate) or `attachment:<id>`.                 |
+| `file-name`  | yes      | Name the filled PDF is stored under.                                                      |
+| `fields`     | no       | Text field name → string. A number must be formatted first; a non-string fails the block. |
+| `checkboxes` | no       | Checkbox field name → boolean.                                                            |
+| `flatten`    | no       | Default `false`. `true` burns the values into the page so the form can't be edited.       |
+
+- **Field names are the template's own**, often generic (`Text Field 109`).
+  An unknown name or a name of the wrong field type fails the block without
+  retry, so a template revision that renames its fields is caught on the
+  first run.
+- **Fields left out keep whatever the template holds.** A template that
+  is an already filled form (`attachment:<id>`) carries its old values
+  through; pass `''` for each field that must come out blank.
+- **The same template and values always give the same bytes**, so a retry
+  stores an identical file.
+- **The form's standard font draws Latin-1 only.** Text outside it, such as
+  `Ł`, fails the block without retry rather than producing a blank field.
+- Pass the result on as `attachment:${ctx.notice.attachmentId}`, to an
+  `email` attachment or an `http` `files` upload.
+
+### `case`
 
 Records a stakeholder-facing business event on a case: the
-`block:stakeholder` timeline marker, plus the case facts projected to the
-read-model the portal and support console read. Concepts, audiences, access
-and writing guidance: the cases guide.
+case ledger event, current case facts and recipient grants in one transaction.
+The `block:stakeholder` marker records the committed result, with the ref under `case`. Concepts, audiences, access
+and writing guidance: the [cases guide](cases.md).
 
 ```yaml
 - id: notify-supplier
-  type: stakeholder
+  type: case
   with:
     to:
-      - { email: '${ctx.propertyManager?.email}', role: Property manager }
-      - { id: '${ctx.supplierPartyId}', role: Supplier }
-    case: '${ctx.caseRef}'
-    type: '${ctx.certificate.name}'
+      - { email: '${ctx.propertyManager?.email}', role: property-manager }
+      - { id: '${ctx.supplierPartyId}', role: supplier }
+    ref: '${ctx.caseRef}'
+    definition: certificate-renewal
     status: waiting-for-appointment-confirmation
     message: Agency requested appointment confirmation
     title: '${ctx.address} (renewal)'
-    subject: property
+    fields:
+      certificate-type: '${ctx.certificate.name}'
     dueDate: '${ctx.params.dueDate}'
     next:
       - when: The supplier confirms
@@ -879,38 +1063,46 @@ and writing guidance: the cases guide.
   out: emitted
 ```
 
-| `with` field    | Required     | Notes                                                                                                                          |
-| --------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| `to`            | yes          | A party id, `{ id, role? }`, `{ email, role? }`, or a list for a broadcast. See below.                                         |
-| `case`          | yes          | Case ref. Mint once in the root workflow and thread everywhere; a divergent ref splits one item into two cases.                |
-| `type`          | yes          | Case type. Latest-wins.                                                                                                        |
-| `status`        | at case open | Business status; omitted on later updates preserves status and next.                                                           |
-| `message`       | yes          | One sentence under the status headline.                                                                                        |
-| `detail`        | no           | Second, fainter line.                                                                                                          |
-| `title`         | no           | Case label. Preserve-when-absent.                                                                                              |
-| `subject`       | no           | Singular noun the portal labels cases with ("Properties"). Preserve-when-absent; set it on the case-open emit. Unset: "Cases". |
-| `dueDate`       | no           | ISO date or date-time the case should be resolved by. Preserve-when-absent; a later value reschedules.                         |
-| `outcome`       | no           | `succeeded`, `failed` or `withdrawn`, on the emit that closes the case. See below.                                             |
-| `outcomeReason` | no           | Why, in one sentence (≤ 500 chars). Read only beside `outcome`.                                                                |
-| `next`          | no           | What happens next: a sentence, or `{ when?, result }` entries; `[]` says nothing follows. Latest-wins; see cases.  |
-| `scmMessage`    | no           | `{ stakeholderId, messageId }` of the SCM message this row projects. See below.                                                |
-| `action`        | no           | `{ id, label, signal }`. Recorded only; nothing wires it. Requires exactly one recipient.                                      |
+| `with` field      | Required     | Notes                                                                                                                             |
+| ----------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `to`              | yes          | A party id, `{ id, role? }`, `{ email, role? }`, or a list for a broadcast. See below.                                            |
+| `ref`             | yes          | Case ref. Mint once in the root workflow and thread everywhere; a divergent ref splits one item into two cases.                   |
+| `definition`      | yes          | Key in the project's manifest `cases` map. An undeclared key fails, as does a status, role or field the definition lacks.         |
+| `fields`          | no           | Optional values for the definition's typed fields. Omitted fields preserve current values.                                        |
+| `idempotency-key` | no           | Stable business-event key scoped to the case. First write wins: matching keys return the original event, even if content differs. |
+| `status`          | at case open | Status key the definition declares; omitted on later updates preserves status and next.                                           |
+| `message`         | yes          | One sentence under the status headline.                                                                                           |
+| `detail`          | no           | Second, fainter line.                                                                                                             |
+| `title`           | no           | Case label. Preserve-when-absent.                                                                                                 |
+| `subject`         | no           | Singular noun the portal labels cases with ("Properties"). Defaults to the definition's `subject`; preserve-when-absent.          |
+| `dueDate`         | no           | ISO date or date-time the case should be resolved by. Preserve-when-absent; a later value reschedules.                            |
+| `outcome`         | no           | `succeeded`, `failed` or `withdrawn`, on the emit that closes the case. See below.                                                |
+| `outcomeReason`   | no           | Why, in one sentence (≤ 500 chars). Read only beside `outcome`.                                                                   |
+| `next`            | no           | What happens next: a sentence, or `{ when?, result }` entries; `[]` says nothing follows. Latest-wins; see [cases](cases.md).     |
+| `scaMessage`      | no           | `{ stakeholderId, messageId }` of the SCA message this row projects. See below.                                                   |
+| `action`          | no           | `{ id, label, signal }`. Recorded only; nothing wires it. Requires exactly one recipient.                                         |
+
+**`stakeholder`** is the deprecated spelling of `case`, with the ref under
+`case` instead of `ref`. It stays accepted, since a tagged version of a
+GitHub project may still hold it, and runs identically: both record the same
+marker, with the ref as `case`. A `case` block's `out` carries the ref as both
+`ref` and `case`; a `stakeholder` block's as `case` only.
 
 **`to`.** Email entries are resolved to stable party ids by the block's own
 trusted activity before the marker is recorded, so the marker and `out` carry
 only ids; no `http` call is needed (the resolve endpoint is internal-only).
 Address by email at case open, then read the ids off that emit's `out` and
 thread them. Empty recipients are dropped; an emit addressing nobody records
-nothing. `role` labels the party for support, is stripped from the portal,
-and the first role per party wins.
+nothing. `role` is a role key the definition declares; support shows its
+label, the portal strips it, and the first role per party wins.
 
 **`status` and `next`.** A case-opening update requires non-empty `status`.
 Later updates can omit it to add a timeline row without changing the case's
 status or next steps. Such an update must omit `next` too. With status present,
 next remains latest-wins: omitting it clears the stage's predictions. A missing
 key or `undefined` counts as absent; empty strings and `null` are invalid
-statuses. Timeline-only markers and `out` omit status; the timeline shows the
-case's effective status at that point in history.
+statuses. Committed results include the effective status at that point in the ledger.
+Omission on the input preserves the current status and next steps.
 
 **`outcome`.** Without one, a case's outcome is read off the engine lifecycle
 (completed → succeeded, cancelled/terminated → withdrawn, else failed), which
@@ -930,9 +1122,9 @@ in the language of the work: "The supplier did not return the certificate
 after three reminders." It is stored with its `outcome`, including as none: a
 later `succeeded` never inherits an earlier failure's reason.
 
-**`scmMessage`** links a case row to its SCM message: an emit inside an `scm`
+**`scaMessage`** links a case row to its SCA message: an emit inside an `sca`
 block's `do` passes `ctx.event.data` of a `message:inbound`/`message:outbound`
-event (extra fields ignored). The support timeline renders a "View in SCM"
+event (extra fields ignored). The support timeline renders a "View in SCA"
 link from it. Empty or absent records nothing; a half-filled value fails the
 block. Portal-stripped.
 
@@ -967,6 +1159,14 @@ Sends through one of the org's email connectors.
   out: sendReceipt
 ```
 
+- `idempotency-key`: optional stable business-delivery key (1–400 characters),
+  scoped to the sending org and project. A confirmed send returns its original
+  receipt across resets and replacement executions, even if the new request
+  differs. Confirmed deliveries are recovered before attachment downloads.
+  Use a different key for an intentionally new delivery. Omission keeps
+  the per-run key. A stable key cannot be combined with `signal`: reply routing
+  belongs to the original execution and is not rebound on recovery. This does not settle uncertain provider outcomes; connector
+  retry rules still apply. Deploy the backend recovery endpoint, then the supporting engine, before keyed definitions.
 - `signal`: an inbound reply on the same connector fires it, so a later
   `wait` can resume on the reply.
 - `to`, `cc`, `bcc`, `attachments` take their literal shape or a template
@@ -978,11 +1178,11 @@ Sends through one of the org's email connectors.
   and cannot bypass it. Secondary stakeholder addresses are excluded from CC
   and BCC. Unregistered recipients retain the explicitly supplied primary `to`.
   Omission or `latest-reply` preserves the native email block's supplied addresses.
-- `scm-record: true`: once sent, the email joins the SCM conversation of each
+- `sca-record: true`: once sent, the email joins the SCA conversation of each
   stakeholder whose address is in `to` (not `cc`/`bcc`), as something we
   said. Nothing else changes for that conversation. Use it to tell a
-  stakeholder something whose wording must not pass through the SCM composer,
-  such as text derived from untrusted input, while the SCM still knows it was
+  stakeholder something whose wording must not pass through the SCA composer,
+  such as text derived from untrusted input, while the SCA still knows it was
   said. A stakeholder with no live run records nothing.
 
 #### Send-time `${name}` substitution
@@ -994,11 +1194,12 @@ Two layers run:
   (in `subject`, `body`, `from-name`; scalar values; escaped in HTML bodies)
   and `footer-vars` (in every string field of `footer`).
 
-A bare `${name}` cannot be written inline: the engine evaluates every `${...}`
-as wfexpr first, and a bare identifier throws `InvalidExpression`. Source the
-template from ctx with a whole-template reference
-(`from-name: '${ctx.params.fromNameTemplate}'`); a whole-template returns its
-value verbatim, so the inner `${name}` tokens survive to the handler.
+A bare `${name}` written inline is evaluated by the engine first, and a bare
+identifier throws `InvalidExpression`. Mark the text
+[`!literal`](#literal-text-literal), or source it from ctx with a
+whole-template reference (`from-name: '${ctx.params.fromNameTemplate}'`): a
+whole template returns its value verbatim, so the inner `${name}` tokens
+survive to the handler.
 
 Any `${...}` left after substitution fails the block non-retryably rather than
 mailing a placeholder. That includes footer fields with no `footer-vars`.
@@ -1071,26 +1272,31 @@ and WhatsApp.
 Pair a sender's `signal` with a `wait`, then read the thread here for an
 `llm` block.
 
-### `scm-attribute-message`
+For recovery across executions, set `message-id` to a confirmed outbound inbox
+message UUID. This takes precedence over `workflow-id` and returns one entry in
+`messages`, containing only `id`, `subject` and `bodyText`. Access is scoped to
+the workflow's organization reach; inbound and pending messages are rejected.
+
+### `sca-attribute-message`
 
 Files an inbound email under a stakeholder its sender is not a contact of: a
 third party (an invoicing system, a portal) delivering their document.
 
 ```yaml
 - id: attribute-invoice
-  type: scm-attribute-message
+  type: sca-attribute-message
   with:
     message-id: '${ctx.email.messageId}'
     stakeholder: { emails: [{ value: '${ctx.supplierEmail}', is-primary: true }] }
   out: attribution # { stakeholderId }
 ```
 
-- `stakeholder` takes the [`scm`](#scm) block's shape but is only looked up,
+- `stakeholder` takes the [`sca`](#sca) block's shape but is only looked up,
   never created: no match fails the block.
 - The stakeholder's conversation keeps the email as document evidence only. It
   fills attachment slots; it cannot answer, consent, set reply channels or
   count as the stakeholder engaging.
-- A live SCM run is signalled; none is started. The next run reads the email
+- A live SCA run is signalled; none is started. The next run reads the email
   from history.
 
 ### `signal` (outbound)
@@ -1308,24 +1514,32 @@ neither `signals` nor `duration` fails.
 **One arrival wakes every waiter on that name** in the run. For fan-in, give
 each branch its own name.
 
-### `scm`
+### `sca`
 
 Registers a typed need with the stakeholder communication workflow. This is
 the field reference; concepts, conversation behaviour and authoring advice
-are in the [SCM guide](scm.md).
+are in the [SCA guide](sca.md).
+
+The block's earlier name `scm` is still accepted and behaves identically, as
+are `scm-attribute-message`, an email block's `scm-record` and a case
+event's `scmMessage`. Write the `sca` names in new work.
 
 ```yaml
 - id: collect-certificate
-  type: scm
+  type: sca
   wait: true
   events: [message:outbound]
   with:
     stakeholder: { id: '${ctx.supplier.id}' }
     goal: Collect the signed gas safety certificate
     email:
-      subject:
-        template: '${ctx.params.supplierEmailSubject}'
-        vars: { certificateName: '${ctx.certificate.name}' }
+      vars:
+        certificateName: '${ctx.certificate.name}'
+        propertyAddress: '${ctx.property.address}'
+      template: !literal
+        initial:
+          subject: 'Certificate requested: ${certificateName} at ${propertyAddress}'
+          body: '<p>Please reply with the signed ${certificateName} certificate for ${propertyAddress} attached.</p>'
     impersonate:
       id: '${ctx.propertyManager.id}'
       from-name: '${ctx.params.emailFromName}'
@@ -1335,7 +1549,7 @@ are in the [SCM guide](scm.md).
     slots:
       - name: certificate
         kind: attachment
-        description: Once the inspection is complete, please reply with the signed certificate attached.
+        description: The signed gas safety certificate, as a PDF.
     outcomes: [[certificate]]
     timeout: 30d
   out: result
@@ -1358,36 +1572,39 @@ Block-level fields:
 
 `cancel-listeners: { when-filled: [slot, ...], blocks: ["ref.id", ...] }`
 cancels matching active listening fibers at fulfilled callback delivery, including
-their pending approvals. See [listener lifetimes](scm.md#ending-listeners-when-a-result-arrives).
+their pending approvals. See [listener lifetimes](sca.md#ending-listeners-when-a-result-arrives).
 
-A non-waiting `scm` block inside a `loop` or another `scm` block's `do`
+A non-waiting `sca` block inside a `loop` or another `sca` block's `do`
 without `one-need-per` is rejected at import (`unkeyed-repeated-scm-need`).
 
 `with` fields:
 
-| Field           | Notes                                                                                                                                                                                                                                    |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `stakeholder`   | `{ id }`, `{ emails: [...] }` or `{ phones: [...] }`, plus optional name fields. Contacts are `{ value, is-primary }`.                                                                                                                   |
-| `goal`          | Model-facing context; never shown to the recipient.                                                                                                                                                                                      |
-| `label`         | How the recipient knows the request, at most 100 characters. Heads its section when one email covers several needs; defaults to `email.subject`, else a generated label.                                                                 |
-| `slots`         | What to collect; see below.                                                                                                                                                                                                              |
-| `outcomes`      | Alternative completion sets: non-empty arrays of declared slot names. Fulfilled when every gating slot in any one set is filled.                                                                                                         |
-| `briefs`        | `{ name, value, description? }` said unprompted; hold the need open until conveyed.                                                                                                                                                      |
-| `references`    | `{ name, value, description? }` used only to answer a question.                                                                                                                                                                          |
-| `email`         | `{ subject, body?, must? }`. `subject`/`body` are a final string or `{ template, vars }`, where `vars` is a map or one expression yielding it; `must: true` needs `body`.                                                                |
-| `whatsapp`      | Accepted and ignored: SCM conversations are email only.                                                                                                                                                                                  |
-| `impersonate`   | `{ id, from-name?, email-footer?, email-footer-vars? }`: sender presentation only. There is no `from-email`; the connector's sender is always used.                                                                                      |
-| `timeout`       | Duration until the need is abandoned.                                                                                                                                                                                                    |
-| `deadline`      | Absolute deadline, alternative to `timeout`.                                                                                                                                                                                             |
-| `follow-up`     | Reminder budget, geometric or `sequence` (not both), with `on-exhaustion: abandon \| hold \| escalate` and optional `weekdays`.                                                                                                          |
-| `mode`          | `listen`: hear the stakeholder without conversing. `slots: []`, nothing to ask or tell, no `impersonate`, `events` including `message:inbound`, and a `timeout` or `deadline`; see the [SCM guide](scm.md#listening-without-conversing). |
-| `escalation`    | `{ mode: notify, steps: [{ after, email: { to, subject, body } }] }`. See below.                                                                                                                                                         |
-| `history-scope` | `since-registration` admits only messages and files after registration.                                                                                                                                                                  |
+| Field           | Notes                                                                                                                                                                                                                                     |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `stakeholder`   | `{ id }`, `{ emails: [...] }` or `{ phones: [...] }`, plus optional name fields. Contacts are `{ value, is-primary }`.                                                                                                                    |
+| `goal`          | Model-facing context; never shown to the recipient.                                                                                                                                                                                       |
+| `label`         | How the recipient knows the request, at most 100 characters. Heads its section when one email covers several needs; defaults to the deprecated `email.subject`, else a generated label.                                                   |
+| `slots`         | What to collect; see below.                                                                                                                                                                                                               |
+| `outcomes`      | Alternative completion sets: non-empty arrays of declared slot names. Fulfilled when every gating slot in any one set is filled.                                                                                                          |
+| `briefs`        | **Deprecated**; see below. `{ name, value, description? }` said unprompted; hold the need open until conveyed.                                                                                                                            |
+| `references`    | `{ name, value, description? }` used only to answer a question.                                                                                                                                                                           |
+| `email`         | `{ send?, vars?, template, cc?, recipient-policy? }`; see [Email templates](#email-templates). **Deprecated**: `{ subject, body?, must? }`, where `subject`/`body` are a final string or `{ template, vars }`; `must: true` needs `body`. |
+| `whatsapp`      | Accepted and ignored: SCA conversations are email only.                                                                                                                                                                                   |
+| `impersonate`   | `{ id, from-name?, email-footer?, email-footer-vars? }`: sender presentation only. There is no `from-email`; the connector's sender is always used.                                                                                       |
+| `timeout`       | Duration until the need is abandoned.                                                                                                                                                                                                     |
+| `deadline`      | Absolute deadline, alternative to `timeout`.                                                                                                                                                                                              |
+| `follow-up`     | Reminder budget, geometric or `sequence` (not both), with `on-exhaustion: abandon \| hold \| escalate` and optional `weekdays`.                                                                                                           |
+| `mode`          | `listen`: hear the stakeholder without conversing. `slots: []`, nothing to ask or tell, no `impersonate`, `events` including `message:inbound`, and a `timeout` or `deadline`; see the [SCA guide](sca.md#listening-without-conversing).  |
+| `escalation`    | `{ mode: notify, steps: [{ after, email: { to, subject, body } }] }`. See below.                                                                                                                                                          |
+| `history-scope` | `since-registration` admits only messages and files after registration.                                                                                                                                                                   |
 
-**`email.subject` templates** resolve flat `${name}` placeholders from `vars`
-(scalars) before registration; a missing variable fails registration. With
-one active need its subject is used exactly; with several, the composer
-merges them into one subject of at most 100 characters. Without one, SCM
+**Deprecated: `email.subject`, `email.body`, `email.must` and `briefs`.**
+Write the wording in [`email.template`](#email-templates) instead; none of
+them may appear beside it. They stay accepted while needs registered with them
+are live. `subject`/`body` templates resolve flat `${name}` placeholders from
+`vars` (scalars) before registration; a missing variable fails registration.
+With one active need its subject is used exactly; with several, the composer
+merges them into one subject of at most 100 characters. Without one, SCA
 writes its own.
 
 **`escalation`** requires `follow-up.on-exhaustion: escalate` and a `timeout`
@@ -1413,29 +1630,191 @@ escalation:
         body: <p>The supplier has not responded. Please help resolve this.</p>
 ```
 
+#### Email templates
+
+The author writes every email of a need as a template, and SCA fills and sends
+it; no model writes a request or a reminder. A need carries one template, the
+wording shared by every need of its kind, and its own `vars`, the values that
+differ.
+
+```yaml
+email:
+  send: grouped
+  vars:
+    certificateName: '${params.certificate.name}'
+    propertyAddress: '${params.address}'
+    workOrderNumber: '${ctx.workOrder.number}'
+  template: !literal # its `${name}` placeholders are filled by SCA, not the engine
+    initial:
+      subject: 'Certificate requested: ${certificateName} at ${propertyAddress}'
+      body: |
+        <p>Please arrange the ${certificateName} inspection at <strong>${propertyAddress}</strong>
+        and reply with the completed certificate attached (PDF preferred).</p>
+        <p>Work order: ${workOrderNumber}</p>
+    initial-many:
+      subject: 'Certificates requested for ${count} properties'
+      body: |
+        <p>Please arrange the inspections below and reply with each certificate attached.</p>
+        <table>
+          <tr><th>Property</th><th>Certificate</th><th>Work order</th></tr>
+          ${items}
+        </table>
+    item: '<tr><td>${propertyAddress}</td><td>${certificateName}</td><td>${workOrderNumber}</td></tr>'
+    follow-up:
+      subject: 'Reminder: ${certificateName} certificate for ${propertyAddress}'
+      body: '<p>We have not yet received the certificate for ${propertyAddress}. Please reply with it attached.</p>'
+    follow-up-many:
+      subject: 'Reminder: certificates outstanding for ${count} properties'
+      body: '<p>We have not yet received the certificates below.</p><table>${items}</table>'
+```
+
+| Field                     | Notes                                                                                        |
+| ------------------------- | -------------------------------------------------------------------------------------------- |
+| `send`                    | `grouped` (default) or `single`; see below.                                                  |
+| `vars`                    | Scalars filling the template's `${name}` placeholders: a map, or one expression yielding it. |
+| `template.initial`        | Required. `{ subject, body }` of a first request for this need alone.                        |
+| `template.initial-many`   | `{ subject, body }` of a first request for several needs of this template.                   |
+| `template.follow-up`      | `{ subject, body }` of a reminder for this need alone.                                       |
+| `template.follow-up-many` | `{ subject, body }` of a reminder for several needs of this template.                        |
+| `template.item`           | One need's entry in a `-many` body. Required with a `-many` part, and only with one.         |
+| `cc`, `recipient-policy`  | Who receives the need's emails, as for any need.                                             |
+
+**Placeholders.** `initial`, `follow-up` and `item` name only `vars`. A
+`-many` part words several needs at once, so it names only `${count}`, the
+number of needs, and `${items}`, their `item`s in order, which its body must
+contain; `vars` may not declare either name. A placeholder nothing fills
+fails the import when the template and the `vars` names are written out, and
+registration otherwise. Values are inserted as written, markup included.
+
+**Writing the template.** Mark template text
+[`!literal`](#literal-text-literal), so the engine leaves its placeholders
+for SCA; untagged, a bare `${name}` is evaluated and fails registration. A
+template or part sourced whole from settings needs no tag:
+`initial: '${config.llArrangesAsk}'` takes the subject and body an agency
+saved, and a whole template returns its value with its `${name}` placeholders
+intact. `vars` resolve like any field.
+
+**Fallbacks.** Only `initial` is required:
+
+| Part left out                    | Sent instead                                                                                                     |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `initial-many`, `follow-up-many` | The one-need text, once per need, each under its subject as a heading.                                           |
+| `follow-up`                      | The `initial` text again; the email says "We are following up on our earlier request." once, after the greeting. |
+
+**Grouped or single.** Set per need, so a landlord's courtesy letter can go
+alone while the same landlord's certificate reminders are merged.
+
+| `send`              | First request                                               | Reminders                                            |
+| ------------------- | ----------------------------------------------------------- | ---------------------------------------------------- |
+| `grouped` (default) | Shares one email with the stakeholder's other grouped needs | Shares one email with the other needs due a reminder |
+| `single`            | Always an email of its own                                  | Always an email of its own                           |
+
+A `single` email is the whole letter: its template writes its own greeting and
+sign-off, and SCA adds only the footer. It declares no `-many` part or `item`,
+and, since SCA cannot add a line to it, it words its reminder in `follow-up`
+unless its `follow-up` policy sends none (`sequence: []`).
+
+Grouped needs share one email, so a grouped body holds no greeting or
+sign-off. Needs whose template text is identical before `vars` are filled
+form one group, worded by `initial`/`follow-up` when it holds one need and by
+the `-many` parts when it holds several. SCA adds:
+
+- the greeting, once, from the recipient's name;
+- the closing line "Thanks," and the footer;
+- a bold heading above each group, its subject, when the email holds more
+  than one group;
+- the email subject: the group's subject, or with several groups the first
+  one plus "and N other requests";
+- the reply buttons;
+- on a need's last reminder, its section set apart and followed once by SCA's
+  standard final-reminder sentence.
+
+**Sending.** A grouped email is held for approval like any draft when the
+organisation requires it, one email at a time; a `single` letter, which SCA
+adds nothing to, is always sent. A templated need never shares an email with a
+need the model words. A reply never re-asks a templated need: its `follow-up`
+template chases it, timed from the reply.
+
+**Layouts.** What `item` holds and what the `-many` body wraps around
+`${items}` choose the layout: a table row inside `<table>` for many needs with
+the same few short fields, a labelled block per need for many or long fields,
+or an `<li>` inside a list for one sentence per need. SCA inserts the
+template's HTML as written, so style it yourself, inline: some email clients
+drop `<style>` blocks. More than about five columns reads poorly on a phone.
+
+```yaml
+# Table: many needs with the same few short fields.
+template: !literal
+  initial-many:
+    subject: 'Certificates requested for ${count} properties'
+    body: |
+      <p>Please arrange the inspections below.</p>
+      <table cellpadding="6" style="border-collapse:collapse">
+        <tr>
+          <th align="left" style="border:1px solid #ccc">Property</th>
+          <th align="left" style="border:1px solid #ccc">Work order</th>
+        </tr>
+        ${items}
+      </table>
+  item: |
+    <tr>
+      <td style="border:1px solid #ccc">${propertyAddress}</td>
+      <td style="border:1px solid #ccc">${workOrderNumber}</td>
+    </tr>
+```
+
+```yaml
+# Form: one labelled block per need, for many or long fields.
+template: !literal
+  initial-many:
+    subject: 'Access details needed for ${count} properties'
+    body: '<p>Please confirm access for the properties below.</p>${items}'
+  item: |
+    <p style="margin:0 0 12px">
+      <strong>${propertyAddress}</strong><br>
+      Work order: ${workOrderNumber}<br>
+      Access notes: ${accessNotes}
+    </p>
+```
+
+```yaml
+# List: one sentence per need.
+template: !literal
+  initial-many:
+    subject: 'Corrected certificates requested for ${count} properties'
+    body: '<p>Please reply with a corrected certificate for each.</p><ul>${items}</ul>'
+  item: '<li>${propertyAddress} (${certificateName}): ${issues}</li>'
+```
+
+Each example shows only the `-many` part and `item`; a template also needs
+`initial`.
+
+**Outside the template.** `goal` holds notes for the model and is never sent;
+`references` hold facts given only when the recipient asks; a slot's
+`description` tells the model how to read a reply.
+
 #### Slots
 
-| Field                  | Notes                                                                                                                     |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `name`                 | Key in the result's `slots` map.                                                                                          |
-| `kind`                 | `string`, `number`, `boolean`, `date`, `enum`, `attachment`.                                                              |
-| `description`          | **Recipient-facing**: the slot is asked for, and reminded about, in these words.                                          |
-| `required`             | `false` asks without gating on the answer, chasing it, or abandoning over it. Without `outcomes`, `true` slots are ANDed. |
-| `options`              | `enum` values.                                                                                                            |
-| `default`              | See [SCM slot defaults](#scm-slot-defaults).                                                                              |
-| `self-checks`          | Yes/no questions the extractor answers per proposed value; an unclear or negative answer becomes a clarification.         |
-| `validate`             | wfexpr predicate over `value`. Requires `validate-description`.                                                           |
-| `validate-description` | The sentence a refusal is built from — never the expression.                                                              |
-| `must-be-future`       | `date` slots: reject past dates in replies.                                                                               |
-| `mime-types`           | `attachment` slots. Default `application/pdf`, `image/*`.                                                                 |
-| `quick-actions`        | `boolean`/`enum` one-click choices; see [Quick actions](#quick-actions).                                                  |
+| Field                  | Notes                                                                                                                       |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `name`                 | Key in the result's `slots` map.                                                                                            |
+| `kind`                 | `string`, `number`, `boolean`, `date`, `enum`, `attachment`.                                                                |
+| `description`          | How the model reads a reply for this slot. **Deprecated use**: a need without `email.template` is asked for in these words. |
+| `required`             | `false` asks without gating on the answer, chasing it, or abandoning over it. Without `outcomes`, `true` slots are ANDed.   |
+| `options`              | `enum` values.                                                                                                              |
+| `default`              | See [SCA slot defaults](#sca-slot-defaults).                                                                                |
+| `self-checks`          | Yes/no questions the extractor answers per proposed value; an unclear or negative answer becomes a clarification.           |
+| `validate`             | wfexpr predicate over `value`. Requires `validate-description`.                                                             |
+| `validate-description` | The sentence a refusal is built from — never the expression.                                                                |
+| `must-be-future`       | `date` slots: reject past dates in replies.                                                                                 |
+| `mime-types`           | `attachment` slots. Default `application/pdf`, `image/*`.                                                                   |
+| `quick-actions`        | `boolean`/`enum` one-click choices; see [Quick actions](#quick-actions).                                                    |
 
 **Slot values are typed.** A `boolean` slot resolves to a real boolean, a
 `number` to a number, `string`/`date` (ISO-8601)/`enum` to strings, and an
 `attachment` to inbox metadata `{ id, filename, mimeType, size }` (never
-model-supplied names). Compare with `=== true` and do arithmetic directly;
-the same holds in wftest mocks. A proposed value of the wrong kind is
-refused, never coerced.
+model-supplied names). Compare with `=== true` and do arithmetic directly. A
+proposed value of the wrong kind is refused, never coerced.
 
 **`validate` is fail-closed and model-blind.** A value the expression
 rejects, a value of the wrong kind, or an expression that errors becomes a
@@ -1476,9 +1855,9 @@ outcomes:
 
 **Result.** With `wait: true`, `ctx[out]` and the block's output marker hold
 `{ needId, outcome, slots }`; the terminal event runs `do` first, after any
-progress events queued ahead of it. Shape and outcomes: [SCM guide](scm.md).
+progress events queued ahead of it. Shape and outcomes: [SCA guide](sca.md).
 
-#### SCM slot defaults
+#### SCA slot defaults
 
 A default fills an unanswered slot **in the returned result only**. While the
 need runs, the slot stays unanswered, so a required slot still needs an answer
@@ -1606,9 +1985,8 @@ Definition fields (`params`, `blocks`, `return`) are described under
 ```
 
 `candidates` keeps the call statically analysable: the analyser checks each
-for `unknown-subflow-ref`, import and the dependency graph count each as a
-dependency, the project graph draws a dashed edge to each, and wftest treats
-every candidate's blocks as reachable. At runtime a resolved value that is
+for `unknown-subflow-ref`, import counts each as a dependency, the project
+graph draws a dashed edge to each. At runtime a resolved value that is
 not a string or not in `candidates` fails the block non-retryably, even if
 it names a registered subflow; the message names the block, the value and
 the list. The resolved name is recorded on the block's input marker.
@@ -1722,7 +2100,7 @@ branch-local.
 
 | Branch field | Required | Notes                                                                                             |
 | ------------ | -------- | ------------------------------------------------------------------------------------------------- |
-| `id`         | yes      | Runtime path token (`<parallel-id>.<branch-id>.<inner>`), shared by markers and wftest matchers.  |
+| `id`         | yes      | Runtime path token (`<parallel-id>.<branch-id>.<inner>`), used in execution history.              |
 | `do`         | yes      | Branch body.                                                                                      |
 | `return`     | no       | Same shapes as a [subflow `return`](#subflow-files), over the branch's final ctx. Absent: `null`. |
 
@@ -1730,7 +2108,7 @@ If any branch errors, the others are cancelled, the first error propagates,
 and `out` is not written.
 
 Ordinary leaf executions in independent branches overlap, including HTTP,
-LLM, JS and email. SCM registration/reassertion, subscription entry/completion
+LLM, JS and email. SCA registration/reassertion, subscription entry/completion
 and structural control flow run serially; their activities can hold further
 dispatch until completion. Ordinary leaves inside a subscription's `do` body
 can overlap leaves in other branches. Blocks within each branch remain sequential. Results are returned
@@ -1774,13 +2152,15 @@ completes.
     id: process-order # the child def's `ref`
     params:
       orderId: '${ctx.order.id}'
-  out: childHandle # { workflowId, runId, firstExecutionRunId, status }
+  out: childHandle # { workflowId, runId, firstExecutionRunId, status, isNew }
 ```
 
 `status` is the child's lowercase-kebab workflow state: `running` for a fresh
 start; for an idempotent join, whatever the existing run is (`running`,
 `paused`, `completed`, `failed`, `terminated`, `cancelled`, `timed-out`,
-`unknown`).
+`unknown`). `isNew` is `true` only when this block started the run, so a
+caller can count fresh starts apart from joins with a run that is still
+`running`.
 
 The child's id is `<childRef>-<uuid>`. The uuid comes from the
 replay-seeded `Math.random`, so a replay targets the same child rather than
@@ -1795,8 +2175,9 @@ that id exists, running or closed, the block joins it and reports its
 **A key template is not wfexpr.** It substitutes dotted paths only —
 `${ctx.<path>}`, or the aliases `${params.<path>}` / `${trigger.<path>}`,
 which coin the same id. `config`, block outputs, `env`, and any operator,
-call, ternary or default do not resolve, and an unresolved placeholder throws
-at start. The resolved value must be a string, number or boolean.
+call, ternary or default do not resolve, and such a key fails the save
+(`unresolvable-idempotency-key`). The resolved value must be a string, number
+or boolean.
 
 **Key on `params` if the def can be a child.** `trigger` resolves only for a
 top-level start given a trigger payload; a child start passes `params`

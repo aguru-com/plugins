@@ -1,6 +1,6 @@
 # Blocks
 
-The engine accepts exactly these block types and rejects any other at load time. Each page has the reference prose, the fields the engine accepts (generated from its schema), how to handle the block in wftest and the templates that use it.
+Each page explains the block, lists its accepted fields and links to the templates that use it.
 
 Every block takes `id` (kebab-case, unique in the definition), `type`, and optionally `label`, `out` (the camelCase ctx key its result lands under) and `if` (skip the block when falsy). See [yaml.md](../yaml.md#common-block-fields).
 
@@ -8,10 +8,10 @@ Every block takes `id` (kebab-case, unique in the definition), `type`, and optio
 
 | Block | Calls out | Templates |
 | --- | --- | --- |
-| [`http`](http.md) | yes | 01-http-basics, 02-http-sync, 04-scm-follow-up-escalation, 05-record-request, 06-scheduled-sweep, 07-connector-actions, 09-document-intake, 11-oauth-client-credentials |
+| [`http`](http.md) | yes | 01-http-basics, 02-http-sync, 04-sca-follow-up-escalation, 05-record-request, 06-scheduled-sweep, 07-connector-actions, 09-document-intake, 11-oauth-client-credentials |
 | [`activepiece`](activepiece.md) | yes | 07-connector-actions, 08-connector-chain |
-| [`llm`](llm.md) | yes | 09-document-intake, 10-llm-classification |
-| [`email`](email.md) | yes |  |
+| [`llm`](llm.md) | yes | 09-document-intake, 10-llm-classification, 12-cross-party-relay |
+| [`email`](email.md) | yes | 12-cross-party-relay |
 | [`sms`](sms.md) | yes |  |
 | [`whatsapp`](whatsapp.md) | yes |  |
 | [`messages`](messages.md) | yes |  |
@@ -24,21 +24,23 @@ Every block takes `id` (kebab-case, unique in the definition), `type`, and optio
 | [`kv`](kv.md) | no |  |
 | [`ledger`](ledger.md) | yes |  |
 | [`log`](log.md) | no | 01-http-basics, 02-http-sync, 06-scheduled-sweep |
+| [`pdf-fill`](pdf-fill.md) | yes |  |
 
 ## People
 
 | Block | Calls out | Templates |
 | --- | --- | --- |
-| [`scm`](scm.md) | yes | 03-scm-collect-info, 04-scm-follow-up-escalation, 05-record-request, 06-scheduled-sweep, 09-document-intake |
-| [`scm-attribute-message`](scm-attribute-message.md) | yes |  |
+| [`sca`](sca.md) | yes | 03-sca-collect-info, 04-sca-follow-up-escalation, 05-record-request, 06-scheduled-sweep, 09-document-intake |
+| [`sca-attribute-message`](sca-attribute-message.md) | yes |  |
+| [`case`](case.md) | no |  |
 | [`stakeholder`](stakeholder.md) | no |  |
-| [`hitl`](hitl.md) | no | 04-scm-follow-up-escalation, 05-record-request, 09-document-intake |
+| [`hitl`](hitl.md) | no | 04-sca-follow-up-escalation, 05-record-request, 09-document-intake |
 
 ## Control flow
 
 | Block | Calls out | Templates |
 | --- | --- | --- |
-| [`router`](router.md) | no | 04-scm-follow-up-escalation |
+| [`router`](router.md) | no | 04-sca-follow-up-escalation |
 | [`loop`](loop.md) | no | 02-http-sync, 06-scheduled-sweep |
 | [`parallel`](parallel.md) | no |  |
 | [`race`](race.md) | no |  |

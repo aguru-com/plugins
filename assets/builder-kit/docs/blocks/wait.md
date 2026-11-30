@@ -42,7 +42,3 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 | `signals` | string[] \| string | no |  |
 | `timeout` | string | no |  |
 | `duration` | string | no |  |
-
-## In wftest
-
-It runs for real in wftest; test it with a unit test rather than a mock.

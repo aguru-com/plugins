@@ -9,6 +9,14 @@ unit:
       - on: tomorrow
         expect-out: '2026-11-01'
 
+  - it: computes tomorrow from the firing time
+    block: tomorrow
+    trigger: { type: schedule, scheduledStartTime: '2026-12-31T06:00:00.000Z' }
+    ctx: { subscription: { active: true } }
+    events:
+      - on: tomorrow
+        expect-out: '2027-01-01'
+
 e2e:
   - it: starts one reminder run per job
     params: { asOf: '2026-10-15' }

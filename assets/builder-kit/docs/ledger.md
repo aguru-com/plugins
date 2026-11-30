@@ -141,6 +141,39 @@ Use `check` when you only need to know whether facts exist:
 `ctx.milestones.checks` contains one `{ key, has }` result per requested key,
 in request order. It does not load the payloads.
 
+### Produce a result only when its key is missing
+
+Once the ledger is open, give `append` a named `subflow` in place of
+`payload`:
+
+```yaml
+- id: save-upload
+  type: ledger
+  with:
+    action: append
+    scope: '${params.renewalId}'
+    key: certificate-uploaded
+    subflow:
+      ref: upload-certificate
+      params:
+        certificate: '${params.certificate}'
+  out: upload
+```
+
+If the key exists, the block returns its saved entry with `duplicate: true`.
+It skips the subflow and its parameter expressions. If the key is missing,
+it calls the named subflow and saves its JSON return value. The producer must
+declare a `return` before its body can run. Both paths expose
+the result at `ctx.upload.entry.payload`. The producer's blocks appear under
+the ledger block's path, such as `save-upload.send`.
+
+A failed subflow leaves the entry unwritten. `fail-on-error` applies to the
+ledger lookup and write activities. Invalid producer results propagate as
+validation errors. A later run may retry an unfinished producer, and
+concurrent runs may both start it if both see the key missing. The append
+uses the usual duplicate and conflict rules. For external actions that need
+duplicate protection, use a stable action identity at the integration.
+
 ### Keep a result from an external action
 
 An external service might return a document ID, message ID or dispatch
@@ -450,12 +483,20 @@ For the first claim on an already-open, unclaimed ledger:
       warehouseRef: '${params.warehouseRef}'
 ```
 
-The first claim advances generation from 0 to 1. Only an organisation
-administrator/owner can transfer ownership, using the administrator API with
+The first claim advances generation from 0 to 1. An organisation
+administrator/owner can transfer ownership using the administrator API with
 the current generation, new workflow ID, a fresh transition key and a reason.
-A replacement with a different workflow ID needs that transfer before making
-new writes to a claimed ledger. Reads and equivalent duplicate retries remain
-available.
+An automatic handoff from a worker claim uses `recover-owner` from the
+same installation. Supply the expected owner workflow ID, its latest run
+ID, the expected ledger generation, and a deterministic successor workflow ID.
+The backend verifies that exact head run belongs to the installation and is
+terminated or timed out before transferring ownership. After a manual
+transfer, only an administrator can transfer that claim.
+
+Persist the handoff before starting the successor. A later dispatcher can
+read the committed owner and use that same ID to recover the start. Each child
+must use its own generation for new writes. Reads and equivalent duplicate
+retries remain available after ownership changes.
 
 A claim restricts ledger mutations. It cannot stop an external HTTP request or
 email already being sent, and it does not change organisation/project access.
@@ -474,18 +515,18 @@ default `true`). `out-error`, beside `out`, names the context variable holding
 sets `out` to `null`. These options affect workflow handling only; they are not
 sent to the ledger service.
 
-| Action             | Other inputs                            | Output besides `ledger`                            |
-| ------------------ | --------------------------------------- | -------------------------------------------------- |
-| `open`             | None                                    | `duplicate`                                        |
-| `append`           | `key`, `payload`, optional `generation` | `entry`, `duplicate`                               |
-| `get`              | `keys`                                  | `entries` map keyed by ledger key, `missing` keys  |
-| `check`            | `keys`                                  | `checks`, one `{ key, has }` per requested key     |
-| `list`             | Optional `after` revision and `limit`   | Revision-ordered `entries`, optional `next` cursor |
-| `claim` (optional) | `key`, `expectedGeneration`             | Transition `entry`, `duplicate`                    |
+| Action             | Other inputs                                                               | Output besides `ledger`                            |
+| ------------------ | -------------------------------------------------------------------------- | -------------------------------------------------- |
+| `open`             | None                                                                       | `duplicate`                                        |
+| `append`           | `key`, `payload` or `subflow`, optional `generation`                       | `entry`, `duplicate`                               |
+| `get`              | `keys`                                                                     | `entries` map keyed by ledger key, `missing` keys  |
+| `check`            | `keys`                                                                     | `checks`, one `{ key, has }` per requested key     |
+| `list`             | Optional `after` revision and `limit`                                      | Revision-ordered `entries`, optional `next` cursor |
+| `claim` (optional) | `key`, `expectedGeneration`                                                | Transition `entry`, `duplicate`                    |
+| `recover-owner`    | `key`, `expectedOwner`, `expectedRunId`, `expectedGeneration`, `successor` | Transition `entry`, `duplicate`                    |
 
 For a claimed ledger, `generation` is required on new appends and must match
-the current owner/version. Ownership transfer is an administrator operation,
-not an additional YAML action.
+the current owner/version.
 
 ### Returned records
 
@@ -555,9 +596,6 @@ HTTP errors 400, 403, 404, 409 and 413 from the ledger activity are
 non-retryable. Network failures, 408, 429 and server failures retain the normal
 activity retry policy. Never turn a failed read into an empty-state result.
 
-In wftest, every ledger action is an external boundary, including reads.
-Provide a mock or an appropriate assertion; an unapproved call receives an
-implicit zero-call guard. Only `allow-real` permits real ledger activity calls.
 
 This contract requires engine build 0.153.0 or later, which also supports
 concurrent ordinary leaf activities in parallel branches. Deploy the ledger

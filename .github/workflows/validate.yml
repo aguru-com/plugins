@@ -1,0 +1,36 @@
+name: Validate plugins
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  claude:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install pinned validation runtime
+        run: |
+          corepack enable
+          mkdir -p "$RUNNER_TEMP/claude-runtime"
+          corepack pnpm@11.11.0 --dir "$RUNNER_TEMP/claude-runtime" add --ignore-scripts @anthropic-ai/claude-code@2.1.332
+      - name: Validate and install both plugins without credentials
+        env:
+          CLAUDE_CONFIG_DIR: ${{ runner.temp }}/claude-config
+        run: |
+          runtime="$RUNNER_TEMP/claude-runtime/node_modules/@anthropic-ai/claude-code/cli-wrapper.cjs"
+          node "$runtime" plugin validate --strict .
+          node "$runtime" plugin validate --strict plugins/aguru-authoring
+          node "$runtime" plugin marketplace add "$GITHUB_WORKSPACE"
+          node "$runtime" plugin install aguru-workflow-builder@aguru-builder
+          node "$runtime" plugin install aguru-authoring@aguru-builder
+          node "$runtime" plugin details aguru-authoring@aguru-builder

@@ -17,15 +17,32 @@ description: Start a new Aguru workflow or subflow from the nearest tested templ
    that calls it and returns its result, as template 01's
    `acme-show-job.yaml` does. A subflow alone can be deployed but never run.
 
-2. **Pick the nearest template** from `templates/` (the table in
+2. **Choose the workflow structure from the business process.** Default to a
+   `state-machine` for a business case with named stages that can pause for
+   people or external events, branch on decisions, or return for correction.
+   Start from the Record Request template (05). For each stage, sketch what
+   it waits for, what allows it to advance, where it goes for rework, and how
+   it can close. Use a linear workflow for a one-pass job such as polling,
+   fetching records, or sending a notification. If you choose a linear
+   workflow for a staged case, explain how it resumes and handles rework.
+3. **Pick the nearest template** from `templates/` (the table in
    `AGENTS.md`). Read its README and YAML in full.
-3. **Copy the template's folder**, entry workflow included and `test/` left
+4. **Copy the template's folder**, entry workflow included and `test/` left
    out, into a new folder named after the workflow. Rename every `ref`, and
    every reference to it, with a prefix of your project's own
-   (`<project>-...`). Refs are unique across the whole org: importing with
-   `--update-existing` replaces the definition that holds a ref, even one in
-   another project.
-4. **Sketch the blocks** before writing YAML: one line per block with its
+   (`<project>-...`). Refs identify definitions within a project. A complete project deployment
+   updates matching refs only in that project. Keep the selected project ID
+   when starting a workflow; a ref can exist in several projects.
+5. **Plan the stakeholder conversations.** For each stakeholder, write out in
+   order what they receive and what they're asked to do. When one message can
+   carry the evidence and ask for a complete decision, design that message
+   first. If an answer needs a conditional detail, ask for it in the same
+   reply. Plan to follow up in the same thread if the reply is missing or
+   incomplete. For any separate message, explain why the recipient needs it.
+   A message whose reply you will read is an `sca` need; an `email` block
+   is only for a one-off message. When one person's reply informs a message
+   to another, pass extracted facts, never their words (template 12).
+6. **Sketch the blocks** before writing YAML: one line per block with its
    type and what it reads and writes. Check each type's page in
    `docs/blocks/`. Prefer native blocks; a `js` block needs a reason. For a
    third-party service, find its connector in `docs/connectors/README.md`
@@ -35,9 +52,10 @@ description: Start a new Aguru workflow or subflow from the nearest tested templ
    header from the table in `docs/credentials.md`. An API that hands out a
    client id and secret takes a refreshing Bearer Token (template 11), never
    a token request written in YAML.
-5. **Write the YAML.** Run `pnpm check <changed-yaml-files>` after edits and
-   fix what it reports. Re-read `docs/platform-rules.md` against what you wrote.
-6. **Declare configuration** in `manifest.yaml`: per-org values the setup
+7. **Write the YAML.** Run `pnpm check <changed-yaml-files>` after edits and
+   fix what it reports. Re-read `docs/platform-rules.md` against what you wrote;
+   for a schedule, its rule on params and idempotency.
+8. **Declare configuration** in `manifest.yaml`: per-org values the setup
    wizard asks for go in `setup`, everything else in `install`. Never make a
    config value a param. Concluding setup starts `activates` once with no
    params, so a workflow started per record, with params, gets no wizard: its
@@ -49,6 +67,11 @@ description: Start a new Aguru workflow or subflow from the nearest tested templ
    setup table for every credential the project needs, including those a
    refreshing credential's token request names, as `docs/credentials.md`
    describes, and wait for them to confirm it is saved
-   (and, for a refreshing one, that **Test Connection** passed).
-7. **Finish with the `deploy` and `run` skills.** The workflow is done when a live run
-   of each of its endings passes.
+   (and, for a refreshing one, that **Test Connection** passed). Deploy
+   lists any the org does not hold yet in `missingCredentials`.
+9. **List every outbound message** in your summary to the user: block,
+   recipient, and whether it waits for approval. Check each body holds only
+   what its recipient should read (`docs/platform-rules.md`).
+10. **Finish with the `deploy` and `run` skills.** Verify each ending in a live
+    run. For a staged case, also exercise one hold-and-resume path and one
+    correction loop before calling the workflow ready.

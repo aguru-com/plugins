@@ -10,7 +10,12 @@ params:
   asOf:
     type: string
     required: false
-    description: ISO date (YYYY-MM-DD) to treat as today. Defaults to today.
+    description: ISO date (YYYY-MM-DD) to treat as today. Defaults to the firing's date.
+triggers:
+  daily:
+    type: schedule
+    calendar:
+      hour: 6
 blocks:
   - id: check-subscription
     type: billing
@@ -29,7 +34,9 @@ blocks:
     if: '${ctx.subscription.active}'
     with:
       code: |
-        const today = params.asOf ? new Date(params.asOf + 'T00:00:00Z') : new Date();
+        const today = new Date(
+          params.asOf ? params.asOf + 'T00:00:00Z' : (ctx.trigger?.scheduledStartTime ?? Date.now()),
+        );
         return new Date(today.getTime() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
     out: visitDate
 

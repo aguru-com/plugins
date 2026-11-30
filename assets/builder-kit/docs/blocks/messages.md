@@ -15,6 +15,11 @@ and WhatsApp.
 Pair a sender's `signal` with a `wait`, then read the thread here for an
 `llm` block.
 
+For recovery across executions, set `message-id` to a confirmed outbound inbox
+message UUID. This takes precedence over `workflow-id` and returns one entry in
+`messages`, containing only `id`, `subject` and `bodyText`. Access is scoped to
+the workflow's organization reach; inbound and pending messages are rejected.
+
 ## Output
 
 `{ messages: [...] }`, the replies correlated to the run.
@@ -31,9 +36,6 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 
 | Field | Type | Required | Default |
 | --- | --- | --- | --- |
+| `message-id` | string | no |  |
 | `workflow-id` | string | no |  |
 | `exclude-html` | boolean \| string | no |  |
-
-## In wftest
-
-It calls out, so wftest guards it: a test that reaches it fails unless a mock, an `expect-in` event or a post-run `called` assertion approves it. See [testing.md](../testing.md#mocks).

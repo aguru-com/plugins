@@ -2,7 +2,7 @@
 
 Every project has one `manifest.yaml` at its root. It names the project,
 declares the configuration its workflows read as `config.<field>`, and the
-setup wizard that collects it and starts the project's schedule. It holds no workflow logic, and
+setup wizard that collects it. It holds no workflow logic, and
 never credentials or connectors: those live in each org.
 
 ```yaml
@@ -13,7 +13,7 @@ description: Reminds site contacts the day before a visit.
 config:
   env: [{ title: ..., fields: { ... } }]
   install: [{ title: ..., fields: { ... } }]
-  setup: { activates: ..., schedule: { ... }, steps: [{ title: ..., fields: { ... } }] }
+  setup: { activates: ..., steps: [{ title: ..., fields: { ... } }] }
 ```
 
 Every key is checked strictly at the top level: a misspelled key there fails
@@ -22,6 +22,25 @@ so a typo there loses that setting without an error.
 
 All the workflow YAML files under the manifest's folder are imported with it.
 The folder is the project root.
+
+## Case definitions
+
+The optional `cases` map declares project-scoped stakeholder models before a
+workflow runs. Each key identifies one model with `label`, `subject`,
+`statuses`, and optional `roles` and `fields`. Statuses and roles map stable
+keys to `{ label: ... }`; fields also declare `type` (`string`, `number`,
+`boolean` or ISO `date`) and `visibility` (`support` by default, or `portal`).
+Every field is optional.
+
+Definitions are extend-only, without versions: retain existing keys, field
+types and visibility; add declarations or correct labels. Omitting `cases`
+cannot remove definitions already imported. `case` blocks reference
+`definition: <key>`, use its role and status keys, and supply instance values
+in `fields`. Every case update needs a definition the manifest declares, and
+an undeclared status, role or field fails it. A templated status is checked
+only at run time, so declare every value it can produce. Use the block's
+optional `idempotency-key` for business events that must appear only once
+across replacement executions.
 
 ## Configuration tiers
 
@@ -92,23 +111,6 @@ install.
 trigger). So point it only at a workflow that needs no params, such as a
 sweep. A project whose workflows are started per record, with params, declares
 no `activates`: its fields go in `install`.
-
-## Schedules
-
-A schedule is declared on `setup` and created for each org when it concludes
-setup:
-
-```yaml
-setup:
-  activates: acme-visit-reminders
-  schedule:
-    every: 24h # an interval; a time of day or weekday is not available
-    onlyIf: { field: remindersOn, equals: 'yes' } # optional
-```
-
-- It runs `activates` every `every`, starting from setup completion. A
-  malformed `every` falls back to `24h`.
-- `onlyIf` creates it only when that setup field holds that value.
 
 ## MCP servers
 

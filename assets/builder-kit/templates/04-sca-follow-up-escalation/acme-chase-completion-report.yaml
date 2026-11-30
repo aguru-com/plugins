@@ -17,7 +17,7 @@ params:
       name: string
 blocks:
   - id: ask-for-report
-    type: scm
+    type: sca
     wait: true
     with:
       stakeholder:

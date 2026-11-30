@@ -29,7 +29,7 @@ it the scopes the job needs and nothing more:
 | Scope                | Allows                                               |
 | -------------------- | ---------------------------------------------------- |
 | `workflows:read`     | Reading definitions, versions and validation results |
-| `workflows:write`    | Importing, publishing and versioning definitions     |
+| `workflows:write`    | Importing definitions                                |
 | `executions:read`    | Reading runs: status, history, pending approvals     |
 | `executions:write`   | Starting, signalling, restarting, cancelling runs    |
 | `projects:read`      | Finding a project by its alias                       |
@@ -94,10 +94,24 @@ stay on the branch until the next deploy replaces them. On success:
 - a project workflow the folder no longer holds is archived;
 - tests and fixtures come back as `excluded`.
 
+A credential the folder names that your org and its parents do not hold comes
+back in `missingCredentials`, each with its `file`, the `path` inside it and
+the `credentialId`. It never refuses the deploy. The names checked are
+`secret()` references, an `llm` block's `model.api-key`, an `activepiece`
+block's `credential`, an `LLM_MODEL` field's default `api-key` and an MCP
+server's `credential`. A name built from config or a template is checked only
+when the block runs.
+
 **Never delete a definition to replace it**; that deletes its run history.
 Redeploy instead.
 
 ## Start a run
+
+```sh
+pnpm exec aguru execution start <ref> --params '{"jobId":"42"}'
+```
+
+or over HTTP:
 
 ```sh
 POST /api/executions/start-enhanced
@@ -107,6 +121,14 @@ POST /api/executions/start-enhanced
 
 The installation decides which configuration the run reads. Start test runs
 on your own org's installation, with your own addresses as stakeholders.
+
+A start whose workflows and subflows name a credential the installation's org
+and its parents do not hold is refused with `409` and `missingCredentials`,
+each with the definition's `ref`, the `path` and the `credentialId`; nothing
+starts. `--allow-missing-credentials` (`"allowMissingCredentials": true`)
+starts it anyway, and the run parks on a failure hold at the first block that
+needs a missing one. The check reads the names deploy reports, except MCP
+servers' and those built from config.
 
 ## Read a run
 
@@ -121,7 +143,7 @@ on your own org's installation, with your own addresses as stakeholders.
 | `POST /api/executions/:id/restart-with-new-definition` | Restarts an ended run on the latest definition                                          |
 
 A run's `status` stays `running` while it is parked. `activeWaitPoints`
-lists the signals and forms it waits on, but not an SCM reply or a plain
+lists the signals and forms it waits on, but not an SCA reply or a plain
 `wait` duration: for those, the history shows the block started with no
 output.
 

@@ -10,13 +10,15 @@ completes.
     id: process-order # the child def's `ref`
     params:
       orderId: '${ctx.order.id}'
-  out: childHandle # { workflowId, runId, firstExecutionRunId, status }
+  out: childHandle # { workflowId, runId, firstExecutionRunId, status, isNew }
 ```
 
 `status` is the child's lowercase-kebab workflow state: `running` for a fresh
 start; for an idempotent join, whatever the existing run is (`running`,
 `paused`, `completed`, `failed`, `terminated`, `cancelled`, `timed-out`,
-`unknown`).
+`unknown`). `isNew` is `true` only when this block started the run, so a
+caller can count fresh starts apart from joins with a run that is still
+`running`.
 
 The child's id is `<childRef>-<uuid>`. The uuid comes from the
 replay-seeded `Math.random`, so a replay targets the same child rather than
@@ -31,8 +33,9 @@ that id exists, running or closed, the block joins it and reports its
 **A key template is not wfexpr.** It substitutes dotted paths only —
 `${ctx.<path>}`, or the aliases `${params.<path>}` / `${trigger.<path>}`,
 which coin the same id. `config`, block outputs, `env`, and any operator,
-call, ternary or default do not resolve, and an unresolved placeholder throws
-at start. The resolved value must be a string, number or boolean.
+call, ternary or default do not resolve, and such a key fails the save
+(`unresolvable-idempotency-key`). The resolved value must be a string, number
+or boolean.
 
 **Key on `params` if the def can be a child.** `trigger` resolves only for a
 top-level start given a trigger payload; a child start passes `params`
@@ -72,10 +75,6 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 | --- | --- | --- | --- |
 | `id` | string | yes |  |
 | `params` | object \| string | no |  |
-
-## In wftest
-
-It calls out, so wftest guards it: a test that reaches it fails unless a mock, an `expect-in` event or a post-run `called` assertion approves it. See [testing.md](../testing.md#mocks).
 
 
 ## Used in

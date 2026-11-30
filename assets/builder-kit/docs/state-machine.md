@@ -27,7 +27,7 @@ node. Responsibilities sit in different places:
   `needs-repair`), not where to go. The `on` map owns the destination, so one
   node can be reused under different routing.
 - **Events don't move the machine.** A message, timer or human decision is
-  received by a block inside the active node (`wait`, `hitl`, `scm`, `race`),
+  received by a block inside the active node (`wait`, `hitl`, `sca`, `race`),
   interpreted there, and turned into a completion.
 - **The current node is not state.** State is the small explicit memory later
   stages need; don't add a field that duplicates the current node or a second
@@ -282,52 +282,9 @@ operations need idempotency or compensation.
 
 ## Test the routes and inspect visits
 
-Test every declared completion, expected terminal outcome and meaningful cycle.
-For revisits, assert the sequence of node returns and the state later visits
-receive. Cover the business exhaustion route and, where repetition matters, the
-`max-transitions` bound. A machine-level mock is fine for testing the caller but
-bypasses the node bodies and proves nothing about routing. Path and matcher
-rules for visits are in the [testing guide](testing.md#state-machine-visits) and the [path
-guide](paths.md).
-
-For the complete example, save this beside the workflow as
-`document-review-example.test.yaml`:
-
-```yaml
-ref: document-review-example
-e2e:
-  - it: rework returns to review and preserves the review count
-    events:
-      - on: review-process.*.review
-        expect-out-seq:
-          - completion: changes-requested
-            reason: The simulated reviewer requested another revision.
-            stateUpdate: { reviews: 1 }
-          - completion: approved
-            stateUpdate: { reviews: 2 }
-      - on: review-process.*.approved
-        expect-in:
-          input: { reviewsRequired: 2, isRejected: false }
-          state: { reviews: 2 }
-          node: { id: approved }
-      - on: review-process
-        expect-out: { outcome: approved, result: { reviews: 2 } }
-    post-run:
-      - return: { outcome: approved, result: { reviews: 2 } }
-      - status: completed
-```
-
-Runtime node paths carry a zero-based **global visit index**
-(`review-process.0.review`, `review-process.1.revise`,
-`review-process.2.review`). Matchers use `*` for it: wftest checks
-reachability with index `0`, so a literal later index is rejected. The test
-above asserts the committed state at `review-process.*.approved`, after both
-reviews.
-
-Run it with `-v` on the first failure; the
-[testing guide](testing.md#state-machine-visits) covers setup, mocks and tiers.
-
-
-wftest's `e2e` tier still mocks side effects; a real workflow also needs a run
-of its use case against real integrations.
+Run the workflow with inputs that exercise each declared completion, terminal
+outcome and meaningful cycle. For a rework scenario, check that the execution
+returns to the expected node and carries the intended state into the next
+visit. See [Block references and paths](paths.md) for how the execution
+tree identifies each visit.
 

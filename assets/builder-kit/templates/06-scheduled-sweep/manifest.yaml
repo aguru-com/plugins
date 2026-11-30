@@ -14,7 +14,6 @@ config:
           defaultValue: https://api.acme-jobs.example/v1
   setup:
     activates: acme-visit-reminders
-    schedule: { every: 24h }
     steps:
       - title: Email
         description: The sender name on reminders.

@@ -1,6 +1,4 @@
-# Block paths — reference
-
-> **Draft,** pending finalisation by [neuodev](https://github.com/neuodev).
+# Block references and paths
 
 The workflow runtime addresses a block two ways:
 
@@ -10,8 +8,6 @@ The workflow runtime addresses a block two ways:
 - A **block name** (`<definition ref>.<block id>`) identifies the _block
   itself_, independent of its containers.
 
-The runtime model behind paths is in the engine doc; the test
-surfaces that consume them are in the [testing guide](testing.md).
 
 ## Segments
 
@@ -25,7 +21,7 @@ route-1.2.fallback
 ```
 
 A segment is a **block id**, a **branch key** (`parallel`, `race`, `router`),
-or an **iteration index** (`loop`, `scm`, `state-machine`) added at runtime so
+or an **iteration index** (`loop`, `sca`, `state-machine`) added at runtime so
 each pass has a unique path. Paths are flat strings, compared literally or
 with [matchers](#path-matchers).
 
@@ -62,10 +58,10 @@ body shares one name; that is the same property that lets it survive
 re-nesting. Per-iteration identity must compose the name with whatever makes
 the iteration distinct.
 
-SCM needs are the durable consumer: the need id is the block name (keyed by
+SCA needs are the durable consumer: the need id is the block name (keyed by
 `one-need-per` as `<name>#<value>` when one block registers repeatedly), while
 the callback signal carries the path because it addresses one parked frame.
-The rules are in the SCM identity model.
+The rules are in the SCA identity model.
 
 ### Name accept-set
 
@@ -109,14 +105,14 @@ To match any iteration or branch with one string, use a [matcher](#path-matchers
 | --------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | (top-level)     | `<block-id>`                                      |                                                                                                             |
 | `loop`          | `<loop-id>.<i>.<inner-id>`                        | `i` is the 0-based iteration. A loop that runs zero times emits no body paths.                              |
-| `scm`           | `<scm-id>.<i>.<inner-id>`                         | `i` is a dense 0-based index over selected progress events and the terminal event that ran the `do` body.   |
+| `sca`           | `<scm-id>.<i>.<inner-id>`                         | `i` is a dense 0-based index over selected progress events and the terminal event that ran the `do` body.   |
 | `subflow`       | `<subflow-call-id>.<inner-id>`                    | The body sits under the **calling** block's id, not the subflow's `ref`; each call site has its own prefix. |
 | `state-machine` | `<machine-id>.<visit-index>.<node-id>.<inner-id>` | The visit index is global across the machine's visits, from 0. Transition records attach to `<machine-id>`. |
 | `parallel`      | `<parallel-id>.<branch-id>.<inner-id>`            | `branch.id` is mandatory and is the only token emitted, so both forms agree.                                |
 | `race`          | `<race-id>.<branch-id>.<inner-id>`                | Same as `parallel`.                                                                                         |
 | `router`        | `<router-id>.<branch-index>.<inner-id>`           | 0-based position in `branches[]`; the else arm is addressed by its index like any other.                    |
 
-Definitional forms drop the loop, SCM and visit indices
+Definitional forms drop the loop, SCA and visit indices
 (`<machine-id>.<node-id>.<inner-id>`). A state-machine node id names the
 authored node, and the visit index keeps repeated visits' markers distinct:
 `approval.0.review.check`, then `approval.1.review.check`.
@@ -187,7 +183,7 @@ manifest:
 
 | Runtime token                          | Coverage form                                          |
 | -------------------------------------- | ------------------------------------------------------ |
-| Loop / SCM / state-machine visit index | removed                                                |
+| Loop / SCA / state-machine visit index | removed                                                |
 | Router branch index                    | kept, when the run's branch-taken events prove the arm |
 | Parallel / race `branch.id`            | kept (structural)                                      |
 

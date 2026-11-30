@@ -1,6 +1,6 @@
 ---
 name: deploy
-description: Import workflow definitions into the user's Aguru org. Use when the user asks to deploy, import or publish a workflow, or before a live run.
+description: Import workflow definitions into the user's Aguru org. Use when the user asks to deploy or import a workflow, or before a live run.
 ---
 
 Resolve the Aguru workspace before following this procedure. It is the folder
@@ -58,6 +58,11 @@ environment; never print the key. If `pnpm exec aguru --help` reports that
    revert stay in the project's history; that is expected. A refusal that
    names a GitHub repository means the project lives on the user's own
    GitHub: tell them to push to it instead, and do not retry.
+   On success, also list every `missingCredentials` entry by Credential ID
+   and the file that names it. The deploy went through; each is a credential
+   the user must save before a live run, so hand them its setup table from
+   `docs/credentials.md`. An empty list does not prove a name built from
+   config is right.
 6. **Never delete a definition**, even to "start clean". Deleting deletes its
    run history. If a definition must go, tell the user and let them decide.
 7. **Config values.** The import declares the config fields; the values an

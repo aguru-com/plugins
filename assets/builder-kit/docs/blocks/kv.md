@@ -46,7 +46,7 @@ writes `null`.
 
 ## On failure
 
-**Known issue: the engine does not run `kv` blocks yet.** The block is skipped and `out` stays unset, so a later read of it fails the run. Until the fix ships, use `gkv` and `skv` in a `js` block or an expression; see [wfexpr.md](../wfexpr.md#workflow-kv).
+A `get` of a missing key fails the run; guard it with `has`. Backend failures are retried 5 times.
 
 ## Fields accepted by the engine
 
@@ -56,12 +56,8 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 
 | Field | Type | Required | Default |
 | --- | --- | --- | --- |
-| `kind` | "global" \| "scoped" | no |  |
+| `kind` | "global" \| "scoped" \| string | no |  |
 | `key` | string | no |  |
 | `method` | "get" \| "set" \| "has" | yes |  |
 | `entries` | object[] \| string | no |  |
 | `value` | string \| number \| boolean \| null \| one of several shapes[] \| object | no |  |
-
-## In wftest
-
-Mock it. It reads the platform's store, which a test does not have, and it is not guarded, so nothing warns you before the call fails. The same holds for `gkv` and `skv` in a `js` block or an expression.

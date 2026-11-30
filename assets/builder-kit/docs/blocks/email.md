@@ -26,6 +26,14 @@ Sends through one of the org's email connectors.
   out: sendReceipt
 ```
 
+- `idempotency-key`: optional stable business-delivery key (1–400 characters),
+  scoped to the sending org and project. A confirmed send returns its original
+  receipt across resets and replacement executions, even if the new request
+  differs. Confirmed deliveries are recovered before attachment downloads.
+  Use a different key for an intentionally new delivery. Omission keeps
+  the per-run key. A stable key cannot be combined with `signal`: reply routing
+  belongs to the original execution and is not rebound on recovery. This does not settle uncertain provider outcomes; connector
+  retry rules still apply. Deploy the backend recovery endpoint, then the supporting engine, before keyed definitions.
 - `signal`: an inbound reply on the same connector fires it, so a later
   `wait` can resume on the reply.
 - `to`, `cc`, `bcc`, `attachments` take their literal shape or a template
@@ -37,11 +45,11 @@ Sends through one of the org's email connectors.
   and cannot bypass it. Secondary stakeholder addresses are excluded from CC
   and BCC. Unregistered recipients retain the explicitly supplied primary `to`.
   Omission or `latest-reply` preserves the native email block's supplied addresses.
-- `scm-record: true`: once sent, the email joins the SCM conversation of each
+- `sca-record: true`: once sent, the email joins the SCA conversation of each
   stakeholder whose address is in `to` (not `cc`/`bcc`), as something we
   said. Nothing else changes for that conversation. Use it to tell a
-  stakeholder something whose wording must not pass through the SCM composer,
-  such as text derived from untrusted input, while the SCM still knows it was
+  stakeholder something whose wording must not pass through the SCA composer,
+  such as text derived from untrusted input, while the SCA still knows it was
   said. A stakeholder with no live run records nothing.
 
 ## Send-time `${name}` substitution
@@ -53,11 +61,12 @@ Two layers run:
   (in `subject`, `body`, `from-name`; scalar values; escaped in HTML bodies)
   and `footer-vars` (in every string field of `footer`).
 
-A bare `${name}` cannot be written inline: the engine evaluates every `${...}`
-as wfexpr first, and a bare identifier throws `InvalidExpression`. Source the
-template from ctx with a whole-template reference
-(`from-name: '${ctx.params.fromNameTemplate}'`); a whole-template returns its
-value verbatim, so the inner `${name}` tokens survive to the handler.
+A bare `${name}` written inline is evaluated by the engine first, and a bare
+identifier throws `InvalidExpression`. Mark the text
+[`!literal`](../yaml.md#literal-text-literal), or source it from ctx with a
+whole-template reference (`from-name: '${ctx.params.fromNameTemplate}'`): a
+whole template returns its value verbatim, so the inner `${name}` tokens
+survive to the handler.
 
 Any `${...}` left after substitution fails the block non-retryably rather than
 mailing a placeholder. That includes footer fields with no `footer-vars`.
@@ -89,6 +98,7 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 
 | Field | Type | Required | Default |
 | --- | --- | --- | --- |
+| `idempotency-key` | string \| null | no |  |
 | `recipient-policy` | "latest-reply" \| "primary-only" \| string | no |  |
 | `connector-id` | string | yes |  |
 | `to` | string \| string[] | yes |  |
@@ -105,8 +115,9 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 | `template-vars` | object \| string | no |  |
 | `footer-vars` | object \| string | no |  |
 | `confirm` | boolean \| string | no |  |
-| `scm-record` | boolean \| string | no |  |
+| `sca-record` | boolean \| string | no |  |
 
-## In wftest
 
-It calls out, so wftest guards it: a test that reaches it fails unless a mock, an `expect-in` event or a post-run `called` assertion approves it. See [testing.md](../testing.md#mocks).
+## Used in
+
+[12-cross-party-relay](../../templates/12-cross-party-relay/README.md)

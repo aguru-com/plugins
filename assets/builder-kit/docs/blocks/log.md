@@ -27,11 +27,7 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 | Field | Type | Required | Default |
 | --- | --- | --- | --- |
 | `message` | string | yes |  |
-| `level` | string | no |  |
-
-## In wftest
-
-It runs for real in wftest; test it with a unit test rather than a mock.
+| `level` | "debug" \| "info" \| "warn" \| "error" \| string | no |  |
 
 
 ## Used in

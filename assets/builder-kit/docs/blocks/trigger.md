@@ -21,7 +21,3 @@ The run's trigger payload.
 ## Fields accepted by the engine
 
 Generated from the engine schema. The common fields `id`, `type`, `label`, `out` and `if` are in [the index](README.md). A `string` alternative on a structured field is a whole `${...}` expression that resolves to that structure.
-
-## In wftest
-
-It runs for real in wftest; test it with a unit test rather than a mock.

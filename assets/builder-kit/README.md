@@ -18,7 +18,7 @@ export AGURU_API_KEY=aguru_...     # Settings → Access Tokens, in your own org
 | ------------ | -------------------------------------------------------------------------------------- |
 | `AGENTS.md`  | The rules your coding agent follows in this repo                                       |
 | `CLAUDE.md`  | Imports `AGENTS.md` for Claude Code                                                    |
-| `.claude/`   | Skills (`/new-workflow`, `/add-scm-need`, `/deploy`, `/run`) and the schema-check hook |
+| `.claude/`   | Skills (`/new-workflow`, `/add-sca-need`, `/deploy`, `/run`) and the schema-check hook |
 | `docs/`      | The platform reference: concepts, rules, blocks, expressions                           |
 | `schema/`    | JSON Schemas for workflow, subflow and test files                                      |
 | `templates/` | Tested workflows to copy                                                               |
