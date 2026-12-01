@@ -21,6 +21,7 @@ Categories: integration. See [the connector list](README.md) for how authenticat
 | --- | --- | --- | --- | --- |
 | `baseUrl` | string | yes |  | Metabase API base URL. |
 | `apiKey` | string | yes |  | API key. Generate one on your Metabase instance (settings -> authentication -> API keys) |
+| `embeddingKey` | string | no |  | Embedding key. Needed if you want to generate a graph of a question (settings -> embedding -> static embedding). |
 
 ## Actions
 
@@ -67,6 +68,19 @@ Kind: write, safe to repeat.
 | `questionId` | string | yes |  | Metabase question ID. |
 | `enableEmbedding` | boolean | yes | `true` | Enable embedding. Whether to enable embedding for this question. |
 | `parameterSettings` | object | no |  | Parameter settings. Configure how each parameter should be handled in the embed. An object whose fields depend on other inputs; the product shows them. |
+
+### `getGraphQuestion`
+
+**Get the graph of the question.** Renders the chart/graph of a Metabase question (by ID) via a signed embed URL in a headless browser and saves a high-resolution PNG screenshot. Use when an agent needs the rendered visualization of a report rather than its data rows. Requires the connection's embedding key to be set and the question to be published for embedding; the question must already exist. Read-only and idempotent — it does not modify Metabase. Needs authentication.
+
+Kind: read, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `questionId` | string | yes |  | Metabase question ID. |
+| `parameters` | object | no |  | Parameters (slug name -> value). |
+| `graphName` | string | no |  | The name of the graph (without the extension). |
+| `waitTime` | number | yes | `5` | Wait Time (seconds). How long to wait for the graph to render completely in seconds. |
 
 ### `custom_api_call`
 

@@ -2718,6 +2718,58 @@
             },
             "type": {
               "type": "string",
+              "const": "pdf-render"
+            },
+            "with": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "file-name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "attach-to": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "file-name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "with"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "out": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "if": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "label": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "type": {
+              "type": "string",
               "const": "email"
             },
             "with": {

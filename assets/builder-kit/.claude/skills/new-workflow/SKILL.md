@@ -5,14 +5,19 @@ description: Start a new Aguru workflow or subflow from the nearest tested templ
 
 # New workflow
 
-1. **Restate the use case** in three lines: what starts it, what it does,
-   how it ends. List every outside system and person it touches. Ask the user
-   only about what you cannot infer.
+1. **Explain your plan before building.** Say in plain words what starts
+   the workflow, what it does, who it waits for and for how long, and how it
+   ends. Ask 2–3 questions about anything the brief leaves open, and wait for
+   the answers, unless the user said not to ask.
 
    **Every result must be startable.** Only a `kind: workflow` can be
    started; a `kind: subflow` runs only when another definition calls it.
    What starts the use case decides the entry: a person or an API call with
-   params, a schedule, or an incoming event. When the user asks for a
+   params, a schedule, or an incoming event. Add only the starts the user
+   asked for or confirmed: no `schedule` trigger, `setup.activates` or extra
+   trigger for testing on your own initiative, and remove any a copied
+   template brings. `setup.activates` starts one run as soon as setup
+   finishes, before any schedule fires. When the user asks for a
    subflow, or the logic belongs in one, also write a thin `kind: workflow`
    that calls it and returns its result, as template 01's
    `acme-show-job.yaml` does. A subflow alone can be deployed but never run.

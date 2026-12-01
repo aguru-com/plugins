@@ -115,9 +115,9 @@ A failed page (under `fail-on-error: false`) stops the walk and is returned
 with partial metadata.
 
 For `GET` with explicit `response-type: attachment`, `url` also accepts the
-file-source formats `attachment:<id>` and `pdf:<URL>`. Attachment IDs resolve
-through the authenticated backend; PDF sources use the existing renderer.
-The result is a stored attachment with its byte digest, just like an HTTP
+file-source format `attachment:<id>`, resolved through the authenticated
+backend. The `pdf:<URL>` source is deprecated: render with
+[`pdf-render`](../yaml.md#pdf-render) and pass its `attachment:<id>`. The result is a stored attachment with its byte digest, just like an HTTP
 attachment response. These sources accept neither query parameters nor
 pagination. Authored HTTP headers are not forwarded to the resolved storage
 URL. Ordinary HTTP URLs retain their normal request and response behaviour.

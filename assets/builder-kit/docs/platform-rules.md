@@ -27,6 +27,10 @@ something behaves in a way the reference does not explain.
   it no `idempotency`: each firing already starts one run per installation,
   and a retried firing joins it. `pnpm check` and deploy refuse a required
   param or a key over params on such a workflow.
+- **A delay is a `wait`.** "Wait three days" or "wait until the renewal
+  date" is a `wait` with `duration`, or `timeout` when a signal may end it
+  early. An `hitl` is a decision by a person: say in `reason` who makes it,
+  and give it a `timeout` with a path for when nobody answers.
 - **An idempotency key is placeholders, not an expression.** Only
   `${params.<path>}`, `${trigger.<path>}` and `${ctx.<path>}` are filled in;
   `||`, calls, `new Date()` and `config` fail the check.

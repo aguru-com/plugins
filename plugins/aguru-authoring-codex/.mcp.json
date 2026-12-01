@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "aguru": {
+      "type": "http",
+      "url": "https://api.aguru.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "cimd"
+            },
+            "resource": "https://api.aguru.com/mcp",
+            "baseScopes": [
+              "user:org:read",
+              "projects:read",
+              "workflows:read",
+              "projects:write",
+              "workflows:write",
+              "installations:read",
+              "executions:write",
+              "executions:read"
+            ],
+            "defaultScopes": []
+          }
+        }
+      }
+    }
+  }
+}

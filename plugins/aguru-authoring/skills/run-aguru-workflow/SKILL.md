@@ -1,7 +1,19 @@
 ---
 name: run-aguru-workflow
-description: Start, inspect or restart Aguru workflow executions through MCP, including block recovery and restarting with the deployed definition.
+description: Start, inspect or restart Aguru workflow executions through MCP, or list pending approvals for an organization, project or execution.
 ---
+
+For a pending approvals lookup, call `list_pending_approvals`. A general desk
+request covers workflow decisions, stakeholder holds (including conversations
+paused after a failure), and the unattached email preview and backlog count.
+Use the stakeholder ID when a hold has no name. To match the active desk, use
+the default snooze filter. To explain the badge, count decision steps, holds,
+and email preview rows. The MCP `total` counts executions.
+
+Read a held stakeholder email with `get_pending_scm_email`. After approval for
+the recipient and wording, send it as written with `approve_scm_email` and the
+returned `reviewed` object. Read unattached email with `get_unattached_email` and
+clear authorized messages from the backlog with `mark_unattached_email_reviewed`.
 
 For a new run, identify the workflow ref with `list_workflows` and use `get_workflow_definition` when needed to understand parameters and external effects. Present the connected organization, project, workflow, installation selection, params and potential effects for approval. Reuse explicit authorization when it covers that execution; deployment approval alone does not authorize a run.
 
