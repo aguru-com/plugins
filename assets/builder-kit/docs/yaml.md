@@ -14,7 +14,7 @@ Read [Native features first](#native-features-first) before choosing block types
 4. [JSON Schema dialect](#json-schema-dialect)
 5. [Templating, ctx, and secrets](#templating-ctx-and-secrets)
 6. [Leaf blocks](#leaf-blocks)
-   - [`http`](#http) · [`llm`](#llm) · [`js`](#js) · [`ledger`](#ledger) · [`kv`](#kv) · [`log`](#log) · [`pdf-fill`](#pdf-fill) · [`case`](#case)
+   - [`http`](#http) · [`llm`](#llm) · [`js`](#js) · [`ledger`](#ledger) · [`kv`](#kv) · [`log`](#log) · [`pdf-fill`](#pdf-fill) · [`pdf-render`](#pdf-render) · [`case`](#case)
    - [`email`](#email) · [`sms`](#sms) · [`whatsapp`](#whatsapp) · [operator confirmation](#operator-confirmation)
    - [`messages`](#messages) · [`sca-attribute-message`](#sca-attribute-message) · [`signal`](#signal-outbound) · [`find-waiters`](#find-waiters)
    - [`trigger`](#trigger) · [`billing`](#billing) · [`activepiece`](#activepiece)
@@ -645,9 +645,9 @@ A failed page (under `fail-on-error: false`) stops the walk and is returned
 with partial metadata.
 
 For `GET` with explicit `response-type: attachment`, `url` also accepts the
-file-source formats `attachment:<id>` and `pdf:<URL>`. Attachment IDs resolve
-through the authenticated backend; PDF sources use the existing renderer.
-The result is a stored attachment with its byte digest, just like an HTTP
+file-source format `attachment:<id>`, resolved through the authenticated
+backend. The `pdf:<URL>` source is deprecated: render with
+[`pdf-render`](#pdf-render) and pass its `attachment:<id>`. The result is a stored attachment with its byte digest, just like an HTTP
 attachment response. These sources accept neither query parameters nor
 pagination. Authored HTTP headers are not forwarded to the resolved storage
 URL. Ordinary HTTP URLs retain their normal request and response behaviour.
@@ -1035,6 +1035,43 @@ prescribed forms whose wording must not change.
 - Pass the result on as `attachment:${ctx.notice.attachmentId}`, to an
   `email` attachment or an `http` `files` upload.
 
+### `pdf-render`
+
+Renders a web page or an email to PDF with Cloudflare Browser Rendering and
+stores it as an inbox attachment.
+
+```yaml
+- id: render-invoice
+  type: pdf-render
+  with:
+    message: '${ctx.email.messageId}' # or url: https://… / attachment:<id>
+    file-name: 'Invoice-${ctx.invoiceNumber}.pdf'
+    attach-to: '${ctx.email.messageId}'
+  out: invoice # { attachmentId, filename, mimeType, size, sha256 }
+```
+
+| `with` field | Required | Notes                                                                                       |
+| ------------ | -------- | ------------------------------------------------------------------------------------------- |
+| `url`        | one of   | An `https://` page, or `attachment:<id>` of an HTML file.                                   |
+| `message`    | one of   | Inbox message id in the run's org reach; its HTML body is rendered.                         |
+| `file-name`  | yes      | Name the PDF is stored under.                                                               |
+| `attach-to`  | no       | Inbox message id the PDF is filed under, e.g. the trigger email's. Omitted: stored unfiled. |
+
+- **Scripts never run**, so a page that builds itself in JavaScript renders
+  blank. Remote images and stylesheets still load, from Cloudflare's network,
+  so an email's open-tracking pixel fires.
+- **A message renders its HTML body as stored.** Inline images it references
+  as `cid:` attachments do not load and show as broken images.
+- **Pages and markup stay out of history.** The worker hands Cloudflare the URL
+  (an attachment's as a presigned link) or the message's stored HTML; only the
+  attachment's metadata returns.
+- A `url` that is neither `https://` nor `attachment:<id>`, a message without
+  HTML, a reply that is not a PDF, or a worker without Cloudflare credentials
+  fails without retry.
+- Each run renders again: the same page can give different bytes. Guard a
+  filing on what the PDF stands for (the page URL), never on its attachment
+  id.
+
 ### `case`
 
 Records a stakeholder-facing business event on a case: the
@@ -1251,6 +1288,10 @@ truthy, the block records its resolved request and parks on
 `confirmation:<block-path>` until an operator chooses on the Approvals page:
 
 - **Confirm** — the side effect runs; `out` gets its normal output.
+- **Edit** (`email`, `sms`, `whatsapp`) — the operator rewrites the subject
+  and body, then confirms; the edited message is sent and recorded as the
+  block's input. Recipients are not editable, and an email footer is
+  re-applied rather than edited.
 - **Suppress** — it is skipped; `out` gets `null`.
 
 There is no deadline. `confirm` is stripped from the activity payload.

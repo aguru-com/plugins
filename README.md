@@ -40,6 +40,15 @@ codex plugin add aguru-workflow-builder@aguru-builder
 
 You can also install from **Plugins → Aguru** in the desktop app after registering; restart the app if Aguru is missing. If your terminal cannot find `codex` on macOS, run `/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex` in its place.
 
+### Codex authoring ZIP
+
+Download `aguru-authoring-codex.zip` from the
+[latest release](https://github.com/aguru-com/plugins/releases/latest).
+Import that ZIP through the Codex app's plugin installation flow. It bundles
+Aguru Authoring skills and the production MCP connection with browser OAuth;
+it requires an Aguru account and current organization Admin membership.
+The release also includes a SHA-256 checksum for verifying the download.
+
 ### From a download
 
 Extract a marketplace ZIP from [Releases](https://github.com/aguru-com/plugins/releases) and register its root folder in place of `aguru-com/plugins`, for example `claude plugin marketplace add /absolute/path/to/extracted-marketplace`. Keep the folder in place; a download is a snapshot.

@@ -460,7 +460,7 @@ Credentials saved only in the browser cannot be used by a workflow.
 | [MeisterTask](piece-meistertask.md) | `@activepieces/piece-meistertask` | 0.2.2 | 13 | `OAUTH2` |
 | [Mem](piece-mem.md) | `@activepieces/piece-mem` | 0.2.1 | 4 | `SECRET_TEXT` |
 | [Mempool](piece-mempool-space.md) | `@activepieces/piece-mempool-space` | 0.2.0 | 35 | none |
-| [Metabase](piece-metabase.md) | `@activepieces/piece-metabase` | 0.3.1 | 5 | `CUSTOM_AUTH` |
+| [Metabase](piece-metabase.md) | `@activepieces/piece-metabase` | 0.3.1 | 6 | `CUSTOM_AUTH` |
 | [Metatext](piece-metatext.md) | `@activepieces/piece-metatext` | 0.1.7 | 3 | `SECRET_TEXT` |
 | [Microsoft 365 Copilot](piece-microsoft-copilot.md) | `@activepieces/piece-microsoft-copilot` | 0.2.3 | 3 | `OAUTH2` |
 | [Microsoft 365 People](piece-microsoft-365-people.md) | `@activepieces/piece-microsoft-365-people` | 0.3.1 | 7 | `OAUTH2` |

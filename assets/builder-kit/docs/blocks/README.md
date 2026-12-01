@@ -25,6 +25,7 @@ Every block takes `id` (kebab-case, unique in the definition), `type`, and optio
 | [`ledger`](ledger.md) | yes |  |
 | [`log`](log.md) | no | 01-http-basics, 02-http-sync, 06-scheduled-sweep |
 | [`pdf-fill`](pdf-fill.md) | yes |  |
+| [`pdf-render`](pdf-render.md) | yes |  |
 
 ## People
 
