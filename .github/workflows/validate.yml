@@ -34,3 +34,35 @@ jobs:
           node "$runtime" plugin install aguru-workflow-builder@aguru-builder
           node "$runtime" plugin install aguru-authoring@aguru-builder
           node "$runtime" plugin details aguru-authoring@aguru-builder
+
+  codex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test release packaging and retry behavior
+        run: python3 .github/scripts/release_codex.test.py
+      - name: Validate the generated Codex release package
+        run: python3 .github/scripts/release_codex.py check
+
+  release:
+    needs: [claude, codex]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-plugin-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Publish the validated Codex ZIP and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/release_codex.py publish

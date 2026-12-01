@@ -4,6 +4,7 @@ This repository distributes two generated plugins under the stable `aguru-builde
 marketplace name. **Aguru Workflow Builder** stays at the root for Claude Code and
 Codex; **Aguru Authoring** is the Claude Code MCP/OAuth package in
 `plugins/aguru-authoring`. Submit that nested folder to Anthropic's directory.
+The Codex submission package is generated into `plugins/aguru-authoring-codex`.
 The publisher is Aguru Ltd.
 
 ## Release source
@@ -22,7 +23,11 @@ removes obsolete generated files, and refuses changed output with an unchanged
 or older version. Missing credentials or invalid builds fail the workflow.
 
 Review the generated PR, confirm advertised MCP features are deployed, and merge
-to release the repository version. That does not publish npm, deploy Aguru, alter
+to release the repository version. After both validation jobs pass on main, the
+release job creates `v<version>` at that tested commit and publishes
+`aguru-authoring-codex.zip` plus its SHA-256 checksum. This uses the repository's
+built-in GitHub token, with Contents write scoped to the release job. No extra
+PAT or private source checkout is required. That does not publish npm, deploy Aguru, alter
 Clerk, or submit a directory listing. Anthropic's tracked branch is updated only
 when the PR merges and remains subject to its validation and review.
 
@@ -38,9 +43,18 @@ when the PR merges and remains subject to its validation and review.
 4. For authentication or capability changes, test fresh browser OAuth in Claude
    Code, verify the organization and full grant, and run approved acceptance cases.
    The packaging test does not authenticate or execute workflows.
-5. For a downloadable release, attach a ZIP of the complete marketplace and its
-   SHA-256 checksum. Anthropic directory submissions read the GitHub folder, not
-   the Codex ZIP. Publishing npm alone does not update this repository.
+5. The release job packages the reviewed Codex folder, preserving hidden manifests
+   at the ZIP root. It verifies uploaded assets before publishing. Anthropic
+   directory submissions read the GitHub folder, not the Codex ZIP.
+
+Retries repair incomplete draft uploads. An existing published version is a no-op
+only when both assets match; differing contents require a new Builder Kit version.
+Tags and published assets are never replaced. A failed read or upload stops the
+job. Rerun the failed release job to retry the same tested commit. Until the first
+Codex package is synced, validation tests run but release publication is skipped.
+
+Download the current Codex package from
+[the latest release](https://github.com/aguru-com/plugins/releases/latest).
 
 For manual recovery, clone this repository on a new branch and run the source
 checkout's `sync-plugin-marketplace.ts` against the generated `aguru-plugin` tree
