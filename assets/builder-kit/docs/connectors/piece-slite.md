@@ -6,7 +6,6 @@ Slite is a modern knowledge base. Create, search, update, and ask questions abou
 type: activepiece
 with:
   piece: '@activepieces/piece-slite'
-  version: '0.1.0'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

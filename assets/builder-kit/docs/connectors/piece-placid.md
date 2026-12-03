@@ -6,7 +6,6 @@ Creative automation engine that generates dynamic images, PDFs, and videos from 
 type: activepiece
 with:
   piece: '@activepieces/piece-placid'
-  version: '0.2.0'
 ```
 
 Categories: CONTENT_AND_FILES, MARKETING. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Create personalized journeys across all channels with our customer engagement pl
 type: activepiece
 with:
   piece: '@activepieces/piece-customer-io'
-  version: '0.5.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

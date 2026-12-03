@@ -6,7 +6,6 @@ VoIPstudio is a complete business phone system and scalable call center
 type: activepiece
 with:
   piece: '@activepieces/piece-voipstudio'
-  version: '0.2.0'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

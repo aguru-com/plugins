@@ -6,7 +6,6 @@ Email delivery service for sending transactional and marketing emails
 type: activepiece
 with:
   piece: '@activepieces/piece-sendgrid'
-  version: '0.6.3'
 ```
 
 Categories: COMMUNICATION, MARKETING. See [the connector list](README.md) for how authentication and limits work.

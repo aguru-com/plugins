@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-microsoft-outlook'
-  version: '0.7.3'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

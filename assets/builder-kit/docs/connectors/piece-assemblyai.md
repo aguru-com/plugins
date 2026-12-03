@@ -6,7 +6,6 @@ Transcribe and extract data from audio using AssemblyAI's Speech AI.
 type: activepiece
 with:
   piece: '@activepieces/piece-assemblyai'
-  version: '1.1.10'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

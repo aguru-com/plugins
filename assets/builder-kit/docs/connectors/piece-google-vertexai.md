@@ -6,7 +6,6 @@ Generate content and images using Gemini and Imagen models on Google Vertex AI.
 type: activepiece
 with:
   piece: '@activepieces/piece-google-vertexai'
-  version: '0.1.8'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

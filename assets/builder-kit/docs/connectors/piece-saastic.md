@@ -6,7 +6,6 @@ Revenue and churn analytics for Stripe
 type: activepiece
 with:
   piece: '@activepieces/piece-saastic'
-  version: '0.2.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

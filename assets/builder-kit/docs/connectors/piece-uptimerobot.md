@@ -6,7 +6,6 @@ Monitor your websites, APIs, and servers. Get alerted when things go down.
 type: activepiece
 with:
   piece: '@activepieces/piece-uptimerobot'
-  version: '0.0.5'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

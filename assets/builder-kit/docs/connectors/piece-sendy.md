@@ -6,7 +6,6 @@ Self-hosted email marketing software
 type: activepiece
 with:
   piece: '@activepieces/piece-sendy'
-  version: '0.1.7'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Community platform for members, groups, channels, threads, events and courses
 type: activepiece
 with:
   piece: '@activepieces/piece-heartbeat'
-  version: '0.3.1'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

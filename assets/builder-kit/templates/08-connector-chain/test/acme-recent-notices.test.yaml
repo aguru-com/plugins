@@ -22,7 +22,6 @@ e2e:
       - on: read-feed
         expect-in:
           piece: '@activepieces/piece-rss'
-          version: '0.7.0'
           action: rss_read_feed
           input:
             rss_feed_url: https://notices.acme-jobs.example/feed.xml

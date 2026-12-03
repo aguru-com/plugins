@@ -6,7 +6,6 @@ Generate and automate reports from SeekTable.
 type: activepiece
 with:
   piece: '@activepieces/piece-seek-table'
-  version: '0.0.9'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

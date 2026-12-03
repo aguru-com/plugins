@@ -6,7 +6,6 @@ Privacy-friendly website analytics
 type: activepiece
 with:
   piece: '@activepieces/piece-plausible'
-  version: '0.2.0'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

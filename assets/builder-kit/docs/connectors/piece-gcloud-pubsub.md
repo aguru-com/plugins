@@ -6,7 +6,6 @@ Google Cloud's event streaming service
 type: activepiece
 with:
   piece: '@activepieces/piece-gcloud-pubsub'
-  version: '0.1.8'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

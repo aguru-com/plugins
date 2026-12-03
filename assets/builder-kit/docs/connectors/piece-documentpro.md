@@ -6,7 +6,6 @@ DocumentPro is an AI-powered document processing platform that automates data ex
 type: activepiece
 with:
   piece: '@activepieces/piece-documentpro'
-  version: '0.2.2'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

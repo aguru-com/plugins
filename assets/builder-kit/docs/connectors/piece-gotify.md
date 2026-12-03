@@ -6,7 +6,6 @@ Self-hosted push notification service
 type: activepiece
 with:
   piece: '@activepieces/piece-gotify'
-  version: '0.4.7'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

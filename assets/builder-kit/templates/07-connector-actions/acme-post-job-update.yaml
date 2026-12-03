@@ -21,7 +21,6 @@ blocks:
     if: '${ctx.job.success}'
     with:
       piece: '@activepieces/piece-slack'
-      version: '0.23.1'
       action: markdownToSlackFormat
       input:
         markdown: '**${ctx.job.body.reference}** ${ctx.job.body.title} is now _${ctx.job.body.status}_.'
@@ -32,7 +31,6 @@ blocks:
     if: '${ctx.job.success}'
     with:
       piece: '@activepieces/piece-slack'
-      version: '0.23.1'
       action: send_channel_message
       credential: '${config.slackCredential}'
       input:

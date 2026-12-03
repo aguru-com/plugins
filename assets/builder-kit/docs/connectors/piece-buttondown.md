@@ -6,7 +6,6 @@ Automate your Buttondown newsletter workflows.
 type: activepiece
 with:
   piece: '@activepieces/piece-buttondown'
-  version: '0.0.8'
 ```
 
 Categories: MARKETING, COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

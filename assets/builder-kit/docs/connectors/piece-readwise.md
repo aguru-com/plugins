@@ -6,7 +6,6 @@ Save and retrieve your highlights from Readwise — your reading notes, all in o
 type: activepiece
 with:
   piece: '@activepieces/piece-readwise'
-  version: '0.2.0'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

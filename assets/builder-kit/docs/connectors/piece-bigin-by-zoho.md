@@ -6,7 +6,6 @@ Bigin by Zoho CRM is a lightweight CRM designed for small businesses to manage c
 type: activepiece
 with:
   piece: '@activepieces/piece-bigin-by-zoho'
-  version: '0.1.7'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

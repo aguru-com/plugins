@@ -6,7 +6,6 @@ AI video generation platform
 type: activepiece
 with:
   piece: '@activepieces/piece-vidnoz'
-  version: '0.0.8'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

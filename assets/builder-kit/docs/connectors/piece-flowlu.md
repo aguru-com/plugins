@@ -6,7 +6,6 @@ Business management software
 type: activepiece
 with:
   piece: '@activepieces/piece-flowlu'
-  version: '0.2.1'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Self-hosted Git service
 type: activepiece
 with:
   piece: '@activepieces/piece-gitea'
-  version: '0.1.2'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

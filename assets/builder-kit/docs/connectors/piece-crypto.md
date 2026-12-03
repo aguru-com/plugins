@@ -6,7 +6,6 @@ Generate random passwords and hash existing text
 type: activepiece
 with:
   piece: '@activepieces/piece-crypto'
-  version: '0.0.29'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

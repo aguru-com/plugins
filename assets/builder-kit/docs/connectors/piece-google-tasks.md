@@ -6,7 +6,6 @@ Task list management application
 type: activepiece
 with:
   piece: '@activepieces/piece-google-tasks'
-  version: '0.7.1'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

@@ -47,7 +47,9 @@ environment; never print the key. If `pnpm exec aguru --help` reports that
    and the file that names it. The deploy went through; each is a credential
    the user must save before a live run, so hand them its setup table from
    `docs/credentials.md`. An empty list does not prove a name built from
-   config is right.
+   config is right. List every `unsupportedDisplayNamePlaceholders` entry
+   too: fix that `displayName` to use only `{{workflowName}}`,
+   `{{timestamp}}` and `{{params.<path>}}`, and deploy again.
 6. **Never delete a definition**, even to "start clean". Deleting deletes its
    run history. If a definition must go, tell the user and let them decide.
 7. **Config values.** The import declares the config fields; the values an

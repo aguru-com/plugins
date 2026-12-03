@@ -6,7 +6,6 @@ Create beautiful online forms and surveys
 type: activepiece
 with:
   piece: '@activepieces/piece-typeform'
-  version: '0.6.2'
 ```
 
 Categories: FORMS_AND_SURVEYS. See [the connector list](README.md) for how authentication and limits work.

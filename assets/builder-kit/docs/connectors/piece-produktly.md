@@ -6,7 +6,6 @@ Onboarding, in-app announcements, feedback collection and NPS for SaaS products.
 type: activepiece
 with:
   piece: '@activepieces/piece-produktly'
-  version: '0.1.1'
 ```
 
 Categories: PRODUCTIVITY, MARKETING. See [the connector list](README.md) for how authentication and limits work.

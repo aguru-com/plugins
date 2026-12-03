@@ -6,7 +6,6 @@ Intuitive online task manager for teams, personal productivity, and everything i
 type: activepiece
 with:
   piece: '@activepieces/piece-meistertask'
-  version: '0.2.2'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

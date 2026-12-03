@@ -6,7 +6,6 @@ Microsoft 365 Planner is part of the Microsoft 365 suite, offering lightweight t
 type: activepiece
 with:
   piece: '@activepieces/piece-microsoft-365-planner'
-  version: '0.3.2'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

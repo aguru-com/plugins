@@ -6,7 +6,6 @@ Customer messaging platform for sales, marketing, and support
 type: activepiece
 with:
   piece: '@activepieces/piece-intercom'
-  version: '0.9.2'
 ```
 
 Categories: CUSTOMER_SUPPORT. See [the connector list](README.md) for how authentication and limits work.

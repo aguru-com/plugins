@@ -6,7 +6,6 @@ Cloud business communications: send SMS, place calls, manage messages, and post 
 type: activepiece
 with:
   piece: '@activepieces/piece-ringcentral'
-  version: '0.1.2'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

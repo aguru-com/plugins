@@ -6,7 +6,6 @@ Power your sales or recruiting AI agent with live B2B data. DataForB2B is a peop
 type: activepiece
 with:
   piece: '@activepieces/piece-dataforb2b'
-  version: '0.1.2'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

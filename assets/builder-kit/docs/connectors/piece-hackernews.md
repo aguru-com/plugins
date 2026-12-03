@@ -6,7 +6,6 @@ A social news website
 type: activepiece
 with:
   piece: '@activepieces/piece-hackernews'
-  version: '0.5.0'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

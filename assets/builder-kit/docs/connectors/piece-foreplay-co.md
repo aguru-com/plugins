@@ -6,7 +6,6 @@ Competitive advertising data and creative insights platform. Search, filter, and
 type: activepiece
 with:
   piece: '@activepieces/piece-foreplay-co'
-  version: '0.1.9'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

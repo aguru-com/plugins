@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-visible'
-  version: '0.0.9'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

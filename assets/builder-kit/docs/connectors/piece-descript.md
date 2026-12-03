@@ -6,7 +6,6 @@ AI-powered video and podcast editor. Import media, run AI edits with Underlord, 
 type: activepiece
 with:
   piece: '@activepieces/piece-descript'
-  version: '0.1.2'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

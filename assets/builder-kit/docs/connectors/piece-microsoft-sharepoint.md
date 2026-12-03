@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-microsoft-sharepoint'
-  version: '0.4.2'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

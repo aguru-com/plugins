@@ -6,7 +6,6 @@ Mailchain is a simple, secure, and decentralized communications protocol that en
 type: activepiece
 with:
   piece: '@activepieces/piece-mailchain'
-  version: '0.1.6'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

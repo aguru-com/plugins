@@ -23,6 +23,28 @@ so a typo there loses that setting without an error.
 All the workflow YAML files under the manifest's folder are imported with it.
 The folder is the project root.
 
+## Minimal example
+
+A complete manifest that imports as is. Its workflows read the one field as
+`config.acmeBaseUrl`.
+
+```yaml
+ref: acme-http-basics
+kind: project
+label: Acme HTTP Basics
+description: Reads a job from the Acme Jobs API.
+config:
+  install:
+    - title: Settings
+      fields:
+        acmeBaseUrl:
+          type: SHORT_TEXT
+          required: true
+          displayName: Acme API Base URL
+          description: Base URL of the Acme Jobs API, without a trailing slash
+          defaultValue: https://api.acme-jobs.example/v1
+```
+
 ## Case definitions
 
 The optional `cases` map declares project-scoped stakeholder models before a
@@ -136,4 +158,4 @@ mcp:
 workflow under its folder to the project's repository and imports that
 version, in one request; the API key needs `projects:write`
 and `workflows:write`. The project must exist first (`pnpm exec aguru project create
-<folder>`). See [deploy.md](deploy.md).
+<folder>`). See the Builder Kit's `docs/deploy.md`.

@@ -6,7 +6,6 @@ Post tweets and replies on X, formerly Twitter.
 type: activepiece
 with:
   piece: '@activepieces/piece-twitter'
-  version: '0.5.1'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

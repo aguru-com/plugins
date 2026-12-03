@@ -6,7 +6,6 @@ Linkup is a web search engine for AI apps. Connect your AI application to the in
 type: activepiece
 with:
   piece: '@activepieces/piece-linkup'
-  version: '0.1.7'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

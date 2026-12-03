@@ -6,7 +6,6 @@ Open-source time tracking software
 type: activepiece
 with:
   piece: '@activepieces/piece-kimai'
-  version: '0.3.1'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

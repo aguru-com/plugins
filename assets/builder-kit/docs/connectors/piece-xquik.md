@@ -6,7 +6,6 @@ Search public X/Twitter posts, users, timelines, and trends for automation workf
 type: activepiece
 with:
   piece: '@activepieces/piece-xquik'
-  version: '0.1.1'
 ```
 
 Categories: BUSINESS_INTELLIGENCE, MARKETING. See [the connector list](README.md) for how authentication and limits work.

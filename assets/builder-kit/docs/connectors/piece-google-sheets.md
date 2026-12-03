@@ -6,7 +6,6 @@ Create, edit, and collaborate on spreadsheets online
 type: activepiece
 with:
   piece: '@activepieces/piece-google-sheets'
-  version: '0.18.2'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

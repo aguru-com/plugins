@@ -6,7 +6,6 @@ Dynamic work execution platform for teams to plan, capture, manage, automate, an
 type: activepiece
 with:
   piece: '@activepieces/piece-smartsheet'
-  version: '0.1.10'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

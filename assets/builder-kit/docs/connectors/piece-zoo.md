@@ -6,7 +6,6 @@ Generate and iterate on 3D models from text descriptions using ML endpoints.
 type: activepiece
 with:
   piece: '@activepieces/piece-zoo'
-  version: '0.1.8'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

@@ -50,7 +50,7 @@ and subflow in a run reads it directly. An unset field reads as `undefined`.
   page. The sender address is always the connector's.
 - **Third-party connectors** call other services (Slack, CRMs, spreadsheets
   and hundreds more) with the `activepiece` block. Each is a package
-  installed on the platform at one exact version, listed with its actions in
+  installed on the platform, listed with its actions in
   [connectors/README.md](connectors/README.md). An action that needs
   authentication names an **API & HTTP credential** saved in the org that
   runs it, by key, or builds one from secret references.

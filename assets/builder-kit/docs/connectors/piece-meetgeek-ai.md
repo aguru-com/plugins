@@ -6,7 +6,6 @@ AI-powered meeting assistant that automates note-taking, summarization, and insi
 type: activepiece
 with:
   piece: '@activepieces/piece-meetgeek-ai'
-  version: '0.1.7'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

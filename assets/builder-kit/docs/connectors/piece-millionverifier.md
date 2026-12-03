@@ -6,7 +6,6 @@ MillionVerifier is an email verifier service and API
 type: activepiece
 with:
   piece: '@activepieces/piece-millionverifier'
-  version: '0.1.8'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

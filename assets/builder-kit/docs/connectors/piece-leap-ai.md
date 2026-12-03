@@ -6,7 +6,6 @@ Automate any workflow with AI. Build custom AI automations to scale your marketi
 type: activepiece
 with:
   piece: '@activepieces/piece-leap-ai'
-  version: '0.0.8'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

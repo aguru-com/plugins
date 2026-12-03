@@ -6,7 +6,6 @@ All-in-one video monetization platform for creating, hosting, and selling online
 type: activepiece
 with:
   piece: '@activepieces/piece-uscreen'
-  version: '0.2.0'
 ```
 
 Categories: COMMERCE, MARKETING. See [the connector list](README.md) for how authentication and limits work.

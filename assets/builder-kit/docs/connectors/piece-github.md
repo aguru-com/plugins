@@ -6,7 +6,6 @@ Developer platform that allows developers to create, store, manage and share the
 type: activepiece
 with:
   piece: '@activepieces/piece-github'
-  version: '0.10.1'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

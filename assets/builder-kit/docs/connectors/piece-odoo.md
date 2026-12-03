@@ -6,7 +6,6 @@ Open source all-in-one management software
 type: activepiece
 with:
   piece: '@activepieces/piece-odoo'
-  version: '0.3.2'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

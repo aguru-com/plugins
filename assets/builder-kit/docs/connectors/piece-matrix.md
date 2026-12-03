@@ -6,7 +6,6 @@ Open standard for interoperable, decentralized, real-time communication
 type: activepiece
 with:
   piece: '@activepieces/piece-matrix'
-  version: '0.5.1'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

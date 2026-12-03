@@ -6,7 +6,6 @@ GuideLite is a platform that helps organizations build and utilize AI assistants
 type: activepiece
 with:
   piece: '@activepieces/piece-guidelite'
-  version: '0.2.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

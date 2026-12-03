@@ -6,7 +6,6 @@ To-do list and task manager
 type: activepiece
 with:
   piece: '@activepieces/piece-todoist'
-  version: '0.6.1'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

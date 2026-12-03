@@ -6,7 +6,6 @@ Merge and generate documents with dynamic data
 type: activepiece
 with:
   piece: '@activepieces/piece-documerge'
-  version: '0.1.8'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

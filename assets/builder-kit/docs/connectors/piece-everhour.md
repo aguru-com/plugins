@@ -6,7 +6,6 @@ Time tracking software that integrates into project management tools to track bi
 type: activepiece
 with:
   piece: '@activepieces/piece-everhour'
-  version: '0.2.2'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ The mempool.space website invented the concept of visualizing a Bitcoin node's m
 type: activepiece
 with:
   piece: '@activepieces/piece-mempool-space'
-  version: '0.2.0'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

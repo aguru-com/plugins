@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-teamleader'
-  version: '0.2.0'
 ```
 
 Categories: SALES_AND_CRM, BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

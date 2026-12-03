@@ -6,7 +6,6 @@ Netlify is a platform for building and deploying websites and apps.
 type: activepiece
 with:
   piece: '@activepieces/piece-netlify'
-  version: '0.1.7'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

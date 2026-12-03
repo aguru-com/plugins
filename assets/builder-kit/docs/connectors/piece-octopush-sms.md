@@ -6,7 +6,6 @@ Send bulk messaging for your promotions, order tracking, appointment reminders, 
 type: activepiece
 with:
   piece: '@activepieces/piece-octopush-sms'
-  version: '0.2.0'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

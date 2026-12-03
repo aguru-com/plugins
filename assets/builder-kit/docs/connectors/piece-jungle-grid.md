@@ -6,7 +6,6 @@ Submit async compute jobs, monitor status and logs, and retrieve artifacts from 
 type: activepiece
 with:
   piece: '@activepieces/piece-jungle-grid'
-  version: '0.2.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

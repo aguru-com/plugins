@@ -6,7 +6,6 @@ Video hosting and analytics for business. Manage your projects and media library
 type: activepiece
 with:
   piece: '@activepieces/piece-wistia'
-  version: '0.1.0'
 ```
 
 Categories: MARKETING, CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

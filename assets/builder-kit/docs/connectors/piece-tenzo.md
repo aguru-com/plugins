@@ -6,7 +6,6 @@ Extract data and insights from the Tenzo platform for sales, forecasting, and an
 type: activepiece
 with:
   piece: '@activepieces/piece-tenzo'
-  version: '0.0.8'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

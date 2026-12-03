@@ -6,7 +6,6 @@ Time tracking made easy
 type: activepiece
 with:
   piece: '@activepieces/piece-clockodo'
-  version: '0.2.8'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

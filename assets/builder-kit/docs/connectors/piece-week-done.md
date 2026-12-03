@@ -6,7 +6,6 @@ Goal-setting and progress tracking software that helps teams align their objecti
 type: activepiece
 with:
   piece: '@activepieces/piece-week-done'
-  version: '0.1.0'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

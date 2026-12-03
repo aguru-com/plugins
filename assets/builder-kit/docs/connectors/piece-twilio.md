@@ -6,7 +6,6 @@ Cloud communications platform for building SMS, Voice & Messaging applications
 type: activepiece
 with:
   piece: '@activepieces/piece-twilio'
-  version: '0.7.0'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

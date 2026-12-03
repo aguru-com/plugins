@@ -6,7 +6,6 @@ Stay connected and organized
 type: activepiece
 with:
   piece: '@activepieces/piece-google-contacts'
-  version: '0.5.4'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

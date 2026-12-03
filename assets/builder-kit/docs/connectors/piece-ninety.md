@@ -6,7 +6,6 @@ Run the EOS operating system in Ninety: to-dos, issues, rocks, milestones and th
 type: activepiece
 with:
   piece: '@activepieces/piece-ninety'
-  version: '0.1.1'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

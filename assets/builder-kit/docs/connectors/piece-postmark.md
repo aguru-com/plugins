@@ -6,7 +6,6 @@ Transactional email platform for sending email, templates, and retrieving delive
 type: activepiece
 with:
   piece: '@activepieces/piece-postmark'
-  version: '0.1.1'
 ```
 
 Categories: COMMUNICATION, MARKETING. See [the connector list](README.md) for how authentication and limits work.

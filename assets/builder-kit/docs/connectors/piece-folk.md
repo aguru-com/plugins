@@ -6,7 +6,6 @@ Folk is a CRM for building relationships at scale. Manage your contacts, compani
 type: activepiece
 with:
   piece: '@activepieces/piece-folk'
-  version: '0.1.8'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

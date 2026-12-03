@@ -6,7 +6,6 @@ KYC, KYB, and fraud prevention platform — verify user identities, onboard busi
 type: activepiece
 with:
   piece: '@activepieces/piece-aiprise'
-  version: '0.2.2'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

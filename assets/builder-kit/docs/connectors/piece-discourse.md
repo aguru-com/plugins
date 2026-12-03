@@ -6,7 +6,6 @@ Modern open source forum software
 type: activepiece
 with:
   piece: '@activepieces/piece-discourse'
-  version: '0.2.1'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

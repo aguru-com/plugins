@@ -6,7 +6,6 @@ Manage contacts in Microsoft 365 People
 type: activepiece
 with:
   piece: '@activepieces/piece-microsoft-365-people'
-  version: '0.3.1'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

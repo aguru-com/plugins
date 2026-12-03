@@ -6,7 +6,6 @@ Email marketing and automation platform for contacts, campaigns, and newsletters
 type: activepiece
 with:
   piece: '@activepieces/piece-getresponse'
-  version: '0.1.2'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

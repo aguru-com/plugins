@@ -6,7 +6,6 @@ The world's most popular open-source database
 type: activepiece
 with:
   piece: '@activepieces/piece-mysql'
-  version: '0.3.0'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

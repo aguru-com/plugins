@@ -6,7 +6,6 @@ Email delivery service for sending transactional and marketing emails
 type: activepiece
 with:
   piece: '@activepieces/piece-mailjet'
-  version: '0.2.0'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

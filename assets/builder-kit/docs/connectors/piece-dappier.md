@@ -6,7 +6,6 @@ Enable fast, free real-time web search and access premium data from trusted medi
 type: activepiece
 with:
   piece: '@activepieces/piece-dappier'
-  version: '0.1.7'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

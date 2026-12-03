@@ -6,7 +6,6 @@ Web tools for AI agents: search the web, fetch pages as clean markdown, extract 
 type: activepiece
 with:
   piece: '@activepieces/piece-sofya'
-  version: '0.1.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

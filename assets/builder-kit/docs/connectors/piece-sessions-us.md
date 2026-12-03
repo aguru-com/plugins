@@ -6,7 +6,6 @@ Video conferencing platform for businesses and professionals
 type: activepiece
 with:
   piece: '@activepieces/piece-sessions-us'
-  version: '0.2.1'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.
@@ -26,8 +25,8 @@ Kind: write, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `name` | string | yes |  | Session Name. The name of the session. |
-| `startAt` | ISO date-time string | yes | `"2026-12-01T13:15:50.535Z"` | Starts At. Select a date and time. |
-| `plannedEnd` | ISO date-time string | yes | `"2026-12-01T13:15:50.535Z"` | Ends At. Select a date and time. |
+| `startAt` | ISO date-time string | yes | `"2026-12-03T18:53:01.411Z"` | Starts At. Select a date and time. |
+| `plannedEnd` | ISO date-time string | yes | `"2026-12-03T18:53:01.411Z"` | Ends At. Select a date and time. |
 | `timezone` | string | yes |  | Timezone. The timezone which the session will take place. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `create_event`
@@ -39,8 +38,8 @@ Kind: write, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `name` | string | yes |  | Event Name. The name of the event. |
-| `startAt` | ISO date-time string | yes | `"2026-12-01T13:15:50.534Z"` | Starts At. Select a date and time. |
-| `plannedEnd` | ISO date-time string | yes | `"2026-12-01T13:15:50.535Z"` | Ends At. Select a date and time. |
+| `startAt` | ISO date-time string | yes | `"2026-12-03T18:53:01.411Z"` | Starts At. Select a date and time. |
+| `plannedEnd` | ISO date-time string | yes | `"2026-12-03T18:53:01.411Z"` | Ends At. Select a date and time. |
 | `timezone` | string | yes |  | Timezone. The timezone which the session will take place. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `publish_event`

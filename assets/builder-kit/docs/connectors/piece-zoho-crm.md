@@ -6,7 +6,6 @@ Customer relationship management software
 type: activepiece
 with:
   piece: '@activepieces/piece-zoho-crm'
-  version: '0.4.1'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ AI-powered content generation and copywriting platform
 type: activepiece
 with:
   piece: '@activepieces/piece-copy-ai'
-  version: '0.1.6'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Generate text, images, video and speech with Google Gemini.
 type: activepiece
 with:
   piece: '@activepieces/piece-google-gemini'
-  version: '0.5.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

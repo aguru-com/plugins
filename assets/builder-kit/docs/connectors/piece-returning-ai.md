@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-returning-ai'
-  version: '0.2.5'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

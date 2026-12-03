@@ -6,7 +6,6 @@ Email marketing made simple
 type: activepiece
 with:
   piece: '@activepieces/piece-sendfox'
-  version: '0.2.0'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

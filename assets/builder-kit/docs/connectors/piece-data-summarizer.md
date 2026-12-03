@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-data-summarizer'
-  version: '0.0.16'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

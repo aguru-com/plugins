@@ -6,7 +6,6 @@ Web search API for AI agents, providing real-time web pages, images, and news.
 type: activepiece
 with:
   piece: '@activepieces/piece-bocha-search'
-  version: '0.1.2'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

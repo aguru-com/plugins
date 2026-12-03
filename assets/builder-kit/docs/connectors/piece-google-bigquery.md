@@ -6,7 +6,6 @@ Query, analyze, and stream data into Google BigQuery — the fully managed, serv
 type: activepiece
 with:
   piece: '@activepieces/piece-google-bigquery'
-  version: '0.1.2'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

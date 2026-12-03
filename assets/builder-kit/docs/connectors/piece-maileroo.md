@@ -6,7 +6,6 @@ Email Delivery Service with Real-Time Analytics and Reporting
 type: activepiece
 with:
   piece: '@activepieces/piece-maileroo'
-  version: '0.3.0'
 ```
 
 Categories: MARKETING, BUSINESS_INTELLIGENCE, COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

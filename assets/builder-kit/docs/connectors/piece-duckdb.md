@@ -6,7 +6,6 @@ Run SQL queries on an in-memory DuckDB database.
 type: activepiece
 with:
   piece: '@activepieces/piece-duckdb'
-  version: '0.0.9'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

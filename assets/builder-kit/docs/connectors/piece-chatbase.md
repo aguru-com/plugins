@@ -6,7 +6,6 @@ Build and manage AI chatbots with custom sources.
 type: activepiece
 with:
   piece: '@activepieces/piece-chatbase'
-  version: '0.2.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

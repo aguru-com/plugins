@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-tables'
-  version: '0.5.3'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Add, subtract, multiply, divide, or pick a random number.
 type: activepiece
 with:
   piece: '@activepieces/piece-math-helper'
-  version: '0.1.0'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

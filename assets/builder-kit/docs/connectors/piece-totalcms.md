@@ -6,7 +6,6 @@ Flat-file content management system for websites, with collections, blogs, image
 type: activepiece
 with:
   piece: '@activepieces/piece-totalcms'
-  version: '1.0.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

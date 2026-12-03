@@ -6,7 +6,6 @@ Enterprise IT service management platform for incident, change, and service requ
 type: activepiece
 with:
   piece: '@activepieces/piece-service-now'
-  version: '0.3.1'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

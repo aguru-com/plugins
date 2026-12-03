@@ -6,7 +6,6 @@ Create professional-quality music in any genre with just a text prompt. From hip
 type: activepiece
 with:
   piece: '@activepieces/piece-easy-peasy-ai'
-  version: '0.2.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

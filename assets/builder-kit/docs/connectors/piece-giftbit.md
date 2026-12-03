@@ -6,7 +6,6 @@ Send digital gift cards and rewards to recipients via email.
 type: activepiece
 with:
   piece: '@activepieces/piece-giftbit'
-  version: '0.1.7'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

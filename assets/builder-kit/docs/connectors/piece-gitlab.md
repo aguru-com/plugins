@@ -6,7 +6,6 @@ Collaboration tool for developers
 type: activepiece
 with:
   piece: '@activepieces/piece-gitlab'
-  version: '0.4.2'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

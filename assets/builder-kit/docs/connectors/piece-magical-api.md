@@ -6,7 +6,6 @@ Automate resume parsing, review, scoring, and LinkedIn profile/company data retr
 type: activepiece
 with:
   piece: '@activepieces/piece-magical-api'
-  version: '0.2.1'
 ```
 
 Categories: HUMAN_RESOURCES, SALES_AND_CRM, BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

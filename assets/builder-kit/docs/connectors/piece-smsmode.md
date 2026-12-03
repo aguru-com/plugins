@@ -6,7 +6,6 @@ smsmode is an SMS messaging platform that allows you to send and receive SMS mes
 type: activepiece
 with:
   piece: '@activepieces/piece-smsmode'
-  version: '0.1.0'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Powerful cold email outreach and lead engagement platform.
 type: activepiece
 with:
   piece: '@activepieces/piece-instantly-ai'
-  version: '0.2.1'
 ```
 
 Categories: MARKETING, SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Email delivery service for sending, receiving, and tracking emails
 type: activepiece
 with:
   piece: '@activepieces/piece-mailgun'
-  version: '0.1.1'
 ```
 
 Categories: MARKETING, COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

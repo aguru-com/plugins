@@ -6,7 +6,6 @@ Zoho Campaigns is an email marketing platform for managing mailing lists, sendin
 type: activepiece
 with:
   piece: '@activepieces/piece-zoho-campaigns'
-  version: '0.2.2'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

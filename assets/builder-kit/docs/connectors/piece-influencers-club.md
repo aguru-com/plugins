@@ -6,7 +6,6 @@ Connect to Influencers.club to enrich and find influencers for your marketing ca
 type: activepiece
 with:
   piece: '@activepieces/piece-influencers-club'
-  version: '0.1.0'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

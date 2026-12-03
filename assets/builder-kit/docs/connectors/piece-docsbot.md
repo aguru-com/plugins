@@ -6,7 +6,6 @@ DocsBot AI allows you to build AI-powered chatbots that pull answers from your e
 type: activepiece
 with:
   piece: '@activepieces/piece-docsbot'
-  version: '0.2.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

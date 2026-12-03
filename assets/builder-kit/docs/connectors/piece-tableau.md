@@ -6,7 +6,6 @@ Business intelligence and analytics platform for data visualization
 type: activepiece
 with:
   piece: '@activepieces/piece-tableau'
-  version: '0.1.6'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

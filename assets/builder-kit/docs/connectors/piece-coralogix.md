@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-coralogix'
-  version: '0.2.3'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

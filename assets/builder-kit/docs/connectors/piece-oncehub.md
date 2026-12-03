@@ -6,7 +6,6 @@ Build meaningful on-brand scheduling experiences with OnceHubs online appointmen
 type: activepiece
 with:
   piece: '@activepieces/piece-oncehub'
-  version: '0.2.1'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

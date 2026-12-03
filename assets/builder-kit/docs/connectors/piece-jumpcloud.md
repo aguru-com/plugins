@@ -6,7 +6,6 @@ Manage JumpCloud users, devices, groups and applications.
 type: activepiece
 with:
   piece: '@activepieces/piece-jumpcloud'
-  version: '0.0.2'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

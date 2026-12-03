@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-retell-ai'
-  version: '0.2.1'
 ```
 
 Categories: BUSINESS_INTELLIGENCE, PRODUCTIVITY, COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

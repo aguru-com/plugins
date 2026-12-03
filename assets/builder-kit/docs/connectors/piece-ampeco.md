@@ -6,7 +6,6 @@ AMPECO piece provides integrations of APIs and webhook notifications of the AMPE
 type: activepiece
 with:
   piece: '@activepieces/piece-ampeco'
-  version: '0.3.1'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

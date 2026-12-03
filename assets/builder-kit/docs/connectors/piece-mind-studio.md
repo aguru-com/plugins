@@ -6,7 +6,6 @@ Run MindStudio workflows and get AI results.
 type: activepiece
 with:
   piece: '@activepieces/piece-mind-studio'
-  version: '0.1.7'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Automate your complete HR hiring and onboarding workflow. Manage applicants, job
 type: activepiece
 with:
   piece: '@activepieces/piece-fountain'
-  version: '0.1.7'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

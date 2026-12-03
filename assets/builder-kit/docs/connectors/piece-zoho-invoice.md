@@ -6,7 +6,6 @@ Online invoicing software for businesses
 type: activepiece
 with:
   piece: '@activepieces/piece-zoho-invoice'
-  version: '0.2.2'
 ```
 
 Categories: ACCOUNTING. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-copper'
-  version: '0.2.0'
 ```
 
 Categories: SALES_AND_CRM, PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

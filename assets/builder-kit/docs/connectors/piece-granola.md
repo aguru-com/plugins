@@ -6,7 +6,6 @@ AI-powered meeting notes — automatically captures and summarizes your meetings
 type: activepiece
 with:
   piece: '@activepieces/piece-granola'
-  version: '0.1.2'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

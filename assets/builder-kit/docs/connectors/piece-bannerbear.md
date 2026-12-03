@@ -6,7 +6,6 @@ Automate image generation
 type: activepiece
 with:
   piece: '@activepieces/piece-bannerbear'
-  version: '0.5.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

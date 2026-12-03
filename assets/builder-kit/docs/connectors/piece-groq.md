@@ -6,7 +6,6 @@ Use Groq's fast language models and audio processing capabilities.
 type: activepiece
 with:
   piece: '@activepieces/piece-groq'
-  version: '0.4.2'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

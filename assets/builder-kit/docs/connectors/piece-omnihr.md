@@ -6,7 +6,6 @@ Smart, all-in-one HR platform for managing employees, time tracking, and HR work
 type: activepiece
 with:
   piece: '@activepieces/piece-omnihr'
-  version: '0.2.1'
 ```
 
 Categories: HUMAN_RESOURCES. See [the connector list](README.md) for how authentication and limits work.

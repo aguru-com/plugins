@@ -6,7 +6,6 @@ Search and retrieve GIFs, stickers, and video clips from KLIPY's media library.
 type: activepiece
 with:
   piece: '@activepieces/piece-klipy'
-  version: '0.1.0'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

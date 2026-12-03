@@ -6,7 +6,6 @@ Compress, merge, split, convert, OCR, watermark, protect and sign PDFs and image
 type: activepiece
 with:
   piece: '@activepieces/piece-iloveapi'
-  version: '0.0.6'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Create PowerPoint presentations from topics, summaries, or YouTube videos using 
 type: activepiece
 with:
   piece: '@activepieces/piece-magicslides'
-  version: '0.1.7'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

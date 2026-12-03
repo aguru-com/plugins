@@ -6,7 +6,6 @@ Search engine tailored for AI agents.
 type: activepiece
 with:
   piece: '@activepieces/piece-tavily'
-  version: '0.3.2'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

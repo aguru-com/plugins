@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-workable'
-  version: '0.2.1'
 ```
 
 Categories: HUMAN_RESOURCES. See [the connector list](README.md) for how authentication and limits work.

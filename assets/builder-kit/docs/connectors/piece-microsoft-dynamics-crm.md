@@ -6,7 +6,6 @@ Customer relationship management software package developed by Microsoft.
 type: activepiece
 with:
   piece: '@activepieces/piece-microsoft-dynamics-crm'
-  version: '0.4.1'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

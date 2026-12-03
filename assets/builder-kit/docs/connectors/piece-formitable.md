@@ -6,7 +6,6 @@ Restaurant reservation and guest management platform
 type: activepiece
 with:
   piece: '@activepieces/piece-formitable'
-  version: '0.0.8'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

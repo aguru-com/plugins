@@ -6,7 +6,6 @@ Send WhatsApp messages, manage contacts, and automate conversations via WAHA
 type: activepiece
 with:
   piece: '@activepieces/piece-whatsscale'
-  version: '1.1.0'
 ```
 
 Categories: COMMUNICATION, MARKETING, SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Unified commerce platform
 type: activepiece
 with:
   piece: '@activepieces/piece-vtex'
-  version: '0.3.0'
 ```
 
 Categories: COMMERCE. See [the connector list](README.md) for how authentication and limits work.

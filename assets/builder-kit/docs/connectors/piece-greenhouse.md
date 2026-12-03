@@ -6,7 +6,6 @@ Recruiting and onboarding software
 type: activepiece
 with:
   piece: '@activepieces/piece-greenhouse'
-  version: '0.1.0'
 ```
 
 Categories: HUMAN_RESOURCES. See [the connector list](README.md) for how authentication and limits work.

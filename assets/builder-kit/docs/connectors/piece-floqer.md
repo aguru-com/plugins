@@ -6,7 +6,6 @@ Run Floqer shortcuts and push rows into workflow sheets.
 type: activepiece
 with:
   piece: '@activepieces/piece-floqer'
-  version: '0.1.2'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

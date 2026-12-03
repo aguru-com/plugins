@@ -6,7 +6,6 @@ JetBrains project management and issue tracking for agile teams.
 type: activepiece
 with:
   piece: '@activepieces/piece-youtrack'
-  version: '0.2.1'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

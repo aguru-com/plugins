@@ -6,7 +6,6 @@ Build chatbots for LINE
 type: activepiece
 with:
   piece: '@activepieces/piece-line'
-  version: '0.2.1'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

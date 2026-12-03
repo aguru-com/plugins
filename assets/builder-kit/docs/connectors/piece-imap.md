@@ -6,7 +6,6 @@ Watch for new emails and copy, move, mark or delete them over IMAP.
 type: activepiece
 with:
   piece: '@activepieces/piece-imap'
-  version: '0.6.2'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

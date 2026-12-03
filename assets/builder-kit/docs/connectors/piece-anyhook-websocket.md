@@ -6,7 +6,6 @@ AnyHook Websocket enables real-time communication through AnyHook proxy server b
 type: activepiece
 with:
   piece: '@activepieces/piece-anyhook-websocket'
-  version: '0.1.7'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

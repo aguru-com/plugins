@@ -6,7 +6,6 @@ Your certificates, made simple
 type: activepiece
 with:
   piece: '@activepieces/piece-certopus'
-  version: '0.3.0'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

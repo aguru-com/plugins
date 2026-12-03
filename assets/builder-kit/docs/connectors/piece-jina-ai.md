@@ -6,7 +6,6 @@ AI-powered web content extraction, search, and classification
 type: activepiece
 with:
   piece: '@activepieces/piece-jina-ai'
-  version: '0.2.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

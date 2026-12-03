@@ -6,7 +6,6 @@ Lofty is a product of the technology company Lofty Inc, which offers a complete 
 type: activepiece
 with:
   piece: '@activepieces/piece-lofty'
-  version: '0.2.1'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

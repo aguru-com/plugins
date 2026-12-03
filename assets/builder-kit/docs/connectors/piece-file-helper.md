@@ -6,7 +6,6 @@ Read, create, convert, check, zip and unzip files in your flow.
 type: activepiece
 with:
   piece: '@activepieces/piece-file-helper'
-  version: '0.2.0'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

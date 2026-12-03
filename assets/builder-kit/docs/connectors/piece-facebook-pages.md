@@ -6,7 +6,6 @@ Manage your Facebook pages to grow your business
 type: activepiece
 with:
   piece: '@activepieces/piece-facebook-pages'
-  version: '0.4.2'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

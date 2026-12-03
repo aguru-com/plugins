@@ -6,7 +6,6 @@ Powerful AI tools from Microsoft
 type: activepiece
 with:
   piece: '@activepieces/piece-azure-openai'
-  version: '0.2.1'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

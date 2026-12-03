@@ -6,7 +6,6 @@ Avoma is an AI Meeting Assistant that automatically records, transcribes, and su
 type: activepiece
 with:
   piece: '@activepieces/piece-avoma'
-  version: '0.1.7'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

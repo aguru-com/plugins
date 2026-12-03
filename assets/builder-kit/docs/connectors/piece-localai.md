@@ -6,7 +6,6 @@ The free, Self-hosted, community-driven and local-first. Drop-in replacement for
 type: activepiece
 with:
   piece: '@activepieces/piece-localai'
-  version: '0.3.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Open source no-code business automation
 type: activepiece
 with:
   piece: '@activepieces/piece-activepieces'
-  version: '0.5.2'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

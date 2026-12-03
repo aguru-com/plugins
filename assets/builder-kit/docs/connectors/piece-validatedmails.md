@@ -6,7 +6,6 @@ ValidatedMails validates email addresses in real time and returns status, score,
 type: activepiece
 with:
   piece: '@activepieces/piece-validatedmails'
-  version: '0.1.1'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

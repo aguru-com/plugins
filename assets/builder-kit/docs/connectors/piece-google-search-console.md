@@ -6,7 +6,6 @@ Monitor your site's Google Search traffic, sitemaps and index status.
 type: activepiece
 with:
   piece: '@activepieces/piece-google-search-console'
-  version: '0.4.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

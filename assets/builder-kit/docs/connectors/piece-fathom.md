@@ -6,7 +6,6 @@ Fathom is an AI meeting assistant that automatically records, transcribes, highl
 type: activepiece
 with:
   piece: '@activepieces/piece-fathom'
-  version: '0.3.0'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

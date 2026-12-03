@@ -6,7 +6,6 @@ AI-powered discovery & insight platform that acts as your extended digital mind
 type: activepiece
 with:
   piece: '@activepieces/piece-medullar'
-  version: '0.3.7'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

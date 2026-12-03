@@ -6,7 +6,6 @@ CRM software solutions and enterprise cloud computing
 type: activepiece
 with:
   piece: '@activepieces/piece-salesforce'
-  version: '0.9.4'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

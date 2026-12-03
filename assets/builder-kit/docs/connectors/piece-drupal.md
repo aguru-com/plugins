@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-drupal'
-  version: '1.1.11'
 ```
 
 Categories: BUSINESS_INTELLIGENCE, COMMERCE, CONTENT_AND_FILES, FORMS_AND_SURVEYS, MARKETING. See [the connector list](README.md) for how authentication and limits work.

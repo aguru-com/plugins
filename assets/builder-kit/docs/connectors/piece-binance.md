@@ -6,7 +6,6 @@ Get public Binance spot market data: prices, 24h statistics, order book, recent 
 type: activepiece
 with:
   piece: '@activepieces/piece-binance'
-  version: '0.5.1'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Cloud accounting software for invoicing, bills, expenses, and tax reporting (ZAT
 type: activepiece
 with:
   piece: '@activepieces/piece-wafeq'
-  version: '0.1.0'
 ```
 
 Categories: ACCOUNTING. See [the connector list](README.md) for how authentication and limits work.

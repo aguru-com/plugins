@@ -6,7 +6,6 @@ Receive form responses from Google Forms
 type: activepiece
 with:
   piece: '@activepieces/piece-google-forms'
-  version: '0.7.3'
 ```
 
 Categories: FORMS_AND_SURVEYS. See [the connector list](README.md) for how authentication and limits work.

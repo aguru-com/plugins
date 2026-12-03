@@ -6,7 +6,6 @@ AI-powered social media content creation platform. Generate posts, videos, carou
 type: activepiece
 with:
   piece: '@activepieces/piece-predis-ai'
-  version: '0.0.8'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

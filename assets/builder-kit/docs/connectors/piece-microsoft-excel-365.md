@@ -6,7 +6,6 @@ Spreadsheet software by Microsoft
 type: activepiece
 with:
   piece: '@activepieces/piece-microsoft-excel-365'
-  version: '0.8.2'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

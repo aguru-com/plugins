@@ -6,7 +6,6 @@ Cashfree Payments integration for processing payments, refunds, and managing pay
 type: activepiece
 with:
   piece: '@activepieces/piece-cashfree-payments'
-  version: '0.1.8'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

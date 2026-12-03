@@ -6,7 +6,6 @@ Notification infrastructure for developers. Manage users, trigger workflows, and
 type: activepiece
 with:
   piece: '@activepieces/piece-knock'
-  version: '0.2.0'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

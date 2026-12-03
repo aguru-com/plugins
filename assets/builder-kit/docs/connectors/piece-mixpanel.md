@@ -6,7 +6,6 @@ Simple and powerful product analytics that helps everyone make better decisions
 type: activepiece
 with:
   piece: '@activepieces/piece-mixpanel'
-  version: '0.2.1'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

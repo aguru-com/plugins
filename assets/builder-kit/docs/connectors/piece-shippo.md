@@ -6,7 +6,6 @@ Multi-carrier shipping platform for real-time rates, labels, and tracking
 type: activepiece
 with:
   piece: '@activepieces/piece-shippo'
-  version: '0.1.7'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

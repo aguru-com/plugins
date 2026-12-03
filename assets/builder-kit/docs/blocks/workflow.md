@@ -30,6 +30,14 @@ with reject-duplicate reuse so a closed run is never extended. If a run with
 that id exists, running or closed, the block joins it and reports its
 `status`. Top-level starts share the same model.
 
+**A key joins finished runs too.** It names one run for good: once that run
+has completed, failed or been cancelled, every later start with the same key
+joins it and does no work. A key meant to run once per cycle must carry the
+cycle, e.g. `gas-job-${params.propertyId}-${params.scanDate}` rather than a
+value that stays the same across cycles. A joined top-level start answers
+`deduplicated: true` and the UI links to the existing run; a joined child
+reports `isNew: false`.
+
 **A key template is not wfexpr.** It substitutes dotted paths only —
 `${ctx.<path>}`, or the aliases `${params.<path>}` / `${trigger.<path>}`,
 which coin the same id. `config`, block outputs, `env`, and any operator,

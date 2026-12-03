@@ -6,7 +6,6 @@ All-in-One integrated marketing platform for managing audiences, sending campaig
 type: activepiece
 with:
   piece: '@activepieces/piece-mailchimp'
-  version: '0.5.10'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Extract text, forms, tables, signatures, and structured data from documents usin
 type: activepiece
 with:
   piece: '@activepieces/piece-amazon-textract'
-  version: '0.4.0'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

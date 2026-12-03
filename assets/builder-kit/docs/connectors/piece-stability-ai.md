@@ -6,7 +6,6 @@ Generative AI video model based on the image model Stable Diffusion.
 type: activepiece
 with:
   piece: '@activepieces/piece-stability-ai'
-  version: '0.3.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

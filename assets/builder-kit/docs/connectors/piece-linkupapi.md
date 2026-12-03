@@ -6,7 +6,6 @@ LinkupAPI lets agents send messages, manage conversations, and automate outreach
 type: activepiece
 with:
   piece: '@activepieces/piece-linkupapi'
-  version: '0.1.0'
 ```
 
 Categories: SALES_AND_CRM, MARKETING. See [the connector list](README.md) for how authentication and limits work.

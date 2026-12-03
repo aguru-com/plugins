@@ -6,7 +6,6 @@ Email service by Google
 type: activepiece
 with:
   piece: '@activepieces/piece-gmail'
-  version: '0.18.1'
 ```
 
 Categories: COMMUNICATION, BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

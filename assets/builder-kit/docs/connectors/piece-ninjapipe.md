@@ -6,7 +6,6 @@ NinjaPipe CRM integration with contacts, companies, deals, tasks (under projects
 type: activepiece
 with:
   piece: '@activepieces/piece-ninjapipe'
-  version: '0.1.1'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

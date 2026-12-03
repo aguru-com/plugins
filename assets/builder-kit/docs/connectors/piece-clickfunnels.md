@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-clickfunnels'
-  version: '0.2.0'
 ```
 
 Categories: COMMUNICATION, MARKETING. See [the connector list](README.md) for how authentication and limits work.

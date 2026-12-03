@@ -6,7 +6,6 @@ AI-powered writing assistant for content creation, code generation, translations
 type: activepiece
 with:
   piece: '@activepieces/piece-textcortex-ai'
-  version: '0.2.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

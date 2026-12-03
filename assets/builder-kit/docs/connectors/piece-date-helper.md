@@ -6,7 +6,6 @@ Manipulate, format, and extract time units for all your date and time needs.
 type: activepiece
 with:
   piece: '@activepieces/piece-date-helper'
-  version: '0.2.0'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

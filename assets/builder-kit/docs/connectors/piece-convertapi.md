@@ -6,7 +6,6 @@ Convert, merge and split documents, images and PDFs with 300+ file converters.
 type: activepiece
 with:
   piece: '@activepieces/piece-convertapi'
-  version: '0.0.3'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

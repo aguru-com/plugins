@@ -57,7 +57,6 @@ function checkConnector(
   path        ,
 )                        {
   const piece = staticText(input.piece);
-  const version = staticText(input.version);
   const action = staticText(input.action);
   if (typeof piece !== 'string') return [];
   const connector = Object.hasOwn(catalog, piece) ? catalog[piece] : undefined;
@@ -65,7 +64,6 @@ function checkConnector(
   const diagnostics                        = [];
   const issue = (field        , code        ) =>
     diagnostics.push({ path: `${path}.${field}`, code });
-  if (version !== connector.version) issue('version', 'connector-version-mismatch');
   const spec =
     typeof action === 'string' && Object.hasOwn(connector.actions, action)
       ? connector.actions[action]

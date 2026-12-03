@@ -10,8 +10,8 @@ Every block takes `id` (kebab-case, unique in the definition), `type`, and optio
 | --- | --- | --- |
 | [`http`](http.md) | yes | 01-http-basics, 02-http-sync, 04-sca-follow-up-escalation, 05-record-request, 06-scheduled-sweep, 07-connector-actions, 09-document-intake, 11-oauth-client-credentials |
 | [`activepiece`](activepiece.md) | yes | 07-connector-actions, 08-connector-chain |
-| [`llm`](llm.md) | yes | 09-document-intake, 10-llm-classification, 12-cross-party-relay |
-| [`email`](email.md) | yes | 12-cross-party-relay |
+| [`llm`](llm.md) | yes | 09-document-intake, 10-llm-classification, 12-cross-party-relay, 13-message-triage |
+| [`email`](email.md) | yes | 12-cross-party-relay, 13-message-triage |
 | [`sms`](sms.md) | yes |  |
 | [`whatsapp`](whatsapp.md) | yes |  |
 | [`messages`](messages.md) | yes |  |
@@ -41,7 +41,7 @@ Every block takes `id` (kebab-case, unique in the definition), `type`, and optio
 
 | Block | Calls out | Templates |
 | --- | --- | --- |
-| [`router`](router.md) | no | 04-sca-follow-up-escalation |
+| [`router`](router.md) | no | 04-sca-follow-up-escalation, 13-message-triage |
 | [`loop`](loop.md) | no | 02-http-sync, 06-scheduled-sweep |
 | [`parallel`](parallel.md) | no |  |
 | [`race`](race.md) | no |  |

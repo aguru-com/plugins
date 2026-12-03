@@ -6,7 +6,6 @@ Track work, code, and ship software with Azure Boards, Repos, and Pipelines.
 type: activepiece
 with:
   piece: '@activepieces/piece-azure-devops'
-  version: '0.1.2'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

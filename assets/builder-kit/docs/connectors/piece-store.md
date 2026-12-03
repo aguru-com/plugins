@@ -6,7 +6,6 @@ Store or retrieve data from key/value database
 type: activepiece
 with:
   piece: '@activepieces/piece-store'
-  version: '0.6.20'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

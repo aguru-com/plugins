@@ -6,7 +6,6 @@ Design, build, and launch responsive websites visually
 type: activepiece
 with:
   piece: '@activepieces/piece-webflow'
-  version: '0.3.0'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

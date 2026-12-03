@@ -6,7 +6,6 @@ AI-powered social media analytics and customer experience management
 type: activepiece
 with:
   piece: '@activepieces/piece-lucidya'
-  version: '0.0.8'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

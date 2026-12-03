@@ -1,8 +1,8 @@
 # `activepiece` block
 
 Executes an action from an installed Activepieces package in a regular Temporal
-activity. Use the installed catalog in Blockopedia to select the exact package
-version and action; the worker rejects a missing version/action before reading
+activity. Use the installed catalog in Blockopedia to select the package and
+action; the worker rejects an uninstalled package or action before reading
 credentials.
 
 ```yaml
@@ -10,7 +10,6 @@ credentials.
   type: activepiece
   with:
     piece: '@activepieces/piece-http'
-    version: '0.13.0'
     action: parse_url
     input: { url: '${params.url}' }
   out: parsed-url
@@ -37,7 +36,7 @@ The action's JSON result, exactly as the connector returns it. Its connector pag
 
 ## On failure
 
-An uninstalled version or unknown action, a missing credential on an action that needs one, an unsupported `auth-type`, invalid input, a blocked address or an unsupported capability (files, flows, waitpoints, native drivers) fails without retry. Other errors, provider errors included, are retried as an ordinary activity, so a provider can see a side effect twice. The process stops after 4 minutes or 8 MiB of output.
+An uninstalled connector or unknown action, a missing credential on an action that needs one, an unsupported `auth-type`, invalid input, a blocked address or an unsupported capability (files, flows, waitpoints, native drivers) fails without retry. Other errors, provider errors included, are retried as an ordinary activity, so a provider can see a side effect twice. The process stops after 4 minutes or 8 MiB of output.
 
 ## Fields accepted by the engine
 
@@ -48,7 +47,6 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 | Field | Type | Required | Default |
 | --- | --- | --- | --- |
 | `piece` | string | yes |  |
-| `version` | string | yes |  |
 | `action` | string | yes |  |
 | `input` | object \| string | no |  |
 | `credential` | string | no |  |
@@ -57,7 +55,7 @@ Generated from the engine schema. The common fields `id`, `type`, `label`, `out`
 
 ## Connectors
 
-Every installed connector, with its exact version, actions, inputs and authentication, is in [the connector list](../connectors/README.md). The schema check validates `piece`, `version`, `action` and `input` against it.
+Every installed connector, with its actions, inputs and authentication, is in [the connector list](../connectors/README.md). The schema check validates `piece`, `action` and `input` against it.
 
 ## Used in
 

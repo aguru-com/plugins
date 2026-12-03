@@ -6,7 +6,6 @@ Issue tracking for modern software teams
 type: activepiece
 with:
   piece: '@activepieces/piece-linear'
-  version: '0.9.1'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

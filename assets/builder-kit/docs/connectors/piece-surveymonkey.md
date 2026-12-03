@@ -6,7 +6,6 @@ Receive survey responses from SurveyMonkey
 type: activepiece
 with:
   piece: '@activepieces/piece-surveymonkey'
-  version: '0.3.1'
 ```
 
 Categories: FORMS_AND_SURVEYS. See [the connector list](README.md) for how authentication and limits work.

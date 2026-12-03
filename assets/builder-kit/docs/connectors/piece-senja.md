@@ -6,7 +6,6 @@ Collect, manage, and share testimonials with Senja.
 type: activepiece
 with:
   piece: '@activepieces/piece-senja'
-  version: '0.2.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Smoove is a platform for creating and managing your email list and sending email
 type: activepiece
 with:
   piece: '@activepieces/piece-smoove'
-  version: '0.1.7'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

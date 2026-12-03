@@ -6,7 +6,6 @@ Scalable storage in the cloud
 type: activepiece
 with:
   piece: '@activepieces/piece-amazon-s3'
-  version: '0.8.0'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

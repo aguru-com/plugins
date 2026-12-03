@@ -6,7 +6,6 @@ AI content moderation and safety guard API
 type: activepiece
 with:
   piece: '@activepieces/piece-metatext'
-  version: '0.1.7'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

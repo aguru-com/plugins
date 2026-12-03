@@ -6,7 +6,6 @@ ZeroBounce is an email validation service that helps you reduce bounces, improve
 type: activepiece
 with:
   piece: '@activepieces/piece-zerobounce'
-  version: '0.1.7'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

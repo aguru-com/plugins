@@ -6,7 +6,6 @@ Open-source CRM platform.
 type: activepiece
 with:
   piece: '@activepieces/piece-twenty'
-  version: '0.1.1'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

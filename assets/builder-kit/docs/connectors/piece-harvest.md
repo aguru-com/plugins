@@ -6,7 +6,6 @@ Time Tracking Software with Invoicing
 type: activepiece
 with:
   piece: '@activepieces/piece-harvest'
-  version: '0.2.0'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

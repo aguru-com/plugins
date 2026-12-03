@@ -6,7 +6,6 @@ Issue tracking and project management for Jira Data Center and Server
 type: activepiece
 with:
   piece: '@activepieces/piece-jira-data-center'
-  version: '0.1.1'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

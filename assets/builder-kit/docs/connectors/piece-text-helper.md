@@ -6,7 +6,6 @@ Tools for text processing
 type: activepiece
 with:
   piece: '@activepieces/piece-text-helper'
-  version: '0.6.6'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

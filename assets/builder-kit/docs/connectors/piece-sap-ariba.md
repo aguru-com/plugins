@@ -6,7 +6,6 @@ Automate procurement, contracts, and invoices with SAP Ariba.
 type: activepiece
 with:
   piece: '@activepieces/piece-sap-ariba'
-  version: '0.0.8'
 ```
 
 Categories: BUSINESS_INTELLIGENCE, COMMERCE. See [the connector list](README.md) for how authentication and limits work.

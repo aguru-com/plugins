@@ -6,7 +6,6 @@ Incident management workflows for PagerDuty REST API v2.
 type: activepiece
 with:
   piece: '@activepieces/piece-pagerduty'
-  version: '0.2.0'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

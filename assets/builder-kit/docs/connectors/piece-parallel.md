@@ -6,7 +6,6 @@ Web research APIs for AI: search, extract, multi-hop research tasks, entity disc
 type: activepiece
 with:
   piece: '@activepieces/piece-parallel'
-  version: '0.1.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

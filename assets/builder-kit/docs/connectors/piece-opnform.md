@@ -6,7 +6,6 @@ Create beautiful online forms and surveys with unlimited fields and submissions
 type: activepiece
 with:
   piece: '@activepieces/piece-opnform'
-  version: '0.3.0'
 ```
 
 Categories: FORMS_AND_SURVEYS. See [the connector list](README.md) for how authentication and limits work.

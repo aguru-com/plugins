@@ -6,7 +6,6 @@ Multi-platform social media publishing. Schedule and publish content to LinkedIn
 type: activepiece
 with:
   piece: '@activepieces/piece-send-it'
-  version: '0.2.0'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

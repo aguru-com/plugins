@@ -6,7 +6,6 @@ NeverBounce is an email verification service that improves deliverability and he
 type: activepiece
 with:
   piece: '@activepieces/piece-neverbounce'
-  version: '0.2.0'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

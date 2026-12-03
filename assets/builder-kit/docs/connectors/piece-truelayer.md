@@ -6,7 +6,6 @@ Connect with TrueLayer to leverage secure open banking services. This integratio
 type: activepiece
 with:
   piece: '@activepieces/piece-truelayer'
-  version: '0.2.1'
 ```
 
 Categories: PAYMENT_PROCESSING. See [the connector list](README.md) for how authentication and limits work.

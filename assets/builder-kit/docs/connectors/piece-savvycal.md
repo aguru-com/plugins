@@ -6,7 +6,6 @@ Scheduling tool that lets invitees overlay their calendar when picking a time.
 type: activepiece
 with:
   piece: '@activepieces/piece-savvycal'
-  version: '0.2.2'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

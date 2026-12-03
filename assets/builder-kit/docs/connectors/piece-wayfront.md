@@ -6,7 +6,6 @@ Unify your process, automate steps, and help clients find what they need.
 type: activepiece
 with:
   piece: '@activepieces/piece-wayfront'
-  version: '0.0.5'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

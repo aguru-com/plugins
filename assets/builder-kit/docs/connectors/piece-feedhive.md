@@ -6,7 +6,6 @@ Schedule, manage and publish social media content with FeedHive.
 type: activepiece
 with:
   piece: '@activepieces/piece-feedhive'
-  version: '0.1.2'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

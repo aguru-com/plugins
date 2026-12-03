@@ -230,4 +230,4 @@ Block fields:
 
 ## Used in
 
-[09-document-intake](../../templates/09-document-intake/README.md), [10-llm-classification](../../templates/10-llm-classification/README.md), [12-cross-party-relay](../../templates/12-cross-party-relay/README.md)
+[09-document-intake](../../templates/09-document-intake/README.md), [10-llm-classification](../../templates/10-llm-classification/README.md), [12-cross-party-relay](../../templates/12-cross-party-relay/README.md), [13-message-triage](../../templates/13-message-triage/README.md)

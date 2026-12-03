@@ -6,7 +6,6 @@ Capture and organize your thoughts using Mem.ai
 type: activepiece
 with:
   piece: '@activepieces/piece-mem'
-  version: '0.2.1'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

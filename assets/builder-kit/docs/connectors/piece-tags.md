@@ -6,7 +6,6 @@ Add custom tags to your run for filtration
 type: activepiece
 with:
   piece: '@activepieces/piece-tags'
-  version: '0.0.23'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Work management platform designed to help teams organize, track, and manage thei
 type: activepiece
 with:
   piece: '@activepieces/piece-asana'
-  version: '0.7.2'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

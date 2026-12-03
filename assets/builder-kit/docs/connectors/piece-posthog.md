@@ -6,7 +6,6 @@ Open-source product analytics
 type: activepiece
 with:
   piece: '@activepieces/piece-posthog'
-  version: '0.6.1'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

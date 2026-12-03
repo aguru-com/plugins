@@ -6,7 +6,6 @@ Publishing platform for professional bloggers
 type: activepiece
 with:
   piece: '@activepieces/piece-ghostcms'
-  version: '0.3.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

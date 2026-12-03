@@ -6,7 +6,6 @@ URL shortening and link management platform with analytics.
 type: activepiece
 with:
   piece: '@activepieces/piece-bitly'
-  version: '0.2.0'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

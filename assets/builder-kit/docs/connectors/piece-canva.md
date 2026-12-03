@@ -6,7 +6,6 @@ Create stunning designs with Canva's powerful design automation tools
 type: activepiece
 with:
   piece: '@activepieces/piece-canva'
-  version: '0.2.1'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

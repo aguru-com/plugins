@@ -6,7 +6,6 @@ Connect to your hosted MCP Server using any MCP client to communicate with tools
 type: activepiece
 with:
   piece: '@activepieces/piece-mcp'
-  version: '0.0.21'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, UNIVERSAL_AI. See [the connector list](README.md) for how authentication and limits work.

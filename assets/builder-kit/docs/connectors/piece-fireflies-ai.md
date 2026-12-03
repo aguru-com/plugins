@@ -6,7 +6,6 @@ Meeting assistant that automatically records, transcribes, and analyzes conversa
 type: activepiece
 with:
   piece: '@activepieces/piece-fireflies-ai'
-  version: '0.1.7'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

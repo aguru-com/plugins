@@ -6,7 +6,6 @@ Automate Mollie payments, orders, refunds, customers, and invoices. Triggers on 
 type: activepiece
 with:
   piece: '@activepieces/piece-mollie'
-  version: '0.1.6'
 ```
 
 Categories: PAYMENT_PROCESSING. See [the connector list](README.md) for how authentication and limits work.

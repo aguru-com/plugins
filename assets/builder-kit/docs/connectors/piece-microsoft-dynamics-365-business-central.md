@@ -6,7 +6,6 @@ All-in-one business management solution by Microsoft.
 type: activepiece
 with:
   piece: '@activepieces/piece-microsoft-dynamics-365-business-central'
-  version: '0.3.0'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

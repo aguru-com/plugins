@@ -6,7 +6,6 @@ Create custom mobile forms
 type: activepiece
 with:
   piece: '@activepieces/piece-kizeo-forms'
-  version: '0.5.1'
 ```
 
 Categories: FORMS_AND_SURVEYS. See [the connector list](README.md) for how authentication and limits work.

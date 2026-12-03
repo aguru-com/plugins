@@ -6,7 +6,6 @@ Cloud-based enterprise platform for human resources, finance, and planning.
 type: activepiece
 with:
   piece: '@activepieces/piece-workday'
-  version: '0.3.0'
 ```
 
 Categories: HUMAN_RESOURCES. See [the connector list](README.md) for how authentication and limits work.

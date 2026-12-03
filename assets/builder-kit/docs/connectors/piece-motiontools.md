@@ -6,7 +6,6 @@ Digitize processes, boost efficiency and excite users with MotionTools, the oper
 type: activepiece
 with:
   piece: '@activepieces/piece-motiontools'
-  version: '0.1.7'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

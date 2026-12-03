@@ -6,7 +6,6 @@ Payment solutions for every business
 type: activepiece
 with:
   piece: '@activepieces/piece-square'
-  version: '1.0.1'
 ```
 
 Categories: COMMERCE. See [the connector list](README.md) for how authentication and limits work.

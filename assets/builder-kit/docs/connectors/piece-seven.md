@@ -6,7 +6,6 @@ Business Messaging Gateway
 type: activepiece
 with:
   piece: '@activepieces/piece-seven'
-  version: '0.1.8'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

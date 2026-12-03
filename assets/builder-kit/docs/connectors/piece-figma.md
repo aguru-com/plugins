@@ -6,7 +6,6 @@ Collaborative interface design tool
 type: activepiece
 with:
   piece: '@activepieces/piece-figma'
-  version: '0.6.3'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

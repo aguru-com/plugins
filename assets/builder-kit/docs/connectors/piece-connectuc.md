@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-connectuc'
-  version: '0.0.13'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

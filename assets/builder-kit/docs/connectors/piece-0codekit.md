@@ -6,7 +6,6 @@ Ready-made utilities for automations: dates and calendar weeks, conversions, val
 type: activepiece
 with:
   piece: '@activepieces/piece-0codekit'
-  version: '0.1.2'
 ```
 
 Categories: DEVELOPER_TOOLS, PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

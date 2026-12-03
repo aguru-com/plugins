@@ -6,7 +6,6 @@ Customer data platform for user analytics and tracking
 type: activepiece
 with:
   piece: '@activepieces/piece-dittofeed'
-  version: '0.1.6'
 ```
 
 Categories: MARKETING, BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

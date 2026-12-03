@@ -6,7 +6,6 @@ Appfollow helps to manage and improve app reviews and ratings.
 type: activepiece
 with:
   piece: '@activepieces/piece-appfollow'
-  version: '0.2.1'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

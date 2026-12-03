@@ -64,7 +64,15 @@ AGENTS.md's live-run verification rule for the workflows you author.
    to another, pass extracted facts, never their words (template 12).
 6. **Sketch the blocks** before writing YAML: one line per block with its
    type and what it reads and writes. Check each type's page in
-   `docs/blocks/`. Prefer native blocks; a `js` block needs a reason. For a
+   `docs/blocks/`. Prefer native blocks; a `js` block needs a reason.
+   Wherever the brief says read, classify, rate, judge, suggest or summarise,
+   a model does it, never keyword matching in `js` or a score an operator
+   types into a `hitl`. For a reply to a message you send, the `sca` need
+   reads it: an `enum` slot for a category, a typed slot for each fact, and
+   an `llm` block after the need, working from those slots, for a summary,
+   suggestion or plan. Any other text goes to an `llm` block with a
+   `schema`, a fallback and a check before any message
+   (`docs/platform-rules.md`, template 13). For a
    third-party service, find its connector in `docs/connectors/README.md`
    and pick the action from its page (template 07).
    For each API you call with `http`, find how it authenticates (its OpenAPI

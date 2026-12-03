@@ -6,7 +6,6 @@ Access multiple AI models through CometAPI - unified interface for GPT, Claude, 
 type: activepiece
 with:
   piece: '@activepieces/piece-cometapi'
-  version: '0.2.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

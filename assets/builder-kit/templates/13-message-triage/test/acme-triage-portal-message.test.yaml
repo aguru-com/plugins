@@ -1,0 +1,86 @@
+ref: acme-triage-portal-message
+
+e2e:
+  - it: holds a hardship reply built from the reading, not from the customer's words
+    params:
+      jobRef: JOB-0042
+      customerEmail: sam@customer.example
+      amountDue: £420.00
+      customerMessage: I lost my job last month. I can pay £50 a week until I find work.
+    config: &config
+      emailConnectorId: acme-email
+      triageModel:
+        provider: anthropic
+        model: claude-haiku-4-5
+        max-tokens: 512
+        api-key: acme-anthropic-key
+    mocks:
+      - block: read-message
+        out: { category: hardship, weeklyOffer: £50 }
+    events:
+      - on: route-reading.0.send-hardship-reply
+        expect-in:
+          to: sam@customer.example
+          subject: Your invoice for job JOB-0042
+          body: |
+            Hello,
+
+            Thank you for letting us know. We are sorry things are difficult.
+
+            We have your message about the £420.00 for job
+            JOB-0042, and a member of our team will be in touch.
+
+            Weekly amount you offered: £50
+      - on: route-reading.0.send-hardship-reply
+        signal:
+          name: confirmation:route-reading.0.send-hardship-reply
+          payload: { action: suppress }
+    post-run:
+      - return: { outcome: hardship, weeklyOffer: £50, sent: false }
+      - status: completed
+
+  - it: sends nothing and returns unclear when the model is unsure
+    params:
+      jobRef: JOB-0042
+      customerEmail: sam@customer.example
+      amountDue: £420.00
+      customerMessage: Ok.
+    config: *config
+    mocks:
+      - block: read-message
+        out: { category: unclear, weeklyOffer: null }
+    post-run:
+      - block: route-reading.0.send-hardship-reply
+        called: false
+      - return: { outcome: unclear, weeklyOffer: null, sent: false }
+      - status: completed
+
+  - it: sends nothing and returns unread when the reading fails
+    params:
+      jobRef: JOB-0042
+      customerEmail: sam@customer.example
+      amountDue: £420.00
+      customerMessage: I lost my job last month.
+    config: *config
+    mocks:
+      - block: read-message
+        error: { message: schema validation exhausted }
+    post-run:
+      - block: route-reading.0.send-hardship-reply
+        called: false
+      - return: { outcome: unread, weeklyOffer: null, sent: false }
+      - status: completed
+
+  - it: calls no model and returns no-message when the customer sent none
+    params:
+      jobRef: JOB-0042
+      customerEmail: sam@customer.example
+      amountDue: £420.00
+    config: *config
+    post-run:
+      - block: read-message
+        called: false
+      - block: route-reading.0.send-hardship-reply
+        called: false
+      - return: { outcome: no-message, weeklyOffer: null, sent: false }
+      - status: completed

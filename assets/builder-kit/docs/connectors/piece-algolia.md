@@ -6,7 +6,6 @@ Manage your Algolia search indices — add, browse, and delete records.
 type: activepiece
 with:
   piece: '@activepieces/piece-algolia'
-  version: '0.1.2'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

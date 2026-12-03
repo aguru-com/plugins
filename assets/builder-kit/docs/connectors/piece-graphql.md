@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-graphql'
-  version: '0.0.20'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

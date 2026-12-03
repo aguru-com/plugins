@@ -6,7 +6,6 @@ Microsoft's relational database engine, on-premise or as Azure SQL
 type: activepiece
 with:
   piece: '@activepieces/piece-microsoft-sql-server'
-  version: '0.1.1'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

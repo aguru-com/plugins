@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-roe-ai'
-  version: '0.1.0'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

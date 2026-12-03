@@ -6,7 +6,6 @@ AI Voice Generator & Text to Speech
 type: activepiece
 with:
   piece: '@activepieces/piece-elevenlabs'
-  version: '0.4.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

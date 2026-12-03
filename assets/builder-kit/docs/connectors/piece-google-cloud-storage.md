@@ -6,7 +6,6 @@ Automate file storage operations with Google Cloud Storage. Upload, download, ma
 type: activepiece
 with:
   piece: '@activepieces/piece-google-cloud-storage'
-  version: '0.1.8'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

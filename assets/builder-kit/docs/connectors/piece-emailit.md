@@ -6,7 +6,6 @@ Send transactional emails with Emailit
 type: activepiece
 with:
   piece: '@activepieces/piece-emailit'
-  version: '0.2.1'
 ```
 
 Categories: COMMUNICATION, PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

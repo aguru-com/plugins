@@ -6,7 +6,6 @@ ChatFly allows you to build AI chatbots trained on your data.
 type: activepiece
 with:
   piece: '@activepieces/piece-chatfly'
-  version: '0.1.8'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

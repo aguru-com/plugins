@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-lemlist'
-  version: '0.1.11'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

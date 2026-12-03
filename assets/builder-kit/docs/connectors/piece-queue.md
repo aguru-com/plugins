@@ -6,7 +6,6 @@ A piece that allows you to push items into a queue, providing a way to throttle 
 type: activepiece
 with:
   piece: '@activepieces/piece-queue'
-  version: '0.2.0'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

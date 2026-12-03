@@ -6,7 +6,6 @@ Marketing automation platform for agencies
 type: activepiece
 with:
   piece: '@activepieces/piece-vbout'
-  version: '0.1.7'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

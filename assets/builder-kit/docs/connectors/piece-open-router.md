@@ -6,7 +6,6 @@ Use any AI model to generate code, text, or images via OpenRouter.ai.
 type: activepiece
 with:
   piece: '@activepieces/piece-open-router'
-  version: '0.3.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

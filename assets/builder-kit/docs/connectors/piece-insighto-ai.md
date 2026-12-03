@@ -6,7 +6,6 @@ AI-powered platform for capturing forms, conversations, and data sources with au
 type: activepiece
 with:
   piece: '@activepieces/piece-insighto-ai'
-  version: '0.1.7'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

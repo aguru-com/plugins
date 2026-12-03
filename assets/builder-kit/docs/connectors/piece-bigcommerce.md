@@ -6,7 +6,6 @@ BigCommerce is a leading e-commerce platform that enables businesses to create a
 type: activepiece
 with:
   piece: '@activepieces/piece-bigcommerce'
-  version: '0.2.1'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

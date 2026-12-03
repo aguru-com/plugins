@@ -170,6 +170,9 @@ message: '${ctx.kind} {{secret("TOKEN")}}'
 
 ## Not supported
 
+- any method not in the tables above, such as `join`, `split`, `slice` or
+  `replace`: the block fails when it runs with `Method "join" is not
+  supported here`
 - globals such as `process`, `JSON`, `Date` or `Math`
 - `function` expressions and callback block bodies
 - assignments, mutations, statements and loops

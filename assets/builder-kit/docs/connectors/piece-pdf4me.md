@@ -6,7 +6,6 @@ Convert, merge, split, compress, and protect PDF documents.
 type: activepiece
 with:
   piece: '@activepieces/piece-pdf4me'
-  version: '0.1.0'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Ethereum Name Service (ENS) is a decentralized naming system on the Ethereum blo
 type: activepiece
 with:
   piece: '@activepieces/piece-eth-name-service'
-  version: '0.1.6'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

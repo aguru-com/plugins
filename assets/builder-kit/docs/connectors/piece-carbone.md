@@ -6,7 +6,6 @@ Generate documents (PDF, DOCX, XLSX, ODS, and more) from templates and JSON data
 type: activepiece
 with:
   piece: '@activepieces/piece-carbone'
-  version: '0.1.2'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ AI-powered calling and SMS platform. Automate outbound campaigns, manage leads, 
 type: activepiece
 with:
   piece: '@activepieces/piece-famulor'
-  version: '0.2.5'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

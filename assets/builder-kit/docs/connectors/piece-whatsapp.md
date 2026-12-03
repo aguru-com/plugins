@@ -6,7 +6,6 @@ Send text, media and template messages from your WhatsApp Business number.
 type: activepiece
 with:
   piece: '@activepieces/piece-whatsapp'
-  version: '1.0.1'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

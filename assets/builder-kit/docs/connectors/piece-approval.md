@@ -6,7 +6,6 @@ Build approval process in your workflows
 type: activepiece
 with:
   piece: '@activepieces/piece-approval'
-  version: '0.1.28'
 ```
 
 Categories: CORE, FLOW_CONTROL. See [the connector list](README.md) for how authentication and limits work.

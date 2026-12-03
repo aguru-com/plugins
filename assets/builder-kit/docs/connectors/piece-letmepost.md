@@ -6,7 +6,6 @@ Publish and schedule posts to Bluesky, X, LinkedIn, Instagram, Threads, Facebook
 type: activepiece
 with:
   piece: '@activepieces/piece-letmepost'
-  version: '0.1.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

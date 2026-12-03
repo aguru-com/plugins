@@ -6,7 +6,6 @@ Chart creation and visualization platform
 type: activepiece
 with:
   piece: '@activepieces/piece-insta-charts'
-  version: '0.0.8'
 ```
 
 Categories: MARKETING, PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

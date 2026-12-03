@@ -6,7 +6,6 @@ Receive HTTP requests and trigger flows using unique URLs.
 type: activepiece
 with:
   piece: '@activepieces/piece-webhook'
-  version: '0.1.42'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

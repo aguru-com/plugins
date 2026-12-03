@@ -6,7 +6,6 @@ OKR & weekly status reporting tool for teams.
 type: activepiece
 with:
   piece: '@activepieces/piece-weekdone'
-  version: '0.1.0'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

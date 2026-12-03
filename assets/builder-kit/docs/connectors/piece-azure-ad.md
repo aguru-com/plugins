@@ -6,7 +6,6 @@ Manage users, groups, and licenses in Microsoft Entra ID (Azure AD) via Microsof
 type: activepiece
 with:
   piece: '@activepieces/piece-azure-ad'
-  version: '0.3.2'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

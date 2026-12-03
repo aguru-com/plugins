@@ -6,7 +6,6 @@ Build and manage forms and their submissions on Form.io, hosted or self-hosted
 type: activepiece
 with:
   piece: '@activepieces/piece-formio'
-  version: '0.1.3'
 ```
 
 Categories: FORMS_AND_SURVEYS. See [the connector list](README.md) for how authentication and limits work.

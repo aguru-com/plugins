@@ -6,7 +6,6 @@ AI Avatars that pitch, show demos, qualify buyers, follow up, secure meetings an
 type: activepiece
 with:
   piece: '@activepieces/piece-vidlab7'
-  version: '0.1.7'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

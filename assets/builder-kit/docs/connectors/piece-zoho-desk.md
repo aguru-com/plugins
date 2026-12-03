@@ -6,7 +6,6 @@ Helpdesk management software
 type: activepiece
 with:
   piece: '@activepieces/piece-zoho-desk'
-  version: '0.2.2'
 ```
 
 Categories: CUSTOMER_SUPPORT. See [the connector list](README.md) for how authentication and limits work.

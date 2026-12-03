@@ -6,7 +6,6 @@ Email validation service that cleans invalid, temporary & unsafe email addresses
 type: activepiece
 with:
   piece: '@activepieces/piece-reoon-verifier'
-  version: '0.2.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

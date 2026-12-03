@@ -6,7 +6,6 @@ Open source Survey Platform
 type: activepiece
 with:
   piece: '@activepieces/piece-formbricks'
-  version: '0.3.2'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

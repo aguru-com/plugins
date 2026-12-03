@@ -6,7 +6,6 @@ Social media management — schedule posts and manage multiple networks from one
 type: activepiece
 with:
   piece: '@activepieces/piece-hootsuite'
-  version: '0.1.0'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

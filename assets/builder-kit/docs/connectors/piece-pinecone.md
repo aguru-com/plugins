@@ -6,7 +6,6 @@ Manage vector databases, store embeddings, and perform similarity searches
 type: activepiece
 with:
   piece: '@activepieces/piece-pinecone'
-  version: '0.1.7'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

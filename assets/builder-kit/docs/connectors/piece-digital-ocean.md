@@ -6,7 +6,6 @@ Cloud infrastructure provider for developers.
 type: activepiece
 with:
   piece: '@activepieces/piece-digital-ocean'
-  version: '0.1.1'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

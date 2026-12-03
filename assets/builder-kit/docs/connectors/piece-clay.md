@@ -6,7 +6,6 @@ Search Clay's GTM database, and move table rows in and out of Clay.
 type: activepiece
 with:
   piece: '@activepieces/piece-clay'
-  version: '0.2.1'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

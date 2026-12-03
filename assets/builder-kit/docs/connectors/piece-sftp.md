@@ -6,7 +6,6 @@ Connect to FTP, FTPS or SFTP servers
 type: activepiece
 with:
   piece: '@activepieces/piece-sftp'
-  version: '0.5.10'
 ```
 
 Categories: CORE, DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

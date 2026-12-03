@@ -6,7 +6,6 @@ Send personal video messages to delight customers
 type: activepiece
 with:
   piece: '@activepieces/piece-bonjoro'
-  version: '0.2.0'
 ```
 
 Categories: CUSTOMER_SUPPORT. See [the connector list](README.md) for how authentication and limits work.

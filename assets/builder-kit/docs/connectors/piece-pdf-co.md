@@ -6,7 +6,6 @@ Automate PDF conversion, editing, extraction
 type: activepiece
 with:
   piece: '@activepieces/piece-pdf-co'
-  version: '0.2.0'
 ```
 
 Categories: PRODUCTIVITY, CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

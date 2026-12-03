@@ -1,6 +1,6 @@
 # Connectors
 
-Every third-party connector installed on the platform: 766 of them. A connector's actions run with the [`activepiece`](../blocks/activepiece.md) block, which pins the package and its exact version. Only actions are available; a connector's triggers are not. Each page lists the actions, their inputs and the authentication methods.
+Every third-party connector installed on the platform: 766 of them. A connector's actions run with the [`activepiece`](../blocks/activepiece.md) block. Only actions are available; a connector's triggers are not. Each page lists the actions, their inputs and the authentication methods.
 
 Most actions also list their output fields: paths under the block's `out`, so `channel.id` is read as `${ctx.post.channel.id}`. `[]` marks each item of a list, and a path starting with `[]` means the output itself is a list. The list is a selection; a run can return more. An action's kind says whether it reads, searches, writes or destroys data, and whether repeating it is safe.
 
@@ -9,7 +9,6 @@ Most actions also list their output fields: paths under the block's `out`, so `c
   type: activepiece
   with:
     piece: '@activepieces/piece-slack' # the Package column
-    version: '0.23.1' # the Version column, exactly
     action: send_channel_message # an action name from its page
     credential: acme-slack # a saved API & HTTP credential key
     input: { channel: C0123456789, text: "${ctx.text}" }
@@ -31,7 +30,7 @@ Credentials saved only in the browser cannot be used by a workflow.
 - Each action runs in its own process: 4 minutes, a 256 MiB heap and 8 MiB of output. Private network addresses are refused, as for `http`.
 - An action that needs files, flow or waitpoint features, or a native driver fails; use native blocks for files and control flow.
 - A failed attempt is retried, so a provider can see a side effect twice. Make actions idempotent where the provider allows it.
-- A connector upgrade changes its version. A block pinned to a version no longer installed fails; the schema check catches it first.
+- A connector upgrade can change an action. The schema check catches a removed action or input, not a changed output.
 
 ## Installed connectors
 
@@ -41,7 +40,7 @@ Credentials saved only in the browser cannot be used by a workflow.
 | [1ClickImpact](piece-oneclickimpact.md) | `@activepieces/piece-oneclickimpact` | 0.1.0 | 5 | `SECRET_TEXT` |
 | [ActiveCampaign](piece-activecampaign.md) | `@activepieces/piece-activecampaign` | 0.1.9 | 7 | `CUSTOM_AUTH` |
 | [Activepieces Platform](piece-activepieces.md) | `@activepieces/piece-activepieces` | 0.5.2 | 4 | `CUSTOM_AUTH` |
-| [Actual Budget](piece-actualbudget.md) | `@activepieces/piece-actualbudget` | 0.1.9 | 5 | `CUSTOM_AUTH` |
+| [Actual Budget](piece-actualbudget.md) | `@activepieces/piece-actualbudget` | 0.2.3 | 15 | `CUSTOM_AUTH` |
 | [Acuity Scheduling](piece-acuity-scheduling.md) | `@activepieces/piece-acuity-scheduling` | 0.2.1 | 8 | `OAUTH2` |
 | [Acumbamail](piece-acumbamail.md) | `@activepieces/piece-acumbamail` | 0.2.7 | 7 | `SECRET_TEXT` |
 | [AddEvent](piece-add-event.md) | `@activepieces/piece-add-event` | 0.1.2 | 9 | `SECRET_TEXT` |

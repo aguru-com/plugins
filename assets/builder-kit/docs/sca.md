@@ -20,14 +20,14 @@ An `sca` block fails with `ScmNotConfigured` unless the organization's SCA
 configuration (Conversations page, Settings tab) names an **LLM connector** and an
 **email connector**. Other settings, each overridable per stakeholder:
 
-| Setting                                | Default        | Effect                                                     |
-| -------------------------------------- | -------------- | ---------------------------------------------------------- |
-| Require approval for composed messages | **on**         | Composed asks, replies and reminders wait for an operator. |
-| SMS connector                          | none           | None: SCA conversations are email only.                    |
-| WhatsApp connector, preferred channel  | none / email   | None: SCA conversations are email only.                    |
-| Need buffer (quiet / maximum)          | 5 s / 30 s     | New needs wait this long so one message carries them all.  |
-| Reply buffer (quiet / maximum)         | 5 min / 15 min | Inbound messages wait this long to be read together.       |
-| Conversation message limit             | 50             | How much history a request joining a conversation reads.   |
+| Setting                                | Default        | Effect                                                                                     |
+| -------------------------------------- | -------------- | ------------------------------------------------------------------------------------------ |
+| Require approval for composed messages | **on**         | Composed asks, replies and reminders wait for an operator.                                 |
+| SMS connector                          | none           | None: SCA conversations are email only.                                                    |
+| WhatsApp connector, preferred channel  | none / email   | None: SCA conversations are email only.                                                    |
+| Need buffer (quiet / maximum)          | 5 s / 30 s     | The conversation rests this long after a need registers, so one message asks for them all. |
+| Reply buffer (quiet / maximum)         | 5 min / 15 min | Inbound messages wait this long to be read together.                                       |
+| Conversation message limit             | 50             | How much history a request joining a conversation reads.                                   |
 
 **Approval is the usual reason a new workflow "does nothing":** the message
 waits in the Approvals queue, and so does every reminder, templated ones
@@ -103,7 +103,9 @@ this policy, while explicit third-party CCs and escalation destinations remain.
 
 A missing-primary delivery uses the outbound approval hold, including templates
 and reminders. Set the primary on the stakeholder, then approve to retry. Approval
-refreshes contacts and cannot bypass the policy. No delivery or reminder attempt
+refreshes contacts and cannot bypass the policy. A stakeholder with no address
+at all is different: adding one ends the held draft, and the message is composed
+again over what the new address's history holds. No delivery or reminder attempt
 is recorded until the send succeeds. Inbound evidence can supersede a held draft
 and settle the request; its original deadline still applies.
 
@@ -318,7 +320,8 @@ as passing a tenant's replies to a notice on to the supplier.
   as a `race` branch.
 - **While a stakeholder has only listeners, the SCA's model never runs**: no
   reading, no reply, no review hold, and no inbound buffer, so each message
-  arrives as it lands. Beside a conversing need the conversation behaves as
+  arrives as it lands. A conversing need registered later reads what was heard
+  in its history read, pulled from the backend. Beside a conversing need the conversation behaves as
   usual, and the model never sees the listener: its `goal` is for operators.
 - **Send any notice yourself** with an `email` block: a listener sends
   nothing.
@@ -406,9 +409,8 @@ its deadline, with `abandon` it ends once its ask is sent.
   or an operator writes.
 
 **Give every need a `timeout` or `deadline` you mean.** It abandons the need
-whatever the ladder does, unless an operator review that names the need, or
-covers the whole conversation, is still open; a draft awaiting approval does
-not defer it, and one written for the need is invalidated. Without one or a policy, a need ends after about eleven silent days.
+whatever the ladder does, unless an operator review is still open; a draft awaiting approval does
+not defer it, and is invalidated. Without one or a policy, a need ends after about eleven silent days.
 Pair a long deadline with `hold` when the workflow wants the full window
 (waiting for a certificate, for example: 45 days, five reminders two weekdays apart); use
 `abandon` when silence should end the branch soon. For a demo, use minutes
@@ -487,7 +489,7 @@ always run.
 
 | `type`                                             | `data`                                                                                         |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `need:buffered`, `need:activated`                  | `null`                                                                                         |
+| `need:activated`                                   | `null`                                                                                         |
 | `message:inbound`                                  | `messageId`, `bodyText`, `channel`, `attachments[]`, `fromEmail` + `subject` or `fromPhone`    |
 | `message:outbound`                                 | `messageId`, `bodyText`, `channel`, `kind`, `fromEmail` + `toEmails` + `subject?` or `toPhone` |
 | `need:resolved`, `need:abandoned`, `need:canceled` | the result                                                                                     |
@@ -496,9 +498,9 @@ always run.
 - An inbound body is **as received**, quoted chain included; trim it before
   storing.
 - `need:activated` says work has started; under approval the first message
-  may follow days later. A registration replaced while still buffered gets
-  none: only the one that replaced it is activated. Nothing signals an operator hold, so do not project
-  a "processing" state.
+  may follow days later. A registration that replaces the need is activated
+  as soon as it arrives. `need:buffered` is accepted in `events` and never delivered.
+  Nothing signals an operator hold, so do not project a "processing" state.
 - Blocks in `do` have the path `<scm-id>.<i>.<inner-id>`; see
   [paths](paths.md).
 

@@ -6,7 +6,6 @@ Heymarket is a business texting platform that gives you the power to engage with
 type: activepiece
 with:
   piece: '@activepieces/piece-heymarket-sms'
-  version: '0.1.0'
 ```
 
 Categories: COMMERCE. See [the connector list](README.md) for how authentication and limits work.

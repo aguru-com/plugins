@@ -6,7 +6,6 @@ Open-source email platform for transactional emails, marketing campaigns, and co
 type: activepiece
 with:
   piece: '@activepieces/piece-plunk'
-  version: '0.1.0'
 ```
 
 Categories: MARKETING, COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

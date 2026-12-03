@@ -6,7 +6,6 @@ Customer service software and support ticket system
 type: activepiece
 with:
   piece: '@activepieces/piece-zendesk'
-  version: '0.5.1'
 ```
 
 Categories: CUSTOMER_SUPPORT. See [the connector list](README.md) for how authentication and limits work.

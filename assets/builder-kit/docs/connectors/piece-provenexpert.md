@@ -6,7 +6,6 @@ Collect customer reviews, send survey invitations, and pull rating data from Pro
 type: activepiece
 with:
   piece: '@activepieces/piece-provenexpert'
-  version: '0.1.0'
 ```
 
 Categories: MARKETING, FORMS_AND_SURVEYS. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ eSignature platform for sending, signing, and managing documents.
 type: activepiece
 with:
   piece: '@activepieces/piece-sign-now'
-  version: '0.0.8'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Autonomous AI Agents Revolutionizing Compliance with Smart, Adaptive Workflows.
 type: activepiece
 with:
   piece: '@activepieces/piece-flipando'
-  version: '0.1.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

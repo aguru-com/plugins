@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-qrcode'
-  version: '0.0.18'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

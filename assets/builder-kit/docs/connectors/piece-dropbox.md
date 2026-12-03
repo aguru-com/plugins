@@ -6,7 +6,6 @@ Cloud storage and file synchronization
 type: activepiece
 with:
   piece: '@activepieces/piece-dropbox'
-  version: '0.9.2'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

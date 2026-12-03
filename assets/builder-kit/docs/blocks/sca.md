@@ -46,13 +46,13 @@ event's `scmMessage`. Write the `sca` names in new work.
 
 Block-level fields:
 
-| Field          | Notes                                                                                                                                                    |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `wait`         | `true` parks until the need ends and writes the result to `out`. Default `false`: `do` runs per event in the background.                                 |
-| `one-need-per` | Expression appended to the need id (`<ref>.<id>#<value>`) so coexisting registrations are separate needs. Key on something stable across restarts.       |
-| `events`       | Progress events delivered to `do`: omitted/`[]` none, `true` all, or a list of `need:buffered`, `need:activated`, `message:inbound`, `message:outbound`. |
-| `do`           | Runs per event, sequentially in FIFO order, with the event at `ctx.event`. Terminal events always run.                                                   |
-| `out` / `as`   | One or the other: `out` writes the result to the enclosing scope (with `wait: true`); `as` only names the binding inside `do`.                           |
+| Field          | Notes                                                                                                                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `wait`         | `true` parks until the need ends and writes the result to `out`. Default `false`: `do` runs per event in the background.                                                                  |
+| `one-need-per` | Expression appended to the need id (`<ref>.<id>#<value>`) so coexisting registrations are separate needs. Key on something stable across restarts.                                        |
+| `events`       | Progress events delivered to `do`: omitted/`[]` none, `true` all, or a list of `need:activated`, `message:inbound`, `message:outbound` (`need:buffered` is accepted and never delivered). |
+| `do`           | Runs per event, sequentially in FIFO order, with the event at `ctx.event`. Terminal events always run.                                                                                    |
+| `out` / `as`   | One or the other: `out` writes the result to the enclosing scope (with `wait: true`); `as` only names the binding inside `do`.                                                            |
 
 `cancel-listeners: { when-filled: [slot, ...], blocks: ["ref.id", ...] }`
 cancels matching active listening fibers at fulfilled callback delivery, including

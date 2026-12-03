@@ -6,7 +6,6 @@ Make any action on your qdrant vector database
 type: activepiece
 with:
   piece: '@activepieces/piece-qdrant'
-  version: '0.3.7'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

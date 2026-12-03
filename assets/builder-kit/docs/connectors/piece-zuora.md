@@ -6,7 +6,6 @@ Cloud-based subscription management platform that enables businesses to launch a
 type: activepiece
 with:
   piece: '@activepieces/piece-zuora'
-  version: '0.1.6'
 ```
 
 Categories: SALES_AND_CRM, PAYMENT_PROCESSING. See [the connector list](README.md) for how authentication and limits work.

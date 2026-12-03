@@ -6,7 +6,6 @@ Modern, collaborative CRM platform built to be fully customizable and real-time.
 type: activepiece
 with:
   piece: '@activepieces/piece-attio'
-  version: '0.3.1'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

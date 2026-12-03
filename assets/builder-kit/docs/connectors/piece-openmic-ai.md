@@ -6,7 +6,6 @@ An AI-powered platform that automates phone calls using advanced language models
 type: activepiece
 with:
   piece: '@activepieces/piece-openmic-ai'
-  version: '0.2.0'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

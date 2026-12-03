@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-google-slides'
-  version: '0.4.2'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

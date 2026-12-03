@@ -6,7 +6,6 @@ Simple and secure text sharing
 type: activepiece
 with:
   piece: '@activepieces/piece-pastebin'
-  version: '0.2.8'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

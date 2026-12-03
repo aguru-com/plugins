@@ -6,7 +6,6 @@ Convert web pages and HTML to PDF with advanced formatting options
 type: activepiece
 with:
   piece: '@activepieces/piece-pdfcrowd'
-  version: '0.2.1'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

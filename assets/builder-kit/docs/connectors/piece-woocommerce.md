@@ -6,7 +6,6 @@ E-commerce platform built on WordPress
 type: activepiece
 with:
   piece: '@activepieces/piece-woocommerce'
-  version: '0.4.1'
 ```
 
 Categories: COMMERCE. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Create and edit documents online
 type: activepiece
 with:
   piece: '@activepieces/piece-google-docs'
-  version: '0.6.0'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.
