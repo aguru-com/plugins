@@ -6,7 +6,6 @@ Collect feedback, manage ideas, and publish announcements with Frill.
 type: activepiece
 with:
   piece: '@activepieces/piece-frill'
-  version: '0.1.2'
 ```
 
 Categories: CUSTOMER_SUPPORT. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Comprehensive online accounting software for small businesses.
 type: activepiece
 with:
   piece: '@activepieces/piece-zoho-books'
-  version: '0.2.0'
 ```
 
 Categories: ACCOUNTING. See [the connector list](README.md) for how authentication and limits work.

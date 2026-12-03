@@ -6,7 +6,6 @@ Trigger and call another sub flow.
 type: activepiece
 with:
   piece: '@activepieces/piece-subflows'
-  version: '0.7.0'
 ```
 
 Categories: CORE, FLOW_CONTROL. See [the connector list](README.md) for how authentication and limits work.

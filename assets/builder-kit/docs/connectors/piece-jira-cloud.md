@@ -6,7 +6,6 @@ Issue tracking and project management
 type: activepiece
 with:
   piece: '@activepieces/piece-jira-cloud'
-  version: '0.5.2'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

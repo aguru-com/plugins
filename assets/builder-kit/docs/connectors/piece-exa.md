@@ -6,7 +6,6 @@ AI-powered search and content extraction from the web.
 type: activepiece
 with:
   piece: '@activepieces/piece-exa'
-  version: '0.3.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

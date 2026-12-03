@@ -6,7 +6,6 @@ Swiss business software for accounting, invoicing, and project management
 type: activepiece
 with:
   piece: '@activepieces/piece-bexio'
-  version: '0.2.1'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

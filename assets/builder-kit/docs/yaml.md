@@ -68,19 +68,19 @@ blocks: # required — top-level sequence, run in order
 return: '${ctx.result}' # projection for the run's result
 ```
 
-| Field         | Required | Notes                                                                                                                                                                                                                                 |
-| ------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ref`         | yes      | Unique across the project; the start key and what a `workflow` block's `id` names. Non-empty, at most 255 characters, with no `.`, since it is the namespace half of every block name ([paths](paths.md#block-names-vs-block-paths)). |
-| `kind`        | yes      | `workflow` runs on its own; `subflow` only as a callable. A def without `kind` is rejected at load.                                                                                                                                   |
-| `label`       | no       | See [Labels](#labels).                                                                                                                                                                                                                |
-| `description` | no       | Free text, not interpolated.                                                                                                                                                                                                          |
-| `displayName` | no       | Each run's name. `{{params.<key>}}`, `{{workflowName}}` and `{{timestamp}}` are filled in at start; a missing param leaves its segment out. `kind: workflow` only.                                                                    |
-| `params`      | no       | `name → schema` in the [dialect](#json-schema-dialect). Validated at start; a mismatch rejects the run non-retryably.                                                                                                                 |
-| `idempotency` | no       | `{ key }`: derives the run's workflow id from the key so a duplicate start joins or is rejected rather than doubling work. See [`workflow`](#workflow) for the key rules.                                                             |
-| `triggers`    | no       | `key → trigger`: what starts a run. `kind: workflow` only. See [Triggers](#triggers).                                                                                                                                                 |
-| `subflows`    | no       | Inline subflow registry; see [Subflow files](#subflow-files).                                                                                                                                                                         |
-| `blocks`      | yes      | Top-level block sequence.                                                                                                                                                                                                             |
-| `return`      | no       | Projection over the final root ctx, same shapes as a [subflow `return`](#subflow-files). Absent: the result is the whole root ctx.                                                                                                    |
+| Field         | Required | Notes                                                                                                                                                                                                                                                        |
+| ------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ref`         | yes      | Unique across the project; the start key and what a `workflow` block's `id` names. Non-empty, at most 255 characters, with no `.`, since it is the namespace half of every block name ([paths](paths.md#block-names-vs-block-paths)).                        |
+| `kind`        | yes      | `workflow` runs on its own; `subflow` only as a callable. A def without `kind` is rejected at load.                                                                                                                                                          |
+| `label`       | no       | See [Labels](#labels).                                                                                                                                                                                                                                       |
+| `description` | no       | Free text, not interpolated.                                                                                                                                                                                                                                 |
+| `displayName` | no       | Each run's name. `{{params.<key>}}`, `{{workflowName}}` and `{{timestamp}}` are filled in at start; a missing param leaves its segment out. Any other placeholder, `{{ctx.…}}` or `${…}` included, stays literal in every run's name. `kind: workflow` only. |
+| `params`      | no       | `name → schema` in the [dialect](#json-schema-dialect). Validated at start; a mismatch rejects the run non-retryably.                                                                                                                                        |
+| `idempotency` | no       | `{ key }`: derives the run's workflow id from the key so a duplicate start joins the existing run, finished ones included, rather than doubling work. See [`workflow`](#workflow) for the key rules.                                                         |
+| `triggers`    | no       | `key → trigger`: what starts a run. `kind: workflow` only. See [Triggers](#triggers).                                                                                                                                                                        |
+| `subflows`    | no       | Inline subflow registry; see [Subflow files](#subflow-files).                                                                                                                                                                                                |
+| `blocks`      | yes      | Top-level block sequence.                                                                                                                                                                                                                                    |
+| `return`      | no       | Projection over the final root ctx, same shapes as a [subflow `return`](#subflow-files). Absent: the result is the whole root ctx.                                                                                                                           |
 
 ### Triggers
 
@@ -498,8 +498,8 @@ A leaf block dispatches one activity and writes its result to `ctx[out]`.
 ### `activepiece`
 
 Executes an action from an installed Activepieces package in a regular Temporal
-activity. Use the installed catalog in Blockopedia to select the exact package
-version and action; the worker rejects a missing version/action before reading
+activity. Use the installed catalog in Blockopedia to select the package and
+action; the worker rejects an uninstalled package or action before reading
 credentials.
 
 ```yaml
@@ -507,7 +507,6 @@ credentials.
   type: activepiece
   with:
     piece: '@activepieces/piece-http'
-    version: '0.13.0'
     action: parse_url
     input: { url: '${params.url}' }
   out: parsed-url
@@ -1603,13 +1602,13 @@ event's `scmMessage`. Write the `sca` names in new work.
 
 Block-level fields:
 
-| Field          | Notes                                                                                                                                                    |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `wait`         | `true` parks until the need ends and writes the result to `out`. Default `false`: `do` runs per event in the background.                                 |
-| `one-need-per` | Expression appended to the need id (`<ref>.<id>#<value>`) so coexisting registrations are separate needs. Key on something stable across restarts.       |
-| `events`       | Progress events delivered to `do`: omitted/`[]` none, `true` all, or a list of `need:buffered`, `need:activated`, `message:inbound`, `message:outbound`. |
-| `do`           | Runs per event, sequentially in FIFO order, with the event at `ctx.event`. Terminal events always run.                                                   |
-| `out` / `as`   | One or the other: `out` writes the result to the enclosing scope (with `wait: true`); `as` only names the binding inside `do`.                           |
+| Field          | Notes                                                                                                                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `wait`         | `true` parks until the need ends and writes the result to `out`. Default `false`: `do` runs per event in the background.                                                                  |
+| `one-need-per` | Expression appended to the need id (`<ref>.<id>#<value>`) so coexisting registrations are separate needs. Key on something stable across restarts.                                        |
+| `events`       | Progress events delivered to `do`: omitted/`[]` none, `true` all, or a list of `need:activated`, `message:inbound`, `message:outbound` (`need:buffered` is accepted and never delivered). |
+| `do`           | Runs per event, sequentially in FIFO order, with the event at `ctx.event`. Terminal events always run.                                                                                    |
+| `out` / `as`   | One or the other: `out` writes the result to the enclosing scope (with `wait: true`); `as` only names the binding inside `do`.                                                            |
 
 `cancel-listeners: { when-filled: [slot, ...], blocks: ["ref.id", ...] }`
 cancels matching active listening fibers at fulfilled callback delivery, including
@@ -2212,6 +2211,14 @@ spawning another.
 with reject-duplicate reuse so a closed run is never extended. If a run with
 that id exists, running or closed, the block joins it and reports its
 `status`. Top-level starts share the same model.
+
+**A key joins finished runs too.** It names one run for good: once that run
+has completed, failed or been cancelled, every later start with the same key
+joins it and does no work. A key meant to run once per cycle must carry the
+cycle, e.g. `gas-job-${params.propertyId}-${params.scanDate}` rather than a
+value that stays the same across cycles. A joined top-level start answers
+`deduplicated: true` and the UI links to the existing run; a joined child
+reports `isNew: false`.
 
 **A key template is not wfexpr.** It substitutes dotted paths only —
 `${ctx.<path>}`, or the aliases `${params.<path>}` / `${trigger.<path>}`,

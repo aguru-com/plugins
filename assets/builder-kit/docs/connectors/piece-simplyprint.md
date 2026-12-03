@@ -6,7 +6,6 @@
 type: activepiece
 with:
   piece: '@activepieces/piece-simplyprint'
-  version: '0.6.7'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

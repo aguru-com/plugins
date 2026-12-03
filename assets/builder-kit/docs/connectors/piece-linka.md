@@ -6,7 +6,6 @@ Linka white-label B2B marketplace platform powers communities and digital storef
 type: activepiece
 with:
   piece: '@activepieces/piece-linka'
-  version: '0.1.6'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.
@@ -283,7 +282,7 @@ Kind: not safe to repeat.
 | `contactXref` | string | no |  | External Contact ID. External Contact Reference (ID) . Will be used for looking a client. |
 | `status` | string | yes | `"Draft"` | Status. One of `"Draft"`, `"Final"`, `"Paid"`, `"Sent"`. |
 | `invoiceNo` | number | yes | `0` | Invoice No.. |
-| `date` | ISO date-time string | yes | `"2026-12-01T13:15:31.647Z"` | Date of the Invoice. should be like this: 2024-06-11T11:11:41Z. |
+| `date` | ISO date-time string | yes | `"2026-12-03T18:52:36.757Z"` | Date of the Invoice. should be like this: 2024-06-11T11:11:41Z. |
 | `dueDate` | ISO date-time string | yes |  | Due Date of the Invoice. should be like this: 2024-06-11T11:11:41Z. |
 | `currencyId` | string | yes | `"USD"` | Currency Id. One of `"USD"`, `"JPY"`, `"IND"`, `"EUR"`, `"GBP"`, `"AUD"`, `"CAD"`, `"CHF"`, `"CNY"`, `"SEK"`, `"NZD"`. |
 | `grandTotal` | number | no | `0` | Grand Total. |
@@ -324,7 +323,7 @@ Kind: not safe to repeat.
 | `productCode` | string | no |  | Product Code. Product Code. We will look up the product. |
 | `itemDescription` | string | no |  | Description. |
 | `sortOrder` | number | no | `0` | Sort Order. |
-| `transactionDate` | ISO date-time string | yes | `"2026-12-01T13:15:31.647Z"` | Transaction Date. should be like this: 2024-06-11T11:11:41Z. |
+| `transactionDate` | ISO date-time string | yes | `"2026-12-03T18:52:36.758Z"` | Transaction Date. should be like this: 2024-06-11T11:11:41Z. |
 | `transactionDescription` | string | no |  | Transaction Description. |
 | `amount` | number | no | `0` | Amount. |
 | `gatewayName` | string | no |  | Gateway Name. |

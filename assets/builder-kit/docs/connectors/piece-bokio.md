@@ -6,7 +6,6 @@ Bokio is an accounting software platform which offers digital bookkeeping, invoi
 type: activepiece
 with:
   piece: '@activepieces/piece-bokio'
-  version: '0.1.0'
 ```
 
 Categories: ACCOUNTING. See [the connector list](README.md) for how authentication and limits work.

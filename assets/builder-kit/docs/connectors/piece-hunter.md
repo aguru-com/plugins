@@ -6,7 +6,6 @@ Find, verify and manage professional email addresses at scale. Automate email di
 type: activepiece
 with:
   piece: '@activepieces/piece-hunter'
-  version: '0.1.7'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

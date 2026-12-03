@@ -6,7 +6,6 @@ Pause your flow for a set duration or until a specific time
 type: activepiece
 with:
   piece: '@activepieces/piece-delay'
-  version: '0.4.0'
 ```
 
 Categories: CORE, FLOW_CONTROL. See [the connector list](README.md) for how authentication and limits work.

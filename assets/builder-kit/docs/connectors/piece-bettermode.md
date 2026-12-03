@@ -6,7 +6,6 @@ Feature-rich engagement platform. Browse beautifully designed templates, each fl
 type: activepiece
 with:
   piece: '@activepieces/piece-bettermode'
-  version: '0.2.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

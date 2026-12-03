@@ -6,7 +6,6 @@ Grow your business on Instagram
 type: activepiece
 with:
   piece: '@activepieces/piece-instagram-business'
-  version: '1.0.2'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

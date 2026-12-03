@@ -6,7 +6,6 @@ Manipulate CSV text
 type: activepiece
 with:
   piece: '@activepieces/piece-csv'
-  version: '0.5.0'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

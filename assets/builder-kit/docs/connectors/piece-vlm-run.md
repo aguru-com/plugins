@@ -6,7 +6,6 @@ VLM Run is a visual AI platform that extracts data from images, videos, audio, a
 type: activepiece
 with:
   piece: '@activepieces/piece-vlm-run'
-  version: '0.2.0'
 ```
 
 Categories: BUSINESS_INTELLIGENCE, CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

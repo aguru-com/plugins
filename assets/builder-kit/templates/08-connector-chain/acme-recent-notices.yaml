@@ -9,7 +9,6 @@ blocks:
     type: activepiece
     with:
       piece: '@activepieces/piece-date-helper'
-      version: '0.2.0'
       action: get_current_date
       input:
         timeFormat: 'X'
@@ -20,7 +19,6 @@ blocks:
     type: activepiece
     with:
       piece: '@activepieces/piece-date-helper'
-      version: '0.2.0'
       action: add_subtract_date
       input:
         inputDate: '${ctx.now.result}'
@@ -34,7 +32,6 @@ blocks:
     type: activepiece
     with:
       piece: '@activepieces/piece-rss'
-      version: '0.7.0'
       action: rss_read_feed
       input:
         rss_feed_url: '${params.feedUrl}'

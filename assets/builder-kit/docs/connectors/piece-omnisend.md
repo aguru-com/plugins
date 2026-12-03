@@ -6,7 +6,6 @@ All-in-one ecommerce marketing platform for email, SMS, and push notification ca
 type: activepiece
 with:
   piece: '@activepieces/piece-omnisend'
-  version: '0.1.0'
 ```
 
 Categories: MARKETING, SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

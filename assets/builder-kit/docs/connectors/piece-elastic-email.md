@@ -6,7 +6,6 @@ Email delivery and marketing platform for sending emails, managing contacts, cam
 type: activepiece
 with:
   piece: '@activepieces/piece-elastic-email'
-  version: '0.3.2'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

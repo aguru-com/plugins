@@ -6,7 +6,6 @@ Collaboration platform for remote teams to organize projects, tasks and AI agent
 type: activepiece
 with:
   piece: '@activepieces/piece-taskade'
-  version: '0.3.1'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

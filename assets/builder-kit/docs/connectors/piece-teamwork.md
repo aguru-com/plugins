@@ -6,7 +6,6 @@ Teamwork is a work and project management tool that helps teams improve collabor
 type: activepiece
 with:
   piece: '@activepieces/piece-teamwork'
-  version: '0.1.7'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

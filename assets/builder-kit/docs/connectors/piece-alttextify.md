@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-alttextify'
-  version: '0.2.1'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

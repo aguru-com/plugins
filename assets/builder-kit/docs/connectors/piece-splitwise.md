@@ -6,7 +6,6 @@ Splitwise is a expense splitting app that helps you track and settle bills with 
 type: activepiece
 with:
   piece: '@activepieces/piece-splitwise'
-  version: '0.1.7'
 ```
 
 Categories: ACCOUNTING. See [the connector list](README.md) for how authentication and limits work.

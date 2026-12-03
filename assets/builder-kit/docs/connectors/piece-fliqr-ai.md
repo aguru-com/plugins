@@ -6,7 +6,6 @@ Omnichannel AI chatbot enhancing customer interactions across WhatsApp, Facebook
 type: activepiece
 with:
   piece: '@activepieces/piece-fliqr-ai'
-  version: '0.2.1'
 ```
 
 Categories: COMMUNICATION, CUSTOMER_SUPPORT, MARKETING. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Cryptolens is a Software Licensing as a Service (SLaaS) platform that provides d
 type: activepiece
 with:
   piece: '@activepieces/piece-cryptolens'
-  version: '0.2.0'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Receive triggers for donations, subscriptions, commissions, and shop orders from
 type: activepiece
 with:
   piece: '@activepieces/piece-ko-fi'
-  version: '0.0.5'
 ```
 
 Categories: PAYMENT_PROCESSING. See [the connector list](README.md) for how authentication and limits work.

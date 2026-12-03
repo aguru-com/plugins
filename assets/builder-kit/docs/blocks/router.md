@@ -42,4 +42,4 @@ Block fields:
 
 ## Used in
 
-[04-sca-follow-up-escalation](../../templates/04-sca-follow-up-escalation/README.md)
+[04-sca-follow-up-escalation](../../templates/04-sca-follow-up-escalation/README.md), [13-message-triage](../../templates/13-message-triage/README.md)

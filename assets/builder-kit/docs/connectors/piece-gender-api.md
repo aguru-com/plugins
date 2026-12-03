@@ -6,7 +6,6 @@ Predict the gender of a person based on their name using Gender-api service.
 type: activepiece
 with:
   piece: '@activepieces/piece-gender-api'
-  version: '0.1.1'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

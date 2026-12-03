@@ -6,7 +6,6 @@ Integrate with Sitespeakai to leverage AI-powered chatbots and enhance user inte
 type: activepiece
 with:
   piece: '@activepieces/piece-sitespeakai'
-  version: '0.1.6'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

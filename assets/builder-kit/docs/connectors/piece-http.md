@@ -6,7 +6,6 @@ Send HTTP requests to any URL and use the response in your flow
 type: activepiece
 with:
   piece: '@activepieces/piece-http'
-  version: '0.13.0'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

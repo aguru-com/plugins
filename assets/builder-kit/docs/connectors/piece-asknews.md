@@ -6,7 +6,6 @@ AskNews piece allows you to search and retrieve enriched real-time and historica
 type: activepiece
 with:
   piece: '@activepieces/piece-asknews'
-  version: '0.1.0'
 ```
 
 Categories: COMMERCE. See [the connector list](README.md) for how authentication and limits work.

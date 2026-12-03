@@ -6,7 +6,6 @@ AI-powered language translation
 type: activepiece
 with:
   piece: '@activepieces/piece-deepl'
-  version: '0.2.2'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

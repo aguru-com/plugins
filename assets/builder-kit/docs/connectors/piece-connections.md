@@ -6,7 +6,6 @@ Read connections dynamically
 type: activepiece
 with:
   piece: '@activepieces/piece-connections'
-  version: '0.5.10'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

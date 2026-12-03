@@ -6,7 +6,6 @@ Detect risky wallet behavior
 type: activepiece
 with:
   piece: '@activepieces/piece-chain-aware'
-  version: '0.1.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

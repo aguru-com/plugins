@@ -6,7 +6,6 @@ Everything you need to transform your business with AI, from custom chatbots to 
 type: activepiece
 with:
   piece: '@activepieces/piece-retune'
-  version: '0.2.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

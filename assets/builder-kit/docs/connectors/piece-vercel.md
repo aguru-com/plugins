@@ -6,7 +6,6 @@ Deploy projects and manage environment variables on Vercel.
 type: activepiece
 with:
   piece: '@activepieces/piece-vercel'
-  version: '0.1.1'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

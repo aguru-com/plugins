@@ -6,7 +6,6 @@ WebScraping AI is a powerful tool that allows you to scrape websites and extract
 type: activepiece
 with:
   piece: '@activepieces/piece-webscraping-ai'
-  version: '0.2.0'
 ```
 
 Categories: DEVELOPER_TOOLS, ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

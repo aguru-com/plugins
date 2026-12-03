@@ -6,7 +6,6 @@ Vero is an event-based messaging platform. Increase conversions and customer sat
 type: activepiece
 with:
   piece: '@activepieces/piece-vero'
-  version: '0.1.7'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

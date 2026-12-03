@@ -6,7 +6,6 @@ AI agents for lead conversion and appointment booking.
 type: activepiece
 with:
   piece: '@activepieces/piece-bookedin'
-  version: '0.2.0'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

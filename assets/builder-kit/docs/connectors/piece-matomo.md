@@ -6,7 +6,6 @@ Open source alternative to Google Analytics
 type: activepiece
 with:
   piece: '@activepieces/piece-matomo'
-  version: '0.2.2'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Social media scheduling: create, schedule, edit and track posts across your Nuel
 type: activepiece
 with:
   piece: '@activepieces/piece-nuelink'
-  version: '0.2.1'
 ```
 
 Categories: CONTENT_AND_FILES, MARKETING. See [the connector list](README.md) for how authentication and limits work.

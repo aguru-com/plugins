@@ -6,7 +6,6 @@ AI-powered meeting intelligence – be the brightest person in the room.
 type: activepiece
 with:
   piece: '@activepieces/piece-hedy'
-  version: '0.2.5'
 ```
 
 Categories: PRODUCTIVITY, ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

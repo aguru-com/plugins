@@ -6,7 +6,6 @@ Post to LinkedIn profiles and Company Pages
 type: activepiece
 with:
   piece: '@activepieces/piece-linkedin'
-  version: '0.5.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

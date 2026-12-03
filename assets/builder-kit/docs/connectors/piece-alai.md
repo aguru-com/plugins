@@ -6,7 +6,6 @@ AI-powered presentation generation API. Create, export, and manage professional 
 type: activepiece
 with:
   piece: '@activepieces/piece-alai'
-  version: '0.2.0'
 ```
 
 Categories: CONTENT_AND_FILES, ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

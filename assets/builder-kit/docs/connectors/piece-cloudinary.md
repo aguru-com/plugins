@@ -6,7 +6,6 @@ Cloudinary is a cloud-based image and video management platform that allows you 
 type: activepiece
 with:
   piece: '@activepieces/piece-cloudinary'
-  version: '0.2.0'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

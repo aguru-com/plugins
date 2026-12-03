@@ -6,7 +6,6 @@ Convert JSON to text and vice versa
 type: activepiece
 with:
   piece: '@activepieces/piece-json'
-  version: '0.1.14'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

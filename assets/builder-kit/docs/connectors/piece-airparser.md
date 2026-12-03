@@ -6,7 +6,6 @@ Extract structured data from emails, PDFs, or documents with Airparser.
 type: activepiece
 with:
   piece: '@activepieces/piece-airparser'
-  version: '0.1.7'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

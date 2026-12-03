@@ -6,7 +6,6 @@ Open-source marketing automation software
 type: activepiece
 with:
   piece: '@activepieces/piece-mautic'
-  version: '0.7.0'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

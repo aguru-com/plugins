@@ -6,7 +6,6 @@ Cross-device notification service
 type: activepiece
 with:
   piece: '@activepieces/piece-pushbullet'
-  version: '0.2.0'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

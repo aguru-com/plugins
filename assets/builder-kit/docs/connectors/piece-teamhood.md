@@ -6,7 +6,6 @@ Visual project management for boards, tasks, and timelogs in Teamhood.
 type: activepiece
 with:
   piece: '@activepieces/piece-teamhood'
-  version: '0.1.0'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

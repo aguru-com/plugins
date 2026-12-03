@@ -6,7 +6,6 @@ Cloud accounting for small businesses — manage contacts, sales invoices, purch
 type: activepiece
 with:
   piece: '@activepieces/piece-sage-accounting'
-  version: '0.0.1'
 ```
 
 Categories: ACCOUNTING. See [the connector list](README.md) for how authentication and limits work.

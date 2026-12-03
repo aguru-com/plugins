@@ -6,7 +6,6 @@ Ecommerce platform for online stores
 type: activepiece
 with:
   piece: '@activepieces/piece-shopify'
-  version: '0.9.1'
 ```
 
 Categories: COMMERCE. See [the connector list](README.md) for how authentication and limits work.

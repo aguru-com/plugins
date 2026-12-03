@@ -6,7 +6,6 @@ Enterprise-grade relational database
 type: activepiece
 with:
   piece: '@activepieces/piece-oracle-database'
-  version: '0.1.15'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

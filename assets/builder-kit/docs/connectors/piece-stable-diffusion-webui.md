@@ -6,7 +6,6 @@ A web interface for Stable Diffusion
 type: activepiece
 with:
   piece: '@activepieces/piece-stable-diffusion-webui'
-  version: '0.1.6'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

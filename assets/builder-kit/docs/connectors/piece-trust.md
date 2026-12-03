@@ -6,7 +6,6 @@ Collect and manage video and text testimonials from your customers.
 type: activepiece
 with:
   piece: '@activepieces/piece-trust'
-  version: '0.1.0'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Writesonic AI-powered writing assistant
 type: activepiece
 with:
   piece: '@activepieces/piece-writesonic-bulk'
-  version: '0.2.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

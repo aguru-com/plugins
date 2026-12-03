@@ -6,7 +6,6 @@ Let's Calendar is a powerful calendar management tool that helps you organize yo
 type: activepiece
 with:
   piece: '@activepieces/piece-lets-calendar'
-  version: '0.1.0'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

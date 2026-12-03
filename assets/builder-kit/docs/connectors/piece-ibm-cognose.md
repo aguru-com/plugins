@@ -6,7 +6,6 @@ Business intelligence and performance management suite for data analysis and rep
 type: activepiece
 with:
   piece: '@activepieces/piece-ibm-cognose'
-  version: '0.2.0'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

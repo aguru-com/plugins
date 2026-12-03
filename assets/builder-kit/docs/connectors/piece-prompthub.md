@@ -6,7 +6,6 @@ Integrate with PromptHub projects, retrieve heads, and run prompts.
 type: activepiece
 with:
   piece: '@activepieces/piece-prompthub'
-  version: '0.2.1'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

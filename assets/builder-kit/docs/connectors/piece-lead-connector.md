@@ -6,7 +6,6 @@ Lead Connector - Go High Level
 type: activepiece
 with:
   piece: '@activepieces/piece-lead-connector'
-  version: '0.4.1'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

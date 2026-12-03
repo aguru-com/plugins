@@ -6,7 +6,6 @@ Easily send email and SMS campaigns and boost your business
 type: activepiece
 with:
   piece: '@activepieces/piece-acumbamail'
-  version: '0.2.7'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

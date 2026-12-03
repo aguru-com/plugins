@@ -6,7 +6,6 @@ Connect with SimpliRoute, the last-mile delivery optimization platform. Manage c
 type: activepiece
 with:
   piece: '@activepieces/piece-simpliroute'
-  version: '0.2.0'
 ```
 
 Categories: PRODUCTIVITY, BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

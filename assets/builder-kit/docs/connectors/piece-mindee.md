@@ -6,7 +6,6 @@ Document automation API
 type: activepiece
 with:
   piece: '@activepieces/piece-mindee'
-  version: '0.3.1'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

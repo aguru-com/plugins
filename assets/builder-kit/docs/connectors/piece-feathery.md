@@ -6,7 +6,6 @@ Build powerful forms, workflows, and document automation.
 type: activepiece
 with:
   piece: '@activepieces/piece-feathery'
-  version: '0.1.7'
 ```
 
 Categories: FORMS_AND_SURVEYS. See [the connector list](README.md) for how authentication and limits work.

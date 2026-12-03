@@ -6,7 +6,6 @@ Free open-source invoicing tool
 type: activepiece
 with:
   piece: '@activepieces/piece-invoiceninja'
-  version: '0.4.1'
 ```
 
 Categories: ACCOUNTING. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Data warehouse built for the cloud
 type: activepiece
 with:
   piece: '@activepieces/piece-snowflake'
-  version: '0.3.6'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

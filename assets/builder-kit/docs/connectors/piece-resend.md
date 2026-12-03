@@ -6,7 +6,6 @@ The email API for developers
 type: activepiece
 with:
   piece: '@activepieces/piece-resend'
-  version: '0.5.2'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

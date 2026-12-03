@@ -6,7 +6,6 @@ AV1 video encoding and transcoding via slashed.cloud.
 type: activepiece
 with:
   piece: '@activepieces/piece-slashed'
-  version: '0.1.0'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

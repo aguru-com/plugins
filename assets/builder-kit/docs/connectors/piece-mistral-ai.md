@@ -6,7 +6,6 @@ Mistral AI provides state-of-the-art open-weight and hosted language models for 
 type: activepiece
 with:
   piece: '@activepieces/piece-mistral-ai'
-  version: '0.4.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

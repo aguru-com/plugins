@@ -6,7 +6,6 @@ Schedule, publish and analyze social media posts across multiple channels with B
 type: activepiece
 with:
   piece: '@activepieces/piece-buffer'
-  version: '0.1.2'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

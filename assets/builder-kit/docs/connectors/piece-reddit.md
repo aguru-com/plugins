@@ -6,7 +6,6 @@ Interact with Reddit - fetch and submit posts.
 type: activepiece
 with:
   piece: '@activepieces/piece-reddit'
-  version: '0.4.0'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

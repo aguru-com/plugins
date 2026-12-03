@@ -6,7 +6,6 @@ Streamline your scheduling
 type: activepiece
 with:
   piece: '@activepieces/piece-tidycal'
-  version: '0.2.0'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

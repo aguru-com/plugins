@@ -6,7 +6,6 @@ tools to manipulate data structure
 type: activepiece
 with:
   piece: '@activepieces/piece-data-mapper'
-  version: '0.3.21'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

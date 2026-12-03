@@ -6,7 +6,6 @@ AI voice agent platform. Create outbound calls, manage assistants, and retrieve 
 type: activepiece
 with:
   piece: '@activepieces/piece-vapi'
-  version: '0.1.0'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

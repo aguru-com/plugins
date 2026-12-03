@@ -6,7 +6,6 @@ Workforce management platform for scheduling and forecasting
 type: activepiece
 with:
   piece: '@activepieces/piece-assembled'
-  version: '0.1.9'
 ```
 
 Categories: PRODUCTIVITY, HUMAN_RESOURCES. See [the connector list](README.md) for how authentication and limits work.

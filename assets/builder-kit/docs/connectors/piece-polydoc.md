@@ -6,7 +6,6 @@ Convert HTML or a URL to PDF, capture screenshots, and generate EU e-invoices (F
 type: activepiece
 with:
   piece: '@activepieces/piece-polydoc'
-  version: '0.1.1'
 ```
 
 Categories: CONTENT_AND_FILES, PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

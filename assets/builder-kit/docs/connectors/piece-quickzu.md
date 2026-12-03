@@ -6,7 +6,6 @@ Streamline ordering from whatsapp
 type: activepiece
 with:
   piece: '@activepieces/piece-quickzu'
-  version: '0.1.7'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

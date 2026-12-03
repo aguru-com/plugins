@@ -6,7 +6,6 @@ Lever is a modern, collaborative recruiting platform that powers a more human ap
 type: activepiece
 with:
   piece: '@activepieces/piece-lever'
-  version: '0.2.0'
 ```
 
 Categories: HUMAN_RESOURCES. See [the connector list](README.md) for how authentication and limits work.

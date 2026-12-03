@@ -6,7 +6,6 @@ Cloud storage by Microsoft
 type: activepiece
 with:
   piece: '@activepieces/piece-microsoft-onedrive'
-  version: '0.6.1'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

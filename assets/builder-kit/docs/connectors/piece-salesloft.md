@@ -6,7 +6,6 @@ Sales engagement platform for cadences, people, and revenue workflows.
 type: activepiece
 with:
   piece: '@activepieces/piece-salesloft'
-  version: '0.1.0'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

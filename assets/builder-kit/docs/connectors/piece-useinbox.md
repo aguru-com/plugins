@@ -6,7 +6,6 @@ Email marketing and transactional email automation with INBOX (useinbox.com). Ma
 type: activepiece
 with:
   piece: '@activepieces/piece-useinbox'
-  version: '0.1.0'
 ```
 
 Categories: MARKETING, COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

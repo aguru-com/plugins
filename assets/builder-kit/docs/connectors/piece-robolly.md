@@ -6,7 +6,6 @@ Robolly is the all‑in‑one service for personalized image, video & PDF genera
 type: activepiece
 with:
   piece: '@activepieces/piece-robolly'
-  version: '0.3.0'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

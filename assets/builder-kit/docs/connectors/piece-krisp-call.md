@@ -6,7 +6,6 @@ KrispCall is a cloud telephony system for modern businesses, offering advanced f
 type: activepiece
 with:
   piece: '@activepieces/piece-krisp-call'
-  version: '0.1.7'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

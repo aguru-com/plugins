@@ -6,7 +6,6 @@ Dub is the modern link attribution platform for creating, managing, and analysin
 type: activepiece
 with:
   piece: '@activepieces/piece-dub'
-  version: '0.1.2'
 ```
 
 Categories: MARKETING, DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

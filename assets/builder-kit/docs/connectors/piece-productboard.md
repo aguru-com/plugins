@@ -6,7 +6,6 @@ Productboard is a product management tool that helps you manage your product roa
 type: activepiece
 with:
   piece: '@activepieces/piece-productboard'
-  version: '0.1.8'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

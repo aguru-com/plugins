@@ -18,6 +18,7 @@ schema check and the platform itself. When those disagree with your expectations
 | Sending a message: `sca` or `email`            | `docs/platform-rules.md#messages-to-people-outside-the-org`  |
 | Passing one person's reply to another          | template 12                                                  |
 | Reading a document someone sends               | `docs/blocks/llm.md`, template 09                            |
+| Sorting or rating text outside a conversation  | `docs/platform-rules.md`, template 13                        |
 | Calling an LLM; configuring its model and key  | `docs/blocks/llm.md`, template 10 (including org setup)      |
 | Named stages, rework, several endings          | `docs/state-machine.md`, template 05                         |
 | Configuration, installations, how runs behave  | `docs/concepts.md`                                           |
@@ -26,7 +27,7 @@ schema check and the platform itself. When those disagree with your expectations
 
 ## Start from a template
 
-`templates/` holds twelve tested projects in the fictional Acme Jobs domain,
+`templates/` holds thirteen tested projects in the fictional Acme Jobs domain,
 each adding one idea. Copy the nearest one, then change it.
 
 | Template                      | Start here for                                        |
@@ -43,6 +44,7 @@ each adding one idea. Copy the nearest one, then change it.
 | `10-llm-classification`       | A complete LLM project, including model and key setup |
 | `11-oauth-client-credentials` | An API behind OAuth2 client credentials; token setup  |
 | `12-cross-party-relay`        | One person's reply passed to another, kept private    |
+| `13-message-triage`           | A message read by a model, checked before any reply   |
 
 ## How to work here, in order
 
@@ -81,8 +83,8 @@ Every check of your workflow is a live run.
   notes, no other person's words, no invented values. See
   `docs/platform-rules.md#messages-to-people-outside-the-org`.
 - **A connector before hand-written `http`.** For a third-party service, look
-  it up in `docs/connectors/README.md` first; copy `piece`, `version` and
-  `action` exactly from its page, and read its result by the output fields
+  it up in `docs/connectors/README.md` first; copy `piece` and `action`
+  exactly from its page, and read its result by the output fields
   listed there. Use `http` for your own API and for
   services with no connector.
 - **Review omitted definitions before deployment.** A complete bundle replaces

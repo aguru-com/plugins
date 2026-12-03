@@ -6,7 +6,6 @@ Lemon Squeezy is a payment gateway for e-commerce and subscription-based busines
 type: activepiece
 with:
   piece: '@activepieces/piece-lemon-squeezy'
-  version: '0.3.1'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

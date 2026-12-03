@@ -6,7 +6,6 @@ Sync invoices, bills, customers, vendors and payments with QuickBooks Desktop th
 type: activepiece
 with:
   piece: '@activepieces/piece-quickbooks-desktop-conductor'
-  version: '0.1.2'
 ```
 
 Categories: ACCOUNTING. See [the connector list](README.md) for how authentication and limits work.

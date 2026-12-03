@@ -6,7 +6,6 @@ Open-source alternative to Calendly
 type: activepiece
 with:
   piece: '@activepieces/piece-cal-com'
-  version: '0.5.0'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

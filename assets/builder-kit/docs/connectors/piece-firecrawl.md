@@ -6,7 +6,6 @@ The context API to search, scrape, and interact with the web at scale.
 type: activepiece
 with:
   piece: '@activepieces/piece-firecrawl'
-  version: '0.6.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

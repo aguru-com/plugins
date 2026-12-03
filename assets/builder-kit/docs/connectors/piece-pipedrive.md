@@ -6,7 +6,6 @@ Sales CRM and pipeline management software
 type: activepiece
 with:
   piece: '@activepieces/piece-pipedrive'
-  version: '0.10.2'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

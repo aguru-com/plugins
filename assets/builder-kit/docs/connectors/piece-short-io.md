@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-short-io'
-  version: '0.3.1'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

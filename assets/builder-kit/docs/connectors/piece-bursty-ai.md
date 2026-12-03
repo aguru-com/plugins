@@ -6,7 +6,6 @@ Automate content creation, SEO optimization, email outreach, and influencer part
 type: activepiece
 with:
   piece: '@activepieces/piece-bursty-ai'
-  version: '0.1.8'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

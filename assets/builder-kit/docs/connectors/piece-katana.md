@@ -6,7 +6,6 @@ Katana is a cloud-based manufacturing ERP software for inventory, production, an
 type: activepiece
 with:
   piece: '@activepieces/piece-katana'
-  version: '0.2.0'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

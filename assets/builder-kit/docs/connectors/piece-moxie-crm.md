@@ -6,7 +6,6 @@ CRM build for the freelancers.
 type: activepiece
 with:
   piece: '@activepieces/piece-moxie-crm'
-  version: '0.4.0'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

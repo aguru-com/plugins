@@ -6,7 +6,6 @@ Video conferencing, web conferencing, webinars, screen sharing
 type: activepiece
 with:
   piece: '@activepieces/piece-zoom'
-  version: '0.9.1'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

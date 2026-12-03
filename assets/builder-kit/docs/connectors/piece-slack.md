@@ -6,7 +6,6 @@ Channel-based messaging platform
 type: activepiece
 with:
   piece: '@activepieces/piece-slack'
-  version: '0.23.1'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

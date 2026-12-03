@@ -6,7 +6,6 @@ Turn your spreadsheets into smart database apps
 type: activepiece
 with:
   piece: '@activepieces/piece-retable'
-  version: '0.2.0'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

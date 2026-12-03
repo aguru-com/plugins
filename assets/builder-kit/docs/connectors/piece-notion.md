@@ -6,7 +6,6 @@ The all-in-one workspace
 type: activepiece
 with:
   piece: '@activepieces/piece-notion'
-  version: '0.7.5'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

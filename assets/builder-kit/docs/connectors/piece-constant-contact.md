@@ -6,7 +6,6 @@ Email marketing for small businesses
 type: activepiece
 with:
   piece: '@activepieces/piece-constant-contact'
-  version: '0.3.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

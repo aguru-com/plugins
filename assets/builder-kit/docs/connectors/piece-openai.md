@@ -6,7 +6,6 @@ Chat, images, audio and embeddings from OpenAI models.
 type: activepiece
 with:
   piece: '@activepieces/piece-openai'
-  version: '0.13.2'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

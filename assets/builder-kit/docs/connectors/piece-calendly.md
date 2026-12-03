@@ -6,7 +6,6 @@ Simple, modern scheduling
 type: activepiece
 with:
   piece: '@activepieces/piece-calendly'
-  version: '0.6.0'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

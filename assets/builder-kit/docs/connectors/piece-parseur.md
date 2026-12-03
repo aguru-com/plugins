@@ -6,7 +6,6 @@ Parseur is a document/email parsing tool that extracts structured data from emai
 type: activepiece
 with:
   piece: '@activepieces/piece-parseur'
-  version: '0.2.2'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

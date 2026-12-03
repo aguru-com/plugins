@@ -508,10 +508,6 @@
                   "type": "string",
                   "minLength": 1
                 },
-                "version": {
-                  "type": "string",
-                  "pattern": "^\\d+\\.\\d+\\.\\d+$"
-                },
                 "action": {
                   "type": "string",
                   "minLength": 1
@@ -543,7 +539,6 @@
               },
               "required": [
                 "piece",
-                "version",
                 "action"
               ],
               "additionalProperties": false

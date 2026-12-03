@@ -6,7 +6,6 @@ ClearoutPhone is a phone number validation and verification service that helps b
 type: activepiece
 with:
   piece: '@activepieces/piece-clearoutphone'
-  version: '0.1.8'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

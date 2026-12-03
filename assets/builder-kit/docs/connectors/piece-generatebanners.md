@@ -6,7 +6,6 @@ Image generation API for banners and social media posts
 type: activepiece
 with:
   piece: '@activepieces/piece-generatebanners'
-  version: '0.4.7'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

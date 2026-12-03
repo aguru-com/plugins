@@ -6,7 +6,6 @@ Helps you search, summarize, and translate knowledge from hundreds of documents 
 type: activepiece
 with:
   piece: '@activepieces/piece-afforai'
-  version: '0.1.7'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

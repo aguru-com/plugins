@@ -6,7 +6,6 @@ YouTube Transcripts
 type: activepiece
 with:
   piece: '@activepieces/piece-gistly'
-  version: '0.1.7'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, DEVELOPER_TOOLS, CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Generate and manage AI avatar videos using HeyGen.
 type: activepiece
 with:
   piece: '@activepieces/piece-heygen'
-  version: '0.2.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

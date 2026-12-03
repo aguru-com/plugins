@@ -6,7 +6,6 @@ Sharing code snippets platform
 type: activepiece
 with:
   piece: '@activepieces/piece-pastefy'
-  version: '0.3.1'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

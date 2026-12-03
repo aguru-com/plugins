@@ -6,7 +6,6 @@ Powerful CRM that offers tools for sales, customer service, and marketing automa
 type: activepiece
 with:
   piece: '@activepieces/piece-hubspot'
-  version: '0.12.1'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Enrich company and people data, monitor changes, and get notified with Pubrio.
 type: activepiece
 with:
   piece: '@activepieces/piece-pubrio'
-  version: '0.1.1'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

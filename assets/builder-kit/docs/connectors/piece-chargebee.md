@@ -6,7 +6,6 @@ Subscription billing and revenue operations platform for managing customers and 
 type: activepiece
 with:
   piece: '@activepieces/piece-chargebee'
-  version: '0.1.2'
 ```
 
 Categories: ACCOUNTING, PAYMENT_PROCESSING. See [the connector list](README.md) for how authentication and limits work.

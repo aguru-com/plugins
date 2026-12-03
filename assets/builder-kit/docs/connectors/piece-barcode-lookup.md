@@ -6,7 +6,6 @@ Lookup product information by barcode number
 type: activepiece
 with:
   piece: '@activepieces/piece-barcode-lookup'
-  version: '0.0.9'
 ```
 
 Categories: COMMERCE. See [the connector list](README.md) for how authentication and limits work.

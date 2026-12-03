@@ -6,7 +6,6 @@ CRM software for sales, marketing, and support teams
 type: activepiece
 with:
   piece: '@activepieces/piece-vtiger'
-  version: '1.5.1'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

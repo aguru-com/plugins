@@ -6,7 +6,6 @@ Quaderno is a tax software that handles sales tax, VAT, and GST for your online 
 type: activepiece
 with:
   piece: '@activepieces/piece-quaderno'
-  version: '0.1.0'
 ```
 
 Categories: COMMERCE. See [the connector list](README.md) for how authentication and limits work.

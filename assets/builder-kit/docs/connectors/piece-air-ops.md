@@ -6,7 +6,6 @@ Build and deploy AI-powered workflows and agents.
 type: activepiece
 with:
   piece: '@activepieces/piece-air-ops'
-  version: '0.2.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

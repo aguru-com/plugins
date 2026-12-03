@@ -6,7 +6,6 @@ Email marketing, marketing automation, and CRM tools you need to create incredib
 type: activepiece
 with:
   piece: '@activepieces/piece-activecampaign'
-  version: '0.1.9'
 ```
 
 Categories: MARKETING, SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

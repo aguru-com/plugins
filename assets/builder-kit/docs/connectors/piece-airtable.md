@@ -6,7 +6,6 @@ Low‒code platform to build apps.
 type: activepiece
 with:
   piece: '@activepieces/piece-airtable'
-  version: '0.9.2'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

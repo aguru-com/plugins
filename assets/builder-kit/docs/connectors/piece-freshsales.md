@@ -6,7 +6,6 @@ Sales CRM software
 type: activepiece
 with:
   piece: '@activepieces/piece-freshsales'
-  version: '0.5.2'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

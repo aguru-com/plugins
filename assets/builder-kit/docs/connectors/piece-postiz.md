@@ -6,7 +6,6 @@ Open-source social media scheduling tool supporting 30+ platforms
 type: activepiece
 with:
   piece: '@activepieces/piece-postiz'
-  version: '0.1.2'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

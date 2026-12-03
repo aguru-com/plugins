@@ -6,7 +6,6 @@ Sales engagement platform for contacts, campaigns, and outbound outreach workflo
 type: activepiece
 with:
   piece: '@activepieces/piece-reply-io'
-  version: '0.2.0'
 ```
 
 Categories: SALES_AND_CRM, MARKETING. See [the connector list](README.md) for how authentication and limits work.

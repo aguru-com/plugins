@@ -6,7 +6,6 @@ AI-powered visual recognition
 type: activepiece
 with:
   piece: '@activepieces/piece-clarifai'
-  version: '0.4.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

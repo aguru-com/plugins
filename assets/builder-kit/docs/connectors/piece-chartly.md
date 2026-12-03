@@ -6,7 +6,6 @@ Instant chart images. Zero servers. Transform any Chart.js configuration into ca
 type: activepiece
 with:
   piece: '@activepieces/piece-chartly'
-  version: '0.0.9'
 ```
 
 Categories: DEVELOPER_TOOLS, CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

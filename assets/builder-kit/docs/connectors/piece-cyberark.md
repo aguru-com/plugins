@@ -6,7 +6,6 @@ Manage users, groups, and access controls in CyberArk Privileged Access Manageme
 type: activepiece
 with:
   piece: '@activepieces/piece-cyberark'
-  version: '0.1.8'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

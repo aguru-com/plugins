@@ -6,7 +6,6 @@ Trust layer for AI agents. 271 quality-scored API capabilities: company verifica
 type: activepiece
 with:
   piece: '@activepieces/piece-strale'
-  version: '0.2.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Generate AI-powered presentations using Presenton (https://presenton.ai). Suppor
 type: activepiece
 with:
   piece: '@activepieces/piece-presentation'
-  version: '0.3.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

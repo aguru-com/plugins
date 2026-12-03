@@ -6,7 +6,6 @@ Convert files, HTML, and Markdown to PDF. Office documents (DOCX, XLSX, PPTX), i
 type: activepiece
 with:
   piece: '@activepieces/piece-filetopdf'
-  version: '0.0.9'
 ```
 
 Categories: CONTENT_AND_FILES, PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

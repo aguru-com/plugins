@@ -6,7 +6,6 @@ Cold email automation tool for sales teams to send personalized outreach campaig
 type: activepiece
 with:
   piece: '@activepieces/piece-woodpecker'
-  version: '0.1.0'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

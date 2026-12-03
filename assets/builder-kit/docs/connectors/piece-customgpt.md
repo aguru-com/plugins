@@ -6,7 +6,6 @@ CustomGPT allows you to create and deploy custom AI chatbots tailored to your sp
 type: activepiece
 with:
   piece: '@activepieces/piece-customgpt'
-  version: '0.1.8'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

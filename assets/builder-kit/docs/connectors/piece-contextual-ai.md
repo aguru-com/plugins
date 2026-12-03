@@ -6,7 +6,6 @@ Integrate with Contextual AI to automate document processing and AI workflows
 type: activepiece
 with:
   piece: '@activepieces/piece-contextual-ai'
-  version: '0.1.8'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

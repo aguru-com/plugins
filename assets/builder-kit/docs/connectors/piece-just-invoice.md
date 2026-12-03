@@ -6,7 +6,6 @@ Create and manage invoices with JustInvoice API
 type: activepiece
 with:
   piece: '@activepieces/piece-just-invoice'
-  version: '0.0.8'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

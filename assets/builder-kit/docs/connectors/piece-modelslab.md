@@ -6,7 +6,6 @@ ModelsLab is a developer-first AI API platform for text-to-image generation, vid
 type: activepiece
 with:
   piece: '@activepieces/piece-modelslab'
-  version: '0.0.5'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

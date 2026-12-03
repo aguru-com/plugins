@@ -6,7 +6,6 @@ Manage your home service business with Housecall Pro CRM integration
 type: activepiece
 with:
   piece: '@activepieces/piece-housecall-pro'
-  version: '0.2.1'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

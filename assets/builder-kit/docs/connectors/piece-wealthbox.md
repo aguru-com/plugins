@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-wealthbox'
-  version: '0.1.6'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

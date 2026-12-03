@@ -6,7 +6,6 @@ Get organized and stay on schedule
 type: activepiece
 with:
   piece: '@activepieces/piece-google-calendar'
-  version: '0.12.3'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

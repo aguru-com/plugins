@@ -6,7 +6,6 @@ LiveSession is the analytics platform that helps businesses scale up based on da
 type: activepiece
 with:
   piece: '@activepieces/piece-livesession'
-  version: '0.1.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Loops is an email platform for sending beautiful transactional and marketing ema
 type: activepiece
 with:
   piece: '@activepieces/piece-loops'
-  version: '0.1.1'
 ```
 
 Categories: COMMUNICATION, MARKETING. See [the connector list](README.md) for how authentication and limits work.

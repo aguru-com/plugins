@@ -6,7 +6,6 @@ Work operating system for businesses
 type: activepiece
 with:
   piece: '@activepieces/piece-monday'
-  version: '0.4.0'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

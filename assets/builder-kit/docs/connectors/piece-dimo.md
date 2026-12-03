@@ -6,7 +6,6 @@ DIMO is an open protocol using blockchain to establish universal digital vehicle
 type: activepiece
 with:
   piece: '@activepieces/piece-dimo'
-  version: '0.3.7'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

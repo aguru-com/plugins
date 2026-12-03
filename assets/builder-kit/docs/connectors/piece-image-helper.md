@@ -6,7 +6,6 @@ Tools for image manipulations
 type: activepiece
 with:
   piece: '@activepieces/piece-image-helper'
-  version: '0.1.22'
 ```
 
 Categories: CORE. See [the connector list](README.md) for how authentication and limits work.

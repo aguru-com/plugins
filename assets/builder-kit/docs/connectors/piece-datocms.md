@@ -6,7 +6,6 @@ Dato is a modern headless CMS
 type: activepiece
 with:
   piece: '@activepieces/piece-datocms'
-  version: '0.2.0'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

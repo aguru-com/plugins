@@ -6,7 +6,6 @@ Quiz-based product recommendation and lead capture platform.
 type: activepiece
 with:
   piece: '@activepieces/piece-quizell'
-  version: '0.1.0'
 ```
 
 Categories: MARKETING, COMMERCE. See [the connector list](README.md) for how authentication and limits work.

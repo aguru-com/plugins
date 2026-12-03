@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-lightfunnels'
-  version: '0.1.7'
 ```
 
 Categories: SALES_AND_CRM, COMMERCE. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Manage your WhatsApp business account
 type: activepiece
 with:
   piece: '@activepieces/piece-whatsable'
-  version: '0.1.7'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

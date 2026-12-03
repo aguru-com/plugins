@@ -6,7 +6,6 @@ The simplest way to ask questions and learn from data
 type: activepiece
 with:
   piece: '@activepieces/piece-metabase'
-  version: '0.3.1'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

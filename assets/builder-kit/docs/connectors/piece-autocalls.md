@@ -6,7 +6,6 @@ Automate phone calls using our AI calling platform.
 type: activepiece
 with:
   piece: '@activepieces/piece-autocalls'
-  version: '0.1.7'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Publish posts and reply to reviews on Google Business Profile.
 type: activepiece
 with:
   piece: '@activepieces/piece-google-my-business'
-  version: '0.5.2'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

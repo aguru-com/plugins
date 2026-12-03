@@ -6,7 +6,6 @@ Enterprise resource planning suite covering financials, procurement, project acc
 type: activepiece
 with:
   piece: '@activepieces/piece-oracle-fusion-cloud-erp'
-  version: '0.1.1'
 ```
 
 Categories: ACCOUNTING. See [the connector list](README.md) for how authentication and limits work.

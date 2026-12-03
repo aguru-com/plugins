@@ -6,7 +6,6 @@ Eden AI is a platform that provides a range of AI services, including text gener
 type: activepiece
 with:
   piece: '@activepieces/piece-eden-ai'
-  version: '0.2.5'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

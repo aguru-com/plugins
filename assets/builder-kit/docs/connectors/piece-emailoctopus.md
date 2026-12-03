@@ -6,7 +6,6 @@ Email marketing platform for list management, campaign sending, tagging & unsubs
 type: activepiece
 with:
   piece: '@activepieces/piece-emailoctopus'
-  version: '0.2.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

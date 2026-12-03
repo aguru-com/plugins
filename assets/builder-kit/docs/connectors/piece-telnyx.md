@@ -6,7 +6,6 @@ Telecom API platform for SMS messaging, voice calls, and messaging webhooks.
 type: activepiece
 with:
   piece: '@activepieces/piece-telnyx'
-  version: '0.1.0'
 ```
 
 Categories: COMMUNICATION, DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ AI-powered UX analytics: session recordings, heatmaps, feedback widgets, and sur
 type: activepiece
 with:
   piece: '@activepieces/piece-uxsniff'
-  version: '0.1.0'
 ```
 
 Categories: BUSINESS_INTELLIGENCE, MARKETING. See [the connector list](README.md) for how authentication and limits work.

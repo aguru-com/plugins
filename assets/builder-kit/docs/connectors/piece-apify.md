@@ -6,7 +6,6 @@ Access Apify tools for web scraping, data extraction, and automation.
 type: activepiece
 with:
   piece: '@activepieces/piece-apify'
-  version: '0.3.1'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ File conversion and processing platform supporting 200+ formats
 type: activepiece
 with:
   piece: '@activepieces/piece-cloudconvert'
-  version: '0.2.1'
 ```
 
 Categories: DEVELOPER_TOOLS, CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

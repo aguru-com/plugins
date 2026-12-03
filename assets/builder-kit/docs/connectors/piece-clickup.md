@@ -6,7 +6,6 @@ All-in-one productivity platform
 type: activepiece
 with:
   piece: '@activepieces/piece-clickup'
-  version: '0.9.1'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

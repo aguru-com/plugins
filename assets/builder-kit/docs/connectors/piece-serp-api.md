@@ -6,7 +6,6 @@ Search Google, YouTube, News, and Trends with powerful filtering and analysis ca
 type: activepiece
 with:
   piece: '@activepieces/piece-serp-api'
-  version: '0.1.10'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

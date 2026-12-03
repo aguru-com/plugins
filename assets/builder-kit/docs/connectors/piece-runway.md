@@ -6,7 +6,6 @@ AI-powered content generation platform for creating high-quality images and vide
 type: activepiece
 with:
   piece: '@activepieces/piece-runway'
-  version: '0.1.7'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

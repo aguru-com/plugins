@@ -9,15 +9,15 @@ platform has a connector for; see [the connector list](../../docs/connectors/REA
 - `post-update` sends the message. `credential` names a saved API & HTTP
   credential of the org that runs it, read from config so each installation
   picks its own. The value never appears in YAML.
-- Both pin the connector package and its exact installed `version`, and the
-  `action` name from the connector's page. `input` keys are the action's
-  inputs as that page lists them. A channel is an id, entered as is.
+- Both name the connector package and the `action` from the connector's
+  page. `input` keys are the action's inputs as that page lists them. A
+  channel is an id, entered as is.
 - `get-job` has `fail-on-error: false`, so a missing job skips both connector
   blocks instead of failing the run.
 
-**Change first:** the action and its `input`. Copy the `piece`, `version` and
-`action` from the connector's page, then run the schema check, which rejects
-an uninstalled version, an unknown action or a missing required input.
+**Change first:** the action and its `input`. Copy the `piece` and `action`
+from the connector's page, then run the schema check, which rejects an
+uninstalled connector, an unknown action or a missing required input.
 
 **Before a live run:** save the Slack bot token as an API & HTTP credential
 under the key in `slackCredential`, and invite the bot to the channel.

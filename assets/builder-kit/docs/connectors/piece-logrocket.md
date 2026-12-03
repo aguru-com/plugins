@@ -6,7 +6,6 @@ Get AI-generated summaries of user sessions to understand customer behavior and 
 type: activepiece
 with:
   piece: '@activepieces/piece-logrocket'
-  version: '0.1.7'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

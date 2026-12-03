@@ -6,7 +6,6 @@ AI Driven Pop-up Builder that can convert visitors into customers,increase subsc
 type: activepiece
 with:
   piece: '@activepieces/piece-poper'
-  version: '0.2.7'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

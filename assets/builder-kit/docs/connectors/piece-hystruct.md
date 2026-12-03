@@ -6,7 +6,6 @@ AI-powered document structuring and data extraction
 type: activepiece
 with:
   piece: '@activepieces/piece-hystruct'
-  version: '0.1.7'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

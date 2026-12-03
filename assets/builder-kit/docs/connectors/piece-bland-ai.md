@@ -6,7 +6,6 @@ AI phone calling platform for outbound and conversational voice workflows.
 type: activepiece
 with:
   piece: '@activepieces/piece-bland-ai'
-  version: '0.2.2'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

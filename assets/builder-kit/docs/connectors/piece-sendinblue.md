@@ -6,7 +6,6 @@ Email, SMS and contact marketing platform, formerly Sendinblue.
 type: activepiece
 with:
   piece: '@activepieces/piece-sendinblue'
-  version: '0.5.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

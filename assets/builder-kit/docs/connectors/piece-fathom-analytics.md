@@ -6,7 +6,6 @@ Privacy-focused website analytics. Query your site traffic, manage sites and eve
 type: activepiece
 with:
   piece: '@activepieces/piece-fathom-analytics'
-  version: '0.1.2'
 ```
 
 Categories: MARKETING, BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

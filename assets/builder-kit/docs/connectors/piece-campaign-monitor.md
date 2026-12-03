@@ -6,7 +6,6 @@ Email marketing platform for delivering exceptional email campaigns.
 type: activepiece
 with:
   piece: '@activepieces/piece-campaign-monitor'
-  version: '0.1.8'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

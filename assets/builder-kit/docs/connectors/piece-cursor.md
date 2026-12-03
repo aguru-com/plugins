@@ -6,7 +6,6 @@ AI-powered code editor with cloud agents that can work on your repositories. Lau
 type: activepiece
 with:
   piece: '@activepieces/piece-cursor'
-  version: '0.1.7'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

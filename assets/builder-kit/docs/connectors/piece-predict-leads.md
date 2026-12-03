@@ -6,7 +6,6 @@ Company Intelligence Data Source
 type: activepiece
 with:
   piece: '@activepieces/piece-predict-leads'
-  version: '0.2.0'
 ```
 
 Categories: BUSINESS_INTELLIGENCE, SALES_AND_CRM, MARKETING. See [the connector list](README.md) for how authentication and limits work.

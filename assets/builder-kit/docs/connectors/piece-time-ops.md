@@ -6,7 +6,6 @@ Time tracking and project management for teams and freelancers.
 type: activepiece
 with:
   piece: '@activepieces/piece-time-ops'
-  version: '0.1.0'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

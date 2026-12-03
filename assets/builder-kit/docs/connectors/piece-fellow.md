@@ -6,7 +6,6 @@ AI Meeting Assistant and Notetaker
 type: activepiece
 with:
   piece: '@activepieces/piece-fellow'
-  version: '0.2.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

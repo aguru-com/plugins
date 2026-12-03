@@ -6,7 +6,6 @@ Accounting and invoicing software for small businesses
 type: activepiece
 with:
   piece: '@activepieces/piece-free-agent'
-  version: '0.1.8'
 ```
 
 Categories: ACCOUNTING. See [the connector list](README.md) for how authentication and limits work.

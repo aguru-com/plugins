@@ -6,7 +6,6 @@ Enjoy the videos and music you love, upload original content, and share it all w
 type: activepiece
 with:
   piece: '@activepieces/piece-youtube'
-  version: '0.8.1'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

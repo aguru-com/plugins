@@ -6,7 +6,6 @@ B2B marketplace and ZATCA-compliant document platform — sync products, orders,
 type: activepiece
 with:
   piece: '@activepieces/piece-qawafel'
-  version: '0.1.0'
 ```
 
 Categories: COMMERCE. See [the connector list](README.md) for how authentication and limits work.

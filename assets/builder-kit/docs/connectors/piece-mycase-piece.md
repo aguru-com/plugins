@@ -6,7 +6,6 @@ Automate legal case management workflows with MyCase. Create and manage cases, c
 type: activepiece
 with:
   piece: '@activepieces/piece-mycase-piece'
-  version: '0.1.7'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

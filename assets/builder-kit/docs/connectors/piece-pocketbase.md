@@ -6,7 +6,6 @@ Interact with your PocketBase instance using superuser credentials.
 type: activepiece
 with:
   piece: '@activepieces/piece-pocketbase'
-  version: '0.0.6'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Create interactive forms and automate workflows with Fillout
 type: activepiece
 with:
   piece: '@activepieces/piece-fillout-forms'
-  version: '0.2.0'
 ```
 
 Categories: FORMS_AND_SURVEYS. See [the connector list](README.md) for how authentication and limits work.

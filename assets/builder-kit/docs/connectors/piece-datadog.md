@@ -6,7 +6,6 @@ Cloud monitoring and analytics platform
 type: activepiece
 with:
   piece: '@activepieces/piece-datadog'
-  version: '0.2.2'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

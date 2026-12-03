@@ -6,7 +6,6 @@ Validate phone numbers and retrieve line type, carrier, and location information
 type: activepiece
 with:
   piece: '@activepieces/piece-phone-validator'
-  version: '0.0.8'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

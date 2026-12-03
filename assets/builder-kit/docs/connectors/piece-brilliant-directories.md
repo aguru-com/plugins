@@ -6,7 +6,6 @@ All-in-one membership software
 type: activepiece
 with:
   piece: '@activepieces/piece-brilliant-directories'
-  version: '0.2.0'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

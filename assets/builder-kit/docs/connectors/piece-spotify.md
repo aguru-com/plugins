@@ -6,7 +6,6 @@ Music for everyone
 type: activepiece
 with:
   piece: '@activepieces/piece-spotify'
-  version: '0.6.1'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ SkyPrep is a powerful Learning Management System (LMS) designed to help business
 type: activepiece
 with:
   piece: '@activepieces/piece-skyprep'
-  version: '0.0.9'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

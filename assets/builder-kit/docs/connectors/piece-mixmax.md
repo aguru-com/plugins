@@ -6,7 +6,6 @@ Email productivity and automation platform for Gmail — sequences, tracking, te
 type: activepiece
 with:
   piece: '@activepieces/piece-mixmax'
-  version: '0.1.0'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ The world's most advanced open-source relational database
 type: activepiece
 with:
   piece: '@activepieces/piece-postgres'
-  version: '0.4.1'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ AI-powered engineering assistant for automating development tasks, code generati
 type: activepiece
 with:
   piece: '@activepieces/piece-devin'
-  version: '0.1.6'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

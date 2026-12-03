@@ -6,7 +6,6 @@ Chainalysis Screening API allows you to check if a blockchain address is sanctio
 type: activepiece
 with:
   piece: '@activepieces/piece-chainalysis-api'
-  version: '0.1.7'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

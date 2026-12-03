@@ -6,7 +6,6 @@ Communication services from Microsoft Azure
 type: activepiece
 with:
   piece: '@activepieces/piece-azure-communication-services'
-  version: '0.1.7'
 ```
 
 Categories: COMMUNICATION, MARKETING. See [the connector list](README.md) for how authentication and limits work.

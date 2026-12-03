@@ -6,7 +6,6 @@ YouTube Transcripts
 type: activepiece
 with:
   piece: '@activepieces/piece-supadata'
-  version: '0.2.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, DEVELOPER_TOOLS, CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

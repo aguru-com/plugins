@@ -6,7 +6,6 @@ Tarvent is an email marketing, automation, and email API platform that allows to
 type: activepiece
 with:
   piece: '@activepieces/piece-tarvent'
-  version: '0.1.8'
 ```
 
 Categories: MARKETING, FORMS_AND_SURVEYS. See [the connector list](README.md) for how authentication and limits work.

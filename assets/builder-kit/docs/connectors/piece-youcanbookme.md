@@ -6,7 +6,6 @@ YouCanBookMe is an online scheduling tool that helps you manage appointments and
 type: activepiece
 with:
   piece: '@activepieces/piece-youcanbookme'
-  version: '0.2.0'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Translate text and detect languages with Google Cloud Translation.
 type: activepiece
 with:
   piece: '@activepieces/piece-google-translate'
-  version: '0.0.2'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Wonderchat is a no-code chatbot platform that lets you deploy AI-powered chatbot
 type: activepiece
 with:
   piece: '@activepieces/piece-wonderchat'
-  version: '0.1.7'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

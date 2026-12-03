@@ -6,7 +6,6 @@ Cloud storage and file backup
 type: activepiece
 with:
   piece: '@activepieces/piece-google-drive'
-  version: '0.12.2'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

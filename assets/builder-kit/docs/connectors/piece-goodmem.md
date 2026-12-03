@@ -6,7 +6,6 @@ Store documents as memories with vector embeddings and perform similarity-based 
 type: activepiece
 with:
   piece: '@activepieces/piece-goodmem'
-  version: '0.0.8'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

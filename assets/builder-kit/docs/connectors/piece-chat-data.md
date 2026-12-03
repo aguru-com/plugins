@@ -6,7 +6,6 @@ Build AI-chatbots with support for live chat escalation, knowledge bases, or cus
 type: activepiece
 with:
   piece: '@activepieces/piece-chat-data'
-  version: '0.1.8'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

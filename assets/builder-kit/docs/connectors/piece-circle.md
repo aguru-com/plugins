@@ -6,7 +6,6 @@ Circle.so is a platform for creating and managing communities.
 type: activepiece
 with:
   piece: '@activepieces/piece-circle'
-  version: '0.2.0'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

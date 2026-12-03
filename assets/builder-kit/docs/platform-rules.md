@@ -81,6 +81,49 @@ something behaves in a way the reference does not explain.
   which field. Run `node scripts/check-definitions.mjs <file>` for a specific
   message; the edit hook does it for you.
 
+## Judgement belongs to a model, never to keywords
+
+When the brief asks the workflow to read, classify, rate, judge, suggest or
+summarise what a person wrote, a model does it. Which block depends on where
+the text comes from:
+
+- **A reply to a message the workflow sends is an `sca` need.** The SCA's
+  own model reads every reply, asks again when the answer is unclear, and
+  chases when there is none; never add an `email` and an `llm` block to read
+  a conversation by hand. Choose by what the workflow needs from the reply:
+  an `enum` slot with `self-checks` for a category (template 03), a typed
+  slot for each fact, such as an offered amount. An `enum` returns only its
+  declared choices, so when the workflow also needs a generated summary,
+  suggestion or plan, add an `llm` block with a `schema` after the need,
+  working from the filled slots.
+- **Any other text is read by an `llm` block with a `schema`** (template
+  13): a param, a `listen`-mode inbound message, a document, or records to
+  rate or summarise.
+
+For both:
+
+- **Never match keywords or regexes in a `js` block.** People say the same
+  thing in words no list anticipates: "I lost my job last month" matches
+  neither `lost job` nor `hardship`.
+- **Never ask an operator to type the judgement** into a `hitl` field. A
+  `hitl` is for a decision the brief gives a person, not for a reading the
+  brief gives the workflow.
+
+For an `llm` block:
+
+- **The schema ends in an explicit doubt value.** Give the category an enum
+  with `unclear` (or `other`) and tell the model to use it when unsure. Make
+  every extracted fact nullable.
+- **A failed reading is its own outcome.** Set `fail-on-error: false` and
+  `out-error` so a provider failure or an exhausted schema retry ends in an
+  `unread` outcome for an operator, never in a default category.
+- **Check the reading before it reaches a message.** A `router` or `if` on
+  the schema's fields decides which message, if any, goes out; the message
+  is written from those fields. `unclear`, `unread` and categories with no
+  message send nothing and are returned as outcomes.
+- **Empty text never reaches the model.** Skip the `llm` block with `if`
+  when there is nothing to read; "no message" is its own outcome.
+
 ## Subflows
 
 - Declare `kind: subflow` and shape the output with `return`; the caller sees
@@ -110,9 +153,8 @@ something behaves in a way the reference does not explain.
 
 ## Third-party connectors
 
-- **Pin the installed version exactly.** `version` must be the one in
-  [connectors/README.md](connectors/README.md); any other fails the block.
-  The schema check catches it, and an unknown action or input.
+- **Use a connector from [connectors/README.md](connectors/README.md).** The
+  schema check catches an unknown package, action or input.
 - **Only actions run.** Connector triggers are not available, nor actions
   that need files, waitpoints (approval buttons that wait for a click) or a
   native driver. Start runs and wait with native blocks.

@@ -6,7 +6,6 @@ Lokalise is a collaborative translation platform.
 type: activepiece
 with:
   piece: '@activepieces/piece-lokalise'
-  version: '0.1.0'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

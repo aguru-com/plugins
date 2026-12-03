@@ -6,7 +6,6 @@ Build and manage custom apps with databases and entities
 type: activepiece
 with:
   piece: '@activepieces/piece-base44'
-  version: '0.1.8'
 ```
 
 Categories: DEVELOPER_TOOLS, PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

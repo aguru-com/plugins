@@ -6,7 +6,6 @@ Build powerful forms and automate your workflow with Deftform.
 type: activepiece
 with:
   piece: '@activepieces/piece-deftform'
-  version: '0.1.2'
 ```
 
 Categories: FORMS_AND_SURVEYS. See [the connector list](README.md) for how authentication and limits work.

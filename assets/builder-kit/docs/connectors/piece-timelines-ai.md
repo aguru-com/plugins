@@ -6,7 +6,6 @@ No description.
 type: activepiece
 with:
   piece: '@activepieces/piece-timelines-ai'
-  version: '0.2.2'
 ```
 
 Categories: MARKETING, COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

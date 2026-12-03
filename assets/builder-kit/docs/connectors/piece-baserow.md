@@ -6,7 +6,6 @@ Open-source online database tool, alternative to Airtable
 type: activepiece
 with:
   piece: '@activepieces/piece-baserow'
-  version: '0.11.2'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ AI-powered content creation platform for generating avatar photos, videos, and p
 type: activepiece
 with:
   piece: '@activepieces/piece-jogg-ai'
-  version: '0.1.7'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, MARKETING. See [the connector list](README.md) for how authentication and limits work.

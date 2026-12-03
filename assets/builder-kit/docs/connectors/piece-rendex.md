@@ -6,7 +6,6 @@ Render raw HTML, a URL, or Markdown to a PNG, JPEG, or WebP image or a PDF via t
 type: activepiece
 with:
   piece: '@activepieces/piece-rendex'
-  version: '0.1.1'
 ```
 
 Categories: CONTENT_AND_FILES, DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

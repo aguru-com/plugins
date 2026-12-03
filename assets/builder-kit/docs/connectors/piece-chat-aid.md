@@ -6,7 +6,6 @@ AI-powered assistant for your knowledge base.
 type: activepiece
 with:
   piece: '@activepieces/piece-chat-aid'
-  version: '0.2.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

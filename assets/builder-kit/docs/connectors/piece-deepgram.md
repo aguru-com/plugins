@@ -6,7 +6,6 @@ Deepgram is an AI-powered speech recognition platform that provides real-time tr
 type: activepiece
 with:
   piece: '@activepieces/piece-deepgram'
-  version: '0.3.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

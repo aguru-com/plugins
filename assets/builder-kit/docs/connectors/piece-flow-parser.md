@@ -6,7 +6,6 @@ Upload, process, and manage documents programmatically with FlowParser's REST AP
 type: activepiece
 with:
   piece: '@activepieces/piece-flow-parser'
-  version: '0.1.8'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Communications for what you're building
 type: activepiece
 with:
   piece: '@activepieces/piece-contiguity'
-  version: '0.3.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

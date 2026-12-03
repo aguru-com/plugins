@@ -6,7 +6,6 @@ No-code platform for web and mobile apps
 type: activepiece
 with:
   piece: '@activepieces/piece-bubble'
-  version: '0.1.8'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Browserless is a headless browser automation tool that allows you to scrape webs
 type: activepiece
 with:
   piece: '@activepieces/piece-browserless'
-  version: '0.2.1'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

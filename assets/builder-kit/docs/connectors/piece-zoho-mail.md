@@ -6,7 +6,6 @@ Zoho Mail is a powerful email service that allows you to manage your email, cont
 type: activepiece
 with:
   piece: '@activepieces/piece-zoho-mail'
-  version: '0.2.2'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

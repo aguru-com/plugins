@@ -6,7 +6,6 @@ Send messages to Teams channels from the Activepieces Bot, once it has been inst
 type: activepiece
 with:
   piece: '@activepieces/piece-microsoft-teams-bot'
-  version: '0.1.1'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

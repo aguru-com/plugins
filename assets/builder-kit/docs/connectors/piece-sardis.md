@@ -6,7 +6,6 @@ Policy-controlled payments for AI agents.
 type: activepiece
 with:
   piece: '@activepieces/piece-sardis'
-  version: '0.2.0'
 ```
 
 Categories: PAYMENT_PROCESSING. See [the connector list](README.md) for how authentication and limits work.

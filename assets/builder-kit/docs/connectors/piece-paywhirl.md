@@ -6,7 +6,6 @@ PayWhirls intuitive tools make recurring billing easy. Sell subscriptions, pre-o
 type: activepiece
 with:
   piece: '@activepieces/piece-paywhirl'
-  version: '0.1.0'
 ```
 
 Categories: ACCOUNTING, PAYMENT_PROCESSING. See [the connector list](README.md) for how authentication and limits work.

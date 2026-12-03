@@ -6,7 +6,6 @@ Triggers and actions for Outseta CRM and Billing
 type: activepiece
 with:
   piece: '@activepieces/piece-outseta'
-  version: '0.3.2'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

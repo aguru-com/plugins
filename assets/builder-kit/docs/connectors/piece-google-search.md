@@ -6,7 +6,6 @@ Search using Vertex AI Search (Discovery Engine)
 type: activepiece
 with:
   piece: '@activepieces/piece-google-search'
-  version: '0.0.9'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

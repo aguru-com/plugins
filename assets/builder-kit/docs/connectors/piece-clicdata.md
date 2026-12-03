@@ -6,7 +6,6 @@ ClicData enables True Performance with an end-to-end data analytics platform: co
 type: activepiece
 with:
   piece: '@activepieces/piece-clicdata'
-  version: '0.0.10'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

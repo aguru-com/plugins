@@ -6,7 +6,6 @@ Secure eBook DRM and fulfillment — protect and deliver EPUB, MOBI, and PDF fil
 type: activepiece
 with:
   piece: '@activepieces/piece-editionguard'
-  version: '0.2.2'
 ```
 
 Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

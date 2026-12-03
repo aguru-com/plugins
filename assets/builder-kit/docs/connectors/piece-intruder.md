@@ -6,7 +6,6 @@ Intruder is a powerful vulnerability management platform that helps businesses i
 type: activepiece
 with:
   piece: '@activepieces/piece-intruder'
-  version: '0.1.0'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

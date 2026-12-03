@@ -6,7 +6,6 @@ Interactive spreadsheets with collaboration
 type: activepiece
 with:
   piece: '@activepieces/piece-apitable'
-  version: '0.4.2'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

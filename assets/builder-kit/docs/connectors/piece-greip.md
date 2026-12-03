@@ -6,7 +6,6 @@ Detect and prevent fraud in your website or app with Greip's Fraud Prevention AP
 type: activepiece
 with:
   piece: '@activepieces/piece-greip'
-  version: '0.1.8'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

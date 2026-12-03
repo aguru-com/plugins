@@ -6,7 +6,6 @@ Receive and reply to customer messages with Chatwoot
 type: activepiece
 with:
   piece: '@activepieces/piece-chatwoot'
-  version: '0.1.2'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

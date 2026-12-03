@@ -6,7 +6,6 @@ Australian payment processing platform for direct debits, credit cards, and recu
 type: activepiece
 with:
   piece: '@activepieces/piece-pinch-payments'
-  version: '0.0.11'
 ```
 
 Categories: PAYMENT_PROCESSING. See [the connector list](README.md) for how authentication and limits work.

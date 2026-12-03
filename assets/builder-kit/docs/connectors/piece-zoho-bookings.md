@@ -6,7 +6,6 @@ Zoho Bookings is an appointment scheduling software for managing bookings, servi
 type: activepiece
 with:
   piece: '@activepieces/piece-zoho-bookings'
-  version: '0.1.8'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

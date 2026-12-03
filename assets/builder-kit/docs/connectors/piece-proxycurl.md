@@ -6,7 +6,6 @@ Enrich LinkedIn people and company profiles with Proxycurl.
 type: activepiece
 with:
   piece: '@activepieces/piece-proxycurl'
-  version: '0.1.4'
 ```
 
 Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.

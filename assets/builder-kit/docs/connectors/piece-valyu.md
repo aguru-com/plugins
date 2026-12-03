@@ -6,7 +6,6 @@ Search the web, research papers, and proprietary datasets with intelligent query
 type: activepiece
 with:
   piece: '@activepieces/piece-valyu'
-  version: '0.1.0'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Project management made simple
 type: activepiece
 with:
   piece: '@activepieces/piece-nifty'
-  version: '0.3.0'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

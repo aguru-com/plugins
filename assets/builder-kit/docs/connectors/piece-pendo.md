@@ -6,7 +6,6 @@ Product analytics and digital adoption platform
 type: activepiece
 with:
   piece: '@activepieces/piece-pendo'
-  version: '0.2.0'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

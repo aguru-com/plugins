@@ -6,7 +6,6 @@ Product feedback management platform. Collect, organize, and prioritize feature 
 type: activepiece
 with:
   piece: '@activepieces/piece-canny'
-  version: '0.2.2'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

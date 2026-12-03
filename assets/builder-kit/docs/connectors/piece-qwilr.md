@@ -6,7 +6,6 @@ Create beautiful, interactive sales documents and proposals with Qwilr. Automate
 type: activepiece
 with:
   piece: '@activepieces/piece-qwilr'
-  version: '0.2.0'
 ```
 
 Categories: SALES_AND_CRM, CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

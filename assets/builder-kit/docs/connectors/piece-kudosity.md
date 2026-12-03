@@ -6,7 +6,6 @@ Kudosity is a cloud-based SMS platform that enables businesses to send and recei
 type: activepiece
 with:
   piece: '@activepieces/piece-kudosity'
-  version: '0.2.0'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

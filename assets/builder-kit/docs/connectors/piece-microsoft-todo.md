@@ -6,7 +6,6 @@ Cloud based task management application.
 type: activepiece
 with:
   piece: '@activepieces/piece-microsoft-todo'
-  version: '0.5.1'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

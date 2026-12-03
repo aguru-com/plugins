@@ -6,7 +6,6 @@ Create tasks for project members to take actions, useful for approvals, reviews,
 type: activepiece
 with:
   piece: '@activepieces/piece-todos'
-  version: '0.0.17'
 ```
 
 Categories: CORE, FLOW_CONTROL. See [the connector list](README.md) for how authentication and limits work.

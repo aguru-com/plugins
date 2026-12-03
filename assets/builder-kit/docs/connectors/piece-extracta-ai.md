@@ -6,7 +6,6 @@ An AI document extraction & content analysis platform that transforms unstructur
 type: activepiece
 with:
   piece: '@activepieces/piece-extracta-ai'
-  version: '0.1.7'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

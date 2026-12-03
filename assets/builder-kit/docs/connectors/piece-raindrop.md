@@ -6,7 +6,6 @@ Bookmark manager to save, search, and organize content from the web
 type: activepiece
 with:
   piece: '@activepieces/piece-raindrop'
-  version: '0.1.2'
 ```
 
 Categories: PRODUCTIVITY, CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

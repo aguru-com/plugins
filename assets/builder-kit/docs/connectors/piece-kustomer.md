@@ -6,7 +6,6 @@ Create and manage Kustomer customers, conversations, and custom objects.
 type: activepiece
 with:
   piece: '@activepieces/piece-kustomer'
-  version: '0.1.0'
 ```
 
 Categories: CUSTOMER_SUPPORT. See [the connector list](README.md) for how authentication and limits work.

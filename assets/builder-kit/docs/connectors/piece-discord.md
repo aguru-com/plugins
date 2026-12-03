@@ -6,7 +6,6 @@ Instant messaging and VoIP social platform
 type: activepiece
 with:
   piece: '@activepieces/piece-discord'
-  version: '0.7.2'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

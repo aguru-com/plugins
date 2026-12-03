@@ -6,7 +6,6 @@ Write, schedule, and publish social media content.
 type: activepiece
 with:
   piece: '@activepieces/piece-typefully'
-  version: '0.3.2'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ Create personalized landing pages, dynamic audio, video, and manage campaigns wi
 type: activepiece
 with:
   piece: '@activepieces/piece-sendr'
-  version: '0.1.0'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

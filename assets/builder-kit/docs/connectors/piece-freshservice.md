@@ -6,7 +6,6 @@ IT service management software for ticketing, asset management, and IT operation
 type: activepiece
 with:
   piece: '@activepieces/piece-freshservice'
-  version: '0.2.3'
 ```
 
 Categories: CUSTOMER_SUPPORT. See [the connector list](README.md) for how authentication and limits work.

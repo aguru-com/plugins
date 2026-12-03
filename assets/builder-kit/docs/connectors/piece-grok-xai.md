@@ -6,7 +6,6 @@ AI chatbot by xAI that answers questions, generates text, extracts data, and pro
 type: activepiece
 with:
   piece: '@activepieces/piece-grok-xai'
-  version: '0.2.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

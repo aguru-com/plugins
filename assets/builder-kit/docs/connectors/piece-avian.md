@@ -6,7 +6,6 @@ Integrate with Avian to leverage its powerful language models for generating hum
 type: activepiece
 with:
   piece: '@activepieces/piece-avian'
-  version: '0.0.8'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

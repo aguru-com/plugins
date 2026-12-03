@@ -6,7 +6,6 @@ Extract text, entities, form fields and tables from documents with Google Docume
 type: activepiece
 with:
   piece: '@activepieces/piece-google-document-ai'
-  version: '0.0.2'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, CONTENT_AND_FILES. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ An AI-powered design partner that helps users generate presentations, documents,
 type: activepiece
 with:
   piece: '@activepieces/piece-gamma'
-  version: '0.1.9'
 ```
 
 Categories: CONTENT_AND_FILES, ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

@@ -6,7 +6,6 @@ No-code database built on PostgreSQL
 type: activepiece
 with:
   piece: '@activepieces/piece-teable'
-  version: '0.3.2'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

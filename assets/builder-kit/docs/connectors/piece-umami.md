@@ -6,7 +6,6 @@ Privacy-focused, open-source web analytics.
 type: activepiece
 with:
   piece: '@activepieces/piece-umami'
-  version: '0.3.1'
 ```
 
 Categories: BUSINESS_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

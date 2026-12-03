@@ -6,7 +6,6 @@ Email infrastructure for AI agents — create inboxes, send and receive email, s
 type: activepiece
 with:
   piece: '@activepieces/piece-lobstermail'
-  version: '0.2.1'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

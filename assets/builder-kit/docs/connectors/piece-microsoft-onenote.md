@@ -6,7 +6,6 @@ Microsoft OneNote is a note-taking app that allows you to create, edit, and shar
 type: activepiece
 with:
   piece: '@activepieces/piece-microsoft-onenote'
-  version: '0.4.2'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

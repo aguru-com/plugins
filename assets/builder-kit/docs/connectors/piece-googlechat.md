@@ -6,7 +6,6 @@ Google Chat is a messaging app that allows you to send and receive messages, cre
 type: activepiece
 with:
   piece: '@activepieces/piece-googlechat'
-  version: '0.1.8'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

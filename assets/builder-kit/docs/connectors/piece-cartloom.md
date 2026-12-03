@@ -6,7 +6,6 @@ Sell products beautifully
 type: activepiece
 with:
   piece: '@activepieces/piece-cartloom'
-  version: '0.2.0'
 ```
 
 Categories: COMMERCE. See [the connector list](README.md) for how authentication and limits work.

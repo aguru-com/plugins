@@ -102,6 +102,12 @@ block's `credential`, an `LLM_MODEL` field's default `api-key` and an MCP
 server's `credential`. A name built from config or a template is checked only
 when the block runs.
 
+A `displayName` placeholder a start does not fill in comes back in
+`unsupportedDisplayNamePlaceholders`, each with its `file` and the
+`placeholder` as written. It never refuses the deploy, but every run of that
+workflow is named with the placeholder literally. Only `{{workflowName}}`,
+`{{timestamp}}` and `{{params.<path>}}` are filled in.
+
 **Never delete a definition to replace it**; that deletes its run history.
 Redeploy instead.
 

@@ -6,7 +6,6 @@ Online payment processing for internet businesses
 type: activepiece
 with:
   piece: '@activepieces/piece-stripe'
-  version: '0.8.1'
 ```
 
 Categories: COMMERCE, PAYMENT_PROCESSING. See [the connector list](README.md) for how authentication and limits work.

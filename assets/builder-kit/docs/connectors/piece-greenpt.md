@@ -6,7 +6,6 @@ GreenPT is a green AI and privacy friendly GPT-powered chat platform
 type: activepiece
 with:
   piece: '@activepieces/piece-greenpt'
-  version: '0.2.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

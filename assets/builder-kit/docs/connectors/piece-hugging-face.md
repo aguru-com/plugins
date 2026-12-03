@@ -6,7 +6,6 @@ Run inference on 100,000+ open ML models for NLP, vision, and audio tasks
 type: activepiece
 with:
   piece: '@activepieces/piece-hugging-face'
-  version: '0.3.1'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how authentication and limits work.

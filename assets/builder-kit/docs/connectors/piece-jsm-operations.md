@@ -6,7 +6,6 @@ Opsgenie alerts in Jira Service Management: create, acknowledge, close and route
 type: activepiece
 with:
   piece: '@activepieces/piece-jsm-operations'
-  version: '0.0.2'
 ```
 
 Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authentication and limits work.

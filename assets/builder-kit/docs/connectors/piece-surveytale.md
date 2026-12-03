@@ -6,7 +6,6 @@ Experience management platform for surveys and feedback
 type: activepiece
 with:
   piece: '@activepieces/piece-surveytale'
-  version: '0.1.0'
 ```
 
 Categories: BUSINESS_INTELLIGENCE, FORMS_AND_SURVEYS. See [the connector list](README.md) for how authentication and limits work.

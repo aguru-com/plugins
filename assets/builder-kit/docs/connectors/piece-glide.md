@@ -6,7 +6,6 @@ Manage Glide Big Tables and rows with Glide’s API.
 type: activepiece
 with:
   piece: '@activepieces/piece-glide'
-  version: '0.1.2'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

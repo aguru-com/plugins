@@ -6,7 +6,6 @@ Email and SMS marketing automation for e-commerce
 type: activepiece
 with:
   piece: '@activepieces/piece-drip'
-  version: '0.6.1'
 ```
 
 Categories: MARKETING. See [the connector list](README.md) for how authentication and limits work.

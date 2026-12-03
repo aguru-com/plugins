@@ -6,7 +6,6 @@ Call tools on an external MCP server deterministically, without an LLM.
 type: activepiece
 with:
   piece: '@activepieces/piece-mcp-client'
-  version: '0.0.6'
 ```
 
 Categories: ARTIFICIAL_INTELLIGENCE, UNIVERSAL_AI. See [the connector list](README.md) for how authentication and limits work.

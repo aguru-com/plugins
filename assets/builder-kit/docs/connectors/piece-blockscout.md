@@ -6,7 +6,6 @@ Blockscout is a tool for inspecting and analyzing EVM chains.
 type: activepiece
 with:
   piece: '@activepieces/piece-blockscout'
-  version: '0.1.7'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

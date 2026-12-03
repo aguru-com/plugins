@@ -6,7 +6,6 @@ Twitch is the world's leading live streaming platform for gamers and the things 
 type: activepiece
 with:
   piece: '@activepieces/piece-twitch'
-  version: '0.1.0'
 ```
 
 Categories: integration. See [the connector list](README.md) for how authentication and limits work.

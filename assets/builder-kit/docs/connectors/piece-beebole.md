@@ -6,7 +6,6 @@ Time tracking and project management. Create companies, projects, people, and lo
 type: activepiece
 with:
   piece: '@activepieces/piece-beebole'
-  version: '0.2.2'
 ```
 
 Categories: PRODUCTIVITY, HUMAN_RESOURCES. See [the connector list](README.md) for how authentication and limits work.

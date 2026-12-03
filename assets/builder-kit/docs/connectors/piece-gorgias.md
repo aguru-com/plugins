@@ -6,7 +6,6 @@ Helpdesk platform for ecommerce teams to manage tickets, customers, and support 
 type: activepiece
 with:
   piece: '@activepieces/piece-gorgias'
-  version: '0.1.0'
 ```
 
 Categories: CUSTOMER_SUPPORT. See [the connector list](README.md) for how authentication and limits work.

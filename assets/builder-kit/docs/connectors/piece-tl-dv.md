@@ -6,7 +6,6 @@ Record meetings, get transcripts, and access meeting notes automatically.
 type: activepiece
 with:
   piece: '@activepieces/piece-tl-dv'
-  version: '0.1.7'
 ```
 
 Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentication and limits work.

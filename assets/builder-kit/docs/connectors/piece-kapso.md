@@ -6,7 +6,6 @@ Send and receive WhatsApp messages, media, templates, and more using the Kapso W
 type: activepiece
 with:
   piece: '@activepieces/piece-kapso'
-  version: '0.2.0'
 ```
 
 Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.

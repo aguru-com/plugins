@@ -6,7 +6,6 @@ Automate your web scraping and web automation tasks
 type: activepiece
 with:
   piece: '@activepieces/piece-phantombuster'
-  version: '0.2.0'
 ```
 
 Categories: MARKETING, SALES_AND_CRM. See [the connector list](README.md) for how authentication and limits work.
