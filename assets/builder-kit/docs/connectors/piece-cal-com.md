@@ -14,7 +14,10 @@ Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentica
 
 ### `SECRET_TEXT`: API Key
 
-> API Key provided by cal.com
+> To get your API key:
+> 1. Open [Settings → Developer → API Keys](https://app.cal.com/settings/developer/api-keys) in Cal.com.
+> 2. Create a new key and choose when it expires.
+> 3. Copy the key (it starts with `cal_`) and paste it here.
 
 ## Actions
 
@@ -735,7 +738,7 @@ Kind: write.
 | --- | --- | --- | --- | --- |
 | `url` | object | yes |  | . An object whose fields depend on other inputs; the product shows them. |
 | `method` | string | yes | `"GET"` | Method. One of `"GET"`, `"POST"`, `"PATCH"`, `"PUT"`, `"DELETE"`, `"HEAD"`. |
-| `headers` | object | no |  | Headers. Authorization headers are injected automatically from your connection. |
+| `headers` | object | no |  | Headers. Add cal-api-version (2026-05-01 for /bookings). Auth is added for you. |
 | `queryParams` | object | no |  | Query Parameters. Appended to the URL as ?key=value. |
 | `body_type` | string | no | `"none"` | Body Type. A value the product loads from the provider, such as an id; write the value itself. |
 | `body` | object | no |  | Body. An object whose fields depend on other inputs; the product shows them. |

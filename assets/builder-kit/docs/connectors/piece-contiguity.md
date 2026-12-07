@@ -26,10 +26,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `to` | string | yes |  | To. Recipient phone number in E.164 format. |
-| `from` | string | no |  | From. Your leased phone number. |
-| `message` | string | yes |  | Message. Text message content. |
-| `attachments` | array | no |  | Attachments. File URLs (max 3, 5MB total, HTTPS required) Each item: { `url` }. |
+| `to` | string | yes |  | To. The mobile number that receives the message. |
+| `from` | string | no |  | From. A number you lease from Contiguity. |
+| `message` | string | yes |  | Message. Plain text. Texts over 160 characters are split automatically. |
+| `attachments` | array | no |  | Attachments. Up to 3 HTTPS file links, 5 MB in total. Each item: { `url` }. |
 
 ### `send_imessage`
 
@@ -39,12 +39,12 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `to` | string | yes |  | To. Recipient phone number in E.164 format. |
-| `from` | string | no |  | From. Your leased iMessage number. |
-| `message` | string | yes |  | Message. iMessage content. |
-| `fallback` | boolean | no | `false` | SMS/RCS Fallback. Fallback to SMS/RCS when iMessage fails or unsupported. |
-| `fallback_when` | object | yes |  | When to fallback. Conditions that trigger SMS/RCS fallback. An object whose fields depend on other inputs; the product shows them. |
-| `attachments` | array | no |  | Attachments. File URLs (max 10, 50MB total, HTTPS required) Each item: { `url` }. |
+| `to` | string | yes |  | To. The mobile number that receives the message. |
+| `from` | string | no |  | From. A number you lease from Contiguity. |
+| `message` | string | yes |  | Message. Plain text. Formatting is not supported. |
+| `fallback` | boolean | no | `false` | Use SMS/RCS Fallback. Send as SMS/RCS instead when iMessage cannot be delivered. |
+| `fallback_when` | object | yes |  | Fallback Options. When to fall back, and which number sends the SMS/RCS. An object whose fields depend on other inputs; the product shows them. |
+| `attachments` | array | no |  | Attachments. Up to 10 HTTPS file links, 50 MB in total. Each item: { `url` }. |
 
 ### `custom_api_call`
 

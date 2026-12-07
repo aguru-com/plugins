@@ -20,25 +20,53 @@ Categories: COMMUNICATION, MARKETING. See [the connector list](README.md) for ho
 
 ### `create_contact`
 
-**Create Contact.** Creates a new contact in Loops keyed on email, optionally setting name, internal user ID, marketing subscription status, user group, source, mailing-list memberships, and arbitrary custom properties. Use to add someone to the Loops audience; it errors if a contact with that email already exists (use the update/upsert path elsewhere for existing contacts). Not idempotent: a second call with the same email fails rather than no-op. Needs authentication.
+**Create Contact.** Creates a new contact in Loops keyed on email, optionally setting name, internal user ID, marketing subscription status, user group, source, mailing-list memberships, and custom properties. Errors if a contact with that email already exists; use update_contact to change or upsert an existing contact. Returns the new contact ID. Not idempotent: a second call with the same email fails. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `email` | string | yes |  | Email. The email address of the contact. |
+| `userId` | string | no |  | User ID. Your internal user ID for this contact. |
+| `subscribed` | string | no | `"default"` | Subscribed to Marketing. Marketing subscription status. "Default" lets Loops apply its default (subscribed). One of `"default"`, `"true"`, `"false"`. |
 | `firstName` | string | no |  | First Name. The contact's first name. |
 | `lastName` | string | no |  | Last Name. The contact's last name. |
-| `userId` | string | no |  | User ID. Your internal user ID for this contact. |
-| `subscribed` | string | no |  | Subscribed to Marketing. Set subscription status. Leave as "No Change" to preserve existing status on update. One of `"no_change"`, `"true"`, `"false"`. |
 | `userGroup` | string | no |  | User Group. A group/segment to assign to this contact. |
 | `source` | string | no |  | Source. Where this contact came from (e.g. "signup-form", "import"). |
-| `mailingLists` | object | no |  | Mailing Lists. Subscribe or unsubscribe this contact from mailing lists. Provide list IDs as keys with `true` (subscribe) or `false` (unsubscribe) as values. |
-| `customProperties` | object | no |  | Custom Properties. Additional custom contact properties as key-value pairs. Reserved fields (email, firstName, lastName, userId, subscribed, userGroup, source) are ignored here. |
+| `mailingLists` | object | no |  | Mailing Lists. Mailing list IDs as keys with `true` (subscribe) or `false` (unsubscribe) as values. Use "List Mailing Lists" to find the IDs. |
+| `customProperties` | object | no |  | Custom Properties. Additional contact properties as key-value pairs. Use "List Contact Properties" to find the keys. Reserved fields (email, firstName, lastName, userId, subscribed, userGroup, source, mailingLists) are ignored here. |
+
+Output fields:
+
+- `success`: Success (boolean)
+- `id`: Contact ID
+
+### `update_contact`
+
+**Update Contact.** Upserts a Loops contact matched by email or internal user ID (at least one required). If both are given, Loops matches on either one and overwrites the other on the matched contact. Send only one unless you mean to change the other.. Only the fields you send are changed; omitted fields keep their current values. Use to change subscription status, names, mailing lists or custom properties. Idempotent: repeating the same update converges on the same contact state. Needs authentication.
+
+Kind: write, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `email` | string | no |  | Email. The email address of the contact. Required unless User ID is given. |
+| `userId` | string | no |  | User ID. Your internal user ID of the contact. Required unless Email is given. |
+| `subscribed` | string | no | `"default"` | Subscribed to Marketing. Marketing subscription status. "Default" leaves the current status unchanged. One of `"default"`, `"true"`, `"false"`. |
+| `firstName` | string | no |  | First Name. The contact's first name. |
+| `lastName` | string | no |  | Last Name. The contact's last name. |
+| `userGroup` | string | no |  | User Group. A group/segment to assign to this contact. |
+| `source` | string | no |  | Source. Where this contact came from (e.g. "signup-form", "import"). |
+| `mailingLists` | object | no |  | Mailing Lists. Mailing list IDs as keys with `true` (subscribe) or `false` (unsubscribe) as values. Use "List Mailing Lists" to find the IDs. |
+| `customProperties` | object | no |  | Custom Properties. Additional contact properties as key-value pairs. Use "List Contact Properties" to find the keys. Reserved fields (email, firstName, lastName, userId, subscribed, userGroup, source, mailingLists) are ignored here. |
+
+Output fields:
+
+- `success`: Success (boolean)
+- `id`: Contact ID
 
 ### `send_event`
 
-**Send Event.** Sends a named event for a contact to Loops, which can trigger email automations configured in the dashboard; the contact is identified by email or internal user ID (at least one is required), and the call can also attach event properties and update mailing-list memberships or contact properties. Use to fire behavioral events like signup or purchase. The event name must match one set up in Loops. Not idempotent: each call records a new event occurrence. Needs authentication.
+**Send Event.** Sends a named event for a contact to Loops, which can trigger email automations configured in the dashboard. The contact is identified by email or internal user ID (at least one required) and is created if missing. If both are given, Loops matches on either one and overwrites the other on the matched contact. Send only one unless you mean to change the other. Can attach event properties, update mailing-list memberships and set contact properties. Not idempotent: each call records a new event, unless the same idempotencyKey is reused within 24 hours (Loops then rejects it with 409). Needs authentication.
 
 Kind: write, not safe to repeat.
 
@@ -48,43 +76,223 @@ Kind: write, not safe to repeat.
 | `userId` | string | no |  | User ID. Your internal user ID of the contact (used if email is not provided). |
 | `eventName` | string | yes |  | Event Name. The name of the event to send (e.g. "signup", "purchase", "password-reset"). Must match an event set up in Loops. |
 | `eventProperties` | object | no |  | Event Properties. Optional key-value pairs to attach to the event (used in email templates). |
-| `mailingLists` | object | no |  | Mailing Lists. Subscribe or unsubscribe this contact from mailing lists. Provide list IDs as keys with `true` (subscribe) or `false` (unsubscribe) as values. |
-| `contactProperties` | object | no |  | Contact Properties. Optional contact property updates to apply when the event is sent. |
+| `mailingLists` | object | no |  | Mailing Lists. Mailing list IDs as keys with `true` (subscribe) or `false` (unsubscribe) as values. Use "List Mailing Lists" to find the IDs. |
+| `contactProperties` | object | no |  | Contact Properties. Optional contact property updates to apply when the event is sent. Keys eventName, email, userId, eventProperties and mailingLists are ignored. |
+| `idempotencyKey` | string | no |  | Idempotency Key. Optional unique key (up to 100 characters). Loops rejects a repeat request with the same key within 24 hours, so retries do not send twice. |
+
+Output fields:
+
+- `success`: Success (boolean)
 
 ### `send_transactional_email`
 
-**Send Transactional Email.** Sends a transactional email to a single recipient using a pre-built Loops template, populating the template via data variables and optionally adding the recipient to the audience if they are not already a contact. Use for one-off, triggered emails like receipts or password resets. Requires the recipient email and the transactional template ID. Not idempotent: each call delivers another email. Needs authentication.
+**Send Transactional Email.** Sends one transactional email to a single recipient using a published Loops transactional template (get its ID from list_transactional_emails), filling the template data variables and optionally adding the recipient to the audience. Not idempotent: each call delivers another email, unless the same idempotencyKey is reused within 24 hours (Loops then rejects it with 409). Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `email` | string | yes |  | To Email. The recipient's email address. |
-| `transactionalId` | string | yes |  | Transactional Email ID. The ID of the transactional email template in Loops (find it in your Loops dashboard). |
+| `transactionalId` | string | yes |  | Transactional Email ID. The ID of the published transactional email in Loops. Use "List Transactional Emails" or copy it from the Loops dashboard. |
 | `addToAudience` | boolean | no | `false` | Add to Audience. If true, the recipient will be added to your Loops audience if they are not already a contact. |
 | `dataVariables` | object | no |  | Data Variables. Key-value pairs to populate dynamic variables in your email template (e.g. { "name": "Alice", "resetUrl": "https://..." }). |
+| `idempotencyKey` | string | no |  | Idempotency Key. Optional unique key (up to 100 characters). Loops rejects a repeat request with the same key within 24 hours, so retries do not send twice. |
+
+Output fields:
+
+- `success`: Success (boolean)
 
 ### `find_contact`
 
-**Find Contact.** Looks up a contact in Loops by a single search field, chosen via a Search By selector that switches between matching on email or on internal user ID (the API allows only one search parameter). Use to check whether a contact exists or to retrieve their details before acting. Read-only and idempotent. Needs authentication.
+**Find Contact.** Finds a contact in Loops by their email address or user ID. Needs authentication.
 
-Kind: read, safe to repeat.
+Kind: search.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `searchBy` | string | yes |  | Search By. The field to search by. The Loops API only allows one search parameter. One of `"email"`, `"userId"`. |
 | `searchValue` | string | yes |  | Value. The email address or user ID to search for. |
 
-### `delete_contact`
+Output fields:
 
-**Delete Contact.** Permanently deletes a contact from Loops, identified by email or internal user ID (at least one is required). Use to remove someone from the Loops audience. Idempotent: repeating the call for an already-deleted contact converges on the same removed state. Needs authentication.
+- `contacts`: Contacts
+- `contacts[].id`: Contact ID
+- `contacts[].email`: Email (email)
+- `contacts[].firstName`: First Name
+- `contacts[].lastName`: Last Name
+- `contacts[].userId`: User ID
+- `contacts[].source`: Source
+- `contacts[].subscribed`: Subscribed (boolean)
+- `contacts[].userGroup`: User Group
+- `contacts[].optInStatus`: Opt-in Status
+- `contacts[].mailingLists`: Mailing Lists
+- `count`: Count (number)
 
-Kind: destructive, safe to repeat.
+### `find_contact_by_email`
+
+**Find Contact by Email.** Looks up one Loops contact by exact email address. Returns found=false and contact=null when no contact has that email. Returns the contact ID, names, user ID, subscription status, user group, source, mailing-list memberships and custom properties. Read-only. Needs authentication.
+
+Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email` | string | no |  | Email. The email address of the contact to delete. |
-| `userId` | string | no |  | User ID. Your internal user ID of the contact to delete. |
+| `email` | string | yes |  | Email. The exact email address of the contact. |
+
+Output fields:
+
+- `found`: Found (boolean)
+- `contact`: Contact
+- `contact.id`: Contact ID
+- `contact.email`: Email (email)
+- `contact.firstName`: First Name
+- `contact.lastName`: Last Name
+- `contact.userId`: User ID
+- `contact.source`: Source
+- `contact.subscribed`: Subscribed (boolean)
+- `contact.userGroup`: User Group
+- `contact.optInStatus`: Opt-in Status
+- `contact.mailingLists`: Mailing Lists
+
+### `find_contact_by_user_id`
+
+**Find Contact by User ID.** Looks up one Loops contact by the internal user ID your system stored on it (not the Loops contact ID). Returns found=false and contact=null when no contact has that user ID. Returns the contact ID, email, names, subscription status, user group, source, mailing-list memberships and custom properties. Read-only. Needs authentication.
+
+Kind: search, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `userId` | string | yes |  | User ID. Your internal user ID stored on the contact. |
+
+Output fields:
+
+- `found`: Found (boolean)
+- `contact`: Contact
+- `contact.id`: Contact ID
+- `contact.email`: Email (email)
+- `contact.firstName`: First Name
+- `contact.lastName`: Last Name
+- `contact.userId`: User ID
+- `contact.source`: Source
+- `contact.subscribed`: Subscribed (boolean)
+- `contact.userGroup`: User Group
+- `contact.optInStatus`: Opt-in Status
+- `contact.mailingLists`: Mailing Lists
+
+### `delete_contact`
+
+**Delete Contact.** Permanently deletes one Loops contact, identified by exactly one of email or userId (fill one, leave the other empty). Cannot be undone. Not idempotent: deleting a contact that no longer exists fails with 404. Needs authentication.
+
+Kind: destructive, not safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `email` | string | no |  | Email. The email address of the contact to delete. Fill this or User ID, not both. |
+| `userId` | string | no |  | User ID. Your internal user ID of the contact to delete. Fill this or Email, not both. |
+
+Output fields:
+
+- `success`: Success (boolean)
+- `message`: Message
+
+### `list_mailing_lists`
+
+**List Mailing Lists.** Lists Loops mailing lists with their ID, name, description and whether they are public. Use the IDs as keys of mailingLists in create_contact, update_contact or send_event. Loops returns every list at once; offset and limit page through that result. Read-only. Needs authentication.
+
+Kind: search, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `offset` | number | no |  | Offset. Number of lists to skip. Defaults to 0. |
+| `limit` | number | no |  | Limit. Maximum number of lists to return. Leave empty to return all. |
+
+Output fields:
+
+- `lists`: Mailing Lists
+- `lists[].id`: List ID
+- `lists[].name`: Name
+- `lists[].description`: Description
+- `lists[].isPublic`: Public (boolean)
+- `count`: Count (number)
+
+### `list_contact_properties`
+
+**List Contact Properties.** Lists Loops contact properties with their key, label and type (string, number, boolean or date). Set scope to "custom" for only your custom properties or "all" to include the default ones. Use the keys in customProperties of create_contact or update_contact. Loops returns every property at once; offset and limit page through that result. Read-only. Needs authentication.
+
+Kind: search, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `scope` | string | yes | `"all"` | Properties. Which properties to list. One of `"all"`, `"custom"`. |
+| `offset` | number | no |  | Offset. Number of properties to skip. Defaults to 0. |
+| `limit` | number | no |  | Limit. Maximum number of properties to return. Leave empty to return all. |
+
+Output fields:
+
+- `properties`: Properties
+- `properties[].key`: Key
+- `properties[].label`: Label
+- `properties[].type`: Type
+- `count`: Count (number)
+
+### `create_contact_property`
+
+**Create Contact Property.** Creates a custom contact property in Loops with a camelCase name and a type of string, number, boolean or date. Check list_contact_properties first: creating a name that already exists fails. Not idempotent. Needs authentication.
+
+Kind: write, not safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `name` | string | yes |  | Name. The property key in camelCase (e.g. "planName"). |
+| `type` | string | yes | `"string"` | Type. The data type of the property. One of `"string"`, `"number"`, `"boolean"`, `"date"`. |
+
+Output fields:
+
+- `success`: Success (boolean)
+
+### `list_transactional_emails`
+
+**List Transactional Emails.** Lists one page of Loops transactional emails, newest first, with ID, name, data variables, published message ID and timestamps. Use the ID as transactionalId and the dataVariables names in send_transactional_email; only emails with a publishedEmailMessageId can be sent. Pass the returned nextCursor as cursor to get the next page; nextCursor is null on the last page. Read-only. Needs authentication.
+
+Kind: search, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `perPage` | number | no |  | Page Size. Number of emails per page, from 10 to 50. Defaults to 20. |
+| `cursor` | string | no |  | Cursor. The nextCursor value from a previous call. Leave empty for the first page. |
+
+Output fields:
+
+- `emails`: Transactional Emails
+- `emails[].id`: Transactional ID
+- `emails[].name`: Name
+- `emails[].dataVariables`: Data Variables
+- `emails[].publishedEmailMessageId`: Published Message ID
+- `emails[].createdAt`: Created At (datetime)
+- `emails[].updatedAt`: Updated At (datetime)
+- `count`: Count (number)
+- `nextCursor`: Next Cursor
+
+### `check_contact_suppression`
+
+**Check Contact Suppression.** Checks whether one Loops contact, identified by exactly one of email or internal user ID, is suppressed (emails to them are blocked). Returns isSuppressed plus the remaining suppression-removal quota. Read-only. Needs authentication.
+
+Kind: read, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `identifyBy` | string | yes | `"email"` | Identify Contact By. Loops accepts exactly one identifier to check suppression. One of `"email"`, `"userId"`. |
+| `value` | string | yes |  | Email or User ID. The email address or user ID of the contact, matching "Identify Contact By". |
+
+Output fields:
+
+- `contact`: Contact
+- `contact.id`: Contact ID
+- `contact.email`: Email (email)
+- `contact.userId`: User ID
+- `isSuppressed`: Suppressed (boolean)
+- `removalQuota`: Removal Quota
+- `removalQuota.limit`: Limit (number)
+- `removalQuota.remaining`: Remaining (number)
 
 ### `custom_api_call`
 

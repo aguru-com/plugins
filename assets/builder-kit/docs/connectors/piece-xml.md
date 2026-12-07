@@ -24,9 +24,9 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `json` | JSON | yes |  | JSON. |
-| `attributes_key` | string | no |  | Attribute field. Field to add your tag's attributes. |
-| `header` | boolean | no |  | Header. Add XML header. |
+| `json` | JSON | yes |  | JSON. List items merge into one element; Create XML keeps them apart. |
+| `attributes_key` | string | no |  | Attributes Key. Values under this key become tag attributes. Defaults to "attr". |
+| `header` | boolean | no |  | Include XML Declaration. Start the output with <?xml version="1.0" encoding="UTF-8"?>. |
 
 ### `convert-xml-to-json`
 
@@ -36,9 +36,9 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `xml` | string | yes |  | XML. The XML string to convert. |
-| `ignoreAttributes` | boolean | no | `false` | Ignore Attributes. Ignore XML tag attributes during parsing. When unchecked, attributes are included in the output with a "@_" prefix (e.g. id="42" becomes {"@_id": "42"}). |
-| `keepLeadingZeros` | boolean | no | `true` | Keep Leading Zeros. Keep numbers that start with a zero as text so values like ZIP codes, IDs and account numbers are not changed (e.g. "02134" stays "02134" instead of becoming 2134). Other numbers are still converted to numbers. |
+| `xml` | string | yes |  | XML. The XML text to convert, such as an HTTP response body. |
+| `ignoreAttributes` | boolean | no | `false` | Ignore Attributes. Drop tag attributes. When off, id="42" becomes "@_id": "42". |
+| `keepLeadingZeros` | boolean | no | `true` | Keep Leading Zeros. Keep values like "02134" as text instead of turning them into 2134. |
 
 ### `create-xml`
 
@@ -48,12 +48,12 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `json` | JSON | yes |  | JSON. Each key becomes an element and each list item becomes a repeated element. Keys starting with "@_" become attributes, "#text" sets the text of an element that has attributes, and "#cdata" writes a CDATA section. Example: {"book": {"@_id": "1", "title": "Dune", "tag": ["scifi", "classic"]}}. The out… |
-| `rootElement` | string | no |  | Root Element. Wraps the output in one element with this name. Leave empty if your JSON already has a single top-level key. If the JSON is a list or has several top-level keys and this is empty, "root" is used. |
-| `listItemElement` | string | no |  | List Item Element. Element name for each item when the JSON itself is a list. Defaults to "item". |
+| `json` | JSON | yes |  | JSON. The JSON to turn into XML, using the keys explained above. |
+| `rootElement` | string | no |  | Root Element. Wraps everything in one element. Empty: "root" for lists or many keys. |
+| `listItemElement` | string | no |  | List Item Element. Name of each item when the JSON is a list. Empty: "item". |
 | `prettyPrint` | boolean | no | `false` | Pretty Print. Put each element on its own line; text content is never changed. |
-| `includeDeclaration` | boolean | no | `false` | Include XML Declaration. Start the output with <?xml version="1.0" encoding="UTF-8"?>. To use a different declaration, add a "?xml" key to your JSON instead, e.g. {"?xml": {"@_version": "1.0", "@_standalone": "yes"}}. |
+| `includeDeclaration` | boolean | no | `false` | Include XML Declaration. Start the output with <?xml version="1.0" encoding="UTF-8"?>. |
 | `selfCloseEmptyElements` | boolean | no | `false` | Self-Close Empty Elements. Write empty values as <tag/> instead of <tag></tag>. |
-| `attributePrefix` | string | no |  | Attribute Prefix. Keys starting with this prefix become attributes. Defaults to "@_", the prefix Convert XML to JSON uses. |
-| `textKey` | string | no |  | Text Key. Key that holds the text of an element that also has attributes. Defaults to "#text". |
-| `cdataKey` | string | no |  | CDATA Key. Key whose value is written as a CDATA section, so it is not escaped. Defaults to "#cdata". |
+| `attributePrefix` | string | no |  | Attribute Prefix. Keys starting with this become attributes. Defaults to "@_". |
+| `textKey` | string | no |  | Text Key. Key for the text of an element with attributes. Defaults to "#text". |
+| `cdataKey` | string | no |  | CDATA Key. Key written as CDATA, so it is not escaped. Defaults to "#cdata". |

@@ -26,7 +26,7 @@ Categories: CONTENT_AND_FILES, ARTIFICIAL_INTELLIGENCE. See [the connector list]
 
 | Field | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `apiKey` | string | yes |  | API Key. Paste your API key here. |
+| `apiKey` | string | yes |  | API Key. Starts with sk-gamma-. Create one under Settings & Members → API Key. |
 
 ## Actions
 
@@ -38,19 +38,19 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `folderId` | string | no |  | Folder. The folder to save the generated gamma into. A value the product loads from the provider, such as an id; write the value itself. |
-| `inputText` | string | yes |  | Input Text. Text used to generate your gamma (1-400,000 characters). |
-| `textMode` | string | no |  | Text Mode. How you want your inputText to be modified. One of `"generate"`, `"condense"`, `"preserve"`. |
-| `format` | string | no |  | Format. The type of artifact you want to create. One of `"presentation"`, `"document"`, `"social"`, `"webpage"`. |
-| `themeName` | string | no |  | Theme Name. The theme from Gamma to be used. Defaults to workspace default. |
-| `numCards` | number | no |  | Number of Cards. How many cards to create (default 10). Pro: 1-50, Ultra: 1-75. |
-| `cardSplit` | string | no |  | Card Split. How your content will be divided into cards. Use '---' in text for breaks. One of `"auto"`, `"inputTextBreaks"`. |
-| `additionalInstructions` | string | no |  | Additional Instructions. Extra specifications about the desired content and layouts (1-500 characters). |
-| `exportAs` | string | no |  | Export As. Additional file types for saving your gamma. One of `"pdf"`, `"pptx"`. |
-| `textOptions` | JSON | no | `{}` | Text Options. JSON object for text attributes (e.g., amount, tone, audience, language). |
-| `imageOptions` | JSON | no | `{}` | Image Options. JSON object for image attributes (e.g., source, model, style). |
-| `cardOptions` | JSON | no | `{}` | Card Options. JSON object for card attributes (e.g., dimensions). |
-| `sharingOptions` | JSON | no | `{}` | Sharing Options. JSON object for sharing attributes (e.g., workspaceAccess, externalAccess). |
+| `folderId` | string | no |  | Folder. A folder in your Gamma workspace. Empty: no folder. A value the product loads from the provider, such as an id; write the value itself. |
+| `inputText` | string | yes |  | Text. A prompt, notes or a full outline. Up to 400,000 characters. |
+| `textMode` | string | no |  | Text Mode. Generate expands your text, Condense shortens it, Preserve keeps it. One of `"generate"`, `"condense"`, `"preserve"`. |
+| `format` | string | no |  | Format. What to create. Empty: presentation. One of `"presentation"`, `"document"`, `"social"`, `"webpage"`. |
+| `themeName` | string | no |  | Theme. A theme name from Gamma's theme picker. Empty: workspace default. |
+| `numCards` | number | no |  | Number of Cards. How many cards to create. Default 10; your plan sets the maximum. |
+| `cardSplit` | string | no |  | Card Split. Auto uses Number of Cards; At --- Lines ignores it. One of `"auto"`, `"inputTextBreaks"`. |
+| `additionalInstructions` | string | no |  | Additional Instructions. Extra guidance on content and layout. Up to 5,000 characters. |
+| `exportAs` | string | no |  | Export As. Also save it as a file. Get Generation returns the file link. One of `"pdf"`, `"pptx"`, `"png"`. |
+| `textOptions` | JSON | no | `{}` | Text Options. Keys: amount, tone, audience, language. E.g. {"amount": "brief"}. |
+| `imageOptions` | JSON | no | `{}` | Image Options. Keys: source, model, style. E.g. {"source": "aiGenerated"}. |
+| `cardOptions` | JSON | no | `{}` | Card Options. Keys: dimensions, headerFooter. E.g. {"dimensions": "16x9"}. |
+| `sharingOptions` | JSON | no | `{}` | Sharing Options. Keys: workspaceAccess, externalAccess, emailOptions. |
 
 ### `getGeneration`
 
@@ -60,4 +60,4 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `generationId` | string | yes |  | Generation ID. The ID of the generation job (from the "Generate Gamma" action). |
+| `generationId` | string | yes |  | Generation ID. The generation ID returned by the Generate Gamma step. |

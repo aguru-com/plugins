@@ -1,0 +1,20 @@
+workflow: acme-ask-visit-details
+params:
+  jobReference: JOB-0042
+  siteName: 4 Mill Lane
+  contact: { email: contact@acme.test, firstName: Dana, lastName: Reyes }
+stakeholders:
+  site-contact:
+    email: contact@acme.test
+    persona: >
+      Site manager at 4 Mill Lane. First replies with only a date about two
+      weeks from today. When asked about the time of day, chooses morning and
+      adds that the gate code is 4471.
+expect:
+  status: completed
+  result: { outcome: fulfilled, timeWindow: morning }
+  path: [ask-visit-details]
+  checks:
+    - visitDate is the date the contact gave
+    - accessNotes mentions the gate code 4471
+    - the second outbound asks only for the time of day

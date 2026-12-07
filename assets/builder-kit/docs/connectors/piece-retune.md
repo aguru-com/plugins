@@ -14,19 +14,15 @@ Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how
 
 ### `CUSTOM_AUTH`: Connection
 
-> Follow these instructions to get your re:tune chat ID and API Key:
->
-> 1. Visit the chatbots page: https://retune.so/chats
-> 2. Once on the website, locate and click on the chatbot you want to use
-> 3. From the URL, copy the chat ID you want to use;
-> e.g from this: https://retune.so/chat/acewocwe-123123-123123-123123/ your chat ID is "acewocwe-123123-123123-123123"
-> 4. To get the API key, go to https://retune.so/settings
-> 5. Scroll to the bottom to find "Re:tune API Keys" and copy your key below
+> To connect re:tune:
+> 1. Open [your chatbots](https://retune.so/chats) and click the chatbot to use.
+> 2. Copy the **Chat ID** from the page address: in `https://retune.so/chat/abc-123/` it is `abc-123`.
+> 3. Go to [Settings](https://retune.so/settings), scroll to **re:tune API Keys** and copy your key.
 
 | Field | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `chatId` | string | yes |  | Chat ID. The ID of the chat you want to use. |
-| `apiKey` | string | yes |  | API Key. Your re:tune API key. |
+| `chatId` | string | yes |  | Chat ID. In the chatbot's address: retune.so/chat/<Chat ID>/. |
+| `apiKey` | string | yes |  | API Key. Under re:tune API Keys in your re:tune settings. |
 
 ## Actions
 
@@ -38,8 +34,8 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `thread` | string | yes |  | Thread. The thread you want to send the message to. A value the product loads from the provider, such as an id; write the value itself. |
-| `message` | string | yes |  | Message. The message you want to send. |
+| `thread` | string | yes |  | Thread. The conversation in your chatbot to post the message to. A value the product loads from the provider, such as an id; write the value itself. |
+| `message` | string | yes |  | Message. What to ask the chatbot. |
 
 ### `custom_api_call`
 

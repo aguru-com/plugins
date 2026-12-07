@@ -1,6 +1,6 @@
 # Crypto
 
-Generate random passwords and hash existing text
+Hash, sign and encode text, encrypt files and generate passwords
 
 ```yaml
 type: activepiece
@@ -24,8 +24,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `method` | string | yes |  | Method. The hashing algorithm to use. One of `"md5"`, `"sha256"`, `"sha512"`, `"sha3-512"`. |
-| `text` | string | yes |  | Text. The text to be hashed. |
+| `method` | string | yes | `"sha256"` | Algorithm. SHA256 suits most uses. MD5 is fast but not secure. One of `"md5"`, `"sha256"`, `"sha512"`, `"sha3-512"`. |
+| `text` | string | yes |  | Text. The text to hash. The same text always gives the same hash. |
 
 ### `hmac-signature`
 
@@ -35,11 +35,11 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `secretKey` | string | yes |  | Secret key. The secret key to encrypt. |
-| `secretKeyEncoding` | string | yes |  | Secret key encoding. The secret key encoding to use. One of `"utf-8"`, `"hex"`, `"base64"`. |
-| `method` | string | yes |  | Method. The hashing algorithm to use. One of `"md5"`, `"sha256"`, `"sha512"`. |
-| `text` | string | yes |  | Text. The text to be hashed and encrypted. |
-| `outputEncoding` | string | no | `"hex"` | Output Encoding. The encoding of the output signature. One of `"hex"`, `"base64"`. |
+| `secretKey` | string | yes |  | Secret Key. The secret shared with the service that checks the signature. |
+| `secretKeyEncoding` | string | yes | `"utf-8"` | Secret Key Encoding. Use UTF-8 for a plain text key. A wrong choice breaks the signature. One of `"utf-8"`, `"hex"`, `"base64"`. |
+| `method` | string | yes | `"sha256"` | Algorithm. Use the algorithm the receiving service expects. One of `"md5"`, `"sha256"`, `"sha512"`. |
+| `text` | string | yes |  | Text. The exact text to sign, such as a request body. |
+| `outputEncoding` | string | no | `"hex"` | Output Encoding. How the signature is written. Hex if left empty. One of `"hex"`, `"base64"`. |
 
 ### `rsa-signature`
 
@@ -50,10 +50,10 @@ Kind: read, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `privateKey` | string | yes |  | Private Key. The RSA private key in PEM format (PKCS#1 or PKCS#8) |
-| `passphrase` | string | no |  | Passphrase. The passphrase protecting the private key, leave empty if it is not encrypted. |
-| `method` | string | yes | `"sha256"` | Method. The hashing algorithm to use. One of `"sha256"`, `"sha384"`, `"sha512"`. |
-| `text` | string | yes |  | Text. The text to be signed. |
-| `outputEncoding` | string | no | `"base64"` | Output Encoding. The encoding of the output signature. One of `"base64"`, `"hex"`. |
+| `passphrase` | string | no |  | Passphrase. Only needed if the private key is encrypted. |
+| `method` | string | yes | `"sha256"` | Algorithm. Use the algorithm the receiving service expects. One of `"sha256"`, `"sha384"`, `"sha512"`. |
+| `text` | string | yes |  | Text. The exact text to sign, such as a request body. |
+| `outputEncoding` | string | no | `"base64"` | Output Encoding. How the signature is written. Base64 if left empty. One of `"base64"`, `"hex"`. |
 
 ### `generate-password`
 
@@ -63,8 +63,8 @@ Kind: read, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `length` | number | yes |  | Password Length. The length of the password (maximum 256) |
-| `characterSet` | string | yes | `"alphanumeric"` | Character Set. The character set to use when generating the password. One of `"alphanumeric"`, `"alphanumeric-symbols"`. |
+| `length` | number | yes | `16` | Length. Number of characters, up to 256. |
+| `characterSet` | string | yes | `"alphanumeric"` | Character Set. Add symbols if the site accepts them. One of `"alphanumeric"`, `"alphanumeric-symbols"`. |
 
 ### `base64-decode`
 
@@ -74,7 +74,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `text` | string | yes |  | Text. The text to be decoded. |
+| `text` | string | yes |  | Text. The base64 text to turn back into plain text. |
 
 ### `base64-encode`
 
@@ -84,7 +84,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `text` | string | yes |  | Text. The text to be encoded. |
+| `text` | string | yes |  | Text. The plain text to turn into base64. |
 
 ### `openpgpEncrypt`
 
@@ -94,8 +94,8 @@ Kind: read, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `file` | file | yes |  | File. The file to encrypt. Files are not supported; an action that needs one fails. |
-| `publicKey` | string | yes |  | Public Key. The PGP public key in ASCII armor format. |
+| `file` | file | yes |  | File. Only the owner of the matching private key can open it. Files are not supported; an action that needs one fails. |
+| `publicKey` | string | yes |  | Public Key. The recipient's public key in ASCII armor format. |
 
 Output fields:
 

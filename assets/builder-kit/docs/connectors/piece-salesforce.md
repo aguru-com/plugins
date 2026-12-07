@@ -18,7 +18,7 @@ Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentic
 
 | Field | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `environment` | string | yes | `"login.salesforce.com"` | Salesforce Domain. Enter your Salesforce domain. Use "login.salesforce.com" for Production, "test.salesforce.com" for Sandbox, or your custom My Domain (e.g. "mycompany.my.salesforce.com" or "mycompany.sandbox.my.salesforce.com"). |
+| `environment` | string | yes | `"login.salesforce.com"` | Salesforce Domain. login.salesforce.com for production, test.salesforce.com for a sandbox, or your My Domain. |
 
 ## Actions
 
@@ -32,7 +32,7 @@ Kind: write, not safe to repeat.
 | --- | --- | --- | --- | --- |
 | `campaign_id` | string | yes |  | Campaign. A value the product loads from the provider, such as an id; write the value itself. |
 | `contact_id` | string | yes |  | Contact. A value the product loads from the provider, such as an id; write the value itself. |
-| `status` | string | yes |  | Status. The campaign member status (e.g., 'Sent', 'Responded'). A value the product loads from the provider, such as an id; write the value itself. |
+| `status` | string | yes |  | Member Status. Such as Sent or Responded. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -48,10 +48,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `object` | string | yes |  | Object. Select the Object. A value the product loads from the provider, such as an id; write the value itself. |
-| `record_id` | string | yes |  | Record. The record to select. The list shows the 20 most recently created records. A value the product loads from the provider, such as an id; write the value itself. |
-| `file` | file | yes |  | File. The file to upload. Files are not supported; an action that needs one fails. |
-| `file_name` | string | yes |  | File Name. The name of the file, including its extension (e.g., "report.pdf"). |
+| `object` | string | yes |  | Object. The type of Salesforce record, such as Account or Contact. A value the product loads from the provider, such as an id; write the value itself. |
+| `record_id` | string | yes |  | Record. Lists the 20 newest records. Enter an older ID as a custom value. A value the product loads from the provider, such as an id; write the value itself. |
+| `file` | file | yes |  | File. Files are not supported; an action that needs one fails. |
+| `file_name` | string | yes |  | File Name. Include the extension. |
 
 Output fields:
 
@@ -69,7 +69,7 @@ Kind: write, not safe to repeat.
 | --- | --- | --- | --- | --- |
 | `campaign_id` | string | yes |  | Campaign. A value the product loads from the provider, such as an id; write the value itself. |
 | `lead_id` | string | yes |  | Lead. A value the product loads from the provider, such as an id; write the value itself. |
-| `status` | string | yes |  | Status. The campaign member status (e.g., 'Sent', 'Responded'). A value the product loads from the provider, such as an id; write the value itself. |
+| `status` | string | yes |  | Member Status. Such as Sent or Responded. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -79,16 +79,16 @@ Output fields:
 
 ### `create_attachment`
 
-**Create Attachment (Legacy).** Attach a file to a record using the legacy Attachment object (single parent, no sharing). Prefer modern Files/ContentDocument when available; this is for older orgs or when a classic Attachment is specifically required. Not idempotent — repeated calls create duplicate attachments. Needs authentication.
+**Create Legacy Attachment.** Attach a file to a record using the legacy Attachment object (single parent, no sharing). Prefer modern Files/ContentDocument when available; this is for older orgs or when a classic Attachment is specifically required. Not idempotent — repeated calls create duplicate attachments. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `object` | string | yes |  | Object. Select the Object. A value the product loads from the provider, such as an id; write the value itself. |
-| `parent_id` | string | yes |  | Record. The record to select. The list shows the 20 most recently created records. A value the product loads from the provider, such as an id; write the value itself. |
-| `file` | file | yes |  | File. The file to attach. Files are not supported; an action that needs one fails. |
-| `file_name` | string | yes |  | File Name. The name of the file, including its extension (e.g., "attachment.pdf"). |
+| `object` | string | yes |  | Object. The type of Salesforce record, such as Account or Contact. A value the product loads from the provider, such as an id; write the value itself. |
+| `parent_id` | string | yes |  | Record. Lists the 20 newest records. Enter an older ID as a custom value. A value the product loads from the provider, such as an id; write the value itself. |
+| `file` | file | yes |  | File. Files are not supported; an action that needs one fails. |
+| `file_name` | string | yes |  | File Name. Include the extension. |
 
 Output fields:
 
@@ -111,7 +111,7 @@ Kind: write, not safe to repeat.
 | `Origin` | string | no |  | Origin. A value the product loads from the provider, such as an id; write the value itself. |
 | `AccountId` | string | no |  | Account. A value the product loads from the provider, such as an id; write the value itself. |
 | `ContactId` | string | no |  | Contact. A value the product loads from the provider, such as an id; write the value itself. |
-| `other_fields` | JSON | no |  | Other Fields. Enter additional fields as a JSON object. |
+| `other_fields` | JSON | no |  | Other Fields. More fields as JSON, with Salesforce field API names as keys. |
 
 Output fields:
 
@@ -133,7 +133,7 @@ Kind: write, not safe to repeat.
 | `Email` | string | no |  | Email. |
 | `Phone` | string | no |  | Phone. |
 | `Title` | string | no |  | Title. |
-| `other_fields` | JSON | no |  | Other Fields. Enter additional fields as a JSON object. |
+| `other_fields` | JSON | no |  | Other Fields. More fields as JSON, with Salesforce field API names as keys. |
 
 Output fields:
 
@@ -155,7 +155,7 @@ Kind: write, not safe to repeat.
 | `Email` | string | no |  | Email. |
 | `Phone` | string | no |  | Phone. |
 | `LeadSource` | string | no |  | Lead Source. A value the product loads from the provider, such as an id; write the value itself. |
-| `other_fields` | JSON | no |  | Other Fields. Enter additional fields as a JSON object (e.g., {"Title": "Manager", "Website": "http://example.com"}). |
+| `other_fields` | JSON | no |  | Other Fields. More fields as JSON, with Salesforce field API names as keys. |
 
 Output fields:
 
@@ -171,10 +171,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `object` | string | yes |  | Object. Select the Object. A value the product loads from the provider, such as an id; write the value itself. |
-| `parent_id` | string | yes |  | Record. The record to select. The list shows the 20 most recently created records. A value the product loads from the provider, such as an id; write the value itself. |
+| `object` | string | yes |  | Object. The type of Salesforce record, such as Account or Contact. A value the product loads from the provider, such as an id; write the value itself. |
+| `parent_id` | string | yes |  | Record. Lists the 20 newest records. Enter an older ID as a custom value. A value the product loads from the provider, such as an id; write the value itself. |
 | `Title` | string | yes |  | Title. |
-| `Body` | string | yes |  | Body. The content of the note. |
+| `Body` | string | yes |  | Body. |
 
 Output fields:
 
@@ -191,11 +191,11 @@ Kind: write, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `Name` | string | yes |  | Name. |
-| `CloseDate` | string | yes |  | Close Date. The expected close date in YYYY-MM-DD format. |
+| `CloseDate` | string | yes |  | Close Date. The date the deal should close, as YYYY-MM-DD. |
 | `StageName` | string | yes |  | Stage. A value the product loads from the provider, such as an id; write the value itself. |
 | `AccountId` | string | no |  | Account. A value the product loads from the provider, such as an id; write the value itself. |
-| `Amount` | number | no |  | Amount. |
-| `other_fields` | JSON | no |  | Other Fields. Enter additional fields as a JSON object. |
+| `Amount` | number | no |  | Amount. In your org's currency. |
+| `other_fields` | JSON | no |  | Other Fields. More fields as JSON, with Salesforce field API names as keys. |
 
 Output fields:
 
@@ -211,8 +211,8 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `object` | string | yes |  | Object. Select the Object. A value the product loads from the provider, such as an id; write the value itself. |
-| `data` | JSON | yes | `{}` | Record Data. Enter the fields for the new record as a JSON object. For example: {"Name": "My New Account", "Industry": "Technology"}. |
+| `object` | string | yes |  | Object. The type of Salesforce record, such as Account or Contact. A value the product loads from the provider, such as an id; write the value itself. |
+| `data` | JSON | yes | `{}` | Fields. Field API names as keys, with the values to set. |
 
 Output fields:
 
@@ -229,12 +229,12 @@ Kind: write, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `Subject` | string | yes |  | Subject. |
-| `OwnerId` | string | yes |  | Owner. The owner of the task. A value the product loads from the provider, such as an id; write the value itself. |
+| `OwnerId` | string | yes |  | Owner. The user who owns the task. A value the product loads from the provider, such as an id; write the value itself. |
 | `Status` | string | yes |  | Status. A value the product loads from the provider, such as an id; write the value itself. |
 | `Priority` | string | yes |  | Priority. A value the product loads from the provider, such as an id; write the value itself. |
 | `Description` | string | no |  | Description. |
-| `WhoId` | string | no |  | Related To (Contact/Lead ID). The ID of a Contact or Lead to relate the task to. |
-| `WhatId` | string | no |  | Related To (Other Object ID). The ID of an Account, Opportunity, or other object to relate the task to. |
+| `WhoId` | string | no |  | Contact or Lead ID. ID of the contact or lead, from its record URL or an earlier step. |
+| `WhatId` | string | no |  | Related Record ID. Account, case or other record ID, from its URL or an earlier step. |
 
 Output fields:
 
@@ -264,8 +264,8 @@ Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `object` | string | yes |  | Object. Select the Object. A value the product loads from the provider, such as an id; write the value itself. |
-| `record_id` | string | yes |  | Record. The record to select. The list shows the 20 most recently created records. A value the product loads from the provider, such as an id; write the value itself. |
+| `object` | string | yes |  | Object. The type of Salesforce record, such as Account or Contact. A value the product loads from the provider, such as an id; write the value itself. |
+| `record_id` | string | yes |  | Record. Lists the 20 newest records. Enter an older ID as a custom value. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -273,7 +273,7 @@ Output fields:
 
 ### `export_report`
 
-**Export Report .** Run an existing Salesforce report by its ID and return its results as a downloadable Excel (.xlsx) file. Read-only — it does not change the report or any records, and the report definition must already exist. Needs authentication.
+**Export Report.** Run an existing Salesforce report by its ID and return its results as a downloadable Excel (.xlsx) file. Read-only — it does not change the report or any records, and the report definition must already exist. Needs authentication.
 
 Kind: read, safe to repeat.
 
@@ -289,9 +289,9 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `parent_object` | string | yes |  | Object. Select the Object. A value the product loads from the provider, such as an id; write the value itself. |
-| `parent_id` | string | yes |  | Parent Record. The parent record to find child records for. The list shows the 20 most recently created records. A value the product loads from the provider, such as an id; write the value itself. |
-| `child_relationship` | string | yes |  | Child Relationship. The child relationship to retrieve records from. A value the product loads from the provider, such as an id; write the value itself. |
+| `parent_object` | string | yes |  | Parent Object. The type of Salesforce record, such as Account or Contact. A value the product loads from the provider, such as an id; write the value itself. |
+| `parent_id` | string | yes |  | Parent Record. Lists the 20 newest records. Enter an older ID as a custom value. A value the product loads from the provider, such as an id; write the value itself. |
+| `child_relationship` | string | yes |  | Child Relationship. The related list to read, such as Contacts on an account. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -314,9 +314,9 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `object` | string | yes |  | Object. Select the Object. A value the product loads from the provider, such as an id; write the value itself. |
-| `field` | string | yes |  | Field. Select the Field. A value the product loads from the provider, such as an id; write the value itself. |
-| `search_value` | string | yes |  | Search Value. The value to search for in the selected field. |
+| `object` | string | yes |  | Object. The type of Salesforce record, such as Account or Contact. A value the product loads from the provider, such as an id; write the value itself. |
+| `field` | string | yes |  | Field. The field to match on. A value the product loads from the provider, such as an id; write the value itself. |
+| `search_value` | string | yes |  | Search Value. Matched exactly against the field. |
 
 Output fields:
 
@@ -326,14 +326,14 @@ Output fields:
 
 ### `find_records_by_query`
 
-**Find Records by Query (Advanced).** Search records of one Salesforce object by providing the object API name and a SOQL WHERE clause (no "WHERE" keyword); returns up to 200 matching records with all fields. Use this to look up or filter existing records by field conditions. Read-only and idempotent. Constraint: the WHERE clause is interpolated directly into the query, so it must be valid SOQL and properly escaped. Needs authentication.
+**Find Records by Query.** Search records of one Salesforce object by providing the object API name and a SOQL WHERE clause (no "WHERE" keyword); returns up to 200 matching records with all fields. Use this to look up or filter existing records by field conditions. Read-only and idempotent. Constraint: the WHERE clause is interpolated directly into the query, so it must be valid SOQL and properly escaped. Needs authentication.
 
 Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `object` | string | yes |  | Object. Select the Object. A value the product loads from the provider, such as an id; write the value itself. |
-| `where_clause` | string | yes |  | WHERE Clause. Enter the WHERE clause for your SOQL query. For example: `Name = 'Acme' AND Industry = 'Technology'`. Do not include the 'WHERE' keyword. |
+| `object` | string | yes |  | Object. The type of Salesforce record, such as Account or Contact. A value the product loads from the provider, such as an id; write the value itself. |
+| `where_clause` | string | yes |  | Conditions. SOQL conditions to filter by, without the WHERE keyword. |
 
 Output fields:
 
@@ -349,8 +349,8 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `object` | string | yes |  | Object. Select the Object. A value the product loads from the provider, such as an id; write the value itself. |
-| `record_id` | string | yes |  | Record. The record to select. The list shows the 20 most recently created records. A value the product loads from the provider, such as an id; write the value itself. |
+| `object` | string | yes |  | Object. The type of Salesforce record, such as Account or Contact. A value the product loads from the provider, such as an id; write the value itself. |
+| `record_id` | string | yes |  | Record. Lists the 20 newest records. Enter an older ID as a custom value. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -365,13 +365,13 @@ Output fields:
 
 ### `run_query`
 
-**Run Query (Advanced).** Run an arbitrary SOQL query string and return the matching records (read-only). Use this for any read needing multiple conditions, field selection, relationships, ordering, or aggregation that the simpler Find Record lookup cannot express; the caller must supply valid SOQL. Needs authentication.
+**Run Query.** Run an arbitrary SOQL query string and return the matching records (read-only). Use this for any read needing multiple conditions, field selection, relationships, ordering, or aggregation that the simpler Find Record lookup cannot express; the caller must supply valid SOQL. Needs authentication.
 
 Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Query. Enter the query. |
+| `query` | string | yes |  | Query. A SOQL query. Returns up to 2,000 records. |
 
 Output fields:
 
@@ -390,7 +390,7 @@ Kind: read, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `report_id` | string | yes |  | Report. A value the product loads from the provider, such as an id; write the value itself. |
-| `filters` | JSON | no | `[{"column":"ACCOUNT.NAME","operator":"equals","value":"Acme"}]` | Filters. Apply dynamic filters to the report run. Leave empty to use the report's saved filters. |
+| `filters` | JSON | no |  | Filters. JSON list of column, operator and value. Empty: the saved filters. |
 
 Output fields:
 
@@ -402,7 +402,7 @@ Output fields:
 
 ### `send_email`
 
-**Send Email.** Send an email to a Contact or Lead (body may be plain text or HTML) and log it as an EmailMessage, optionally related to another record. Not idempotent — each call sends and records another email. Needs authentication.
+**Log Email.** Send an email to a Contact or Lead (body may be plain text or HTML) and log it as an EmailMessage, optionally related to another record. Not idempotent — each call sends and records another email. Needs authentication.
 
 Kind: write, not safe to repeat.
 
@@ -410,8 +410,8 @@ Kind: write, not safe to repeat.
 | --- | --- | --- | --- | --- |
 | `recipientId` | string | yes |  | Recipient. A value the product loads from the provider, such as an id; write the value itself. |
 | `subject` | string | yes |  | Subject. |
-| `body` | string | yes |  | Body. The content of the email. Can be plain text or HTML. |
-| `relatedToId` | string | no |  | Related To ID (Optional). The ID of a record to relate the email to (e.g., an Account, Opportunity, or Case ID). |
+| `body` | string | yes |  | Body. Plain text or HTML. |
+| `relatedToId` | string | no |  | Related Record ID. Account, case or other record ID, from its URL or an earlier step. |
 
 Output fields:
 
@@ -434,7 +434,7 @@ Kind: write, safe to repeat.
 | `Email` | string | no |  | Email. |
 | `Phone` | string | no |  | Phone. |
 | `Title` | string | no |  | Title. |
-| `other_fields` | JSON | no |  | Other Fields (Advanced). Enter any additional fields to update as a JSON object. |
+| `other_fields` | JSON | no |  | Other Fields. More fields as JSON, with Salesforce field API names as keys. |
 
 Output fields:
 
@@ -455,7 +455,7 @@ Kind: write, not safe to repeat.
 | `Email` | string | no |  | Email. |
 | `Phone` | string | no |  | Phone. |
 | `LeadSource` | string | no |  | Lead Source. A value the product loads from the provider, such as an id; write the value itself. |
-| `other_fields` | JSON | no |  | Other Fields (Advanced). Enter any additional fields to update as a JSON object. |
+| `other_fields` | JSON | no |  | Other Fields. More fields as JSON, with Salesforce field API names as keys. |
 
 Output fields:
 
@@ -469,9 +469,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `object` | string | yes |  | Object. Select the Object. A value the product loads from the provider, such as an id; write the value itself. |
-| `record_id` | string | yes |  | Record. The record to select. The list shows the 20 most recently created records. A value the product loads from the provider, such as an id; write the value itself. |
-| `data` | JSON | yes | `{}` | Data to Update. Enter the fields to update as a JSON object. For example: {"BillingCity": "San Francisco"}. |
+| `object` | string | yes |  | Object. The type of Salesforce record, such as Account or Contact. A value the product loads from the provider, such as an id; write the value itself. |
+| `record_id` | string | yes |  | Record. Lists the 20 newest records. Enter an older ID as a custom value. A value the product loads from the provider, such as an id; write the value itself. |
+| `data` | JSON | yes | `{}` | Fields. Field API names as keys, with the new values. |
 
 Output fields:
 
@@ -479,15 +479,15 @@ Output fields:
 
 ### `upsert_by_external_id`
 
-**Batch Upsert (Advanced).** Insert-or-update a small batch of records via the composite API, matching on a stable external-ID field and accepting JSON input. Idempotent on the external ID — rerunning with the same data updates rather than duplicates. Use Bulk Upsert for large CSV loads. Needs authentication.
+**Batch Upsert.** Insert-or-update a small batch of records via the composite API, matching on a stable external-ID field and accepting JSON input. Idempotent on the external ID — rerunning with the same data updates rather than duplicates. Use Bulk Upsert for large CSV loads. Needs authentication.
 
 Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `object` | string | yes |  | Object. Select the Object. A value the product loads from the provider, such as an id; write the value itself. |
-| `external_field` | string | yes |  | External Field. Select the External Field. |
-| `records` | JSON | yes | `{"records":[]}` | Records. Select the Records. |
+| `object` | string | yes |  | Object. The type of Salesforce record, such as Account or Contact. A value the product loads from the provider, such as an id; write the value itself. |
+| `external_field` | string | yes |  | External ID Field. API name of the external ID field to match records on. |
+| `records` | JSON | yes | `{"records":[]}` | Records. JSON with a records array. Each record needs attributes with its type. |
 
 Output fields:
 
@@ -500,15 +500,15 @@ Output fields:
 
 ### `upsert_by_external_id_bulk`
 
-**Bulk Upsert (Advanced).** Insert-or-update many records at once via the Bulk API, matching on a stable external-ID field and accepting CSV input. Idempotent on the external ID — rerunning with the same data does not create duplicates. Pick this for large batches; use Batch Upsert for small JSON payloads. Needs authentication.
+**Bulk Upsert.** Insert-or-update many records at once via the Bulk API, matching on a stable external-ID field and accepting CSV input. Idempotent on the external ID — rerunning with the same data does not create duplicates. Pick this for large batches; use Batch Upsert for small JSON payloads. Needs authentication.
 
 Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `object` | string | yes |  | Object. Select the Object. A value the product loads from the provider, such as an id; write the value itself. |
-| `external_field` | string | yes |  | External Field. Select the External Field. |
-| `records` | string | yes |  | Records. Select the Records (CSV format) |
+| `object` | string | yes |  | Object. The type of Salesforce record, such as Account or Contact. A value the product loads from the provider, such as an id; write the value itself. |
+| `external_field` | string | yes |  | External ID Field. API name of the external ID field to match records on. |
+| `records` | string | yes |  | Records. CSV with a header row of field API names. |
 
 Output fields:
 

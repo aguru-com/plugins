@@ -29,15 +29,15 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes |  | Website URL. The webpage URL to scrape. |
-| `timeout` | number | no | `60000` | Timeout (ms). Maximum time to wait for the page to load (in milliseconds). |
-| `storeInCache` | boolean | no | `false` | Store In Cache. If enabled, the page will be stored in the Firecrawl index and cache. Disabling this is useful if your scraping activity may have data protection concerns. |
-| `useActions` | boolean | no | `false` | Perform Actions Before Scraping. Enable to perform a sequence of actions on the page before scraping (like clicking buttons, filling forms, etc.). See [Firecrawl Actions Documentation](https://docs.firecrawl.dev/api-reference/endpoint/scrape#body-actions) for details on available actions and their parameters. |
+| `url` | string | yes |  | Website URL. The page to read. |
+| `useActions` | boolean | no | `false` | Run Browser Actions. Click, type or wait on the page before it is read. |
 | `actionProperties` | object | no |  | Action Properties. Properties for actions that will be performed on the page. An object whose fields depend on other inputs; the product shows them. |
-| `formats` | string | yes | `"markdown"` | Output Format. Choose what format you want your output in. A value the product loads from the provider, such as an id; write the value itself. |
+| `formats` | string | yes | `"markdown"` | Output Format. What the step returns for the page. A value the product loads from the provider, such as an id; write the value itself. |
 | `extractPrompt` | object | no |  | Extraction Prompt. Prompt for extracting data. An object whose fields depend on other inputs; the product shows them. |
 | `extractMode` | object | no |  | Schema Mode. Data schema type. An object whose fields depend on other inputs; the product shows them. |
 | `extractSchema` | object | no |  | Data Definition. An object whose fields depend on other inputs; the product shows them. |
+| `timeout` | number | no | `60000` | Timeout. Milliseconds to wait for the page to load. |
+| `storeInCache` | boolean | no | `false` | Use Cache. On: Firecrawl keeps the page and may serve a cached copy. |
 
 Output fields:
 
@@ -82,12 +82,12 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `urls` | array | yes |  | URLs. Add one or more URLs to extract data from. Each item: { `url` }. |
-| `prompt` | string | no | `"Extract the following data from the provided content."` | Extraction Prompt. Describe what information you want to extract. |
-| `enableWebSearch` | boolean | no | `false` | Enable Web Search. Enable web search to find additional context. |
-| `timeout` | number | no | `300` | Timeout (seconds). Timeout in seconds after which the task will be cancelled. |
-| `mode` | string | yes | `"simple"` | Data Schema Type. For complex schema, you can use advanced mode. One of `"simple"`, `"advanced"`. |
+| `urls` | array | yes |  | URLs. Pages to read. End a URL with /* to cover a whole site. Each item: { `url` }. |
+| `enableWebSearch` | boolean | no | `false` | Enable Web Search. Also search the web for related pages and context. |
+| `prompt` | string | no | `"Extract the following data from the provided content."` | Extraction Prompt. What to pull from the page, in plain words. |
+| `mode` | string | yes | `"simple"` | Data Schema Type. One of `"simple"`, `"advanced"`. |
 | `schema` | object | yes |  | Data Definition. An object whose fields depend on other inputs; the product shows them. |
+| `timeout` | number | no | `300` | Timeout. Seconds to wait. The job keeps running after a timeout. |
 
 Output fields:
 
@@ -107,15 +107,15 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes |  | URL. The base URL to start crawling from. |
-| `prompt` | string | no | `"Get me all of the blog pages on the website, probably localed in /blog"` | Prompt. Describe what information you want to extract. |
-| `limit` | number | no | `10` | Limit. Maximum number of pages to crawl. Default limit is 10. |
-| `formats` | string | yes | `"markdown"` | Output Format. Choose what format you want your output in. A value the product loads from the provider, such as an id; write the value itself. |
-| `onlyMainContent` | boolean | no | `false` | Only Main Content. Only return the main content of the page, excluding headers, navs, footers, etc. |
+| `url` | string | yes |  | Start URL. The crawl follows links from this page. |
+| `prompt` | string | no | `"Get me all of the blog pages on the website, probably located in /blog"` | Pages to Crawl. Which pages to read, in plain words. Empty: pages under the start URL. |
+| `limit` | number | no | `10` | Max Pages. Most pages to read. Empty: Firecrawl's limit of 10,000. |
+| `timeout` | number | no | `300` | Timeout. Seconds to wait. The crawl keeps running after a timeout. |
+| `formats` | string | yes | `"markdown"` | Output Format. What the step returns for each page. A value the product loads from the provider, such as an id; write the value itself. |
+| `onlyMainContent` | boolean | no | `false` | Only Main Content. Skip headers, menus and footers. |
 | `extractMode` | object | no |  | Schema Mode. Data schema type. An object whose fields depend on other inputs; the product shows them. |
 | `extractSchema` | object | no |  | Data Definition. An object whose fields depend on other inputs; the product shows them. |
-| `timeout` | number | no | `300` | Timeout (seconds). Timeout in seconds after which the task will be cancelled. |
-| `useWebhook` | boolean | no | `false` | Deliver Results to Webhook. Enable to send crawl results to a webhook URL. |
+| `useWebhook` | boolean | no | `false` | Send Results to a Webhook. Firecrawl posts each event to your URL as the crawl runs. |
 | `webhookProperties` | object | no |  | Webhook Properties. Properties for webhook configuration. An object whose fields depend on other inputs; the product shows them. |
 
 Output fields:
@@ -155,7 +155,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `crawlId` | string | yes |  | Crawl ID. The ID of the crawl job to check. |
+| `crawlId` | string | yes |  | Crawl ID. The id in the webhook events of a Crawl step. |
 
 Output fields:
 
@@ -187,15 +187,15 @@ Output fields:
 
 ### `map`
 
-**Map Websites.** Discovers and returns the list of URLs reachable from a given website, optionally including subdomains, up to a configurable limit. Choose this for fast site-map / link discovery when you only need the URLs and not page content; follow with Scrape, Crawl, or Extract to fetch the pages. Read-only against the site, so repeating the call is safe. Needs authentication.
+**Map Website.** Discovers and returns the list of URLs reachable from a given website, optionally including subdomains, up to a configurable limit. Choose this for fast site-map / link discovery when you only need the URLs and not page content; follow with Scrape, Crawl, or Extract to fetch the pages. Read-only against the site, so repeating the call is safe. Needs authentication.
 
 Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes |  | Main Website URL. The webpage URL to start scraping from. |
-| `subdomain` | boolean | no | `false` | Include subdomain. Include and crawl pages from subdomains of the target website (e.g., blog.example.com, shop.example.com) in addition to the main domain. |
-| `limit` | number | no | `5000` | Limit. Maximum number of links to return (max: 100,000) |
+| `url` | string | yes |  | Website URL. The site to list links from. |
+| `subdomain` | boolean | no | `false` | Include Subdomains. Also list pages on subdomains, like blog.example.com. |
+| `limit` | number | no | `5000` | Max Links. Most links to return, up to 100,000. |
 
 Output fields:
 

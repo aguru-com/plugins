@@ -1,6 +1,6 @@
 # ZeroBounce
 
-ZeroBounce is an email validation service that helps you reduce bounces, improve email deliverability and increase email marketing ROI.
+Validate email addresses to reduce bounces and improve deliverability.
 
 ```yaml
 type: activepiece
@@ -14,6 +14,11 @@ Categories: integration. See [the connector list](README.md) for how authenticat
 
 ### `SECRET_TEXT`: API Key
 
+> To get your API key:
+> 1. Sign in to [ZeroBounce](https://www.zerobounce.net/members/signin).
+> 2. Click **API** in the dashboard menu.
+> 3. Copy your key, or create one with **+ Create a new API Key**.
+
 ## Actions
 
 ### `validateEmail`
@@ -25,4 +30,4 @@ Kind: read, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `email` | string | yes |  | Email. |
-| `cacheResponse` | boolean | no | `true` | Cache Response. Store the response in the project store for future use. |
+| `cacheResponse` | boolean | no | `true` | Cache Response. Reuse an earlier result for this address. Saved results never expire. |

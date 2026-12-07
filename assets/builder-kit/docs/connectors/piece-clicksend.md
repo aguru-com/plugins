@@ -14,7 +14,7 @@ Categories: COMMUNICATION. See [the connector list](README.md) for how authentic
 
 ### `BASIC_AUTH`: Connection
 
-> You can get your API credentials by clicking 'API Credentials' on the top right of the dashboard.
+> In the ClickSend dashboard, click API Credentials (top right) to copy your username and API key.
 
 ## Actions
 
@@ -26,7 +26,7 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `messages` | array | yes |  | Messages. Each item: { `to`, `body`, `from`?, `custom_string`?, `country`?, `message_expiry`?, `priority`? }. |
+| `messages` | array | yes |  | Messages. Each item is sent as its own SMS. Each item: { `to`, `body`, `from`?, `custom_string`?, `country`?, `message_expiry`?, `priority`? }. |
 
 ### `send_mms`
 
@@ -36,11 +36,11 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `to` | string | yes |  | To. The phone number (with country code, e.g., +1234567890) |
-| `body` | string | yes |  | Message Body. The body of the message to send. |
-| `subject` | string | yes |  | Subject. |
+| `to` | string | yes |  | To. International format, with the country code. |
+| `body` | string | yes |  | Message Body. |
+| `subject` | string | yes |  | Subject. Up to 20 characters. |
 | `from` | string | yes |  | From. A value the product loads from the provider, such as an id; write the value itself. |
-| `media_url` | string | yes |  | Media URL. The URL of the media file to send (image, video, etc.) |
+| `media_url` | string | yes |  | Media URL. Public link to a JPG or GIF, up to 250 KB. |
 
 ### `create_contact`
 
@@ -50,18 +50,18 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `contact_list_id` | string | yes |  | Contact List ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `phone_number` | string | yes |  | Phone Number. The phone number of the contact. |
-| `email` | string | no |  | Email Address. The email address of the contact. |
-| `first_name` | string | no |  | First Name. The first name of the contact. |
-| `last_name` | string | no |  | Last Name. The last name of the contact. |
-| `company_name` | string | no |  | Company Name. The company name of the contact. |
-| `address_line_1` | string | no |  | Address Line 1. The first line of the address. |
-| `address_line_2` | string | no |  | Address Line 2. The second line of the address. |
-| `city` | string | no |  | City. The city of the contact. |
-| `state` | string | no |  | State/Province. The state/province of the contact. |
-| `postal_code` | string | no |  | Postal Code. The postal code of the contact. |
-| `country` | string | no |  | Country. The country of the contact. |
+| `contact_list_id` | string | yes |  | Contact List. A value the product loads from the provider, such as an id; write the value itself. |
+| `phone_number` | string | yes |  | Phone Number. International format, with the country code. |
+| `email` | string | no |  | Email Address. |
+| `first_name` | string | no |  | First Name. |
+| `last_name` | string | no |  | Last Name. |
+| `company_name` | string | no |  | Company Name. |
+| `address_line_1` | string | no |  | Address Line 1. |
+| `address_line_2` | string | no |  | Address Line 2. |
+| `city` | string | no |  | City. |
+| `state` | string | no |  | State/Province. |
+| `postal_code` | string | no |  | Postal Code. |
+| `country` | string | no |  | Country. |
 
 ### `update_contact`
 
@@ -71,19 +71,19 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `contact_list_id` | string | yes |  | Contact List ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `contact_id` | string | yes |  | Contact ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `phone_number` | string | no |  | Phone Number. The phone number of the contact. |
-| `email` | string | no |  | Email Address. The email address of the contact. |
-| `first_name` | string | no |  | First Name. The first name of the contact. |
-| `last_name` | string | no |  | Last Name. The last name of the contact. |
-| `company_name` | string | no |  | Company Name. The company name of the contact. |
-| `address_line_1` | string | no |  | Address Line 1. The first line of the address. |
-| `address_line_2` | string | no |  | Address Line 2. The second line of the address. |
-| `city` | string | no |  | City. The city of the contact. |
-| `state` | string | no |  | State/Province. The state/province of the contact. |
-| `postal_code` | string | no |  | Postal Code. The postal code of the contact. |
-| `country` | string | no |  | Country. The country of the contact. |
+| `contact_list_id` | string | yes |  | Contact List. A value the product loads from the provider, such as an id; write the value itself. |
+| `contact_id` | string | yes |  | Contact. A value the product loads from the provider, such as an id; write the value itself. |
+| `phone_number` | string | no |  | Phone Number. International format, with the country code. |
+| `email` | string | no |  | Email Address. |
+| `first_name` | string | no |  | First Name. |
+| `last_name` | string | no |  | Last Name. |
+| `company_name` | string | no |  | Company Name. |
+| `address_line_1` | string | no |  | Address Line 1. |
+| `address_line_2` | string | no |  | Address Line 2. |
+| `city` | string | no |  | City. |
+| `state` | string | no |  | State/Province. |
+| `postal_code` | string | no |  | Postal Code. |
+| `country` | string | no |  | Country. |
 
 ### `delete_contact`
 
@@ -93,8 +93,8 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `contact_list_id` | string | yes |  | Contact List ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `contact_id` | string | yes |  | Contact ID. A value the product loads from the provider, such as an id; write the value itself. |
+| `contact_list_id` | string | yes |  | Contact List. A value the product loads from the provider, such as an id; write the value itself. |
+| `contact_id` | string | yes |  | Contact. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `create_contact_list`
 
@@ -114,8 +114,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `contact_list_id` | string | yes |  | Contact List ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `email` | string | yes |  | Email Address. The email address. |
+| `contact_list_id` | string | yes |  | Contact List. A value the product loads from the provider, such as an id; write the value itself. |
+| `email` | string | yes |  | Email Address. |
 
 ### `find_contact_by_phone`
 
@@ -125,8 +125,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `contact_list_id` | string | yes |  | Contact List ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `phone_number` | string | yes |  | Phone Number. The phone number (with country code, e.g., +1234567890) |
+| `contact_list_id` | string | yes |  | Contact List. A value the product loads from the provider, such as an id; write the value itself. |
+| `phone_number` | string | yes |  | Phone Number. International format, with the country code. |
 
 ### `find_contact_lists`
 
@@ -136,7 +136,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `search` | string | yes |  | Search. Search by list name. |
+| `search` | string | yes |  | List Name. Must match the list name exactly. |
 
 ### `custom_api_call`
 

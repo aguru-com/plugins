@@ -24,6 +24,7 @@ schema check and the platform itself. When those disagree with your expectations
 | Configuration, installations, how runs behave  | `docs/concepts.md`                                           |
 | Configuration fields, setup wizard, schedules  | `docs/manifest.md`                                           |
 | Deploying, starting and reading runs           | `docs/deploy.md`                                             |
+| Testing a use case end to end                  | `docs/e2e.md`                                                |
 
 ## Start from a template
 
@@ -69,6 +70,11 @@ each adding one idea. Copy the nearest one, then change it.
    has passed. An ending is a path that runs blocks; a guard that skips
    every block on blank or missing params is not one, so never start a run
    with blank or placeholder params.
+7. **Test end to end** in the sandbox (`/e2e`): run the scenario of each use
+   case the change touches, playing every stakeholder with generated replies
+   and documents. This is mandatory for any change to what a workflow does,
+   and a workflow is not done until its scenarios pass. Report a scenario
+   that could not run as a gap, never as a pass.
 
 The templates' `test/` folders are how we test them; you write no tests.
 Every check of your workflow is a live run.
@@ -98,7 +104,8 @@ Every check of your workflow is a live run.
   and shapes its output with `return`.
 - **Test runs use your own org and your own addresses.** A live run sends
   real email and calls real APIs: point the workflow at your own API or the
-  mock (`pnpm mock-api`).
+  mock (`pnpm mock-api`). E2e tests run only in the sandbox organization, with
+  `.test` addresses for every stakeholder.
 - **Debug from the run history.** On a wrong result, read each block's input
   and output in the history before changing anything.
 - **Naming:** kebab-case for refs, block ids, signals and enum values;

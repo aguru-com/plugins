@@ -35,10 +35,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `workspaceId` | string | no |  | Workspace ID. For self-hosted instances,select "No Workspace". A value the product loads from the provider, such as an id; write the value itself. |
-| `baseId` | string | yes |  | Base ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `tableId` | string | yes |  | Table ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `tableColumns` | object | yes |  | Table Columns. An object whose fields depend on other inputs; the product shows them. |
+| `workspaceId` | string | no |  | Workspace. Cloud only. Leave empty for self-hosted NocoDB. A value the product loads from the provider, such as an id; write the value itself. |
+| `baseId` | string | yes |  | Base. A value the product loads from the provider, such as an id; write the value itself. |
+| `tableId` | string | yes |  | Table. A value the product loads from the provider, such as an id; write the value itself. |
+| `tableColumns` | object | yes |  | Fields. An object whose fields depend on other inputs; the product shows them. |
 
 Output fields:
 
@@ -54,10 +54,10 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `workspaceId` | string | no |  | Workspace ID. For self-hosted instances,select "No Workspace". A value the product loads from the provider, such as an id; write the value itself. |
-| `baseId` | string | yes |  | Base ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `tableId` | string | yes |  | Table ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `recordId` | number | yes |  | Record ID. |
+| `workspaceId` | string | no |  | Workspace. Cloud only. Leave empty for self-hosted NocoDB. A value the product loads from the provider, such as an id; write the value itself. |
+| `baseId` | string | yes |  | Base. A value the product loads from the provider, such as an id; write the value itself. |
+| `tableId` | string | yes |  | Table. A value the product loads from the provider, such as an id; write the value itself. |
+| `recordId` | number | yes |  | Record ID. The number in the record's Id field. |
 
 Output fields:
 
@@ -73,11 +73,11 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `workspaceId` | string | no |  | Workspace ID. For self-hosted instances,select "No Workspace". A value the product loads from the provider, such as an id; write the value itself. |
-| `baseId` | string | yes |  | Base ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `tableId` | string | yes |  | Table ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `recordId` | number | yes |  | Record ID. |
-| `tableColumns` | object | yes |  | Table Columns. An object whose fields depend on other inputs; the product shows them. |
+| `workspaceId` | string | no |  | Workspace. Cloud only. Leave empty for self-hosted NocoDB. A value the product loads from the provider, such as an id; write the value itself. |
+| `baseId` | string | yes |  | Base. A value the product loads from the provider, such as an id; write the value itself. |
+| `tableId` | string | yes |  | Table. A value the product loads from the provider, such as an id; write the value itself. |
+| `recordId` | number | yes |  | Record ID. The number in the record's Id field. |
+| `tableColumns` | object | yes |  | Fields. An object whose fields depend on other inputs; the product shows them. |
 
 Output fields:
 
@@ -93,10 +93,10 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `workspaceId` | string | no |  | Workspace ID. For self-hosted instances,select "No Workspace". A value the product loads from the provider, such as an id; write the value itself. |
-| `baseId` | string | yes |  | Base ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `tableId` | string | yes |  | Table ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `recordId` | number | yes |  | Record ID. |
+| `workspaceId` | string | no |  | Workspace. Cloud only. Leave empty for self-hosted NocoDB. A value the product loads from the provider, such as an id; write the value itself. |
+| `baseId` | string | yes |  | Base. A value the product loads from the provider, such as an id; write the value itself. |
+| `tableId` | string | yes |  | Table. A value the product loads from the provider, such as an id; write the value itself. |
+| `recordId` | number | yes |  | Record ID. The number in the record's Id field. |
 
 Output fields:
 
@@ -115,13 +115,13 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `workspaceId` | string | no |  | Workspace ID. For self-hosted instances,select "No Workspace". A value the product loads from the provider, such as an id; write the value itself. |
-| `baseId` | string | yes |  | Base ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `tableId` | string | yes |  | Table ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `columnId` | array | no |  | Fields. Allows you to specify the fields that you wish to include in your API response. By default, all the fields are included in the response. Values the product loads from the provider, such as ids; write an array of them. |
-| `whereCondition` | string | no |  | Where. Enables you to define specific conditions for filtering records.See docs [here](https://docs.nocodb.com/0.109.7/developer-resources/rest-apis/#comparison-operators). |
-| `limit` | number | yes | `10` | Limit. Enables you to set a limit on the number of records you want to retrieve. |
-| `sort` | string | no |  | Sort. Comma separated field names without space.Example: **field1,-field2** will sort the records first by 'field1' in ascending order and then by 'field2' in descending order. |
+| `workspaceId` | string | no |  | Workspace. Cloud only. Leave empty for self-hosted NocoDB. A value the product loads from the provider, such as an id; write the value itself. |
+| `baseId` | string | yes |  | Base. A value the product loads from the provider, such as an id; write the value itself. |
+| `tableId` | string | yes |  | Table. A value the product loads from the provider, such as an id; write the value itself. |
+| `columnId` | array | no |  | Fields to Return. Leave empty to return every field. Values the product loads from the provider, such as ids; write an array of them. |
+| `whereCondition` | string | no |  | Where. Filter in NocoDB syntax. Leave empty to return all records. |
+| `limit` | number | yes | `10` | Maximum Records. NocoDB returns at most 1000 records per search. |
+| `sort` | string | no |  | Sort. Comma-separated field names. Put - before a name to sort descending. |
 
 Output fields:
 
@@ -325,7 +325,7 @@ Kind: write, safe to repeat.
 | --- | --- | --- | --- | --- |
 | `viewId` | string | yes |  | View ID. |
 | `columnId` | string | yes |  | View Column ID. The view-scoped column ID from List View Columns, not the table column ID. |
-| `show` | boolean | no |  | Show. |
+| `show` | string | no |  | Show. Whether the column is visible in the view. Leave empty or pick Leave unchanged to keep the current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
 | `order` | number | no |  | Order. |
 
 ### `nocodb-delete-view`

@@ -23,7 +23,7 @@ Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how
 
 ### `ask_claude`
 
-**Ask Claude.** Sends a free-form question or instruction to a chosen Anthropic Claude model and returns the reply as plain text, optionally with an image attached for vision and earlier user/assistant turns supplied as Roles for multi-turn context; enabling Extended Thinking Mode routes the call to Claude 3.7 Sonnet with a separate reasoning token budget. Prefer the sibling Extract Structured Data action when the answer must be constrained to defined fields rather than prose. Requires a model and a question, with temperature between 0 and 1; not idempotent, since each call is a fresh generation that can return different text. Needs authentication.
+**Ask Claude.** Sends a free-form question or instruction to a chosen Anthropic Claude model and returns the reply as plain text, optionally with an image attached for vision and earlier user/assistant turns supplied as Roles for multi-turn context; enabling Extended Thinking Mode routes the call to Claude Sonnet 5.5 with adaptive thinking. Prefer the sibling Extract Structured Data action when the answer must be constrained to defined fields rather than prose. Requires a model and a question, with temperature between 0 and 1; not idempotent, since each call is a fresh generation that can return different text. Needs authentication.
 
 Kind: read, not safe to repeat.
 
@@ -34,14 +34,14 @@ Kind: read, not safe to repeat.
 | `systemPrompt` | string | no | `"You're a helpful assistant."` | System Prompt. Standing instructions, such as a role or tone, for Claude to follow. |
 | `image` | file | no |  | Image. An image for Claude to look at along with your question. Files are not supported; an action that needs one fails. |
 | `maxTokens` | number | no |  | Maximum Tokens. Longest reply in tokens, about 4 characters each. Empty: 1,000. |
-| `temperature` | number | no |  | Temperature. From 0 to 1. Lower is more focused, higher is more varied. |
+| `temperature` | number | no |  | Temperature. From 0 to 1, lower is more focused. Newer models ignore it. |
 | `roles` | JSON | no | `[]` | Roles. Extra messages sent after the question, as user or assistant turns. |
-| `thinkingMode` | boolean | no | `false` | Extended Thinking Mode. Lets Claude reason first. Uses Claude 3.7 Sonnet, regardless of Model. |
+| `thinkingMode` | boolean | no | `false` | Extended Thinking Mode. Lets Claude reason first. Uses Claude Sonnet 5.5, regardless of Model. |
 | `thinkingModeParams` | object | no |  | . An object whose fields depend on other inputs; the product shows them. |
 
 ### `extract-structured-data`
 
-**Extract Structured Data.** Runs a Claude model over supplied text, an image, or a PDF and returns only the fields you defined, using a forced tool call so the output matches your schema. The Field Definition prop switches between Field List mode (a list of named fields with types and required flags) and JSON Schema mode (a raw JSON Schema object); prefer the sibling Ask Claude action when you want free-form prose instead of typed fields. Requires a model, the field definitions, and at least one of Text, or an Image or PDF; not idempotent, since each call re-runs the model and extraction can vary. Needs authentication.
+**Extract Structured Data.** Runs a Claude model over supplied text, an image, or a PDF and returns only the fields you defined by having the model call an extraction tool whose input is your schema. Most models are forced to call the tool; Claude Sonnet 5.5, Opus 5.5, Fable 5.1 and Mythos 5.1 do not accept a forced tool call, so they are instructed to call it and asked once more if they reply with text only; if they still do not call it, the step fails with a clear error that includes the reply text. The Field Definition prop switches between Simple mode (a list of named fields with types and required flags) and Advanced mode (a raw JSON Schema object); prefer the sibling Ask Claude action when you want free-form prose instead of typed fields. Requires a model, the field definitions, and at least one of Text, or an Image or PDF; not idempotent, since each call re-runs the model and extraction can vary. Needs authentication.
 
 Kind: read, not safe to repeat.
 
@@ -101,7 +101,7 @@ Output fields:
 
 ### `get_model`
 
-**Get Model.** Reads a single Claude model by ID or alias (e.g. 'claude-3-7-sonnet-latest'), returning its resolved ID, display name, and release date. Use to confirm a model ID is valid or resolve an alias before using it elsewhere. Idempotent: it only reads data. Needs authentication.
+**Get Model.** Reads a single Claude model by ID or alias (e.g. 'claude-sonnet-5-5'), returning its resolved ID, display name, and release date. Use to confirm a model ID is valid or resolve an alias before using it elsewhere. Idempotent: it only reads data. Needs authentication.
 
 Kind: read, safe to repeat.
 
@@ -145,7 +145,7 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `requests` | JSON | yes | `[{"custom_id":"request-1","params":{"model":"claude-3-5-haiku-latest","max_tokens":1024,"messages":[{"role":"user","content":"Hello, Claude!"}]}}]` | Requests. Array of { custom_id, params } objects. Each custom_id must be unique within the batch; each params object matches the Messages API request body (model, messages, max_tokens, system, etc). |
+| `requests` | JSON | yes | `[{"custom_id":"request-1","params":{"model":"claude-haiku-5-5","max_tokens":1024,"messages":[{"role":"user","content":"Hello, Claude!"}]}}]` | Requests. Array of { custom_id, params } objects. Each custom_id must be unique within the batch; each params object matches the Messages API request body (model, messages, max_tokens, system, etc). |
 
 Output fields:
 
@@ -325,7 +325,7 @@ Kind: write.
 | --- | --- | --- | --- | --- |
 | `url` | object | yes |  | . An object whose fields depend on other inputs; the product shows them. |
 | `method` | string | yes | `"GET"` | Method. One of `"GET"`, `"POST"`, `"PATCH"`, `"PUT"`, `"DELETE"`, `"HEAD"`. |
-| `headers` | object | no |  | Headers. Authorization headers are injected automatically from your connection. |
+| `headers` | object | no |  | Headers. Add anthropic-version: 2023-06-01. Your API key is added for you. |
 | `queryParams` | object | no |  | Query Parameters. Appended to the URL as ?key=value. |
 | `body_type` | string | no | `"none"` | Body Type. A value the product loads from the provider, such as an id; write the value itself. |
 | `body` | object | no |  | Body. An object whose fields depend on other inputs; the product shows them. |

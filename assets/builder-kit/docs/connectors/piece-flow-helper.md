@@ -1,6 +1,6 @@
 # Flow Helper
 
-No description.
+Stop or fail a running flow, or get a link to the current run.
 
 ```yaml
 type: activepiece
@@ -37,7 +37,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `message` | string | yes |  | Error Message. The error message to show when the flow fails. |
+| `message` | string | yes |  | Error Message. Shown as the step's error. Can include data from earlier steps. |
 
 ### `stopFlow`
 

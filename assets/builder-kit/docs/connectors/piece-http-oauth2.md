@@ -14,13 +14,13 @@ Categories: integration. See [the connector list](README.md) for how authenticat
 
 ### `OAUTH2`: Connection
 
-> OAuth2
+> Copy the authorize URL, token URL and scopes from the provider's API docs. When you sign in through the provider, add the Redirect URL to its app settings.
 
 | Field | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `authUrl` | string | yes |  | Authorize URL. OAuth2 Authorize URL. |
-| `tokenUrl` | string | yes |  | Token URL. OAuth2 Token URL. |
-| `scopes` | string | yes |  | Scopes (whitespace separated). OAuth2 Scopes. |
+| `authUrl` | string | yes |  | Authorize URL. Where you sign in to approve access. |
+| `tokenUrl` | string | yes |  | Token URL. Where the access token is requested. |
+| `scopes` | string | no |  | Scopes. Separate scopes with spaces. Leave empty if your provider does not use scopes; no scope is sent then. |
 
 ## Actions
 
@@ -32,13 +32,13 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes |  | URL. |
-| `method` | string | yes |  | Method. One of `"GET"`, `"POST"`, `"PUT"`, `"PATCH"`, `"DELETE"`. |
-| `headers` | object | no |  | Headers. |
-| `queryParams` | object | no |  | Query Parameters. |
-| `body_type` | string | no | `"none"` | Body Type. A value the product loads from the provider, such as an id; write the value itself. |
+| `url` | string | yes |  | URL. The full URL to call, including https:// or http://. |
+| `method` | string | yes | `"GET"` | Method. GET reads data, POST creates it. One of `"GET"`, `"POST"`, `"PUT"`, `"PATCH"`, `"DELETE"`. |
+| `headers` | object | no |  | Headers. Authorization headers are injected automatically from your connection. |
+| `queryParams` | object | no |  | Query Parameters. Appended to the URL as ?key=value. |
+| `body_type` | string | no | `"none"` | Body Type. How to encode the request body. A value the product loads from the provider, such as an id; write the value itself. |
 | `body` | object | no |  | Body. An object whose fields depend on other inputs; the product shows them. |
-| `use_proxy` | boolean | no | `false` | Use Proxy. Use a proxy for this request. |
+| `use_proxy` | boolean | no | `false` | Use Proxy. Route this request through an HTTP proxy. |
 | `proxy_settings` | object | no |  | Proxy Settings. An object whose fields depend on other inputs; the product shows them. |
-| `failsafe` | boolean | no |  | No Error on Failure. |
-| `timeout` | number | no |  | Timeout (in seconds). |
+| `failsafe` | boolean | no |  | Return Error as Output. On a failed request, output the error instead of failing the step. |
+| `timeout` | number | no |  | Timeout. Seconds to wait for a response. Empty: up to the flow limit (10 min). |

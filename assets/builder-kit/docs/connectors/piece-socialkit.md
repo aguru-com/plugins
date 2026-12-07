@@ -29,7 +29,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes |  | YouTube Video URL. The URL of the YouTube video you want to get details from. (e.g., https://www.youtube.com/watch?v=VIDEO_ID) |
+| `url` | string | yes |  | YouTube Video URL. The video's watch URL; copy it from your browser's address bar. |
 
 ### `get_youtube_transcript`
 
@@ -39,7 +39,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes |  | YouTube Video URL. The URL of the YouTube video to get the transcript from. (e.g., https://www.youtube.com/watch?v=VIDEO_ID) |
+| `url` | string | yes |  | YouTube Video URL. The video's watch URL; copy it from your browser's address bar. |
 
 ### `get_youtube_summary`
 
@@ -49,7 +49,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes |  | YouTube Video URL. The URL of the YouTube video to summarize. (e.g., https://www.youtube.com/watch?v=VIDEO_ID) |
+| `url` | string | yes |  | YouTube Video URL. The video's watch URL; copy it from your browser's address bar. |
 
 ### `get_youtube_comments`
 
@@ -59,9 +59,9 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes |  | YouTube Video URL. The URL of the YouTube video to fetch comments from. (e.g., https://www.youtube.com/watch?v=VIDEO_ID) |
-| `limit` | number | no | `10` | Limit. The number of comments to retrieve (default is 10, maximum is 100). |
-| `sortBy` | string | no | `"new"` | Sort By. The sorting order for the comments. One of `"new"`, `"top"`. |
+| `url` | string | yes |  | YouTube Video URL. The video's watch URL; copy it from your browser's address bar. |
+| `limit` | number | no | `10` | Max Comments. How many comments to fetch, up to 100 (1 credit per 50). |
+| `sortBy` | string | no | `"new"` | Sort By. Top puts the most-engaged comments first. One of `"new"`, `"top"`. |
 
 ### `custom_api_call`
 

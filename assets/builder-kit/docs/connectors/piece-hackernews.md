@@ -24,7 +24,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `number_of_stories` | number | yes |  | Number of Stories. |
+| `number_of_stories` | number | yes | `10` | Number of Stories. How many stories to return, from the top (up to 500). |
 
 Output fields:
 
@@ -318,7 +318,7 @@ Kind: write.
 | --- | --- | --- | --- | --- |
 | `url` | object | yes |  | . An object whose fields depend on other inputs; the product shows them. |
 | `method` | string | yes | `"GET"` | Method. One of `"GET"`, `"POST"`, `"PATCH"`, `"PUT"`, `"DELETE"`, `"HEAD"`. |
-| `headers` | object | no |  | Headers. Authorization headers are injected automatically from your connection. |
+| `headers` | object | no |  | Headers. The Hacker News API needs no authentication. |
 | `queryParams` | object | no |  | Query Parameters. Appended to the URL as ?key=value. |
 | `body_type` | string | no | `"none"` | Body Type. A value the product loads from the provider, such as an id; write the value itself. |
 | `body` | object | no |  | Body. An object whose fields depend on other inputs; the product shows them. |

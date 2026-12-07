@@ -12,11 +12,14 @@ Categories: PRODUCTIVITY. See [the connector list](README.md) for how authentica
 
 ## Authentication
 
-### `SECRET_TEXT`: API Key
+### `SECRET_TEXT`: Personal Access Token
 
-> # Personal Access Token
-> 1- Visit https://tidycal.com/integrations/oauth and click on "Create a new token"
-> 2- Enter a name for your token and click on "Create"
+> To create a personal access token:
+> 1. In TidyCal, open [Manage API keys](https://tidycal.com/integrations/advanced) under Integrations.
+> 2. On the **Personal tokens** tab, click **Create token**, enter a name and click **Create**.
+> 3. Copy the token now: TidyCal shows it only once.
+>
+> API access needs a paid TidyCal plan.
 
 ## Actions
 

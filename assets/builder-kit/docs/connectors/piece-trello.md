@@ -35,12 +35,12 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `board_id` | string | yes |  | Boards. List of boards. A value the product loads from the provider, such as an id; write the value itself. |
-| `list_id` | string | yes |  | Lists. Get lists from a board. A value the product loads from the provider, such as an id; write the value itself. |
-| `name` | string | yes |  | Task Name. The name of the card to create. |
-| `description` | string | no |  | Task Description. The description of the card to create. |
-| `position` | string | no |  | Position. Place the card on top or bottom of the list. One of `"top"`, `"bottom"`. |
-| `labels` | array | no |  | Labels. Assign labels to the card. Values the product loads from the provider, such as ids; write an array of them. |
+| `board_id` | string | yes |  | Board. Pick a board to load its lists. A value the product loads from the provider, such as an id; write the value itself. |
+| `list_id` | string | yes |  | List. A value the product loads from the provider, such as an id; write the value itself. |
+| `name` | string | yes |  | Card Name. |
+| `description` | string | no |  | Card Description. Markdown formatting is supported. |
+| `position` | string | no |  | Position. Empty adds the card at the bottom of the list. One of `"top"`, `"bottom"`. |
+| `labels` | array | no |  | Labels. Values the product loads from the provider, such as ids; write an array of them. |
 
 Output fields:
 
@@ -70,7 +70,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `cardId` | string | yes |  | Card ID. The card ID. |
+| `cardId` | string | yes |  | Card ID. From an earlier step, or the code after /c/ in the card's URL. |
 
 Output fields:
 
@@ -100,15 +100,15 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `card_id` | string | yes |  | Card ID. The ID of the card to update. |
-| `name` | string | no |  | Card Name. The new name of the card. |
-| `description` | string | no |  | Card Description. The new description of the card. |
-| `board_id` | string | no |  | Boards. List of boards. A value the product loads from the provider, such as an id; write the value itself. |
-| `list_id` | string | no |  | Lists. Get lists from a board. A value the product loads from the provider, such as an id; write the value itself. |
-| `position` | string | no |  | Position. Move the card to a new position. One of `"top"`, `"bottom"`. |
-| `labels` | array | no |  | Labels. Assign labels to the card. Values the product loads from the provider, such as ids; write an array of them. |
-| `closed` | boolean | no |  | Archived. Archive or unarchive the card. |
-| `due` | ISO date-time string | no |  | Due Date. Set a due date for the card. |
+| `card_id` | string | yes |  | Card ID. From an earlier step, or the code after /c/ in the card's URL. |
+| `board_id` | string | no |  | Board. Loads the board's labels and lists below. A value the product loads from the provider, such as an id; write the value itself. |
+| `name` | string | no |  | Card Name. |
+| `description` | string | no |  | Card Description. Markdown formatting is supported. |
+| `due` | ISO date-time string | no |  | Due Date. |
+| `closed` | boolean | no |  | Archived. On archives the card. Off keeps it open or restores it. |
+| `position` | string | no |  | Position. Empty keeps the card where it is in its list. One of `"top"`, `"bottom"`. |
+| `labels` | array | no |  | Labels. Replaces the card's labels. Leave empty to keep them. Values the product loads from the provider, such as ids; write an array of them. |
+| `list_id` | string | no |  | Move to List. Leave empty to keep the card in its current list. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -138,7 +138,7 @@ Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `card_id` | string | yes |  | Card ID. The ID of the card to delete. |
+| `card_id` | string | yes |  | Card ID. From an earlier step, or the code after /c/ in the card's URL. |
 
 ### `get_card_attachments`
 
@@ -148,7 +148,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `card_id` | string | yes |  | Card ID. The ID of the card to get attachments from. |
+| `card_id` | string | yes |  | Card ID. From an earlier step, or the code after /c/ in the card's URL. |
 
 Output fields:
 
@@ -168,11 +168,11 @@ Kind: write.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `card_id` | string | yes |  | Card ID. The ID of the card to add attachment to. |
-| `attachment` | file | yes |  | Attachment File. Files are not supported; an action that needs one fails. |
-| `name` | string | no |  | Attachment Name. |
-| `mime_type` | string | no |  | MIME Type. |
-| `set_cover` | boolean | no |  | Set as Cover. Set this attachment as the card cover. |
+| `card_id` | string | yes |  | Card ID. From an earlier step, or the code after /c/ in the card's URL. |
+| `attachment` | file | yes |  | File. A file from an earlier step, or a public URL. Files are not supported; an action that needs one fails. |
+| `name` | string | no |  | File Name. Shown on the card. Empty uses the file's own name. |
+| `mime_type` | string | no |  | File Type. The MIME type. Empty lets Trello detect it. |
+| `set_cover` | boolean | no |  | Set as Cover. Only images can be card covers. |
 
 Output fields:
 
@@ -192,8 +192,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `card_id` | string | yes |  | Card ID. The ID of the card. |
-| `attachment_id` | string | yes |  | Attachment ID. The ID of the attachment to retrieve. |
+| `card_id` | string | yes |  | Card ID. From an earlier step, or the code after /c/ in the card's URL. |
+| `attachment_id` | string | yes |  | Attachment ID. From Get All Card Attachments or an earlier step. |
 
 Output fields:
 
@@ -213,8 +213,8 @@ Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `card_id` | string | yes |  | Card ID. The ID of the card. |
-| `attachment_id` | string | yes |  | Attachment ID. The ID of the attachment to delete. |
+| `card_id` | string | yes |  | Card ID. From an earlier step, or the code after /c/ in the card's URL. |
+| `attachment_id` | string | yes |  | Attachment ID. From Get All Card Attachments or an earlier step. |
 
 ### `create_card_ai`
 
@@ -282,7 +282,7 @@ Output fields:
 
 ### `update_card_ai`
 
-**Update Card (Agent).** Updates fields on an existing Trello card identified by card_id: name, description, due date, label ids, position, archived (closed) state, and target list_id (to move it). This is the broad editor; for a single high-intent change prefer Move Card or Archive Card. Obtain card_id from Search Cards and list_id from List Lists. Only provided fields change; repeating with the same inputs converges to the same card state. Needs authentication.
+**Update Card (Agent).** Updates fields on an existing Trello card identified by card_id: name, description, due date, label ids, position, archived (closed) state, and target list_id (to move it). This is the broad editor; for a single high-intent change prefer Move Card or Archive Card. Obtain card_id from Search Cards and list_id from List Lists. Only provided fields change: omit closed, or pass "unchanged", to keep the archived state, and omit labels to keep the current labels (an empty labels list is ignored; use Remove Label From Card to drop a label). Repeating with the same inputs converges to the same card state. Needs authentication.
 
 Kind: write, safe to repeat.
 
@@ -293,8 +293,8 @@ Kind: write, safe to repeat.
 | `description` | string | no |  | Card Description. The new description of the card. |
 | `list_id` | string | no |  | List ID. Move the card to this list. Obtain the list id from List Lists. |
 | `position` | string | no |  | Position. Move the card to a new position. One of `"top"`, `"bottom"`. |
-| `labels` | array | no |  | Label IDs. Replace the card label set with these label ids. Obtain them from List Board Labels. |
-| `closed` | boolean | no |  | Archived. Archive (true) or unarchive (false) the card. |
+| `labels` | array | no |  | Label IDs. Replace the card label set with these label ids. Obtain them from List Board Labels. Leave empty to keep the current labels. |
+| `closed` | string | no |  | Archived. Yes archives, No unarchives, Leave unchanged keeps the current state. One of `"yes"`, `"no"`, `"unchanged"`. |
 | `due` | ISO date-time string | no |  | Due Date. Set a due date for the card. |
 
 Output fields:
@@ -1698,8 +1698,8 @@ Kind: write.
 | --- | --- | --- | --- | --- |
 | `url` | object | yes |  | . An object whose fields depend on other inputs; the product shows them. |
 | `method` | string | yes | `"GET"` | Method. One of `"GET"`, `"POST"`, `"PATCH"`, `"PUT"`, `"DELETE"`, `"HEAD"`. |
-| `headers` | object | no |  | Headers. Authorization headers are injected automatically from your connection. |
-| `queryParams` | object | no |  | Query Parameters. Appended to the URL as ?key=value. |
+| `headers` | object | no |  | Headers. Extra headers to send. Trello needs none for sign-in. |
+| `queryParams` | object | no |  | Query Parameters. Appended as ?key=value. Your API key and token are added for you. |
 | `body_type` | string | no | `"none"` | Body Type. A value the product loads from the provider, such as an id; write the value itself. |
 | `body` | object | no |  | Body. An object whose fields depend on other inputs; the product shows them. |
 | `response_is_binary` | boolean | no | `false` | Response is Binary. Enable for files like PDFs, images, etc. |

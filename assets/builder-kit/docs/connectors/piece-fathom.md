@@ -34,8 +34,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `recording_id` | string | yes |  | Meeting Recording. Select the meeting recording to get the summary for. A value the product loads from the provider, such as an id; write the value itself. |
-| `destination_url` | string | no |  | Destination URL. Optional: URL where Fathom will POST the summary. Leave empty to get data directly in response. |
+| `recording_id` | string | yes |  | Meeting Recording. Pick from your recent meetings, or map a recording ID. A value the product loads from the provider, such as an id; write the value itself. |
+| `destination_url` | string | no |  | Destination URL. Fathom POSTs the summary here instead of returning it. |
 
 Output fields:
 
@@ -52,8 +52,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `recording_id` | string | yes |  | Meeting Recording. Select the meeting recording to get the transcript for. A value the product loads from the provider, such as an id; write the value itself. |
-| `destination_url` | string | no |  | Destination URL. Optional: URL where Fathom will POST the transcript. Leave empty to get data directly in response. |
+| `recording_id` | string | yes |  | Meeting Recording. Pick from your recent meetings, or map a recording ID. A value the product loads from the provider, such as an id; write the value itself. |
+| `destination_url` | string | no |  | Destination URL. Fathom POSTs the transcript here instead of returning it. |
 
 Output fields:
 
@@ -73,19 +73,19 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `calendar_invitees` | array | no |  | Calendar Invitees. Email addresses of calendar invitees to filter by. Fathom no longer documents this filter and may ignore it; prefer Calendar Invitees Domains or Recorded By. |
-| `calendar_invitees_domains` | array | no |  | Calendar Invitees Domains. Domains of the companies to filter by (e.g., acme.com) |
-| `calendar_invitees_domains_type` | string | no | `"all"` | Calendar Invitees Domains Type. Filter by whether calendar invitee list includes external email domains. One of `"all"`, `"only_internal"`, `"one_or_more_external"`. |
-| `recorded_by` | array | no |  | Recorded By. Email addresses of users who recorded meetings. |
-| `teams` | array | no |  | Teams. Team names to filter by (e.g., Sales, Engineering) |
-| `created_after` | string | no |  | Created After. Filter to meetings created after this timestamp (e.g., 2025-01-01T00:00:00Z) |
-| `created_before` | string | no |  | Created Before. Filter to meetings created before this timestamp (e.g., 2025-01-01T00:00:00Z) |
-| `include_transcript` | boolean | no | `false` | Include Transcript. Include the transcript for each meeting. API key connections only; with OAuth use Get Recording Transcript. |
-| `include_summary` | boolean | no | `false` | Include Summary. Include the summary for each meeting. API key connections only; with OAuth use Get Recording Summary. |
-| `include_action_items` | boolean | no | `false` | Include Action Items. Include the action items for each meeting. |
-| `include_crm_matches` | boolean | no | `false` | Include CRM Matches. Include CRM matches for each meeting. |
-| `cursor` | string | no |  | Cursor. Cursor for pagination (from previous response) |
-| `max_pages` | number | no |  | Max Pages. Stop after this many pages of meetings. Leave empty to fetch every page (each page holds about 10 meetings). |
+| `calendar_invitees_domains` | array | no |  | Invitee Domains. Only meetings with invitees from these domains, e.g. acme.com. |
+| `calendar_invitees_domains_type` | string | no | `"all"` | Internal or External. Only internal meetings, or only ones with an outside invitee. One of `"all"`, `"only_internal"`, `"one_or_more_external"`. |
+| `recorded_by` | array | no |  | Recorded By. Emails of the people who recorded the meeting. |
+| `teams` | array | no |  | Teams. Team names, e.g. Sales. |
+| `calendar_invitees` | array | no |  | Invitee Emails. Fathom no longer documents this filter and may ignore it. |
+| `created_after` | string | no |  | Created After. ISO 8601 date-time. |
+| `created_before` | string | no |  | Created Before. ISO 8601 date-time. |
+| `include_summary` | boolean | no | `false` | Include Summary. |
+| `include_transcript` | boolean | no | `false` | Include Transcript. |
+| `include_action_items` | boolean | no | `false` | Include Action Items. |
+| `include_crm_matches` | boolean | no | `false` | Include CRM Matches. |
+| `cursor` | string | no |  | Cursor. The next page's cursor from the previous run. Empty: first page. |
+| `max_pages` | number | no |  | Max Pages. Pages to fetch, about 10 meetings each. Empty: every page. |
 
 Output fields:
 
@@ -157,7 +157,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `cursor` | string | no |  | Cursor. Cursor for pagination (from previous response) |
+| `cursor` | string | no |  | Cursor. The next page's cursor from the previous run. Empty: first page. |
 
 Output fields:
 
@@ -176,8 +176,8 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `team` | string | no |  | Team. Team name to filter by. |
-| `cursor` | string | no |  | Cursor. Cursor for pagination (from previous response) |
+| `team` | string | no |  | Team. Exact team name. Empty: every team. |
+| `cursor` | string | no |  | Cursor. The next page's cursor from the previous run. Empty: first page. |
 
 Output fields:
 
@@ -197,8 +197,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email` | string | yes |  | Email. Email address of the member, e.g. jane@acme.com. |
-| `team` | string | no |  | Team. Optional exact team name to search within. |
+| `email` | string | yes |  | Email. The member's exact email address. |
+| `team` | string | no |  | Team. Exact team name. Empty: every team. |
 
 Output fields:
 
@@ -216,7 +216,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `status` | string | no | `"all"` | Status. Active types can be assigned to new meetings; inactive ones only appear on older meetings. One of `"all"`, `"active"`, `"inactive"`. |
+| `status` | string | no | `"all"` | Status. Inactive types only appear on older meetings. One of `"all"`, `"active"`, `"inactive"`. |
 
 Output fields:
 
@@ -234,10 +234,10 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `team` | string | no |  | Team. Exact team name to filter by (see Find Team). |
-| `status` | string | no |  | Status. One of `"active"`, `"deactivated"`, `"invited"`. |
-| `settings_access` | string | no |  | Admin Level. Filter by settings access. Not available together with Status = Invited. One of `"none"`, `"team_admin"`, `"account_admin"`. |
-| `cursor` | string | no |  | Cursor. next_cursor from the previous call. |
+| `team` | string | no |  | Team. Exact team name. Empty: every team. |
+| `status` | string | no |  | Status. Only users with this status. Empty: any status. One of `"active"`, `"deactivated"`, `"invited"`. |
+| `settings_access` | string | no |  | Admin Level. Only users with this admin level. Not with Status: Invited. One of `"none"`, `"team_admin"`, `"account_admin"`. |
+| `cursor` | string | no |  | Cursor. The next page's cursor from the previous run. Empty: first page. |
 
 Output fields:
 
@@ -264,7 +264,7 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `recording_id` | string | yes |  | Recording ID. The numeric recording_id from New Recording or List Meetings. |
+| `recording_id` | string | yes |  | Recording ID. The recording_id from New Recording or List Meetings. |
 
 Output fields:
 
@@ -291,8 +291,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `recording_id` | string | yes |  | Recording ID. The numeric recording_id the download was requested for. |
-| `download_id` | string | yes |  | Download ID. The download_id returned by Request Recording Download. |
+| `recording_id` | string | yes |  | Recording ID. The recording ID the download was requested for. |
+| `download_id` | string | yes |  | Download ID. The download_id from Request Recording Download. |
 
 Output fields:
 

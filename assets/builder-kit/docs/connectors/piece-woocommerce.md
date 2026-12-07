@@ -25,9 +25,9 @@ Categories: COMMERCE. See [the connector list](README.md) for how authentication
 
 | Field | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `baseUrl` | string | yes |  | Base URL. The base URL of your app (e.g https://mystore.com) and it should start with HTTPS only. |
-| `consumerKey` | string | yes |  | Consumer Key. The consumer key generated from your app. |
-| `consumerSecret` | string | yes |  | Consumer Secret. The consumer secret generated from your app. |
+| `baseUrl` | string | yes |  | Base URL. Your store's address. It must start with https://. |
+| `consumerKey` | string | yes |  | Consumer Key. Starts with ck_. Created under Settings > Advanced > REST API. |
+| `consumerSecret` | string | yes |  | Consumer Secret. Starts with cs_. WooCommerce shows it only once. |
 
 ## Actions
 
@@ -39,17 +39,17 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email` | string | yes |  | Email. Enter the email. |
-| `first_name` | string | yes |  | First name. Enter the first name. |
-| `last_name` | string | yes |  | Last name. Enter the last name. |
-| `username` | string | yes |  | Username. Enter the username. |
-| `password` | string | yes |  | Password. Enter the password. |
-| `street_address` | string | yes |  | Address. Enter the street address. |
-| `city` | string | yes |  | City. Enter the city. |
-| `state` | string | yes |  | State. Enter the state. |
-| `postcode` | string | yes |  | Postcode. Enter the postcode. |
-| `country` | string | yes |  | Country. Enter the country. |
-| `phone` | string | yes |  | Phone. Enter the phone. |
+| `email` | string | yes |  | Email. Used to sign in and for order emails. |
+| `first_name` | string | no |  | First Name. |
+| `last_name` | string | no |  | Last Name. |
+| `username` | string | no |  | Username. |
+| `password` | string | no |  | Password. |
+| `street_address` | string | no |  | Street Address. |
+| `city` | string | no |  | City. |
+| `state` | string | no |  | State. State or county code. |
+| `postcode` | string | no |  | Postcode. |
+| `country` | string | no |  | Country. Two-letter country code, e.g. GB. |
+| `phone` | string | no |  | Phone. |
 
 Output fields:
 
@@ -95,16 +95,16 @@ Output fields:
 
 ### `Create Coupon`
 
-**Create Coupon.** Creates a new discount coupon in a WooCommerce store with a code, discount type (fixed_cart, fixed_product, percent, or percent_product), amount, and minimum order amount. Use when an agent needs to issue a promotional or discount code. Not idempotent: each call posts a new coupon, and the code must be unique in the store. Needs authentication.
+**Create Coupon.** Creates a new discount coupon in a WooCommerce store with a code, discount type (fixed_cart, fixed_product, or percent), amount, and optional minimum order amount. Use when an agent needs to issue a promotional or discount code. Not idempotent: each call posts a new coupon, and the code must be unique in the store. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `code` | string | yes |  | Coupon code. Enter the coupon code. |
-| `discount_type` | string | yes |  | Discount type. Select the discount type. One of `"fixed_cart"`, `"fixed_product"`, `"percent"`, `"percent_product"`. |
-| `amount` | number | yes |  | Amount. Enter the amount. |
-| `minimum_amount` | number | yes |  | Minimum amount. Enter the minimum amount. |
+| `code` | string | yes |  | Coupon Code. The code customers type at checkout. |
+| `discount_type` | string | yes |  | Discount Type. Percentage uses Amount as a percent; the fixed types as money. One of `"percent"`, `"fixed_cart"`, `"fixed_product"`. |
+| `amount` | number | yes |  | Amount. Discount size, as a percent or in your store's currency. |
+| `minimum_amount` | number | no |  | Minimum Spend. Smallest order total the coupon works on. Empty: no minimum. |
 
 Output fields:
 
@@ -148,13 +148,13 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `name` | string | yes |  | Name. Enter the name. |
-| `type` | string | yes |  | Type. Select the type. One of `"simple"`, `"grouped"`, `"external"`, `"variable"`. |
-| `regular_price` | number | yes |  | Regular price. Enter the regular price. |
-| `description` | string | yes |  | Description. Enter the description. |
-| `short_description` | string | yes |  | Short description. Enter the short description. |
-| `categories` | string | yes |  | Categories. Enter the category IDs (comma separated) |
-| `images` | string | yes |  | Images. Enter the URLs of images you want to upload (comma separated) |
+| `name` | string | yes |  | Name. Product name shown in your store. |
+| `type` | string | yes |  | Product Type. Simple suits most products sold as a single item. One of `"simple"`, `"grouped"`, `"external"`, `"variable"`. |
+| `regular_price` | number | no |  | Regular Price. Price before any sale. Leave empty for grouped and variable products. |
+| `description` | string | no |  | Description. Full description shown on the product page. |
+| `short_description` | string | no |  | Short Description. Summary shown next to the product image. |
+| `categories` | string | no |  | Category IDs. Separate several IDs with commas. |
+| `images` | string | no |  | Image URLs. Public image links, separated by commas. |
 
 Output fields:
 
@@ -276,7 +276,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email` | string | yes |  | Email. Enter the email. |
+| `email` | string | yes |  | Email. The exact email address the customer signed up with. |
 
 Output fields:
 
@@ -328,7 +328,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Product ID. Enter the product ID. |
+| `id` | string | yes |  | Product ID. Find it in WooCommerce under Products, next to each product. |
 
 Output fields:
 
@@ -450,7 +450,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Coupon ID. Enter the coupon ID. |
+| `id` | string | yes |  | Coupon ID. Find it in WooCommerce under Marketing > Coupons. |
 
 Output fields:
 
@@ -494,7 +494,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Customer ID. Enter the customer ID. |
+| `id` | string | yes |  | Customer ID. Find it in WooCommerce under Customers, or from Find Customer. |
 
 Output fields:
 
@@ -546,14 +546,14 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Customer ID. Enter the customer ID. |
-| `email` | string | no |  | Email. |
+| `id` | string | yes |  | Customer ID. Find it in WooCommerce under Customers, or from Find Customer. |
+| `email` | string | no |  | Email. Changes the email the customer signs in with. |
 | `first_name` | string | no |  | First Name. |
 | `last_name` | string | no |  | Last Name. |
-| `phone` | string | no |  | Billing Phone. |
 | `city` | string | no |  | Billing City. |
 | `postcode` | string | no |  | Billing Postcode. |
 | `country` | string | no |  | Billing Country. Two-letter country code, e.g. GB. |
+| `phone` | string | no |  | Billing Phone. |
 
 Output fields:
 
@@ -605,13 +605,13 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Product ID. Enter the product ID. |
-| `name` | string | no |  | Name. |
-| `regular_price` | number | no |  | Regular Price. |
-| `sale_price` | number | no |  | Sale Price. |
-| `stock_quantity` | number | no |  | Stock Quantity. Setting this also enables stock management. |
-| `status` | string | no |  | Status. One of `"publish"`, `"draft"`, `"pending"`, `"private"`. |
-| `description` | string | no |  | Description. |
+| `id` | string | yes |  | Product ID. Find it in WooCommerce under Products, next to each product. |
+| `name` | string | no |  | Name. Product name shown in your store. |
+| `regular_price` | number | no |  | Regular Price. Price before any sale. |
+| `sale_price` | number | no |  | Sale Price. Discounted price shown instead of the regular one. |
+| `stock_quantity` | number | no |  | Stock Quantity. Setting this also turns on stock tracking. |
+| `status` | string | no |  | Status. Who can see the product in your store. One of `"publish"`, `"draft"`, `"pending"`, `"private"`. |
+| `description` | string | no |  | Description. Full description shown on the product page. |
 
 Output fields:
 
@@ -733,13 +733,13 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Coupon ID. Enter the coupon ID. |
-| `amount` | number | no |  | Amount. |
-| `discount_type` | string | no |  | Discount Type. One of `"percent"`, `"fixed_cart"`, `"fixed_product"`. |
-| `description` | string | no |  | Description. |
-| `date_expires` | ISO date-time string | no |  | Expires At. Date the coupon stops working. |
-| `usage_limit` | number | no |  | Usage Limit. |
-| `minimum_amount` | number | no |  | Minimum Spend. |
+| `id` | string | yes |  | Coupon ID. Find it in WooCommerce under Marketing > Coupons. |
+| `amount` | number | no |  | Amount. Discount size, as a percent or in your store's currency. |
+| `discount_type` | string | no |  | Discount Type. Percentage uses Amount as a percent; the fixed types as money. One of `"percent"`, `"fixed_cart"`, `"fixed_product"`. |
+| `minimum_amount` | number | no |  | Minimum Spend. Smallest order total the coupon works on. |
+| `usage_limit` | number | no |  | Usage Limit. How many times the coupon can be used in total. |
+| `date_expires` | ISO date-time string | no |  | Expiry Date. The coupon stops working after this date. |
+| `description` | string | no |  | Description. Internal note shown only in WooCommerce admin. |
 
 Output fields:
 
@@ -783,7 +783,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Order ID. Enter the order ID. |
+| `id` | string | yes |  | Order ID. The number after # in WooCommerce > Orders. |
 
 Output fields:
 
@@ -959,9 +959,9 @@ Kind: read, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `status` | string | no |  | Status. Only return orders with this status. One of `"any"`, `"pending"`, `"processing"`, `"on-hold"`, `"completed"`, `"cancelled"`, `"refunded"`, `"failed"`, `"trash"`. |
-| `customer` | string | no |  | Customer ID. Only return orders belonging to this customer ID. |
+| `customer` | string | no |  | Customer ID. Only orders from this customer. |
 | `after` | ISO date-time string | no |  | Created After. Only return orders created after this date. |
-| `per_page` | number | no | `10` | Limit. Maximum number of orders to return (1-100, default 10) |
+| `per_page` | number | no | `10` | Max Results. How many orders to return, from 1 to 100. |
 
 Output fields:
 
@@ -1138,10 +1138,10 @@ Kind: write, not safe to repeat.
 | --- | --- | --- | --- | --- |
 | `line_items` | array | yes |  | Line Items. Products to include in the order. Each item: { `product_id`, `quantity` }. |
 | `customer_id` | string | no |  | Customer ID. Leave empty for a guest order. |
-| `status` | string | no |  | Status. Status the order is created with. One of `"pending"`, `"processing"`, `"on-hold"`, `"completed"`. |
-| `billing_email` | string | no |  | Billing Email. Email address for the order. |
-| `payment_method` | string | no |  | Payment Method ID. Payment gateway id the order is associated with, e.g. bacs, cheque or cod. |
-| `payment_method_title` | string | no |  | Payment Method Title. Human-readable payment method, e.g. Direct bank transfer. |
+| `status` | string | no |  | Status. Status the order starts with. One of `"pending"`, `"processing"`, `"on-hold"`, `"completed"`. |
+| `billing_email` | string | no |  | Billing Email. Where WooCommerce sends the order emails. |
+| `payment_method` | string | no |  | Payment Method ID. Gateway ID, e.g. bacs, cheque or cod. |
+| `payment_method_title` | string | no |  | Payment Method Title. Name the customer sees, e.g. Direct bank transfer. |
 
 Output fields:
 
@@ -1316,10 +1316,10 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Order ID. Enter the order ID. |
+| `id` | string | yes |  | Order ID. The number after # in WooCommerce > Orders. |
 | `status` | string | no |  | Status. New status for the order. One of `"pending"`, `"processing"`, `"on-hold"`, `"completed"`, `"cancelled"`, `"refunded"`, `"failed"`. |
-| `customer_note` | string | no |  | Customer Note. Note shown to the customer. |
-| `transaction_id` | string | no |  | Transaction ID. Payment transaction reference. |
+| `customer_note` | string | no |  | Customer Note. The note the customer left at checkout. |
+| `transaction_id` | string | no |  | Transaction ID. Payment reference from your payment gateway. |
 
 Output fields:
 
@@ -1494,9 +1494,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Order ID. Enter the order ID. |
-| `note` | string | yes |  | Note. Content of the note. |
-| `customer_note` | boolean | no | `false` | Visible To Customer. Email the note to the customer and show it on the order page. |
+| `id` | string | yes |  | Order ID. The number after # in WooCommerce > Orders. |
+| `note` | string | yes |  | Note. Shown in the order's notes in WooCommerce. |
+| `customer_note` | boolean | no | `false` | Visible to Customer. Email the note to the customer and show it on the order page. |
 
 Output fields:
 
@@ -1515,9 +1515,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Order ID. Enter the order ID. |
-| `note` | string | yes |  | Note. Content of the note. |
-| `customer_note` | boolean | no | `false` | Visible To Customer. Email the note to the customer and show it on the order page. |
+| `id` | string | yes |  | Order ID. The number after # in WooCommerce > Orders. |
+| `note` | string | yes |  | Note. Shown in the order's notes in WooCommerce. |
+| `customer_note` | boolean | no | `false` | Visible to Customer. Email the note to the customer and show it on the order page. |
 
 Output fields:
 
@@ -1793,10 +1793,10 @@ Kind: write, not safe to repeat.
 | --- | --- | --- | --- | --- |
 | `line_items` | array | yes |  | Line Items. Products to include in the order. Each item: { `product_id`, `quantity` }. |
 | `customer_id` | string | no |  | Customer ID. Leave empty for a guest order. |
-| `status` | string | no |  | Status. Status the order is created with. One of `"pending"`, `"processing"`, `"on-hold"`, `"completed"`. |
-| `billing_email` | string | no |  | Billing Email. Email address for the order. |
-| `payment_method` | string | no |  | Payment Method ID. Payment gateway id the order is associated with, e.g. bacs, cheque or cod. |
-| `payment_method_title` | string | no |  | Payment Method Title. Human-readable payment method, e.g. Direct bank transfer. |
+| `status` | string | no |  | Status. Status the order starts with. One of `"pending"`, `"processing"`, `"on-hold"`, `"completed"`. |
+| `billing_email` | string | no |  | Billing Email. Where WooCommerce sends the order emails. |
+| `payment_method` | string | no |  | Payment Method ID. Gateway ID, e.g. bacs, cheque or cod. |
+| `payment_method_title` | string | no |  | Payment Method Title. Name the customer sees, e.g. Direct bank transfer. |
 
 Output fields:
 
@@ -2673,7 +2673,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Coupon ID. Enter the coupon ID. |
+| `id` | string | yes |  | Coupon ID. Find it in WooCommerce under Marketing > Coupons. |
 
 Output fields:
 
@@ -2717,7 +2717,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Customer ID. Enter the customer ID. |
+| `id` | string | yes |  | Customer ID. Find it in WooCommerce under Customers, or from Find Customer. |
 
 Output fields:
 
@@ -2769,7 +2769,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Order ID. Enter the order ID. |
+| `id` | string | yes |  | Order ID. The number after # in WooCommerce > Orders. |
 
 Output fields:
 
@@ -2958,7 +2958,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Product ID. Enter the product ID. |
+| `id` | string | yes |  | Product ID. Find it in WooCommerce under Products, next to each product. |
 
 Output fields:
 
@@ -3955,13 +3955,13 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Coupon ID. Enter the coupon ID. |
-| `amount` | number | no |  | Amount. |
-| `discount_type` | string | no |  | Discount Type. One of `"percent"`, `"fixed_cart"`, `"fixed_product"`. |
-| `description` | string | no |  | Description. |
-| `date_expires` | ISO date-time string | no |  | Expires At. Date the coupon stops working. |
-| `usage_limit` | number | no |  | Usage Limit. |
-| `minimum_amount` | number | no |  | Minimum Spend. |
+| `id` | string | yes |  | Coupon ID. Find it in WooCommerce under Marketing > Coupons. |
+| `amount` | number | no |  | Amount. Discount size, as a percent or in your store's currency. |
+| `discount_type` | string | no |  | Discount Type. Percentage uses Amount as a percent; the fixed types as money. One of `"percent"`, `"fixed_cart"`, `"fixed_product"`. |
+| `minimum_amount` | number | no |  | Minimum Spend. Smallest order total the coupon works on. |
+| `usage_limit` | number | no |  | Usage Limit. How many times the coupon can be used in total. |
+| `date_expires` | ISO date-time string | no |  | Expiry Date. The coupon stops working after this date. |
+| `description` | string | no |  | Description. Internal note shown only in WooCommerce admin. |
 
 Output fields:
 
@@ -4005,14 +4005,14 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Customer ID. Enter the customer ID. |
-| `email` | string | no |  | Email. |
+| `id` | string | yes |  | Customer ID. Find it in WooCommerce under Customers, or from Find Customer. |
+| `email` | string | no |  | Email. Changes the email the customer signs in with. |
 | `first_name` | string | no |  | First Name. |
 | `last_name` | string | no |  | Last Name. |
-| `phone` | string | no |  | Billing Phone. |
 | `city` | string | no |  | Billing City. |
 | `postcode` | string | no |  | Billing Postcode. |
 | `country` | string | no |  | Billing Country. Two-letter country code, e.g. GB. |
+| `phone` | string | no |  | Billing Phone. |
 
 Output fields:
 
@@ -4064,10 +4064,10 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Order ID. Enter the order ID. |
+| `id` | string | yes |  | Order ID. The number after # in WooCommerce > Orders. |
 | `status` | string | no |  | Status. New status for the order. One of `"pending"`, `"processing"`, `"on-hold"`, `"completed"`, `"cancelled"`, `"refunded"`, `"failed"`. |
-| `customer_note` | string | no |  | Customer Note. Note shown to the customer. |
-| `transaction_id` | string | no |  | Transaction ID. Payment transaction reference. |
+| `customer_note` | string | no |  | Customer Note. The note the customer left at checkout. |
+| `transaction_id` | string | no |  | Transaction ID. Payment reference from your payment gateway. |
 
 Output fields:
 

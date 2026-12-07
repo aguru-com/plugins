@@ -37,9 +37,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `photo` | string | yes |  | Photo. A URL we can access for the photo (JPG only) |
-| `caption` | string | no |  | Caption. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `photo` | string | yes |  | Photo URL. Public link to a JPG image. |
+| `caption` | string | no |  | Caption. Up to 2,200 characters, including hashtags and mentions. |
 
 Output fields:
 
@@ -53,9 +53,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `video` | string | yes |  | Video. A URL we can access for the video (Limit: 1GB or 15 minutes) |
-| `caption` | string | no |  | Caption. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `video` | string | yes |  | Video URL. Public link to the video, up to 1 GB and 15 minutes long. |
+| `caption` | string | no |  | Caption. Up to 2,200 characters, including hashtags and mentions. |
 
 Output fields:
 
@@ -63,15 +63,15 @@ Output fields:
 
 ### `publish_story`
 
-**Publish Story.** Publishes one photo or video as an Instagram story, which expires after 24 hours. Supply exactly one of Photo URL or Video URL, and the media must be reachable at a public URL. Use Publish Photo or Publish Reel instead for permanent feed posts. Not idempotent — each call publishes a new story. Needs authentication.
+**Publish Story.** Publishes one photo or video as an Instagram story, which expires after 24 hours. Supply exactly one of Photo URL or Video URL, and the media must be reachable at a public URL. Use Upload Photo or Upload Reel instead for permanent feed posts. Not idempotent — each call publishes a new story. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `photo` | string | no |  | Photo URL. Public URL of a JPG image. Leave empty when publishing a video story. |
-| `video` | string | no |  | Video URL. Public URL of a video. Leave empty when publishing a photo story. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `photo` | string | no |  | Photo URL. Public link to a JPG image. |
+| `video` | string | no |  | Video URL. Public link to the video. |
 
 Output fields:
 
@@ -85,9 +85,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `items` | array | yes |  | Items. Between 2 and 10 photos or videos, in the order they should appear. Each item: { `url`, `is_video`? }. |
-| `caption` | string | no |  | Caption. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `items` | array | yes |  | Items. 2 to 10 photos or videos, in the order they appear. Each item: { `url`, `is_video`? }. |
+| `caption` | string | no |  | Caption. Up to 2,200 characters, including hashtags and mentions. |
 
 Output fields:
 
@@ -101,7 +101,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -123,9 +123,9 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `metrics` | array | no |  | Metrics. Metric names, for example reach or profile_views. Defaults to reach. |
-| `period` | string | no | `"day"` | Period. One of `"day"`, `"week"`, `"days_28"`, `"lifetime"`. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `metrics` | array | no | `[]` | Metrics. For example reach or profile_views. Empty reads reach. |
+| `period` | string | no | `"day"` | Period. The time window each metric covers. One of `"day"`, `"week"`, `"days_28"`, `"lifetime"`. |
 
 Output fields:
 
@@ -150,7 +150,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -167,9 +167,9 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `limit` | number | no |  | Limit. Maximum number of posts to return (default 25). |
-| `cursor` | string | no |  | Cursor. Next Cursor from a previous run, to fetch the following page. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `limit` | number | no | `25` | Max Results. Posts to return per run, up to 100. |
+| `cursor` | string | no |  | Cursor. The Next Cursor from an earlier run, to get the next results. |
 
 Output fields:
 
@@ -197,8 +197,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `media_id` | string | yes |  | Media ID. The id of the post, as returned by List Media or a publish action. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `media_id` | string | yes |  | Media ID. The id from List Media or a publish step. |
 
 Output fields:
 
@@ -223,9 +223,9 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `media_id` | string | yes |  | Media ID. |
-| `metrics` | array | no |  | Metrics. Metric names. Defaults to reach, likes and comments (reach, replies and shares for stories). |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `media_id` | string | yes |  | Media ID. The id from List Media or a publish step. |
+| `metrics` | array | no | `[]` | Metrics. For example reach or saved. Empty uses defaults for the post type. |
 
 Output fields:
 
@@ -250,8 +250,8 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `media_id` | string | yes |  | Carousel Media ID. The id of a post whose media type is CAROUSEL_ALBUM. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `media_id` | string | yes |  | Media ID. The id of a carousel post, from List Media. |
 
 Output fields:
 
@@ -272,7 +272,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -293,9 +293,9 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `limit` | number | no |  | Limit. |
-| `cursor` | string | no |  | Cursor. Next Cursor from a previous run, to fetch the following page. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `limit` | number | no | `25` | Max Results. Posts to return per run, up to 100. |
+| `cursor` | string | no |  | Cursor. The Next Cursor from an earlier run, to get the next results. |
 
 Output fields:
 
@@ -323,8 +323,8 @@ Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `media_id` | string | yes |  | Media ID. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `media_id` | string | yes |  | Media ID. The id from List Media or a publish step. |
 
 Output fields:
 
@@ -339,9 +339,9 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `media_id` | string | yes |  | Media ID. |
-| `enabled` | boolean | yes | `true` | Comments Enabled. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `media_id` | string | yes |  | Media ID. The id from List Media or a publish step. |
+| `enabled` | boolean | no | `true` | Allow Comments. On lets people comment, off turns comments off. |
 
 Output fields:
 
@@ -356,10 +356,10 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `media_id` | string | yes |  | Media ID. |
-| `limit` | number | no |  | Limit. Maximum number of comments to return (default 25). |
-| `cursor` | string | no |  | Cursor. Next Cursor from a previous run, to fetch the following page. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `media_id` | string | yes |  | Media ID. The id from List Media or a publish step. |
+| `limit` | number | no | `25` | Max Results. Comments to return per run, up to 100. |
+| `cursor` | string | no |  | Cursor. The Next Cursor from an earlier run, to get the next results. |
 
 Output fields:
 
@@ -380,14 +380,14 @@ Output fields:
 
 ### `get_comment`
 
-**Get Comment.** Reads one Instagram comment by its id, returning its text, author, timestamp, like count, hidden state and the media it belongs to. Use it after a New Comment trigger or List Comments. Read-only and idempotent. Needs authentication.
+**Get Comment.** Reads one Instagram comment by its id, returning its text, author, timestamp, like count, hidden state and the media it belongs to. Use it after List Comments or List Comment Replies. Read-only and idempotent. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `comment_id` | string | yes |  | Comment ID. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `comment_id` | string | yes |  | Comment ID. The id from List Comments or another comment step. |
 
 Output fields:
 
@@ -411,8 +411,8 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `comment_id` | string | yes |  | Parent Comment ID. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `comment_id` | string | yes |  | Comment ID. The comment whose replies to list, from List Comments. |
 
 Output fields:
 
@@ -433,15 +433,15 @@ Output fields:
 
 ### `create_comment`
 
-**Create Comment.** Posts a new top-level comment on one of the connected account’s own Instagram posts. To answer an existing comment use Reply To Comment instead, which threads the response. Not idempotent — each call posts another comment. Needs authentication.
+**Create Comment.** Posts a new top-level comment on one of the connected account’s own Instagram posts. To answer an existing comment use Reply to Comment instead, which threads the response. Not idempotent — each call posts another comment. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `media_id` | string | yes |  | Media ID. |
-| `message` | string | yes |  | Comment. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `media_id` | string | yes |  | Media ID. The id from List Media or a publish step. |
+| `message` | string | yes |  | Text. |
 
 Output fields:
 
@@ -451,15 +451,15 @@ Output fields:
 
 ### `reply_to_comment`
 
-**Reply To Comment.** Replies to an existing Instagram comment, threading the response underneath it. Instagram supports only one level of threading, so replying to a reply attaches the response to the same parent. Not idempotent — each call posts another reply. Needs authentication.
+**Reply to Comment.** Replies to an existing Instagram comment, threading the response underneath it. Instagram supports only one level of threading, so replying to a reply attaches the response to the same parent. Not idempotent — each call posts another reply. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `comment_id` | string | yes |  | Comment ID. |
-| `message` | string | yes |  | Reply. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `comment_id` | string | yes |  | Comment ID. The id from List Comments or another comment step. |
+| `message` | string | yes |  | Text. |
 
 Output fields:
 
@@ -469,15 +469,15 @@ Output fields:
 
 ### `set_comment_visibility`
 
-**Hide or Unhide Comment.** Hides an Instagram comment from everyone except its author, or unhides a previously hidden one, controlled by the Hidden toggle. Unlike Delete Comment this is reversible and the comment is not destroyed. Idempotent — setting the same state twice leaves the comment unchanged. Needs authentication.
+**Hide or Unhide Comment.** Hides an Instagram comment from everyone except its author, or unhides a previously hidden one, controlled by the Hide Comment toggle. Unlike Delete Comment this is reversible and the comment is not destroyed. Idempotent — setting the same state twice leaves the comment unchanged. Needs authentication.
 
 Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `comment_id` | string | yes |  | Comment ID. |
-| `hidden` | boolean | yes | `true` | Hidden. On hides the comment, off makes it visible again. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `comment_id` | string | yes |  | Comment ID. The id from List Comments or another comment step. |
+| `hidden` | boolean | no | `true` | Hide Comment. On hides the comment, off makes it visible again. |
 
 Output fields:
 
@@ -486,14 +486,14 @@ Output fields:
 
 ### `delete_comment`
 
-**Delete Comment.** Permanently deletes one Instagram comment by its id. This cannot be undone, and only comments on the connected account’s own media can be deleted. To silence a comment reversibly, use Hide Comment instead. Not idempotent — deleting an already deleted comment fails. Needs authentication.
+**Delete Comment.** Permanently deletes one Instagram comment by its id. This cannot be undone, and only comments on the connected account’s own media can be deleted. To silence a comment reversibly, use Hide or Unhide Comment instead. Not idempotent — deleting an already deleted comment fails. Needs authentication.
 
 Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `comment_id` | string | yes |  | Comment ID. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `comment_id` | string | yes |  | Comment ID. The id from List Comments or another comment step. |
 
 Output fields:
 
@@ -508,9 +508,9 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `limit` | number | no |  | Limit. |
-| `cursor` | string | no |  | Cursor. Next Cursor from a previous run, to fetch the following page. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `limit` | number | no | `25` | Max Results. Conversations to return per run, up to 100. |
+| `cursor` | string | no |  | Cursor. The Next Cursor from an earlier run, to get the next results. |
 
 Output fields:
 
@@ -532,8 +532,8 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `conversation_id` | string | yes |  | Conversation ID. From List Conversations. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `conversation_id` | string | yes |  | Conversation ID. The id from List Conversations. |
 
 Output fields:
 
@@ -552,15 +552,15 @@ Output fields:
 
 ### `send_message`
 
-**Send Message.** Sends a text direct message to one Instagram user, addressed by their Instagram-scoped user id as supplied by a New Message trigger or List Conversations. Instagram only allows a reply within 24 hours of that user last messaging the account, so an older thread is rejected. Not idempotent, since each call sends another message. Needs authentication.
+**Send Message.** Sends a text direct message to one Instagram user, addressed by their Instagram-scoped user id as supplied by List Conversations or List Messages. Instagram only allows a reply within 24 hours of that user last messaging the account, so an older thread is rejected. Not idempotent, since each call sends another message. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `recipient_id` | string | yes |  | Recipient ID. The Instagram-scoped user id of the person to message. |
-| `text` | string | yes |  | Message. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `recipient_id` | string | yes |  | Recipient ID. Their Instagram-scoped id, from List Conversations or List Messages. |
+| `text` | string | yes |  | Text. |
 
 Output fields:
 
@@ -575,10 +575,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `recipient_id` | string | yes |  | Recipient ID. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `recipient_id` | string | yes |  | Recipient ID. Their Instagram-scoped id, from List Conversations or List Messages. |
 | `media_type` | string | yes | `"image"` | Media Type. One of `"image"`, `"video"`, `"audio"`. |
-| `url` | string | yes |  | Media URL. Publicly reachable URL of the file. Instagram fetches it server side and rejects some hosts with an upload error, so prefer a plain static file URL. |
+| `url` | string | yes |  | Media URL. Public link to the file, from a plain static host. |
 
 Output fields:
 
@@ -593,9 +593,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `page` | string | yes |  | Page. A value the product loads from the provider, such as an id; write the value itself. |
-| `comment_id` | string | yes |  | Comment ID. The comment whose author should receive the direct message. |
-| `text` | string | yes |  | Message. |
+| `page` | string | yes |  | Facebook Page. Uses the Instagram account linked to this Page. A value the product loads from the provider, such as an id; write the value itself. |
+| `comment_id` | string | yes |  | Comment ID. The comment whose author gets the message. |
+| `text` | string | yes |  | Text. |
 
 Output fields:
 

@@ -29,7 +29,7 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `channel_id` | string | yes |  | Channel. Channels from every server the bot has joined. A value the product loads from the provider, such as an id; write the value itself. |
+| `channel_id` | string | yes |  | Channel. Channels from every server the bot has joined. Only channels where the bot has the View Channel permission are listed. A value the product loads from the provider, such as an id; write the value itself. |
 | `message` | string | no |  | Message. Text of the message. Leave empty to send only files. |
 | `files` | array | no | `[]` | Attachments. Files uploaded with the message. Each item: { `file`? }. |
 
@@ -78,7 +78,7 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `channel` | string | yes |  | Channel. Channels from every server the bot has joined. A value the product loads from the provider, such as an id; write the value itself. |
+| `channel` | string | yes |  | Channel. Channels from every server the bot has joined. Only channels where the bot has the View Channel permission are listed. A value the product loads from the provider, such as an id; write the value itself. |
 | `content` | string | yes |  | Message. Say what needs approval; a Review & Respond button is added below. |
 
 Output fields:
@@ -157,7 +157,7 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `channel_id` | string | yes |  | Channel. Channels from every server the bot has joined. A value the product loads from the provider, such as an id; write the value itself. |
+| `channel_id` | string | yes |  | Channel. Channels from every server the bot has joined. Only channels where the bot has the View Channel permission are listed. A value the product loads from the provider, such as an id; write the value itself. |
 | `name` | string | yes |  | Name. Discord lowercases the name and turns spaces into dashes. |
 
 Output fields:
@@ -191,7 +191,7 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `channel_id` | string | yes |  | Channel. Channels from every server the bot has joined. A value the product loads from the provider, such as an id; write the value itself. |
+| `channel_id` | string | yes |  | Channel. Channels from every server the bot has joined. Only channels where the bot has the View Channel permission are listed. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -205,7 +205,7 @@ Output fields:
 
 ### `find_channel`
 
-**Find Channel.** Looks up a channel in a guild by its exact name and returns its channel ID, given the guild ID. Use to resolve a channel name into the ID required by message, rename, or delete actions. Read-only and idempotent; matching is exact and returns the first match. Needs authentication.
+**Find Channel.** Looks up a channel in a guild by its exact name and returns its channel ID, given the guild ID. Use to resolve a channel name into the ID required by message, rename, or delete actions. Read-only and idempotent; matching is exact and returns the first match. Channels the bot lacks View Channel permission on are invisible and reported as not found. Needs authentication.
 
 Kind: search, safe to repeat.
 
@@ -218,6 +218,7 @@ Output fields:
 
 - `success`: Success (boolean)
 - `channel_id`: Channel ID
+- `message`: Message
 
 ### `remove_ban_from_user`
 
@@ -380,7 +381,7 @@ Output fields:
 
 ### `discord_find_channel`
 
-**Find Channel.** Looks up a channel in a guild by exact name and returns its channel ID (GET /guilds/{guild_id}/channels, client-side match). Use this resolver before any channel-scoped action (Send Message, Rename Channel, Delete Channel). Read-only and idempotent; returns the first exact-name match. Needs authentication.
+**Find Channel.** Looks up a channel in a guild by exact name and returns its channel ID (GET /guilds/{guild_id}/channels, client-side match). Use this resolver before any channel-scoped action (Send Message, Rename Channel, Delete Channel). Read-only and idempotent; returns the first exact-name match. Only channels the bot has View Channel permission on are visible; found=false means the channel does not exist or the bot cannot view it (see message). Needs authentication.
 
 Kind: search, safe to repeat.
 
@@ -394,6 +395,7 @@ Output fields:
 - `found`: Found (boolean)
 - `channel_id`: Channel ID
 - `name`: Name
+- `message`: Message
 
 ### `discord_add_role`
 
@@ -834,7 +836,7 @@ Output fields:
 
 ### `discord_list_channels`
 
-**List Channels.** Lists all channels in a guild by guild ID (GET /guilds/{guild_id}/channels), returning IDs, names, and types. Use to enumerate channels or to resolve a name to an ID (use Find Channel for a single exact-name lookup). Read-only and idempotent. Needs authentication.
+**List Channels.** Lists all channels in a guild by guild ID (GET /guilds/{guild_id}/channels), returning IDs, names, and types. Use to enumerate channels or to resolve a name to an ID (use Find Channel for a single exact-name lookup). Only channels the bot has View Channel permission on are returned; others are omitted by Discord. Read-only and idempotent. Needs authentication.
 
 Kind: search, safe to repeat.
 
@@ -938,7 +940,7 @@ Output fields:
 
 ### `discord_update_role`
 
-**Update Role.** Updates a role by guild ID and role ID (PATCH /guilds/{guild_id}/roles/{role_id}) — name, color, hoist, and mentionable only; it deliberately does NOT touch the permissions bitfield. Resolve role IDs with List Roles. Idempotent: setting the same values yields the same state. Requires Manage Roles permission. Needs authentication.
+**Update Role.** Updates a role by guild ID and role ID (PATCH /guilds/{guild_id}/roles/{role_id}) — name, color, hoist, and mentionable only; it deliberately does NOT touch the permissions bitfield. Resolve role IDs with List Roles. Idempotent: setting the same values yields the same state. Only the fields you provide are changed; omitted fields (or Leave unchanged) stay as they are. Requires Manage Roles permission. Needs authentication.
 
 Kind: write, safe to repeat.
 
@@ -948,8 +950,8 @@ Kind: write, safe to repeat.
 | `role_id` | string | yes |  | Role ID. The numeric role ID to update. Resolve from a name with List Roles. |
 | `name` | string | no |  | Name. New role name. Leave empty to keep the current name. |
 | `color` | number | no |  | Color. New role color as an integer RGB value (e.g. 3447003). Leave empty to keep the current color. |
-| `hoist` | boolean | no |  | Display Separately. Whether members with this role show separately in the sidebar. |
-| `mentionable` | boolean | no |  | Mentionable. Whether the role can be mentioned by other members. |
+| `hoist` | string | no |  | Display Separately. Show members separately in the sidebar. Leave unchanged to keep it. One of `"yes"`, `"no"`, `"unchanged"`. |
+| `mentionable` | string | no |  | Mentionable. Let members mention this role. Leave unchanged to keep it. One of `"yes"`, `"no"`, `"unchanged"`. |
 | `reason` | string | no |  | Reason. Optional audit-log reason. |
 
 Output fields:

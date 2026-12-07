@@ -1067,7 +1067,7 @@ Kind: write, safe to repeat.
 | `checklist_id` | string | yes |  | Checklist ID. The ID of the parent checklist (from Create Checklist) |
 | `checklist_item_id` | string | yes |  | Checklist Item ID. The ID of the checklist item to update. |
 | `name` | string | no |  | Item Name. The new text of the checklist item. |
-| `resolved` | boolean | no |  | Resolved. Whether the checklist item is resolved (checked) |
+| `resolved` | string | no |  | Resolved. Whether the checklist item is resolved (checked). Leave empty or pick Leave unchanged to keep the current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
 | `assignee` | number | no |  | Assignee. The user ID to assign this checklist item to. |
 | `parent` | string | no |  | Parent Item ID. The ID of another checklist item to nest this one under as a child. |
 
@@ -1180,7 +1180,7 @@ Kind: write, safe to repeat.
 | `comment_id` | string | yes |  | Comment ID. The ID of the comment to update (from Get Task Comments or Get Threaded Comments) |
 | `comment_text` | string | yes |  | Comment Text. The new text of the comment. |
 | `assignee` | number | no |  | Assignee. The user ID to assign the comment to. |
-| `resolved` | boolean | no |  | Resolved. Whether the comment is resolved. |
+| `resolved` | string | no |  | Resolved. Whether the comment is resolved. Leave empty or pick Leave unchanged to keep the current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
 
 ### `clickup_get_accessible_custom_fields`
 
@@ -1686,7 +1686,7 @@ Kind: write, safe to repeat.
 | `workspace_id` | string | yes |  | Workspace. The ClickUp workspace to work in. A value the product loads from the provider, such as an id; write the value itself. |
 | `space_id` | string | yes |  | Space. A space in the selected workspace. A value the product loads from the provider, such as an id; write the value itself. |
 | `name` | string | no |  | Space Name. The new name for the space. |
-| `multiple_assignees` | boolean | no |  | Multiple Assignees. Allow tasks in this space to have multiple assignees. |
+| `multiple_assignees` | string | no |  | Multiple Assignees. Allow tasks in this space to have multiple assignees. Leave empty or pick Leave unchanged to keep the current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
 
 Output fields:
 
@@ -2592,7 +2592,7 @@ Kind: write, safe to repeat.
 | `description` | string | no |  | Description. New note for the time entry. |
 | `start` | ISO date-time string | no |  | Start. New start time for the entry. |
 | `duration` | number | no |  | Duration (ms). New length of the entry in milliseconds. |
-| `billable` | boolean | no |  | Billable. Whether the time entry is billable. |
+| `billable` | string | no |  | Billable. Whether the time entry is billable. Leave empty or pick Leave unchanged to keep the current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
 
 Output fields:
 

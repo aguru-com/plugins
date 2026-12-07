@@ -117,9 +117,9 @@ Kind: write, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `title` | string | yes |  | Title. |
-| `workspace` | string | no |  | Workspace. Workspace ID, from List Workspaces. A value the product loads from the provider, such as an id; write the value itself. |
-| `theme` | string | no |  | Theme. Theme ID, from List Themes. A value the product loads from the provider, such as an id; write the value itself. |
-| `fields` | JSON | no |  | Questions. JSON array of Typeform field objects, as documented in the Typeform Create API. Leave empty for an empty form. |
+| `workspace` | string | no |  | Workspace. Leave empty for your default workspace. A value the product loads from the provider, such as an id; write the value itself. |
+| `theme` | string | no |  | Theme. Leave empty for Typeform's default theme. A value the product loads from the provider, such as an id; write the value itself. |
+| `fields` | JSON | no |  | Questions. A JSON array of Typeform question objects. |
 
 Output fields:
 
@@ -269,9 +269,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `form_id` | string | yes |  | Form. Form Name. A value the product loads from the provider, such as an id; write the value itself. |
-| `title` | string | no |  | New Title. Defaults to "Copy of" and the original title. |
-| `workspace` | string | no |  | Workspace. Workspace ID, from List Workspaces. A value the product loads from the provider, such as an id; write the value itself. |
+| `form_id` | string | yes |  | Form. A value the product loads from the provider, such as an id; write the value itself. |
+| `title` | string | no |  | Title. Leave empty for "Copy of" and the original title. |
+| `workspace` | string | no |  | Workspace. Leave empty to keep the original form's workspace. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -319,9 +319,9 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `form_id` | string | yes |  | Form. Form Name. A value the product loads from the provider, such as an id; write the value itself. |
-| `field` | string | yes |  | Question. Dropdown, multiple choice, ranking or picture choice question. Field ID or ref, from Get Form. A value the product loads from the provider, such as an id; write the value itself. |
-| `choices` | array | yes |  | Options. The full new list of option labels, in order. |
+| `form_id` | string | yes |  | Form. A value the product loads from the provider, such as an id; write the value itself. |
+| `field` | string | yes |  | Question. Dropdown, multiple choice, ranking and picture choice questions. A value the product loads from the provider, such as an id; write the value itself. |
+| `choices` | array | yes |  | Options. One label per option, in the order they should appear. |
 
 Output fields:
 
@@ -405,16 +405,16 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `form_id` | string | yes |  | Form. Form Name. A value the product loads from the provider, such as an id; write the value itself. |
+| `form_id` | string | yes |  | Form. A value the product loads from the provider, such as an id; write the value itself. |
 | `query` | string | no |  | Search. Only responses containing this text in any answer or hidden field. |
 | `since` | ISO date-time string | no |  | Submitted After. |
 | `until` | ISO date-time string | no |  | Submitted Before. |
-| `responseType` | string | no |  | Response Type. One of `"completed"`, `"partial"`, `"started"`. |
-| `includedResponseIds` | array | no |  | Response IDs. Only these responses. |
-| `sort` | string | no |  | Sort. One of `"submitted_at,desc"`, `"submitted_at,asc"`. |
-| `pageSize` | number | no |  | Page Size. How many responses to return, from 1 to 1000. Default 25. |
-| `before` | string | no |  | Before. Token of a response. Returns responses older than it, for the next page. |
-| `after` | string | no |  | After. Token of a response. Returns responses newer than it. |
+| `responseType` | string | no |  | Response Type. Leave empty for completed responses only. One of `"completed"`, `"partial"`, `"started"`. |
+| `includedResponseIds` | array | no |  | Response IDs. Only return the responses with these IDs. |
+| `sort` | string | no |  | Sort. Leave empty for newest first. One of `"submitted_at,desc"`, `"submitted_at,asc"`. |
+| `pageSize` | number | no |  | Max Responses. 1 to 1000. Leave empty for 25. |
+| `before` | string | no |  | Before Response. Response token. Returns responses submitted before it, for paging. |
+| `after` | string | no |  | After Response. Response token. Returns responses submitted after it. |
 
 Output fields:
 

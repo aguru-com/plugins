@@ -86,15 +86,17 @@ Kind: safe to repeat.
 
 **Custom API Call.** Make a custom API call to any Fragment endpoint. Needs authentication.
 
+Kind: write.
+
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `url` | object | yes |  | . An object whose fields depend on other inputs; the product shows them. |
-| `method` | string | yes |  | Method. One of `"GET"`, `"POST"`, `"PATCH"`, `"PUT"`, `"DELETE"`, `"HEAD"`. |
-| `headers` | object | yes |  | Headers. Authorization headers are injected automatically from your connection. |
-| `queryParams` | object | yes |  | Query Parameters. |
-| `body_type` | string | no | `"none"` | Body Type. One of `"none"`, `"json"`, `"form_data"`, `"raw"`. |
+| `method` | string | yes | `"GET"` | Method. One of `"GET"`, `"POST"`, `"PATCH"`, `"PUT"`, `"DELETE"`, `"HEAD"`. |
+| `headers` | object | no |  | Headers. Authorization headers are injected automatically from your connection. |
+| `queryParams` | object | no |  | Query Parameters. Appended to the URL as ?key=value. |
+| `body_type` | string | no | `"none"` | Body Type. A value the product loads from the provider, such as an id; write the value itself. |
 | `body` | object | no |  | Body. An object whose fields depend on other inputs; the product shows them. |
-| `response_is_binary` | boolean | no | `false` | Response is Binary ?. Enable for files like PDFs, images, etc. |
-| `failsafe` | boolean | no |  | No Error on Failure. |
-| `timeout` | number | no |  | Timeout (in seconds). |
-| `followRedirects` | boolean | no | `false` | Follow redirects. |
+| `response_is_binary` | boolean | no | `false` | Response is Binary. Enable for files like PDFs, images, etc. |
+| `failsafe` | boolean | no |  | Return Error as Output. On a failed request, output the error instead of failing the step. |
+| `timeout` | number | no |  | Timeout. Seconds to wait for a response. Empty: up to the flow limit (10 min). |
+| `followRedirects` | boolean | no | `false` | Follow redirects. Follow 3xx redirects instead of returning them as the response. |

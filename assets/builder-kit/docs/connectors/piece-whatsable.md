@@ -1,6 +1,6 @@
 # Whatsable
 
-Manage your WhatsApp business account
+Send WhatsApp messages from your WhatsAble account
 
 ```yaml
 type: activepiece
@@ -12,9 +12,14 @@ Categories: integration. See [the connector list](README.md) for how authenticat
 
 ## Authentication
 
-### `SECRET_TEXT`: Whatsable Auth Token
+### `SECRET_TEXT`: API Key
 
-> The auth token for Whatsable
+> To get your API key:
+> 1. Log in to your WhatsAble dashboard.
+> 2. Open **API keys** in the sidebar.
+> 3. Select **Reveal** on a key, or **Create API key**, and copy it.
+>
+> You need a Pro or Agency plan and a connected WhatsApp number.
 
 ## Actions
 
@@ -26,5 +31,5 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `to` | string | yes |  | To. The recipient of the message. |
-| `text` | string | yes |  | Message. The message to send. |
+| `to` | string | yes |  | To. Phone number with country code, starting with +. |
+| `text` | string | yes |  | Message. Delivers only if the recipient messaged you in the last 24 hours. |

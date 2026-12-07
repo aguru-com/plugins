@@ -24,10 +24,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `name` | string | yes |  | Session Name. The name of the session. |
-| `startAt` | ISO date-time string | yes | `"2026-12-03T18:53:01.411Z"` | Starts At. Select a date and time. |
-| `plannedEnd` | ISO date-time string | yes | `"2026-12-03T18:53:01.411Z"` | Ends At. Select a date and time. |
-| `timezone` | string | yes |  | Timezone. The timezone which the session will take place. A value the product loads from the provider, such as an id; write the value itself. |
+| `name` | string | yes |  | Session Name. |
+| `startAt` | ISO date-time string | yes | `"2026-12-07T20:42:33.323Z"` | Starts At. |
+| `plannedEnd` | ISO date-time string | yes | `"2026-12-07T20:42:33.323Z"` | Ends At. |
+| `timezone` | string | yes |  | Timezone. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `create_event`
 
@@ -37,10 +37,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `name` | string | yes |  | Event Name. The name of the event. |
-| `startAt` | ISO date-time string | yes | `"2026-12-03T18:53:01.411Z"` | Starts At. Select a date and time. |
-| `plannedEnd` | ISO date-time string | yes | `"2026-12-03T18:53:01.411Z"` | Ends At. Select a date and time. |
-| `timezone` | string | yes |  | Timezone. The timezone which the session will take place. A value the product loads from the provider, such as an id; write the value itself. |
+| `name` | string | yes |  | Event Name. |
+| `startAt` | ISO date-time string | yes | `"2026-12-07T20:42:33.323Z"` | Starts At. |
+| `plannedEnd` | ISO date-time string | yes | `"2026-12-07T20:42:33.323Z"` | Ends At. |
+| `timezone` | string | yes |  | Timezone. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `publish_event`
 
@@ -50,7 +50,7 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `event` | string | yes |  | Event. The event you want to publish. A value the product loads from the provider, such as an id; write the value itself. |
+| `event` | string | yes |  | Event. The draft event to publish. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `custom_api_call`
 

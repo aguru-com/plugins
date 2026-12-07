@@ -14,13 +14,11 @@ Categories: MARKETING. See [the connector list](README.md) for how authenticatio
 
 ### `SECRET_TEXT`: API Key
 
-> To obtain your API key, follow these steps:
+> To get your API key:
 >
-> 1.Go to **settings** by clicking your profile-pic (top-right).
->
-> 2.Navigate to **API Integrations** section.
->
-> 3.Under **API USER KEY** ,copy API key.
+> 1. In VBOUT, click your profile picture (top right) and open **Settings**.
+> 2. Open **API Integrations**.
+> 3. Copy the key under **API USER KEY**.
 
 ## Actions
 
@@ -32,22 +30,22 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email` | string | yes |  | Email Address. |
-| `listid` | string | yes |  | List ID. A value the product loads from the provider, such as an id; write the value itself. |
+| `email` | string | yes |  | Email. |
 | `status` | string | yes |  | Contact Status. One of `"0"`, `"1"`, `"2"`, `"3"`. |
-| `ipaddress` | string | no |  | IP Address. |
-| `fields` | object | yes |  | Fields. An object whose fields depend on other inputs; the product shows them. |
+| `ipaddress` | string | no |  | IP Address. Where the contact signed up from. |
+| `listid` | string | yes |  | Email List. The list's custom fields appear below once you pick it. A value the product loads from the provider, such as an id; write the value itself. |
+| `fields` | object | yes |  | List Fields. An object whose fields depend on other inputs; the product shows them. |
 
 ### `vbout_add_tag`
 
-**Add Tag to Contact.** Adds one or more tags to an existing VBOUT contact identified by email. Use to label or segment a contact. Accepts a list of tag names; not idempotent, as it appends tags on each call. Needs authentication.
+**Add Tags to Contact.** Adds one or more tags to an existing VBOUT contact identified by email. Use to label or segment a contact. Accepts a list of tag names; not idempotent, as it appends tags on each call. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email` | string | yes |  | Email Address. |
-| `tagname` | array | yes |  | Tag Name. |
+| `email` | string | yes |  | Email. |
+| `tagname` | array | yes |  | Tags. |
 
 ### `vbout_create_email_list`
 
@@ -57,17 +55,17 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `name` | string | yes |  | Name. The name of the list. |
-| `email_subject` | string | no |  | Email Subject. The default subscription subject. |
-| `reply_to` | string | no |  | Reply To. The Reply to email of the list. |
-| `fromemail` | string | no |  | From Email. The From email of the list. |
-| `from_name` | string | no |  | From Name. The From name of the list. |
-| `notify_email` | string | no |  | Notify Email. Notification Email. |
-| `success_email` | string | no |  | Success Email. Subscription Success Email. |
-| `success_message` | string | no |  | Success Message. Subscription Success Message. |
-| `error_message` | string | no |  | Error Message. Subscription Error Message. |
-| `confirmation_email` | string | no |  | Confirmation Email. Confirmation Email Message. |
-| `confirmation_message` | string | no |  | Confirmation Message. |
+| `name` | string | yes |  | Name. |
+| `email_subject` | string | no |  | Email Subject. Default subject of this list's subscription emails. |
+| `reply_to` | string | no |  | Reply To. |
+| `fromemail` | string | no |  | From Email. |
+| `from_name` | string | no |  | From Name. |
+| `notify_email` | string | no |  | Notify Email. Receives a notification when someone subscribes. |
+| `success_email` | string | no |  | Success Email. Email sent when someone subscribes. |
+| `success_message` | string | no |  | Success Message. Shown after someone subscribes. |
+| `error_message` | string | no |  | Error Message. Shown when a subscription fails. |
+| `confirmation_email` | string | no |  | Confirmation Email. Email asking new subscribers to confirm. |
+| `confirmation_message` | string | no |  | Confirmation Message. Shown after someone confirms their subscription. |
 
 ### `vbout_add_email_marketing_campaign`
 
@@ -77,14 +75,14 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `lists` | array | yes |  | Campaign Recipients List. Values the product loads from the provider, such as ids; write an array of them. |
-| `name` | string | yes |  | Campaign Name. |
-| `subject` | string | yes |  | Campaign Subject. |
-| `type` | string | yes | `"standard"` | Campaign Type. One of `"standard"`, `"automated"`. |
+| `lists` | array | yes |  | Email Lists. Everyone on these lists receives the campaign. Values the product loads from the provider, such as ids; write an array of them. |
+| `name` | string | yes |  | Name. |
+| `subject` | string | yes |  | Subject. |
+| `type` | string | yes | `"standard"` | Type. One of `"standard"`, `"automated"`. |
 | `fromemail` | string | yes |  | From Email. |
 | `from_name` | string | yes |  | From Name. |
 | `reply_to` | string | yes |  | Reply To. |
-| `body` | string | yes |  | Message Body. |
+| `body` | string | yes |  | Body. |
 
 ### `vbout_create_social_media_message`
 
@@ -94,9 +92,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
+| `channel` | string | yes |  | Network. One of `"twitter"`, `"linkedin"`, `"facebook"`. |
+| `channelid` | string | yes |  | Account. A value the product loads from the provider, such as an id; write the value itself. |
 | `message` | string | yes |  | Message. |
-| `channel` | string | yes |  | Social Media Channel. One of `"twitter"`, `"linkedin"`, `"facebook"`. |
-| `channelid` | string | yes |  | Social Media Account. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `vbout_get_contact_by_email`
 
@@ -106,18 +104,18 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `listid` | string | no |  | List ID. A value the product loads from the provider, such as an id; write the value itself. |
 | `email` | string | yes |  | Email. |
+| `listid` | string | no |  | Email List. Leave empty to search all your lists. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `vbout_get_email_list`
 
-**Get List Details with Custom Fields.** Retrieves details of a specific VBOUT email list, including its configured custom fields. Use to inspect a list or discover its custom field names before adding or updating contacts. Requires the list ID; this is a read-only lookup and is idempotent. Needs authentication.
+**Get Email List.** Retrieves details of a specific VBOUT email list, including its configured custom fields. Use to inspect a list or discover its custom field names before adding or updating contacts. Requires the list ID; this is a read-only lookup and is idempotent. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `listid` | string | yes |  | List ID. A value the product loads from the provider, such as an id; write the value itself. |
+| `listid` | string | yes |  | Email List. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `vbout_remove_tag`
 
@@ -127,8 +125,8 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email` | string | yes |  | Email Address. |
-| `tagname` | string | yes |  | Tag Name. use comma for multiple tag e.g. **tag1,tag2**. |
+| `email` | string | yes |  | Email. |
+| `tagname` | string | yes |  | Tags. Separate several tags with commas. |
 
 ### `vbout_unsubscribe_contact`
 
@@ -138,8 +136,8 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email` | string | yes |  | Contact Email. Contact email for update. |
-| `listid` | string | yes |  | List ID. A value the product loads from the provider, such as an id; write the value itself. |
+| `email` | string | yes |  | Email. |
+| `listid` | string | yes |  | Email List. The contact is unsubscribed from this list. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `vbout_update_contact`
 
@@ -149,8 +147,8 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email` | string | yes |  | Contact Email. Contact email for update. |
-| `listid` | string | yes |  | List ID. A value the product loads from the provider, such as an id; write the value itself. |
+| `email` | string | yes |  | Email. The contact is found by this email in the list below. |
+| `listid` | string | yes |  | Email List. The list's custom fields appear below once you pick it. A value the product loads from the provider, such as an id; write the value itself. |
 | `status` | string | no |  | Contact Status. One of `"0"`, `"1"`, `"2"`, `"3"`. |
-| `ipaddress` | string | no |  | IP Address. |
-| `fields` | object | yes |  | Fields. An object whose fields depend on other inputs; the product shows them. |
+| `ipaddress` | string | no |  | IP Address. Where the contact signed up from. |
+| `fields` | object | yes |  | List Fields. An object whose fields depend on other inputs; the product shows them. |

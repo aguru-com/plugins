@@ -782,7 +782,7 @@ Output fields:
 
 ### `update_issue_ai`
 
-**Update Issue (Agent).** Edits an existing issue (PATCH /repos/{owner}/{repo}/issues/{issue_number}), setting only the fields you provide — title, body, state (open/closed) with state_reason, milestone (set Clear Milestone to remove it), labels, or assignees. Use to modify, close, or reopen an issue (no separate close action). Labels and assignees here REPLACE the existing set; use Add Labels to Issue / Add Assignees to Issue to append. Idempotent: applying the same field values again leaves the issue in the same state. Needs authentication.
+**Update Issue (Agent).** Edits an existing issue (PATCH /repos/{owner}/{repo}/issues/{issue_number}), setting only the fields you provide — title, body, state (open/closed) with state_reason, milestone (set Clear Milestone to remove it), labels, or assignees. Use to modify, close, or reopen an issue (no separate close action). Labels and assignees here REPLACE the existing set; use Add Labels to Issue / Add Assignees to Issue to append. Leaving Labels or Assignees out, or passing an empty list, keeps the current ones; set Clear Labels / Clear Assignees to remove them all. Idempotent: applying the same field values again leaves the issue in the same state. Needs authentication.
 
 Kind: write, safe to repeat.
 
@@ -797,8 +797,10 @@ Kind: write, safe to repeat.
 | `state_reason` | string | no |  | State Reason. The reason for the state change (only used if State is set). One of `"completed"`, `"not_planned"`, `"reopened"`, `"duplicate"`. |
 | `milestone` | number | no |  | Milestone Number. Milestone number to associate. Resolve via List Milestones. To remove the issue's milestone instead, set Clear Milestone. |
 | `clear_milestone` | boolean | no |  | Clear Milestone. Set to true to remove the issue's current milestone. Overrides Milestone Number. |
-| `labels` | array | no |  | Labels. Replaces the full label set. Resolve names via List Repository Labels. |
-| `assignees` | array | no |  | Assignees. Replaces the full assignee set (logins). Resolve via List Assignees. |
+| `labels` | array | no |  | Labels. Replaces the full label set; leave empty to keep it. Resolve names via List Repository Labels. |
+| `clear_labels` | boolean | no |  | Clear Labels. Set to true to remove every label from the issue. Overrides Labels. |
+| `assignees` | array | no |  | Assignees. Replaces the full assignee set (logins); leave empty to keep it. Resolve via List Assignees. |
+| `clear_assignees` | boolean | no |  | Clear Assignees. Set to true to remove every assignee from the issue. Overrides Assignees. |
 
 Output fields:
 
@@ -2227,7 +2229,7 @@ Output fields:
 
 ### `update_repository`
 
-**Update Repository (Agent).** Updates a repository (PATCH /repos/{owner}/{repo}), setting only the fields you provide — name, description, private, default_branch, has_issues, or archived. Idempotent: applying the same values again leaves the repo in the same state. Archiving is reversible only via the GitHub UI/API by un-setting archived. Needs authentication.
+**Update Repository (Agent).** Updates a repository (PATCH /repos/{owner}/{repo}), setting only the fields you provide — name, description, private, default_branch, has_issues, or archived. private, has_issues and archived take yes, no or unchanged; leave them out or pass unchanged to keep the current visibility, Issues setting and archive state. Idempotent: applying the same values again leaves the repo in the same state. Archiving is reversible by setting archived to no. Needs authentication.
 
 Kind: write, safe to repeat.
 
@@ -2237,10 +2239,10 @@ Kind: write, safe to repeat.
 | `repo` | string | yes |  | Repository. Repository name (without the owner prefix). |
 | `name` | string | no |  | Name. |
 | `description` | string | no |  | Description. |
-| `private` | boolean | no |  | Private. |
+| `private` | string | no |  | Private. Yes makes the repository private, No makes it public. Leave empty or pick Leave unchanged to keep the current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
 | `default_branch` | string | no |  | Default Branch. Resolve via List Branches. |
-| `has_issues` | boolean | no |  | Has Issues. |
-| `archived` | boolean | no |  | Archived. Set true to archive the repository (read-only state). |
+| `has_issues` | string | no |  | Has Issues. Yes turns Issues on, No turns them off. Leave empty or pick Leave unchanged to keep the current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
+| `archived` | string | no |  | Archived. Yes archives the repository (read-only state), No unarchives it. Leave empty or pick Leave unchanged to keep the current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
 
 Output fields:
 

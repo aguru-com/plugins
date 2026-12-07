@@ -1,6 +1,6 @@
 # SerpApi
 
-Search Google, YouTube, News, and Trends with powerful filtering and analysis capabilities
+Get search results from Google, Google News, YouTube and Google Trends.
 
 ```yaml
 type: activepiece
@@ -26,19 +26,19 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Search Query. Search query to execute. |
-| `location_search` | string | no |  | Location Search. Type location name to search. |
-| `location` | string | no |  | Location. Geographic location for results. A value the product loads from the provider, such as an id; write the value itself. |
-| `hl` | string | no | `"en"` | Host Language (hl). Language for search results. One of `"en"`, `"af"`, `"ak"`, `"sq"`, `"am"`, `"ar"`, `"hy"`, `"az"`, `"eu"`, `"be"`, `"bem"`, `"bn"`, `"bh"`, `"bs"`, `"br"`, `"bg"`, `"bt"`, `"km"`, `"ca"`, `"chr"`, `"ny"`, `"zh-cn"`, `"zh-tw"`, `"co"`, `"hr"` and 126 more. |
-| `google_domain` | string | no | `"google.com"` | Google Domain. Google domain to use. One of `"google.com"`, `"google.ad"`, `"google.ae"`, `"google.al"`, `"google.am"`, `"google.as"`, `"google.at"`, `"google.az"`, `"google.ba"`, `"google.be"`, `"google.bf"`, `"google.bg"`, `"google.bi"`, `"google.bj"`, `"google.bs"`, `"google.bt"`, `"google.by"`, `"google.ca"`, `"google.cd"`, `"google.cf"`, `"google.cg"`, `"google.ch"`, `"google.ci"`, `"google.cl"`, `"google.cm"` and 160 more. |
-| `gl` | string | no |  | Country (gl). Country for search results. One of `"us"`, `"af"`, `"al"`, `"dz"`, `"as"`, `"ad"`, `"ao"`, `"ai"`, `"aq"`, `"ag"`, `"ar"`, `"am"`, `"aw"`, `"au"`, `"at"`, `"az"`, `"bs"`, `"bh"`, `"bd"`, `"bb"`, `"by"`, `"be"`, `"bz"`, `"bj"`, `"bm"` and 219 more. |
-| `no_cache` | string | no | `"false"` | No Cache. Force fresh results. One of `"false"`, `"true"`. |
-| `async` | string | no | `"false"` | Async. Submit search asynchronously. One of `"false"`, `"true"`. |
-| `num_results` | number | no | `10` | Number of Results. Number of results to return (1-100) |
-| `start` | number | no | `0` | Start Position. Starting position for pagination (0-990) |
-| `safe` | string | no | `"active"` | Safe Search. Safe search filtering level. One of `"active"`, `"off"`. |
-| `device` | string | no | `"desktop"` | Device Type. Device type for search simulation. One of `"desktop"`, `"mobile"`, `"tablet"`. |
-| `filter` | string | no | `"0"` | Result Filter. Filter duplicate results. One of `"0"`, `"1"`. |
+| `query` | string | yes |  | Search Query. What to search for on Google. |
+| `location_search` | string | no |  | Find Location. Type a city or region, then pick the match in Location. |
+| `location` | string | no |  | Location. Results as seen from this place. A value the product loads from the provider, such as an id; write the value itself. |
+| `hl` | string | no | `"en"` | Language. Language of the results. One of `"en"`, `"af"`, `"ak"`, `"sq"`, `"am"`, `"ar"`, `"hy"`, `"az"`, `"eu"`, `"be"`, `"bem"`, `"bn"`, `"bh"`, `"bs"`, `"br"`, `"bg"`, `"bt"`, `"km"`, `"ca"`, `"chr"`, `"ny"`, `"zh-cn"`, `"zh-tw"`, `"co"`, `"hr"` and 126 more. |
+| `gl` | string | no |  | Country. Country the results are for. One of `"us"`, `"af"`, `"al"`, `"dz"`, `"as"`, `"ad"`, `"ao"`, `"ai"`, `"aq"`, `"ag"`, `"ar"`, `"am"`, `"aw"`, `"au"`, `"at"`, `"az"`, `"bs"`, `"bh"`, `"bd"`, `"bb"`, `"by"`, `"be"`, `"bz"`, `"bj"`, `"bm"` and 219 more. |
+| `google_domain` | string | no | `"google.com"` | Google Domain. Which Google site to search, such as google.co.uk. One of `"google.com"`, `"google.ad"`, `"google.ae"`, `"google.al"`, `"google.am"`, `"google.as"`, `"google.at"`, `"google.az"`, `"google.ba"`, `"google.be"`, `"google.bf"`, `"google.bg"`, `"google.bi"`, `"google.bj"`, `"google.bs"`, `"google.bt"`, `"google.by"`, `"google.ca"`, `"google.cd"`, `"google.cf"`, `"google.cg"`, `"google.ch"`, `"google.ci"`, `"google.cl"`, `"google.cm"` and 160 more. |
+| `num_results` | number | no | `10` | Number of Results. How many results to return, from 1 to 100. |
+| `start` | number | no | `0` | Results to Skip. Skip this many results to get later pages. |
+| `safe` | string | no | `"active"` | Safe Search. Hide explicit results. One of `"active"`, `"off"`. |
+| `filter` | string | no | `"0"` | Similar Results. Hide results Google treats as near duplicates. One of `"0"`, `"1"`. |
+| `device` | string | no | `"desktop"` | Device. Get the results a desktop, phone or tablet would see. One of `"desktop"`, `"mobile"`, `"tablet"`. |
+| `no_cache` | string | no | `"false"` | Cached Results. Cached results are free and up to an hour old. One of `"false"`, `"true"`. |
+| `async` | string | no | `"false"` | Search Mode. The ID-only option gives no results and needs cached results allowed. One of `"false"`, `"true"`. |
 
 Output fields:
 
@@ -70,12 +70,12 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Search Query. News search query. |
-| `hl` | string | no | `"en"` | Host Language (hl). Language for search results. One of `"en"`, `"af"`, `"ak"`, `"sq"`, `"am"`, `"ar"`, `"hy"`, `"az"`, `"eu"`, `"be"`, `"bem"`, `"bn"`, `"bh"`, `"bs"`, `"br"`, `"bg"`, `"bt"`, `"km"`, `"ca"`, `"chr"`, `"ny"`, `"zh-cn"`, `"zh-tw"`, `"co"`, `"hr"` and 126 more. |
-| `gl` | string | no |  | Country (gl). Country for search results. One of `"us"`, `"af"`, `"al"`, `"dz"`, `"as"`, `"ad"`, `"ao"`, `"ai"`, `"aq"`, `"ag"`, `"ar"`, `"am"`, `"aw"`, `"au"`, `"at"`, `"az"`, `"bs"`, `"bh"`, `"bd"`, `"bb"`, `"by"`, `"be"`, `"bz"`, `"bj"`, `"bm"` and 219 more. |
-| `no_cache` | string | no | `"false"` | No Cache. Force fresh results. One of `"false"`, `"true"`. |
-| `async` | string | no | `"false"` | Async. Submit search asynchronously. One of `"false"`, `"true"`. |
-| `output` | string | no | `"json"` | Output. Output format for results. One of `"json"`, `"html"`. |
+| `query` | string | yes |  | Search Query. What to search Google News for. |
+| `hl` | string | no | `"en"` | Language. Language of the results. One of `"en"`, `"af"`, `"ak"`, `"sq"`, `"am"`, `"ar"`, `"hy"`, `"az"`, `"eu"`, `"be"`, `"bem"`, `"bn"`, `"bh"`, `"bs"`, `"br"`, `"bg"`, `"bt"`, `"km"`, `"ca"`, `"chr"`, `"ny"`, `"zh-cn"`, `"zh-tw"`, `"co"`, `"hr"` and 126 more. |
+| `gl` | string | no |  | Country. Country the results are for. One of `"us"`, `"af"`, `"al"`, `"dz"`, `"as"`, `"ad"`, `"ao"`, `"ai"`, `"aq"`, `"ag"`, `"ar"`, `"am"`, `"aw"`, `"au"`, `"at"`, `"az"`, `"bs"`, `"bh"`, `"bd"`, `"bb"`, `"by"`, `"be"`, `"bz"`, `"bj"`, `"bm"` and 219 more. |
+| `no_cache` | string | no | `"false"` | Cached Results. Cached results are free and up to an hour old. One of `"false"`, `"true"`. |
+| `async` | string | no | `"false"` | Search Mode. The ID-only option gives no results and needs cached results allowed. One of `"false"`, `"true"`. |
+| `output` | string | no | `"json"` | Response Format. JSON gives structured data; HTML is the raw results page. One of `"json"`, `"html"`. |
 
 Output fields:
 
@@ -100,12 +100,12 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Search Query. YouTube search query. |
-| `hl` | string | no | `"en"` | Host Language (hl). Language for search results. One of `"en"`, `"af"`, `"ak"`, `"sq"`, `"am"`, `"ar"`, `"hy"`, `"az"`, `"eu"`, `"be"`, `"bem"`, `"bn"`, `"bh"`, `"bs"`, `"br"`, `"bg"`, `"bt"`, `"km"`, `"ca"`, `"chr"`, `"ny"`, `"zh-cn"`, `"zh-tw"`, `"co"`, `"hr"` and 126 more. |
-| `gl` | string | no |  | Country (gl). Country for search results. One of `"us"`, `"af"`, `"al"`, `"dz"`, `"as"`, `"ad"`, `"ao"`, `"ai"`, `"aq"`, `"ag"`, `"ar"`, `"am"`, `"aw"`, `"au"`, `"at"`, `"az"`, `"bs"`, `"bh"`, `"bd"`, `"bb"`, `"by"`, `"be"`, `"bz"`, `"bj"`, `"bm"` and 219 more. |
-| `no_cache` | string | no | `"false"` | No Cache. Force fresh results. One of `"false"`, `"true"`. |
-| `async` | string | no | `"false"` | Async. Submit search asynchronously. One of `"false"`, `"true"`. |
-| `output` | string | no | `"json"` | Output. Output format for results. One of `"json"`, `"html"`. |
+| `query` | string | yes |  | Search Query. What to search YouTube for. |
+| `hl` | string | no | `"en"` | Language. Language of the results. One of `"en"`, `"af"`, `"ak"`, `"sq"`, `"am"`, `"ar"`, `"hy"`, `"az"`, `"eu"`, `"be"`, `"bem"`, `"bn"`, `"bh"`, `"bs"`, `"br"`, `"bg"`, `"bt"`, `"km"`, `"ca"`, `"chr"`, `"ny"`, `"zh-cn"`, `"zh-tw"`, `"co"`, `"hr"` and 126 more. |
+| `gl` | string | no |  | Country. Country the results are for. One of `"us"`, `"af"`, `"al"`, `"dz"`, `"as"`, `"ad"`, `"ao"`, `"ai"`, `"aq"`, `"ag"`, `"ar"`, `"am"`, `"aw"`, `"au"`, `"at"`, `"az"`, `"bs"`, `"bh"`, `"bd"`, `"bb"`, `"by"`, `"be"`, `"bz"`, `"bj"`, `"bm"` and 219 more. |
+| `no_cache` | string | no | `"false"` | Cached Results. Cached results are free and up to an hour old. One of `"false"`, `"true"`. |
+| `async` | string | no | `"false"` | Search Mode. The ID-only option gives no results and needs cached results allowed. One of `"false"`, `"true"`. |
+| `output` | string | no | `"json"` | Response Format. JSON gives structured data; HTML is the raw results page. One of `"json"`, `"html"`. |
 
 Output fields:
 
@@ -142,16 +142,16 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Search Query. The keyword or topic to analyze trends for (e.g., "artificial intelligence", "cryptocurrency", "climate change") |
-| `hl` | string | no | `"en"` | Host Language (hl). Language for search results. One of `"en"`, `"af"`, `"ak"`, `"sq"`, `"am"`, `"ar"`, `"hy"`, `"az"`, `"eu"`, `"be"`, `"bem"`, `"bn"`, `"bh"`, `"bs"`, `"br"`, `"bg"`, `"bt"`, `"km"`, `"ca"`, `"chr"`, `"ny"`, `"zh-cn"`, `"zh-tw"`, `"co"`, `"hr"` and 126 more. |
-| `geo` | string | no | `""` | Geographic Location. Location from where you want the search to originate. One of `""`, `"AF"`, `"AL"`, `"DZ"`, `"AS"`, `"AD"`, `"AO"`, `"AI"`, `"AQ"`, `"AG"`, `"AR"`, `"AM"`, `"AW"`, `"AU"`, `"AT"`, `"AZ"`, `"BS"`, `"BH"`, `"BD"`, `"BB"`, `"BY"`, `"BE"`, `"BZ"`, `"BJ"`, `"BM"` and 215 more. |
-| `data_type` | string | no | `"TIMESERIES"` | Data Type. Type of trends data to retrieve. One of `"TIMESERIES"`, `"GEO_MAP"`, `"GEO_MAP_0"`, `"RELATED_TOPICS"`, `"RELATED_QUERIES"`. |
-| `time_period` | string | no | `"today 12-m"` | Time Period. Time range for the trends data. One of `"now 1-H"`, `"now 4-H"`, `"now 1-d"`, `"now 7-d"`, `"today 1-m"`, `"today 3-m"`, `"today 12-m"`, `"today 5-y"`, `"all"`. |
-| `category` | number | no | `0` | Category. Google Trends category ID (0 for all categories) |
-| `property_filter` | string | no | `""` | Property Filter (grop). Filter by Google property. One of `""`, `"images"`, `"news"`, `"froogle"`, `"youtube"`. |
-| `no_cache` | string | no | `"false"` | No Cache. Force SerpApi to fetch the Google results even if a cached version is already present. One of `"false"`, `"true"`. |
-| `async` | string | no | `"false"` | Async. Defines the way you want to submit your search to SerpApi. It can be set to false (default) to open an HTTP connection and keep it open until you got your search results, or true to just submit your search to SerpApi and retrieve them later. One of `"false"`, `"true"`. |
-| `output` | string | no | `"json"` | Output. Defines the final output format you want. One of `"json"`, `"html"`. |
+| `query` | string | yes |  | Search Query. Up to 5 terms, comma-separated, for Interest Over Time or Compare Terms by Region. |
+| `hl` | string | no | `"en"` | Language. Language of the results. One of `"en"`, `"af"`, `"ak"`, `"sq"`, `"am"`, `"ar"`, `"hy"`, `"az"`, `"eu"`, `"be"`, `"bem"`, `"bn"`, `"bh"`, `"bs"`, `"br"`, `"bg"`, `"bt"`, `"km"`, `"ca"`, `"chr"`, `"ny"`, `"zh-cn"`, `"zh-tw"`, `"co"`, `"hr"` and 126 more. |
+| `geo` | string | no | `""` | Region. Region whose search interest is measured. One of `""`, `"AF"`, `"AL"`, `"DZ"`, `"AS"`, `"AD"`, `"AO"`, `"AI"`, `"AQ"`, `"AG"`, `"AR"`, `"AM"`, `"AW"`, `"AU"`, `"AT"`, `"AZ"`, `"BS"`, `"BH"`, `"BD"`, `"BB"`, `"BY"`, `"BE"`, `"BZ"`, `"BJ"`, `"BM"` and 215 more. |
+| `data_type` | string | no | `"TIMESERIES"` | Data Type. What to measure about the search term. One of `"TIMESERIES"`, `"GEO_MAP"`, `"GEO_MAP_0"`, `"RELATED_TOPICS"`, `"RELATED_QUERIES"`. |
+| `time_period` | string | no | `"today 12-m"` | Time Period. How far back to look. One of `"now 1-H"`, `"now 4-H"`, `"now 1-d"`, `"now 7-d"`, `"today 1-m"`, `"today 3-m"`, `"today 12-m"`, `"today 5-y"`, `"all"`. |
+| `category` | number | no | `0` | Category. Category ID from SerpApi's Google Trends list; 0 means all. |
+| `property_filter` | string | no | `""` | Search Source. Which Google search the interest comes from. One of `""`, `"images"`, `"news"`, `"froogle"`, `"youtube"`. |
+| `no_cache` | string | no | `"false"` | Cached Results. Cached results are free and up to an hour old. One of `"false"`, `"true"`. |
+| `async` | string | no | `"false"` | Search Mode. The ID-only option gives no results and needs cached results allowed. One of `"false"`, `"true"`. |
+| `output` | string | no | `"json"` | Response Format. JSON gives structured data; HTML is the raw results page. One of `"json"`, `"html"`. |
 
 Output fields:
 

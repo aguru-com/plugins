@@ -35,20 +35,20 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
 | `issueTypeId` | string | yes |  | Issue Type. A value the product loads from the provider, such as an id; write the value itself. |
 | `issueFields` | object | yes |  | Fields. An object whose fields depend on other inputs; the product shows them. |
 
 ### `update_issue`
 
-**Update Issue.** Updates fields on an existing Jira Data Center/Server issue, identified by its ID or key. Can optionally transition the issue to a new status (workflow transition) in the same call when a status is supplied. Use to edit an already-created issue rather than create one. Repeating with the same field values converges on the same state, so it is effectively idempotent. Needs authentication.
+**Update Issue.** Updates fields on an existing Jira Data Center/Server issue, identified by its ID or key. Can optionally transition the issue to a new status (workflow transition) in the same call when a status is supplied. Use to edit an already-created issue rather than create one. It cannot send a resolution or a comment with the transition: for those, use Transition Issue. Repeating with the same field values converges on the same state, so it is effectively idempotent. Needs authentication.
 
 Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `statusId` | string | no |  | Status. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `statusId` | string | no |  | Transition. Moves the issue to the chosen status. Empty: no change. A value the product loads from the provider, such as an id; write the value itself. |
 | `issueFields` | object | yes |  | Fields. An object whose fields depend on other inputs; the product shows them. |
 
 ### `get_issue`
@@ -59,11 +59,11 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `expand` | array | no |  | Expand. Include additional information about the issue in the response. One of `"renderedFields"`, `"names"`, `"schema"`, `"transitions"`, `"editmeta"`, `"changelog"`. |
-| `mapNames` | boolean | yes | `false` | Map Field Names. Map human readable names to Fields, Rendered Fields, Schema and Edit Meta. Notes: - This would implicitly add "names" to the expand field - If there are fields with the same name, they may be overridden. |
-| `mapTransitions` | boolean | yes | `false` | Map Transition Names. Map human readable names to Transitions. Notes: - If there are transitions with the same name, they may be overridden - This changes the original data structure from list to map. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `expand` | array | no |  | Extra Data. More sections to include in the output. One of `"renderedFields"`, `"names"`, `"schema"`, `"transitions"`, `"editmeta"`, `"changelog"`. |
+| `mapNames` | boolean | no | `false` | Map Field Names. Key fields by their name instead of their ID. |
+| `mapTransitions` | boolean | no | `false` | Map Transition Names. Adds the issue's transitions, keyed by name. |
 
 ### `find-user`
 
@@ -73,7 +73,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `keyword` | string | yes |  | Keyword. |
+| `keyword` | string | yes |  | Keyword. Matches part of a username, name or email address. |
 
 ### `search_issues`
 
@@ -83,8 +83,8 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `jql` | string | yes | `"type = story and created > '2023-12-13 14:00'"` | JQL. The JQL query to use in the search. |
-| `maxResults` | number | yes | `50` | Max Results. |
+| `jql` | string | yes | `"type = story and created > '2023-12-13 14:00'"` | JQL. Put text and dates in single quotes. |
+| `maxResults` | number | yes | `50` | Max Results. Most issues to return, up to 100. |
 
 ### `assign_issue`
 
@@ -94,9 +94,79 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `assignee` | string | yes |  | Assignee. A value the product loads from the provider, such as an id; write the value itself. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `assignee` | string | yes |  | Assignee. The person who will own the issue. A value the product loads from the provider, such as an id; write the value itself. |
+
+### `transition_issue`
+
+**Transition Issue.** Run a workflow transition on a Jira Data Center/Server issue (for example start progress, resolve or close) and return the issue with its new status. Pass the transition by ID or name; it must be available from the current status, so running it a second time fails. Transitions that close the issue usually need a resolution (ID or name). An optional comment is added to the issue after the move. Prefer this over Update Issue whenever the move needs a resolution or a comment. Needs authentication.
+
+Kind: write, not safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `transitionId` | string | yes |  | Transition. Moves the issue to the chosen status. A value the product loads from the provider, such as an id; write the value itself. |
+| `resolution` | string | no |  | Resolution. Needed when the transition closes the issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `comment` | string | no |  | Comment. Added to the issue after the transition. |
+
+Output fields:
+
+- `id`: Issue ID
+- `key`: Issue Key
+- `self`: API URL (url)
+- `fields`: Fields
+- `fields.summary`: Summary
+- `fields.description`: Description
+- `fields.status`: Status
+- `fields.status.id`: Status ID
+- `fields.status.name`: Status
+- `fields.status.description`: Description
+- `fields.status.statusCategory`: Status Category
+- `fields.status.statusCategory.key`: Category Key
+- `fields.status.statusCategory.name`: Category Name
+- `fields.issuetype`: Issue Type
+- `fields.issuetype.id`: Issue Type ID
+- `fields.issuetype.name`: Issue Type
+- `fields.issuetype.subtask`: Subtask (boolean)
+- `fields.priority`: Priority
+- `fields.priority.id`: Priority ID
+- `fields.priority.name`: Priority
+- `fields.project`: Project
+- `fields.project.id`: Project ID
+- `fields.project.key`: Project Key
+- `fields.project.name`: Project Name
+- `fields.assignee`: Assignee
+- `fields.assignee.name`: Username
+- `fields.assignee.key`: User Key
+- `fields.assignee.displayName`: Display Name
+- `fields.assignee.emailAddress`: Email (email)
+- `fields.assignee.active`: Active (boolean)
+- `fields.assignee.timeZone`: Time Zone
+- `fields.reporter`: Reporter
+- `fields.reporter.name`: Username
+- `fields.reporter.key`: User Key
+- `fields.reporter.displayName`: Display Name
+- `fields.reporter.emailAddress`: Email (email)
+- `fields.reporter.active`: Active (boolean)
+- `fields.reporter.timeZone`: Time Zone
+- `fields.creator`: Creator
+- `fields.creator.name`: Username
+- `fields.creator.key`: User Key
+- `fields.creator.displayName`: Display Name
+- `fields.creator.emailAddress`: Email (email)
+- `fields.creator.active`: Active (boolean)
+- `fields.creator.timeZone`: Time Zone
+- `fields.labels`: Labels
+- `fields.created`: Created (datetime)
+- `fields.updated`: Updated (datetime)
+- `fields.duedate`: Due Date (date)
+- `fields.resolutiondate`: Resolved (datetime)
+- `fields.resolution`: Resolution
+- `fields.resolution.id`: Resolution ID
+- `fields.resolution.name`: Resolution
 
 ### `add_issue_attachment`
 
@@ -106,9 +176,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `attachment` | file | yes |  | Attachment. Files are not supported; an action that needs one fails. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `attachment` | file | yes |  | File. Files are not supported; an action that needs one fails. |
 
 ### `get-issue-attachment`
 
@@ -118,7 +188,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `attachmentId` | string | yes |  | Attachment ID. |
+| `attachmentId` | string | yes |  | Attachment ID. Found in a Get Issue step's output, under fields → attachment. |
 
 ### `add-watcher-to-issue`
 
@@ -128,8 +198,8 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `userId` | string | yes |  | User. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `userId` | string | yes |  | User. Gets notified about changes to the issue. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `add_issue_comment`
 
@@ -139,9 +209,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `comment` | string | yes |  | Comment Body. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `comment` | string | yes |  | Comment Body. Plain text or Jira wiki markup. |
 
 ### `update_issue_comment`
 
@@ -151,10 +221,10 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `commentId` | string | yes |  | Comment ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `comment` | string | yes |  | Comment Body. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `commentId` | string | yes |  | Comment. A value the product loads from the provider, such as an id; write the value itself. |
+| `comment` | string | yes |  | Comment Body. Replaces the whole comment. Plain text or Jira wiki markup. |
 
 ### `link-issues`
 
@@ -176,10 +246,10 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
 | `orderBy` | string | yes | `"-created"` | Order By. One of `"-created"`, `"+created"`. |
-| `limit` | number | yes | `10` | Limit. Maximum number of results. |
+| `limit` | number | yes | `10` | Max Results. Most comments to return, up to 1,000. |
 
 ### `delete_issue_comment`
 
@@ -189,9 +259,9 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `commentId` | string | yes |  | Comment ID. A value the product loads from the provider, such as an id; write the value itself. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `commentId` | string | yes |  | Comment. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `custom_api_call`
 

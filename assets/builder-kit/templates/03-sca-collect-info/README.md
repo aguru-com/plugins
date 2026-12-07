@@ -32,3 +32,6 @@ the job in each, so an old reply about another job cannot answer this one.
 | "never answered"        | An abandoned need returns nulls, and config sets the timeout |
 
 Always mock `sca` in tests: an unmocked one registers a real need.
+
+**E2e scenario:** `e2e/visit-agreed.e2e.yaml` answers in two replies, so the
+run shows SCA asking a follow-up for the slot the first reply left out.

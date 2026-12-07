@@ -43,18 +43,18 @@ Kind: read, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `location` | string | yes | `"us-central1"` | Location. Google Cloud region where your Vertex AI resources are hosted. A value the product loads from the provider, such as an id; write the value itself. |
-| `model` | string | yes | `"gemini-2.5-flash"` | Model. Gemini model to use for content generation. A value the product loads from the provider, such as an id; write the value itself. |
-| `systemMessage` | string | no |  | System Message. Instructions that guide the model's behavior throughout the conversation. |
-| `userMessage` | string | yes |  | User Message. The prompt to send to the model. |
-| `files` | array | no |  | Files. Optional files to include in the prompt (images, PDFs, text, audio, video) Each item: { `file` }. |
-| `youtubeUrl` | string | no |  | YouTube URL. Optional public YouTube video URL for the AI to use as a reference. |
-| `imageUrls` | array | no |  | Image URLs. Public image URLs to include alongside the user message. The model will analyze these images. |
-| `temperature` | number | no |  | Temperature. Controls randomness. Lower values are more deterministic (0–2). Leave empty to use the model default. |
-| `maxOutputTokens` | number | no |  | Max Output Tokens. Maximum number of tokens to generate. Leave empty to use the model default. |
-| `thinkingLevel` | string | no |  | Thinking Level. Controls how much the model thinks before responding. Supported on Gemini 2.5 and later models. One of `"LOW"`, `"MEDIUM"`, `"HIGH"`. |
-| `thinkingBudget` | number | no |  | Thinking Budget (tokens). Maximum number of tokens the model can use for internal reasoning. Set to 0 to disable thinking. Supported on Gemini 2.5 and later models. |
-| `includeThoughts` | boolean | no | `false` | Include Thoughts in Response. When enabled, the model's reasoning is returned alongside the final response. Supported on Gemini 2.5 and later models. |
+| `location` | string | yes | `"us-central1"` | Location. Google Cloud region that runs the model. A value the product loads from the provider, such as an id; write the value itself. |
+| `model` | string | yes | `"gemini-2.5-flash"` | Model. Gemini model that writes the response. A value the product loads from the provider, such as an id; write the value itself. |
+| `systemMessage` | string | no |  | System Instructions. How the model should behave, such as its role or tone. |
+| `userMessage` | string | yes |  | Prompt. What you want the model to write or answer. |
+| `files` | array | no |  | Files. Images, PDFs, text, audio or video for the model to read. Each item: { `file` }. |
+| `youtubeUrl` | string | no |  | YouTube URL. Public YouTube video the model watches. |
+| `imageUrls` | array | no |  | Image URLs. Public image links the model looks at. |
+| `temperature` | number | no |  | Temperature. From 0 to 2; lower gives steadier answers. Empty: model default. |
+| `maxOutputTokens` | number | no |  | Max Output Tokens. Longest reply, in tokens. Empty: model default. |
+| `thinkingLevel` | string | no |  | Thinking Level. Gemini 3 models only. Leave empty when using Thinking Budget. One of `"LOW"`, `"MEDIUM"`, `"HIGH"`. |
+| `thinkingBudget` | number | no |  | Thinking Budget. Reasoning tokens for Gemini 2.5 models; 0 turns it off where allowed. |
+| `includeThoughts` | boolean | no | `false` | Include Thoughts. Adds the model's reasoning summary to the Candidates output. |
 
 ### `generate_image`
 
@@ -64,10 +64,10 @@ Kind: read, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `location` | string | yes | `"us-central1"` | Location. Google Cloud region where your Vertex AI resources are hosted. A value the product loads from the provider, such as an id; write the value itself. |
-| `model` | string | yes |  | Model. Model to use for image generation. A value the product loads from the provider, such as an id; write the value itself. |
-| `prompt` | string | yes |  | Prompt. A text description of the image you want to generate. |
-| `modelOptions` | object | yes |  | Model Configurations. An object whose fields depend on other inputs; the product shows them. |
+| `location` | string | yes | `"us-central1"` | Location. Google Cloud region that runs the model. A value the product loads from the provider, such as an id; write the value itself. |
+| `model` | string | yes |  | Model. Imagen or Gemini image model that creates the picture. A value the product loads from the provider, such as an id; write the value itself. |
+| `prompt` | string | yes |  | Prompt. Describe the image you want to generate. |
+| `modelOptions` | object | yes |  | Image Options. An object whose fields depend on other inputs; the product shows them. |
 
 ### `custom_api_call`
 

@@ -63,10 +63,10 @@ Kind: search, safe to repeat.
 | --- | --- | --- | --- | --- |
 | `space_id` | string | yes |  | Space. The Bika space that holds the database. A value the product loads from the provider, such as an id; write the value itself. |
 | `database_id` | string | yes |  | Database. The database (table) to work with. A value the product loads from the provider, such as an id; write the value itself. |
-| `maxRecords` | number | no |  | Max Records. How many records to return in total (default 100, at most 1,000). |
-| `pageSize` | number | no |  | Page Size. How many records to fetch per API request (default 100, at most 1,000). Larger pages use fewer of your Bika API requests. |
-| `filter` | string | no |  | Filter. Only return records that match, for example {Stage}=="Close Deals";{Score}>10. Put field names with spaces in {}, join conditions with ; (and) or , (or). See https://bika.ai/help/guide/developer/filter-query-language. |
-| `offset` | string | no |  | Offset. To continue a previous search, paste the offset it returned. Leave empty to start from the first record. |
+| `filter` | string | no |  | Filter. Leave empty to match every record. |
+| `maxRecords` | number | no | `100` | Max Records. How many records to return. Empty returns 100, at most 1,000. |
+| `pageSize` | number | no |  | Page Size. Records per API request, up to 1,000. Bigger pages use fewer requests. |
+| `offset` | string | no |  | Offset. Paste the offset a previous search returned to continue from there. |
 
 Output fields:
 
@@ -92,7 +92,7 @@ Kind: read, safe to repeat.
 | --- | --- | --- | --- | --- |
 | `space_id` | string | yes |  | Space. The Bika space that holds the database. A value the product loads from the provider, such as an id; write the value itself. |
 | `database_id` | string | yes |  | Database. The database (table) to work with. A value the product loads from the provider, such as an id; write the value itself. |
-| `recordId` | string | yes |  | Record ID. The ID of the record to get (starts with "rec"). |
+| `recordId` | string | yes |  | Record ID. The record ID, mapped from a Find Records or Create Record step. |
 
 Output fields:
 
@@ -115,7 +115,7 @@ Kind: write, safe to repeat.
 | --- | --- | --- | --- | --- |
 | `space_id` | string | yes |  | Space. The Bika space that holds the database. A value the product loads from the provider, such as an id; write the value itself. |
 | `database_id` | string | yes |  | Database. The database (table) to work with. A value the product loads from the provider, such as an id; write the value itself. |
-| `recordId` | string | yes |  | Record ID. The ID of the record to update (starts with "rec"). |
+| `recordId` | string | yes |  | Record ID. The record ID, mapped from a Find Records or Create Record step. |
 | `fields` | object | yes |  | Fields. The new values. Empty inputs keep their current value. An object whose fields depend on other inputs; the product shows them. |
 
 Output fields:
@@ -139,7 +139,7 @@ Kind: destructive, not safe to repeat.
 | --- | --- | --- | --- | --- |
 | `space_id` | string | yes |  | Space. The Bika space that holds the database. A value the product loads from the provider, such as an id; write the value itself. |
 | `database_id` | string | yes |  | Database. The database (table) to work with. A value the product loads from the provider, such as an id; write the value itself. |
-| `recordId` | string | yes |  | Record ID. The ID of the record to delete (starts with "rec"). |
+| `recordId` | string | yes |  | Record ID. The record ID, mapped from a Find Records or Create Record step. |
 
 Output fields:
 

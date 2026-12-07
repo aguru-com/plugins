@@ -31,8 +31,8 @@ Kind: read, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `datasetId` | string | yes |  | Dataset. Select the dataset to get items from. A value the product loads from the provider, such as an id; write the value itself. |
-| `offset` | number | no | `0` | Offset. Number of items that should be skipped at the start. The default value is `0`. |
-| `limit` | number | no | `50` | Limit. Maximum number of results to return. Must be greater than 0. |
+| `offset` | number | no | `0` | Offset. Items to skip from the start. |
+| `limit` | number | no | `50` | Limit. Maximum number of items to return. Must be above 0. |
 
 Output fields:
 
@@ -51,13 +51,13 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `actorSource` | string | yes | `"recent"` | Actor Source. One of `"recent"`, `"store"`. |
-| `actorid` | string | yes |  | Actor. Select an Actor from the list. A value the product loads from the provider, such as an id; write the value itself. |
+| `actorSource` | string | yes | `"recent"` | Actor Source. Your recently run Actors, or any public Actor in the Apify Store. One of `"recent"`, `"store"`. |
+| `actorid` | string | yes |  | Actor. Type to search by name. A value the product loads from the provider, such as an id; write the value itself. |
 | `input` | object | yes |  | Input. An object whose fields depend on other inputs; the product shows them. |
-| `build` | string | no |  | Build. Build to run. It can be either a build tag or build number. By default, the run uses the build specified in the default run configuration (typically `latest`). |
-| `memory` | string | no |  | Memory (MB). Memory limit for the run, in megabytes. The amount of memory can be set to one of the available options. By default, the run uses a memory limit specified in the default run configuration for the Actor. One of `128`, `256`, `512`, `1024`, `2048`, `4096`, `8192`, `16384`, `32768`. |
-| `timeout` | number | no |  | Timeout (seconds). Optional timeout for the run, in seconds. By default, the run uses a timeout specified in the default run configuration for the Actor. |
-| `waitForFinish` | boolean | no | `true` | Wait for finish. If enabled, the step waits for the Actor run to finish and returns the run’s dataset items as the step output. |
+| `build` | string | no |  | Build. Build tag or number to run. Empty: the default build. |
+| `memory` | string | no |  | Memory. Empty: the Actor's default memory. One of `128`, `256`, `512`, `1024`, `2048`, `4096`, `8192`, `16384`, `32768`. |
+| `timeout` | number | no |  | Timeout. Seconds before the run is stopped. Empty: the Actor's default. |
+| `waitForFinish` | boolean | no | `true` | Wait for Finish. On: waits and returns the run's dataset items. Off: only starts it. |
 
 Output fields:
 
@@ -85,12 +85,12 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `taskid` | string | yes |  | Actor Task. Select a task from the list. A value the product loads from the provider, such as an id; write the value itself. |
+| `taskid` | string | yes |  | Task. A saved task from your Apify account. A value the product loads from the provider, such as an id; write the value itself. |
 | `input` | object | yes |  | Input. An object whose fields depend on other inputs; the product shows them. |
-| `build` | string | no |  | Build. Build to run. It can be either a build tag or build number. By default, the run uses the build specified in the default run configuration (typically `latest`). |
-| `memory` | string | no |  | Memory (MB). Memory limit for the run, in megabytes. The amount of memory can be set to one of the available options. By default, the run uses a memory limit specified in the task settings. One of `128`, `256`, `512`, `1024`, `2048`, `4096`, `8192`, `16384`, `32768`. |
-| `timeout` | number | no |  | Timeout (seconds). Optional timeout for the run, in seconds. By default, the run uses a timeout specified in the task settings. |
-| `waitForFinish` | boolean | no | `true` | Wait for finish. If enabled, the step waits for the task run to finish and returns the run’s dataset items as the step output. |
+| `build` | string | no |  | Build. Build tag or number to run. Empty: the default build. |
+| `memory` | string | no |  | Memory. Empty: the memory set in the task. One of `128`, `256`, `512`, `1024`, `2048`, `4096`, `8192`, `16384`, `32768`. |
+| `timeout` | number | no |  | Timeout. Seconds before the run is stopped. Empty: the task's setting. |
+| `waitForFinish` | boolean | no | `true` | Wait for Finish. On: waits and returns the run's dataset items. Off: only starts it. |
 
 Output fields:
 
@@ -119,8 +119,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `store` | string | yes |  | Key-Value Store ID. The ID of the Key-Value Store. A value the product loads from the provider, such as an id; write the value itself. |
-| `recordKey` | string | yes |  | Key-Value Store Record Key. The key of the record to be retrieved. A value the product loads from the provider, such as an id; write the value itself. |
+| `store` | string | yes |  | Key-Value Store. The store that holds the record. A value the product loads from the provider, such as an id; write the value itself. |
+| `recordKey` | string | yes |  | Record Key. The key the record is saved under. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -140,8 +140,8 @@ Kind: read, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes | `"https://docs.apify.com/academy/web-scraping-for-beginners"` | URL. URL to be scraped. Must start with http:// or https:// and be a valid URL. |
-| `crawlerType` | string | yes | `"cheerio"` | Crawler Type. The type of crawler to use. One of `"cheerio"`, `"playwright:adaptive"`, `"playwright:firefox"`. |
+| `url` | string | yes | `"https://docs.apify.com/academy/web-scraping-for-beginners"` | URL. Must start with http:// or https://. |
+| `crawlerType` | string | yes | `"cheerio"` | Crawler Type. Raw HTTP is fastest but skips JavaScript. Adaptive and Firefox render it; Firefox is blocked least. One of `"cheerio"`, `"playwright:adaptive"`, `"playwright:firefox"`. |
 
 Output fields:
 

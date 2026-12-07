@@ -14,11 +14,11 @@ Categories: COMMUNICATION. See [the connector list](README.md) for how authentic
 
 ### `OAUTH2`: Connection
 
-> Authentication for Zoho Desk
+> Connect your Zoho Mail account.
 
 | Field | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `location` | string | yes |  | Location. The location of your Zoho Mail account. One of `"zoho.eu"`, `"zoho.com"`, `"zoho.com.au"`, `"zoho.jp"`, `"zoho.in"`, `"zohocloud.ca"`. |
+| `location` | string | yes |  | Location. The region your Zoho account is hosted in. One of `"zoho.eu"`, `"zoho.com"`, `"zoho.com.au"`, `"zoho.jp"`, `"zoho.in"`, `"zohocloud.ca"`. |
 
 ## Actions
 
@@ -32,7 +32,7 @@ Kind: read, safe to repeat.
 | --- | --- | --- | --- | --- |
 | `accountId` | string | yes |  | Account. A value the product loads from the provider, such as an id; write the value itself. |
 | `folderId` | string | yes |  | Folder. A value the product loads from the provider, such as an id; write the value itself. |
-| `messageId` | string | yes |  | Message ID. The ID of the email message to retrieve. A value the product loads from the provider, such as an id; write the value itself. |
+| `messageId` | string | yes |  | Email. Pick from the 50 newest in the folder, or map a message ID. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `mark_email_as_read`
 
@@ -44,11 +44,11 @@ Kind: write, safe to repeat.
 | --- | --- | --- | --- | --- |
 | `accountId` | string | yes |  | Account. A value the product loads from the provider, such as an id; write the value itself. |
 | `folderId` | string | yes |  | Folder. A value the product loads from the provider, such as an id; write the value itself. |
-| `messageId` | string | yes |  | Message ID. The ID of the email message to mark as read. A value the product loads from the provider, such as an id; write the value itself. |
+| `messageId` | string | yes |  | Email. Pick from the 50 newest in the folder, or map a message ID. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `mark_email_as_unread`
 
-**Mark Emai as Unread.** Clears the read flag on one Zoho Mail message identified by account ID and message ID, returning it to unread state. Use to re-surface a message for later attention. Idempotent: re-running on an already-unread message leaves it unread. Needs authentication.
+**Mark Email as Unread.** Clears the read flag on one Zoho Mail message identified by account ID and message ID, returning it to unread state. Use to re-surface a message for later attention. Idempotent: re-running on an already-unread message leaves it unread. Needs authentication.
 
 Kind: write, safe to repeat.
 
@@ -56,7 +56,7 @@ Kind: write, safe to repeat.
 | --- | --- | --- | --- | --- |
 | `accountId` | string | yes |  | Account. A value the product loads from the provider, such as an id; write the value itself. |
 | `folderId` | string | yes |  | Folder. A value the product loads from the provider, such as an id; write the value itself. |
-| `messageId` | string | yes |  | Message ID. The ID of the email message to mark as unread. A value the product loads from the provider, such as an id; write the value itself. |
+| `messageId` | string | yes |  | Email. Pick from the 50 newest in the folder, or map a message ID. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `archive_email`
 
@@ -68,7 +68,7 @@ Kind: destructive, safe to repeat.
 | --- | --- | --- | --- | --- |
 | `accountId` | string | yes |  | Account. A value the product loads from the provider, such as an id; write the value itself. |
 | `folderId` | string | yes |  | Folder. A value the product loads from the provider, such as an id; write the value itself. |
-| `messageId` | string | yes |  | Message ID. The ID of the email message to archive. A value the product loads from the provider, such as an id; write the value itself. |
+| `messageId` | string | yes |  | Email. Pick from the 50 newest in the folder, or map a message ID. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `unarchive_email`
 
@@ -80,7 +80,7 @@ Kind: write, safe to repeat.
 | --- | --- | --- | --- | --- |
 | `accountId` | string | yes |  | Account. A value the product loads from the provider, such as an id; write the value itself. |
 | `folderId` | string | yes |  | Folder. A value the product loads from the provider, such as an id; write the value itself. |
-| `messageId` | string | yes |  | Message ID. The ID of the email message to unarchive. A value the product loads from the provider, such as an id; write the value itself. |
+| `messageId` | string | yes |  | Email. Pick from the 50 newest in the folder, or map a message ID. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `move_email`
 
@@ -92,8 +92,8 @@ Kind: write, safe to repeat.
 | --- | --- | --- | --- | --- |
 | `accountId` | string | yes |  | Account. A value the product loads from the provider, such as an id; write the value itself. |
 | `folderId` | string | yes |  | Current Folder. A value the product loads from the provider, such as an id; write the value itself. |
-| `messageId` | string | yes |  | Message ID. The ID of the email message to move. A value the product loads from the provider, such as an id; write the value itself. |
-| `destfolderId` | string | yes |  | Destination Folder. Select the folder to move the email to. A value the product loads from the provider, such as an id; write the value itself. |
+| `messageId` | string | yes |  | Email. Pick from the 50 newest in the folder, or map a message ID. A value the product loads from the provider, such as an id; write the value itself. |
+| `destfolderId` | string | yes |  | Destination Folder. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `send_email`
 
@@ -104,16 +104,16 @@ Kind: write, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `accountId` | string | yes |  | Account. A value the product loads from the provider, such as an id; write the value itself. |
-| `fromAddress` | string | yes |  | From Email Address. A value the product loads from the provider, such as an id; write the value itself. |
-| `toAddress` | string | yes |  | To Email Address. Recipient's email address. |
+| `fromAddress` | string | yes |  | From. A value the product loads from the provider, such as an id; write the value itself. |
+| `toAddress` | string | yes |  | To. |
+| `ccAddress` | string | no |  | Cc. |
+| `bccAddress` | string | no |  | Bcc. |
 | `subject` | string | yes |  | Subject. |
-| `mailFormat` | string | yes | `"html"` | Mail Format. One of `"html"`, `"plaintext"`. |
-| `content` | string | yes |  | Content. HTML or plain text content of the email. |
-| `ccAddress` | string | no |  | CC Email Address. CC recipient's email address. |
-| `bccAddress` | string | no |  | BCC Email Address. BCC recipient's email address. |
-| `askReceipt` | string | no |  | Ask for Read Receipt. One of `"yes"`, `"no"`. |
-| `attachment` | file | no |  | Attachment. Files are not supported; an action that needs one fails. |
-| `attachmentName` | string | no |  | Attachment Name. In case you want to change the name of the attachment. |
+| `mailFormat` | string | yes | `"html"` | Body Format. How the text in Body is interpreted. One of `"html"`, `"plaintext"`. |
+| `content` | string | yes |  | Body. Write HTML markup when Body Format is HTML. |
+| `attachment` | file | no |  | File. Files are not supported; an action that needs one fails. |
+| `attachmentName` | string | no |  | File Name. Overrides the uploaded file name. |
+| `askReceipt` | string | no |  | Read Receipt. Ask recipients to confirm they opened the email. One of `"yes"`, `"no"`. |
 
 ### `custom_api_call`
 

@@ -36,8 +36,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email` | string | yes |  | Email. The email address of the person to be matched. |
-| `cacheResponse` | boolean | no | `true` | Cache Response. Store the response in the project store for future use. |
+| `email` | string | yes |  | Email. Email address of the person to look up. |
+| `cacheResponse` | boolean | no | `true` | Cache Response. Reuse a saved result for the same input. Saved results never expire. |
 
 ### `enrichCompany`
 
@@ -47,8 +47,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `domain` | string | yes |  | Domain. |
-| `cacheResponse` | boolean | no | `true` | Cache Response. Store the response in the project store for future use. |
+| `domain` | string | yes |  | Domain. Company website domain only, without https:// or www. |
+| `cacheResponse` | boolean | no | `true` | Cache Response. Reuse a saved result for the same input. Saved results never expire. |
 
 ### `newsArticlesSearch`
 
@@ -58,11 +58,11 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `organization_ids` | array | yes |  | Organization IDs. The Apollo IDs for the companies you want to include in your search results. To find IDs, call the Organization Search endpoint. |
-| `categories` | array | no |  | Categories. Filter your search to include only certain categories or sub-categories of news (e.g., hires, investment, contract) |
-| `published_at_min` | string | no |  | Published Date Min. Lower bound of the date range (YYYY-MM-DD format) |
-| `published_at_max` | string | no |  | Published Date Max. Upper bound of the date range (YYYY-MM-DD format) |
-| `cacheResponse` | boolean | no | `false` | Cache Response. Store the response in the project store for future use. |
+| `organization_ids` | array | yes |  | Organization IDs. Apollo IDs of the companies to find news about. |
+| `categories` | array | no |  | Categories. News categories to include, such as hires, investment or contract. |
+| `published_at_min` | string | no |  | Published From. Earliest publish date, as YYYY-MM-DD. |
+| `published_at_max` | string | no |  | Published To. Latest publish date, as YYYY-MM-DD. |
+| `cacheResponse` | boolean | no | `false` | Cache Response. Reuse a saved result for the same input. Saved results never expire. |
 
 ### `organizationJobPostings`
 
@@ -72,8 +72,8 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `organization_id` | string | yes |  | Organization ID. The Apollo ID of the organization to get job postings for. |
-| `cacheResponse` | boolean | no | `false` | Cache Response. Store the response in the project store for future use. |
+| `organization_id` | string | yes |  | Organization ID. Apollo organization ID, from the Organization Search action. |
+| `cacheResponse` | boolean | no | `false` | Cache Response. Reuse a saved result for the same input. Saved results never expire. |
 
 ### `organizationSearch`
 
@@ -83,14 +83,14 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `q_organization_name` | string | no |  | Organization Name. Search by organization name. |
-| `organization_locations` | array | no |  | Organization Locations. Filter by locations (e.g., texas, tokyo) |
-| `organization_not_locations` | array | no |  | Exclude Locations. Exclude specific locations (e.g., minnesota) |
-| `organization_num_employees_ranges` | array | no |  | Employee Count Ranges. Filter by employee count ranges (e.g., "1,10", "250,500") |
-| `organization_ids` | array | no |  | Organization IDs. Filter by specific organization IDs. |
-| `q_organization_domains` | array | no |  | Domains. Filter by organization domains. |
-| `organization_industry_tag_ids` | array | no |  | Industry Tag IDs. Filter by industry tag IDs. |
-| `cacheResponse` | boolean | no | `false` | Cache Response. Store the response in the project store for future use. |
+| `q_organization_name` | string | no |  | Organization Name. Matches part of the company name. |
+| `organization_locations` | array | no |  | Organization Locations. Headquarters locations, such as texas or tokyo. |
+| `organization_not_locations` | array | no |  | Exclude Locations. Headquarters locations to leave out, such as minnesota. |
+| `organization_num_employees_ranges` | array | no |  | Employee Count Ranges. Ranges as min,max, such as 1,10 or 250,500. |
+| `organization_ids` | array | no |  | Organization IDs. Apollo organization IDs to include. |
+| `q_organization_domains` | array | no |  | Organization Domains. Company website domains, such as apollo.io. |
+| `organization_industry_tag_ids` | array | no |  | Industry Tag IDs. Apollo industry tag IDs to include. |
+| `cacheResponse` | boolean | no | `false` | Cache Response. Reuse a saved result for the same input. Saved results never expire. |
 
 ### `peopleSearch`
 
@@ -100,15 +100,15 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `q_keywords` | string | no |  | Keywords. Search keywords for people. |
-| `person_titles` | array | no |  | Person Titles. Filter by job titles (e.g., "CEO", "Sales Manager") |
-| `person_locations` | array | no |  | Person Locations. Filter by person locations. |
-| `person_seniorities` | array | no |  | Person Seniorities. Filter by seniority levels (e.g., "senior", "manager", "director") |
-| `organization_ids` | array | no |  | Organization IDs. Filter by specific organization IDs. |
-| `organization_num_employees_ranges` | array | no |  | Organization Employee Ranges. Filter by organization employee count ranges (e.g., "1,10", "250,500") |
-| `q_organization_domains` | array | no |  | Organization Domains. Filter by organization domains. |
-| `organization_locations` | array | no |  | Organization Locations. Filter by organization locations. |
-| `cacheResponse` | boolean | no | `false` | Cache Response. Store the response in the project store for future use. |
+| `q_keywords` | string | no |  | Keywords. Words to match anywhere in the person's profile. |
+| `person_titles` | array | no |  | Job Titles. Job titles to match, such as CEO or Sales Manager. |
+| `person_locations` | array | no |  | Locations. Where the person lives, such as california or london. |
+| `person_seniorities` | array | no |  | Seniorities. Seniority levels, such as senior, manager or director. |
+| `organization_ids` | array | no |  | Organization IDs. Apollo IDs of the companies they work at. |
+| `organization_num_employees_ranges` | array | no |  | Employee Count Ranges. Company size ranges as min,max, such as 1,10 or 250,500. |
+| `q_organization_domains` | array | no |  | Organization Domains. Domains of the companies they work at, such as apollo.io. |
+| `organization_locations` | array | no |  | Organization Locations. Headquarters locations of their company. |
+| `cacheResponse` | boolean | no | `false` | Cache Response. Reuse a saved result for the same input. Saved results never expire. |
 
 ### `custom_api_call`
 

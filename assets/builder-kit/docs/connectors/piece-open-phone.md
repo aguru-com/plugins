@@ -26,11 +26,11 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `content` | string | yes |  | Message Content. The text content of the message to be sent (1-1600 characters) |
-| `from` | string | yes |  | From Phone Number. OpenPhone number to send from (E.164 format: +15555555555) or phone number ID (PN123abc) |
-| `to` | array | yes |  | To Phone Numbers. Recipient phone numbers in E.164 format (e.g., +15555555555) Each item: { `phoneNumber` }. |
-| `userId` | string | no |  | User ID. The unique identifier of the OpenPhone user sending the message. If not provided, defaults to the phone number owner. |
-| `setInboxStatus` | string | no |  | Inbox Status. Set the status of the related OpenPhone inbox conversation. One of `"done"`. |
+| `from` | string | yes |  | From. Your OpenPhone number with country code, or its ID (PN…). |
+| `to` | array | yes |  | To. Each item: { `phoneNumber` }. |
+| `content` | string | yes |  | Message. Plain text, up to 1,600 characters. |
+| `userId` | string | no |  | User ID. OpenPhone user to send as. Empty: the number's owner. |
+| `setInboxStatus` | string | no |  | Inbox Status. Choose Done to mark the conversation done after sending. One of `"done"`. |
 
 ### `create_contact`
 
@@ -40,17 +40,17 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `firstName` | string | yes |  | First Name. The contact's first name. |
-| `lastName` | string | no |  | Last Name. The contact's last name. |
-| `company` | string | no |  | Company. The contact's company name. |
-| `role` | string | no |  | Role. The contact's role. |
-| `emails` | array | no |  | Email Addresses. List of email addresses for the contact. Each item: { `name`, `value` }. |
-| `phoneNumbers` | array | no |  | Phone Numbers. List of phone numbers for the contact. Each item: { `name`, `value` }. |
-| `customFields` | array | no |  | Custom Fields. Custom fields for the contact. Each item: { `key`, `value` }. |
-| `createdByUserId` | string | no |  | Created By User ID. The unique identifier of the user who created the contact (US123abc format) |
-| `source` | string | no | `"public-api"` | Source. The contact's source (defaults to "public-api") |
-| `sourceUrl` | string | no |  | Source URL. A link to the contact in the source system. |
-| `externalId` | string | no |  | External ID. A unique identifier from an external system. |
+| `firstName` | string | yes |  | First Name. |
+| `lastName` | string | no |  | Last Name. |
+| `company` | string | no |  | Company. |
+| `role` | string | no |  | Role. |
+| `emails` | array | no |  | Email Addresses. Each email needs a label, such as work or personal. Each item: { `name`, `value` }. |
+| `phoneNumbers` | array | no |  | Phone Numbers. Each number needs a label, such as mobile or work. Each item: { `name`, `value` }. |
+| `customFields` | array | no |  | Custom Fields. Values for custom fields set up in OpenPhone. Each item: { `key`, `value` }. |
+| `createdByUserId` | string | no |  | Created By User ID. OpenPhone user shown as the creator. |
+| `source` | string | no | `"public-api"` | Source. Where the contact came from. Defaults to public-api. |
+| `sourceUrl` | string | no |  | Source URL. A link to the contact in the system it came from. |
+| `externalId` | string | no |  | External ID. The contact's ID in another system, up to 75 characters. |
 
 ### `update_contact`
 
@@ -60,17 +60,17 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `contactId` | string | yes |  | Contact. Select a contact. A value the product loads from the provider, such as an id; write the value itself. |
-| `firstName` | string | no |  | First Name. The contact's first name. |
-| `lastName` | string | no |  | Last Name. The contact's last name. |
-| `company` | string | no |  | Company. The contact's company name. |
-| `role` | string | no |  | Role. The contact's role. |
-| `emails` | array | no |  | Email Addresses. List of email addresses for the contact (replaces existing emails) Each item: { `name`, `value`?, `id`? }. |
-| `phoneNumbers` | array | no |  | Phone Numbers. List of phone numbers for the contact (replaces existing phone numbers) Each item: { `name`, `value`?, `id`? }. |
-| `customFields` | array | no |  | Custom Fields. Custom fields for the contact. Each item: { `key`, `value`?, `id`? }. |
-| `source` | string | no |  | Source. Update the contact's source. |
-| `sourceUrl` | string | no |  | Source URL. Update the link to the contact in the source system. |
-| `externalId` | string | no |  | External ID. Update the unique identifier from an external system. |
+| `contactId` | string | yes |  | Contact. Shows up to 2,000 contacts, sorted by name. A value the product loads from the provider, such as an id; write the value itself. |
+| `firstName` | string | no |  | First Name. |
+| `lastName` | string | no |  | Last Name. |
+| `company` | string | no |  | Company. |
+| `role` | string | no |  | Role. |
+| `emails` | array | no |  | Email Addresses. Each email needs a label, such as work or personal. Each item: { `name`, `value`?, `id`? }. |
+| `phoneNumbers` | array | no |  | Phone Numbers. Each number needs a label, such as mobile or work. Each item: { `name`, `value`?, `id`? }. |
+| `customFields` | array | no |  | Custom Fields. Values for custom fields set up in OpenPhone. Each item: { `key`, `value`?, `id`? }. |
+| `source` | string | no |  | Source. Where the contact came from. |
+| `sourceUrl` | string | no |  | Source URL. A link to the contact in the system it came from. |
+| `externalId` | string | no |  | External ID. The contact's ID in another system, up to 75 characters. |
 
 ### `get_call_summary`
 
@@ -80,6 +80,6 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `phoneNumberId` | string | yes |  | Phone Number. Select a phone number to get calls from. A value the product loads from the provider, such as an id; write the value itself. |
-| `participantNumber` | string | yes |  | Participant Phone Number. Select a participant phone number to filter calls. A value the product loads from the provider, such as an id; write the value itself. |
-| `callId` | string | yes |  | Call. Select a call. A value the product loads from the provider, such as an id; write the value itself. |
+| `phoneNumberId` | string | yes |  | OpenPhone Number. The OpenPhone number the call was on. A value the product loads from the provider, such as an id; write the value itself. |
+| `participantNumber` | string | yes |  | Participant Phone Number. The other person's number, from your contacts. A value the product loads from the provider, such as an id; write the value itself. |
+| `callId` | string | yes |  | Call. The call to summarize. A value the product loads from the provider, such as an id; write the value itself. |

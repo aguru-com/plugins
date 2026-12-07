@@ -26,11 +26,11 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account (WABA) ID. Find it in your [Kapso dashboard](https://app.kapso.ai). |
-| `phoneNumberId` | string | yes |  | Phone Number. Select the WhatsApp phone number to send from. A value the product loads from the provider, such as an id; write the value itself. |
-| `to` | string | yes |  | Recipient Phone Number. The recipient's phone number in international format (e.g. 15551234567). |
-| `body` | string | yes |  | Message. The text message to send. |
-| `previewUrl` | boolean | no | `false` | Preview URL. Whether to show a link preview if the message contains a URL. |
+| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account ID, shown in the Kapso dashboard. |
+| `phoneNumberId` | string | yes |  | Phone Number. The WhatsApp number that sends the message. A value the product loads from the provider, such as an id; write the value itself. |
+| `to` | string | yes |  | Recipient Phone Number. The person's WhatsApp number, with country code. |
+| `body` | string | yes |  | Message. Up to 4,096 characters. WhatsApp formatting such as *bold* works. |
+| `previewUrl` | boolean | no | `false` | Link Preview. Show a preview of the first link in the message. |
 
 ### `send_buttons`
 
@@ -40,12 +40,12 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account (WABA) ID. Find it in your [Kapso dashboard](https://app.kapso.ai). |
-| `phoneNumberId` | string | yes |  | Phone Number. Select the WhatsApp phone number to send from. A value the product loads from the provider, such as an id; write the value itself. |
-| `to` | string | yes |  | Recipient Phone Number. The recipient's phone number in international format (e.g. 15551234567). |
-| `bodyText` | string | yes |  | Body Text. The message body displayed above the buttons. |
-| `buttons` | array | yes |  | Buttons. Up to 3 buttons. Each button needs an ID and a title (max 20 characters). Each item: { `id`, `title` }. |
-| `footerText` | string | no |  | Footer Text. Optional footer text displayed below the buttons. |
+| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account ID, shown in the Kapso dashboard. |
+| `phoneNumberId` | string | yes |  | Phone Number. The WhatsApp number that sends the message. A value the product loads from the provider, such as an id; write the value itself. |
+| `to` | string | yes |  | Recipient Phone Number. The person's WhatsApp number, with country code. |
+| `bodyText` | string | yes |  | Message. Shown above the buttons. |
+| `buttons` | array | yes |  | Buttons. Up to 3 buttons. Each item: { `id`, `title` }. |
+| `footerText` | string | no |  | Footer. Small grey text under the message. |
 
 ### `send_list_message`
 
@@ -55,14 +55,14 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account (WABA) ID. Find it in your [Kapso dashboard](https://app.kapso.ai). |
-| `phoneNumberId` | string | yes |  | Phone Number. Select the WhatsApp phone number to send from. A value the product loads from the provider, such as an id; write the value itself. |
-| `to` | string | yes |  | Recipient Phone Number. The recipient's phone number in international format (e.g. 15551234567). |
-| `bodyText` | string | yes |  | Body Text. The message body displayed above the list. |
-| `buttonText` | string | yes |  | Button Text. The text on the button that opens the list (max 20 characters). |
-| `sections` | array | yes |  | Sections. List sections. Each section contains a title and rows. Each item: { `title`?, `rows` }. |
-| `headerText` | string | no |  | Header Text. Optional header text. |
-| `footerText` | string | no |  | Footer Text. Optional footer text. |
+| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account ID, shown in the Kapso dashboard. |
+| `phoneNumberId` | string | yes |  | Phone Number. The WhatsApp number that sends the message. A value the product loads from the provider, such as an id; write the value itself. |
+| `to` | string | yes |  | Recipient Phone Number. The person's WhatsApp number, with country code. |
+| `bodyText` | string | yes |  | Message. Shown above the list button. |
+| `buttonText` | string | yes |  | Button Text. Opens the list. Up to 20 characters. |
+| `sections` | array | yes |  | Sections. Groups of rows the person can pick from. Each item: { `title`?, `rows` }. |
+| `headerText` | string | no |  | Header. Bold text above the message. |
+| `footerText` | string | no |  | Footer. Small grey text under the message. |
 
 ### `send_image`
 
@@ -72,12 +72,12 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account (WABA) ID. Find it in your [Kapso dashboard](https://app.kapso.ai). |
-| `phoneNumberId` | string | yes |  | Phone Number. Select the WhatsApp phone number to send from. A value the product loads from the provider, such as an id; write the value itself. |
-| `to` | string | yes |  | Recipient Phone Number. The recipient's phone number in international format (e.g. 15551234567). |
-| `imageUrl` | string | no |  | Image URL. Public URL of the image to send. |
-| `imageId` | string | no |  | Image Media ID. Media ID of a previously uploaded image. Use either URL or Media ID. |
-| `caption` | string | no |  | Caption. Optional caption for the image. |
+| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account ID, shown in the Kapso dashboard. |
+| `phoneNumberId` | string | yes |  | Phone Number. The WhatsApp number that sends the message. A value the product loads from the provider, such as an id; write the value itself. |
+| `to` | string | yes |  | Recipient Phone Number. The person's WhatsApp number, with country code. |
+| `imageUrl` | string | no |  | Image URL. A public link to the image. Leave empty to use a Media ID. |
+| `imageId` | string | no |  | Media ID. ID of a file already uploaded to WhatsApp. Use instead of the URL. |
+| `caption` | string | no |  | Caption. Text shown under the image. |
 
 ### `send_video`
 
@@ -87,12 +87,12 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account (WABA) ID. Find it in your [Kapso dashboard](https://app.kapso.ai). |
-| `phoneNumberId` | string | yes |  | Phone Number. Select the WhatsApp phone number to send from. A value the product loads from the provider, such as an id; write the value itself. |
-| `to` | string | yes |  | Recipient Phone Number. The recipient's phone number in international format (e.g. 15551234567). |
-| `videoUrl` | string | no |  | Video URL. Public URL of the video to send. |
-| `videoId` | string | no |  | Video Media ID. Media ID of a previously uploaded video. Use either URL or Media ID. |
-| `caption` | string | no |  | Caption. Optional caption for the video. |
+| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account ID, shown in the Kapso dashboard. |
+| `phoneNumberId` | string | yes |  | Phone Number. The WhatsApp number that sends the message. A value the product loads from the provider, such as an id; write the value itself. |
+| `to` | string | yes |  | Recipient Phone Number. The person's WhatsApp number, with country code. |
+| `videoUrl` | string | no |  | Video URL. A public link to the video. Leave empty to use a Media ID. |
+| `videoId` | string | no |  | Media ID. ID of a file already uploaded to WhatsApp. Use instead of the URL. |
+| `caption` | string | no |  | Caption. Text shown under the video. |
 
 ### `send_audio`
 
@@ -102,11 +102,11 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account (WABA) ID. Find it in your [Kapso dashboard](https://app.kapso.ai). |
-| `phoneNumberId` | string | yes |  | Phone Number. Select the WhatsApp phone number to send from. A value the product loads from the provider, such as an id; write the value itself. |
-| `to` | string | yes |  | Recipient Phone Number. The recipient's phone number in international format (e.g. 15551234567). |
-| `audioUrl` | string | no |  | Audio URL. Public URL of the audio file to send. |
-| `audioId` | string | no |  | Audio Media ID. Media ID of a previously uploaded audio. Use either URL or Media ID. |
+| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account ID, shown in the Kapso dashboard. |
+| `phoneNumberId` | string | yes |  | Phone Number. The WhatsApp number that sends the message. A value the product loads from the provider, such as an id; write the value itself. |
+| `to` | string | yes |  | Recipient Phone Number. The person's WhatsApp number, with country code. |
+| `audioUrl` | string | no |  | Audio URL. A public link to the audio file. Leave empty to use a Media ID. |
+| `audioId` | string | no |  | Media ID. ID of a file already uploaded to WhatsApp. Use instead of the URL. |
 
 ### `send_document`
 
@@ -116,13 +116,13 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account (WABA) ID. Find it in your [Kapso dashboard](https://app.kapso.ai). |
-| `phoneNumberId` | string | yes |  | Phone Number. Select the WhatsApp phone number to send from. A value the product loads from the provider, such as an id; write the value itself. |
-| `to` | string | yes |  | Recipient Phone Number. The recipient's phone number in international format (e.g. 15551234567). |
-| `documentUrl` | string | no |  | Document URL. Public URL of the document to send. |
-| `documentId` | string | no |  | Document Media ID. Media ID of a previously uploaded document. Use either URL or Media ID. |
-| `filename` | string | no |  | Filename. The filename to display for the document. |
-| `caption` | string | no |  | Caption. Optional caption for the document. |
+| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account ID, shown in the Kapso dashboard. |
+| `phoneNumberId` | string | yes |  | Phone Number. The WhatsApp number that sends the message. A value the product loads from the provider, such as an id; write the value itself. |
+| `to` | string | yes |  | Recipient Phone Number. The person's WhatsApp number, with country code. |
+| `documentUrl` | string | no |  | Document URL. A public link to the document. Leave empty to use a Media ID. |
+| `documentId` | string | no |  | Media ID. ID of a file already uploaded to WhatsApp. Use instead of the URL. |
+| `filename` | string | no |  | File Name. The name the recipient sees. |
+| `caption` | string | no |  | Caption. Text shown under the document. |
 
 ### `send_sticker`
 
@@ -132,11 +132,11 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account (WABA) ID. Find it in your [Kapso dashboard](https://app.kapso.ai). |
-| `phoneNumberId` | string | yes |  | Phone Number. Select the WhatsApp phone number to send from. A value the product loads from the provider, such as an id; write the value itself. |
-| `to` | string | yes |  | Recipient Phone Number. The recipient's phone number in international format (e.g. 15551234567). |
-| `stickerUrl` | string | no |  | Sticker URL. Public URL of the sticker (WebP format). |
-| `stickerId` | string | no |  | Sticker Media ID. Media ID of a previously uploaded sticker. Use either URL or Media ID. |
+| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account ID, shown in the Kapso dashboard. |
+| `phoneNumberId` | string | yes |  | Phone Number. The WhatsApp number that sends the message. A value the product loads from the provider, such as an id; write the value itself. |
+| `to` | string | yes |  | Recipient Phone Number. The person's WhatsApp number, with country code. |
+| `stickerUrl` | string | no |  | Sticker URL. A public link to the WebP sticker. Leave empty to use a Media ID. |
+| `stickerId` | string | no |  | Media ID. ID of a file already uploaded to WhatsApp. Use instead of the URL. |
 
 ### `send_location`
 
@@ -146,13 +146,13 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account (WABA) ID. Find it in your [Kapso dashboard](https://app.kapso.ai). |
-| `phoneNumberId` | string | yes |  | Phone Number. Select the WhatsApp phone number to send from. A value the product loads from the provider, such as an id; write the value itself. |
-| `to` | string | yes |  | Recipient Phone Number. The recipient's phone number in international format (e.g. 15551234567). |
-| `latitude` | number | yes |  | Latitude. Latitude of the location. |
-| `longitude` | number | yes |  | Longitude. Longitude of the location. |
-| `name` | string | no |  | Location Name. Name of the location. |
-| `address` | string | no |  | Address. Address of the location. |
+| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account ID, shown in the Kapso dashboard. |
+| `phoneNumberId` | string | yes |  | Phone Number. The WhatsApp number that sends the message. A value the product loads from the provider, such as an id; write the value itself. |
+| `to` | string | yes |  | Recipient Phone Number. The person's WhatsApp number, with country code. |
+| `latitude` | number | yes |  | Latitude. Between -90 and 90. |
+| `longitude` | number | yes |  | Longitude. Between -180 and 180. |
+| `name` | string | no |  | Location Name. Shown in bold above the address. |
+| `address` | string | no |  | Address. Shown under the location name. |
 
 ### `request_user_location`
 
@@ -162,10 +162,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account (WABA) ID. Find it in your [Kapso dashboard](https://app.kapso.ai). |
-| `phoneNumberId` | string | yes |  | Phone Number. Select the WhatsApp phone number to send from. A value the product loads from the provider, such as an id; write the value itself. |
-| `to` | string | yes |  | Recipient Phone Number. The recipient's phone number in international format (e.g. 15551234567). |
-| `bodyText` | string | yes |  | Body Text. The message body displayed with the location request. |
+| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account ID, shown in the Kapso dashboard. |
+| `phoneNumberId` | string | yes |  | Phone Number. The WhatsApp number that sends the message. A value the product loads from the provider, such as an id; write the value itself. |
+| `to` | string | yes |  | Recipient Phone Number. The person's WhatsApp number, with country code. |
+| `bodyText` | string | yes |  | Message. Shown above the Send Location button. |
 
 ### `send_contact`
 
@@ -175,15 +175,15 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account (WABA) ID. Find it in your [Kapso dashboard](https://app.kapso.ai). |
-| `phoneNumberId` | string | yes |  | Phone Number. Select the WhatsApp phone number to send from. A value the product loads from the provider, such as an id; write the value itself. |
-| `to` | string | yes |  | Recipient Phone Number. The recipient's phone number in international format (e.g. 15551234567). |
-| `formattedName` | string | yes |  | Full Name. The contact's formatted full name. |
-| `firstName` | string | no |  | First Name. The contact's first name. |
-| `lastName` | string | no |  | Last Name. The contact's last name. |
-| `phone` | string | no |  | Phone Number. The contact's phone number. |
-| `email` | string | no |  | Email. The contact's email address. |
-| `company` | string | no |  | Company. The contact's company name. |
+| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account ID, shown in the Kapso dashboard. |
+| `phoneNumberId` | string | yes |  | Phone Number. The WhatsApp number that sends the message. A value the product loads from the provider, such as an id; write the value itself. |
+| `to` | string | yes |  | Recipient Phone Number. The person's WhatsApp number, with country code. |
+| `formattedName` | string | yes |  | Full Name. The name shown on the contact card. |
+| `firstName` | string | no |  | First Name. |
+| `lastName` | string | no |  | Last Name. |
+| `phone` | string | no |  | Phone. With country code. |
+| `email` | string | no |  | Email. |
+| `company` | string | no |  | Company. |
 
 ### `send_reaction`
 
@@ -193,11 +193,11 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account (WABA) ID. Find it in your [Kapso dashboard](https://app.kapso.ai). |
-| `phoneNumberId` | string | yes |  | Phone Number. Select the WhatsApp phone number to send from. A value the product loads from the provider, such as an id; write the value itself. |
-| `to` | string | yes |  | Recipient Phone Number. The recipient's phone number in international format (e.g. 15551234567). |
-| `messageId` | string | yes |  | Message ID. The ID of the message to react to. |
-| `emoji` | string | no |  | Emoji. The emoji to react with (e.g. 👍). Leave empty to remove a reaction. |
+| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account ID, shown in the Kapso dashboard. |
+| `phoneNumberId` | string | yes |  | Phone Number. The WhatsApp number that sends the message. A value the product loads from the provider, such as an id; write the value itself. |
+| `to` | string | yes |  | Recipient Phone Number. The person's WhatsApp number, with country code. |
+| `messageId` | string | yes |  | Message ID. The ID of the message to react to. It starts with wamid. |
+| `emoji` | string | no |  | Emoji. One emoji. Leave empty to remove your reaction. |
 
 ### `mark_as_read`
 
@@ -207,9 +207,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account (WABA) ID. Find it in your [Kapso dashboard](https://app.kapso.ai). |
-| `phoneNumberId` | string | yes |  | Phone Number. Select the WhatsApp phone number to send from. A value the product loads from the provider, such as an id; write the value itself. |
-| `messageId` | string | yes |  | Message ID. The ID of the message to mark as read. |
+| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account ID, shown in the Kapso dashboard. |
+| `phoneNumberId` | string | yes |  | Phone Number. The WhatsApp number that sends the message. A value the product loads from the provider, such as an id; write the value itself. |
+| `messageId` | string | yes |  | Message ID. The ID of the received message. It starts with wamid. |
 
 ### `send_template_message`
 
@@ -219,20 +219,20 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account (WABA) ID. Find it in your [Kapso dashboard](https://app.kapso.ai). |
-| `phoneNumberId` | string | yes |  | Phone Number. Select the WhatsApp phone number to send from. A value the product loads from the provider, such as an id; write the value itself. |
-| `to` | string | yes |  | Recipient Phone Number. The recipient's phone number in international format (e.g. 15551234567). |
-| `template` | string | yes |  | Template. Select a message template to send. A value the product loads from the provider, such as an id; write the value itself. |
-| `headerType` | string | no | `"none"` | Header Type. The type of header your template uses. Leave as None if no header. One of `"none"`, `"text"`, `"image"`, `"video"`, `"document"`, `"location"`. |
-| `headerTextParameters` | array | no |  | Header Text Parameters. Text header parameters (only if header type is Text). Each item: { `parameterName`, `text` }. |
-| `headerMediaUrl` | string | no |  | Header Media URL. Public URL of the media file for image, video, or document headers. |
-| `headerMediaFilename` | string | no |  | Header Document Filename. Filename for document headers (e.g. invoice.pdf). |
-| `headerLocationLatitude` | number | no |  | Header Location Latitude. Latitude for location headers. |
-| `headerLocationLongitude` | number | no |  | Header Location Longitude. Longitude for location headers. |
-| `headerLocationName` | string | no |  | Header Location Name. Name of the location (e.g. Delivery Location). |
-| `headerLocationAddress` | string | no |  | Header Location Address. Address of the location. |
-| `bodyParameters` | array | no |  | Body Parameters. Template body parameters. Each entry needs a parameter name and value. Each item: { `parameterName`, `text` }. |
-| `buttonParameters` | array | no |  | Button Parameters. Template button parameters. Each entry maps to a button by index. Each item: { `subType`, `index`, `value`?, `flowToken`?, `flowActionData`? }. |
+| `businessAccountId` | string | yes |  | Business Account ID. Your WhatsApp Business Account ID, shown in the Kapso dashboard. |
+| `phoneNumberId` | string | yes |  | Phone Number. The WhatsApp number that sends the message. A value the product loads from the provider, such as an id; write the value itself. |
+| `to` | string | yes |  | Recipient Phone Number. The person's WhatsApp number, with country code. |
+| `template` | string | yes |  | Template. An approved template from this business account. A value the product loads from the provider, such as an id; write the value itself. |
+| `headerType` | string | no | `"none"` | Header Type. The header your template has. Fill only the fields for that type. One of `"none"`, `"text"`, `"image"`, `"video"`, `"document"`, `"location"`. |
+| `headerTextParameters` | array | no |  | Text Parameters. For Text headers: the value for the header's parameter. Each item: { `parameterName`, `text` }. |
+| `headerMediaUrl` | string | no |  | Media URL. For Image, Video and Document headers: a public link. |
+| `headerMediaFilename` | string | no |  | File Name. For Document headers: the name the recipient sees. |
+| `headerLocationLatitude` | number | no |  | Latitude. For Location headers. |
+| `headerLocationLongitude` | number | no |  | Longitude. For Location headers. |
+| `headerLocationName` | string | no |  | Location Name. For Location headers. |
+| `headerLocationAddress` | string | no |  | Address. For Location headers. |
+| `bodyParameters` | array | no |  | Body Parameters. A value for each named parameter in the template body. Each item: { `parameterName`, `text` }. |
+| `buttonParameters` | array | no |  | Button Parameters. Values for the template buttons that need one. Each item: { `subType`, `index`, `value`?, `flowToken`?, `flowActionData`? }. |
 
 ### `custom_api_call`
 

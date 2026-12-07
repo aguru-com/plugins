@@ -24,13 +24,13 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `firstName` | string | yes |  | First Name. The first name of the contact. |
-| `middleName` | string | no |  | Middle Name. The middle name of the contact. |
-| `lastName` | string | yes |  | Last Name. The last name of the contact. |
-| `jobTitle` | string | no |  | Job Title. The job title of the contact. |
-| `company` | string | no |  | Company. The company of the contact. |
-| `email` | string | no |  | Email. The email address of the contact. |
-| `phoneNumber` | string | no |  | Phone Number. The phone number of the contact. |
+| `firstName` | string | yes |  | First Name. |
+| `lastName` | string | yes |  | Last Name. |
+| `middleName` | string | no |  | Middle Name. |
+| `company` | string | no |  | Company. |
+| `jobTitle` | string | no |  | Job Title. |
+| `email` | string | no |  | Email. |
+| `phoneNumber` | string | no |  | Phone Number. |
 
 Output fields:
 
@@ -84,16 +84,16 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `resourceName` | string | yes |  | Resource Name. The resource name for the person, assigned by the server. An ASCII string in the form of people/{person_id}. |
-| `etag` | string | yes |  | Etag. The `etag` ensures contact updates only apply if the contact hasn't changed since last retrieved. |
-| `updatePersonFields` | array | yes | `["names","emailAddresses"]` | Update Field Mask. A field mask to restrict which fields on the person are updated. One of `"names"`, `"emailAddresses"`, `"phoneNumbers"`, `"organizations"`. |
-| `firstName` | string | no |  | First Name. The first name of the contact. |
-| `middleName` | string | no |  | Middle Name. The middle name of the contact. |
-| `lastName` | string | no |  | Last Name. The last name of the contact. |
-| `jobTitle` | string | no |  | Job Title. The job title of the contact. |
-| `company` | string | no |  | Company. The company of the contact. |
-| `email` | string | no |  | Email. The email address of the contact. |
-| `phoneNumber` | string | no |  | Phone Number. The phone number of the contact. |
+| `resourceName` | string | yes |  | Contact ID. The resourceName (people/…) from Search Contacts or Add Contact. |
+| `etag` | string | yes |  | Version Tag. The etag returned with the Contact ID. Fails if the contact changed. |
+| `updatePersonFields` | array | yes | `["names","emailAddresses"]` | Fields to Update. Only these fields change on the contact. One of `"names"`, `"emailAddresses"`, `"phoneNumbers"`, `"organizations"`. |
+| `firstName` | string | no |  | First Name. |
+| `lastName` | string | no |  | Last Name. |
+| `middleName` | string | no |  | Middle Name. |
+| `company` | string | no |  | Company. |
+| `jobTitle` | string | no |  | Job Title. |
+| `email` | string | no |  | Email. |
+| `phoneNumber` | string | no |  | Phone Number. |
 
 Output fields:
 
@@ -147,9 +147,9 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Query. The plain-text query for the request.The query is used to match prefix phrases of the fields on a person. For example, a person with name "foo name" matches queries such as "f", "fo", "foo", "foo n", "nam", etc., but not "oo n". |
-| `readMask` | array | yes | `["names","emailAddresses"]` | Read Mask. A field mask to restrict which fields on each person are returned. One of `"addresses"`, `"ageRanges"`, `"biographies"`, `"birthdays"`, `"calendarUrls"`, `"clientData"`, `"coverPhotos"`, `"emailAddresses"`, `"events"`, `"externalIds"`, `"genders"`, `"imClients"`, `"interests"`, `"locales"`, `"locations"`, `"memberships"`, `"metadata"`, `"miscKeywords"`, `"names"`, `"nicknames"`, `"occupations"`, `"organizations"`, `"phoneNumbers"`, `"photos"`, `"relations"` and 4 more. |
-| `pageSize` | number | no |  | Page Size. The number of results to return. Maximum 30. |
+| `query` | string | yes |  | Search Text. Matches the start of any word in a name, email, phone or company. |
+| `readMask` | array | yes | `["names","emailAddresses"]` | Details to Return. Contact details included in each result. One of `"addresses"`, `"ageRanges"`, `"biographies"`, `"birthdays"`, `"calendarUrls"`, `"clientData"`, `"coverPhotos"`, `"emailAddresses"`, `"events"`, `"externalIds"`, `"genders"`, `"imClients"`, `"interests"`, `"locales"`, `"locations"`, `"memberships"`, `"metadata"`, `"miscKeywords"`, `"names"`, `"nicknames"`, `"occupations"`, `"organizations"`, `"phoneNumbers"`, `"photos"`, `"relations"` and 4 more. |
+| `pageSize` | number | no | `10` | Max Results. How many contacts to return, up to 30. |
 
 Output fields:
 

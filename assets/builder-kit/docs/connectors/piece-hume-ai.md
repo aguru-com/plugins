@@ -14,7 +14,7 @@ Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how
 
 ### `SECRET_TEXT`: API Key
 
-> Enter your Hume AI API key from the Hume Portal (https://platform.hume.ai/settings/keys)
+> Copy your API key from [Settings → API Keys](https://platform.hume.ai/settings/keys) in the Hume portal.
 
 ## Actions
 
@@ -26,32 +26,32 @@ Kind: read, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `text` | string | yes |  | Text. The text to convert to speech. |
-| `voiceDescription` | string | no |  | Voice Description. Natural language description of how the speech should sound (tone, accent, style, etc.). If no voice is specified, this will generate a dynamic voice. |
-| `format` | string | yes | `"mp3"` | Audio Format. The output audio file format. One of `"mp3"`, `"wav"`, `"pcm"`. |
-| `speed` | number | no | `1` | Speed. Speed multiplier for the synthesized speech (0.75-1.5 recommended) |
-| `numGenerations` | number | no | `1` | Number of Generations. Number of audio generations to produce (1-5 recommended) |
-| `contextText` | string | no |  | Context Text. Optional context text to influence speech style and prosody consistency. |
-| `contextDescription` | string | no |  | Context Description. Description for the context text (how it should sound) |
-| `trailingSilence` | number | no |  | Trailing Silence (seconds). Duration of silence to add at the end of the speech. |
-| `splitUtterances` | boolean | no | `true` | Split Utterances. Automatically split text into natural-sounding speech segments. |
+| `text` | string | yes |  | Text. The words to speak. |
+| `voiceDescription` | string | no |  | Voice Description. How the voice should sound. Empty: Hume creates a voice for the text. |
+| `format` | string | yes | `"mp3"` | Audio Format. File type of the generated audio. One of `"mp3"`, `"wav"`, `"pcm"`. |
+| `speed` | number | no | `1` | Speed. 1 is normal pace; 0.75 to 1.5 sounds most natural. |
+| `numGenerations` | number | no | `1` | Number of Versions. How many versions to make (1 to 5). Over 1 also returns their IDs. |
+| `contextText` | string | no |  | Context Text. Speech that comes just before, so style and pace carry over. |
+| `contextDescription` | string | no |  | Context Voice Description. How the context text sounds. Used only with Context Text. |
+| `trailingSilence` | number | no |  | Trailing Silence. Seconds of silence to add at the end. |
+| `splitUtterances` | boolean | no | `true` | Split Into Phrases. Break the text into natural-sounding phrases before speaking. |
 
 ### `generate_speech_from_file`
 
-**Generate Speech from File.** Synthesize expressive speech from text via Hume AI and return a single downloadable audio file (mp3/wav/pcm). Like Generate Text to Speech but returns the raw audio file directly rather than JSON metadata; choose this when you just need the audio file output. Optionally steer the voice with a natural-language description. Each call generates fresh audio, so it is not idempotent. Needs authentication.
+**Generate Speech File.** Synthesize expressive speech from text via Hume AI and return a single downloadable audio file (mp3/wav/pcm). Like Generate Text to Speech but returns the raw audio file directly rather than JSON metadata; choose this when you just need the audio file output. Optionally steer the voice with a natural-language description. Each call generates fresh audio, so it is not idempotent. Needs authentication.
 
 Kind: read, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `text` | string | yes |  | Text. The text to convert to speech. |
-| `voiceDescription` | string | no |  | Voice Description. Natural language description of how the speech should sound (tone, accent, style, etc.). If no voice is specified, this will generate a dynamic voice. |
-| `format` | string | yes | `"mp3"` | Audio Format. The output audio file format. One of `"mp3"`, `"wav"`, `"pcm"`. |
-| `speed` | number | no | `1` | Speed. Speed multiplier for the synthesized speech (0.75-1.5 recommended) |
-| `contextText` | string | no |  | Context Text. Optional context text to influence speech style and prosody consistency. |
-| `contextDescription` | string | no |  | Context Description. Description for the context text (how it should sound) |
-| `trailingSilence` | number | no |  | Trailing Silence (seconds). Duration of silence to add at the end of the speech. |
-| `splitUtterances` | boolean | no | `true` | Split Utterances. Automatically split text into natural-sounding speech segments. |
+| `text` | string | yes |  | Text. The words to speak. |
+| `voiceDescription` | string | no |  | Voice Description. How the voice should sound. Empty: Hume creates a voice for the text. |
+| `format` | string | yes | `"mp3"` | Audio Format. File type of the generated audio. One of `"mp3"`, `"wav"`, `"pcm"`. |
+| `speed` | number | no | `1` | Speed. 1 is normal pace; 0.75 to 1.5 sounds most natural. |
+| `contextText` | string | no |  | Context Text. Speech that comes just before, so style and pace carry over. |
+| `contextDescription` | string | no |  | Context Voice Description. How the context text sounds. Used only with Context Text. |
+| `trailingSilence` | number | no |  | Trailing Silence. Seconds of silence to add at the end. |
+| `splitUtterances` | boolean | no | `true` | Split Into Phrases. Break the text into natural-sounding phrases before speaking. |
 
 ### `create_voice`
 
@@ -61,8 +61,8 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `generationId` | string | yes |  | Generation ID. The unique ID from a previous TTS generation to save as a custom voice. |
-| `voiceName` | string | yes |  | Voice Name. A descriptive name for your custom voice. |
+| `generationId` | string | yes |  | Generation ID. Shown by Generate Text to Speech when it makes 2 or more versions. |
+| `voiceName` | string | yes |  | Voice Name. Name to save the voice under. |
 
 ### `delete_voice`
 
@@ -72,7 +72,7 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `voiceName` | string | yes |  | Voice Name. The name of the custom voice to delete. |
+| `voiceName` | string | yes |  | Voice Name. Exact name of the custom voice to delete. |
 
 ### `analyze_emotions_from_url`
 
@@ -82,11 +82,11 @@ Kind: read, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `urls` | array | yes |  | Media URLs. URLs to media files to analyze (images, videos, audio). Supports up to 100 URLs or archives (.zip, .tar.gz) |
-| `models` | object | no |  | Models Configuration. Specify which models to use for inference. Leave empty to run all models. |
-| `transcription` | boolean | no | `false` | Include Transcription. Include speech-to-text transcription in the analysis. |
-| `callbackUrl` | string | no |  | Callback URL. Optional webhook URL to receive results when the job completes. |
-| `notify` | boolean | no | `true` | Email Notification. Send email notification upon job completion or failure. |
+| `urls` | array | yes |  | Media URLs. Public links to images, audio, video or .zip archives, up to 100. |
+| `models` | object | no |  | Models. Keys: face, prosody, language, burst, ner, facemesh. Empty: all. |
+| `transcription` | boolean | no | `false` | Include Transcription. Transcribe speech in the media as part of the analysis. |
+| `callbackUrl` | string | no |  | Callback URL. Hume sends the results here when the job finishes. |
+| `notify` | boolean | no | `true` | Email Notification. Hume emails you when the job finishes or fails. |
 
 ### `get_emotion_results`
 
@@ -96,4 +96,4 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `jobId` | string | yes |  | Job ID. The ID of the emotion analysis job to retrieve results for. |
+| `jobId` | string | yes |  | Job ID. The Job ID returned by Analyze Emotions from URL. |

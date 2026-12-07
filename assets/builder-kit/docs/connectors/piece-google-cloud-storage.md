@@ -12,7 +12,24 @@ Categories: CONTENT_AND_FILES. See [the connector list](README.md) for how authe
 
 ## Authentication
 
-### `OAUTH2`: Connection
+### `OAUTH2`: Google Account (OAuth2)
+
+### `OIDC`: Workload Identity Federation (OIDC)
+
+> Connect through **Workload Identity Federation**: no client secret or service account key is stored.
+>
+> 📖 **[Setup guide](https://github.com/activepieces/activepieces/blob/main/packages/pieces/community/google-cloud-storage/docs/workload-identity-federation.md)**: pool, provider, roles and troubleshooting.
+>
+> Values for your Google Cloud provider:
+> - **Issuer URL:** `{{frontendUrl}}`
+> - **Subject:** `platform:{{platformId}}:project:{{projectId}}`
+
+| Field | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `projectNumber` | string | yes |  | Project Number. Number (not ID) of the Google Cloud project that owns the workload identity pool, e.g. 123456789012. |
+| `poolId` | string | yes |  | Workload Identity Pool ID. |
+| `providerId` | string | yes |  | Workload Identity Provider ID. |
+| `serviceAccountEmail` | string | no |  | Service Account Email (Optional). Service account to impersonate. The federated principal needs roles/iam.workloadIdentityUser on it. Leave empty to use the federated identity directly. |
 
 ## Actions
 

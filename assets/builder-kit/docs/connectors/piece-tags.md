@@ -1,6 +1,6 @@
 # Tags
 
-Add custom tags to your run for filtration
+Tag flow runs so you can filter them later
 
 ```yaml
 type: activepiece
@@ -24,4 +24,4 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `name` | string | yes |  | Tag Name. |
+| `name` | string | yes |  | Tag Name. Type a word or map a value from an earlier step, like a customer ID. |

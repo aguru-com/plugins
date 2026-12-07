@@ -36,9 +36,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `table_id` | string | yes |  | Table. Select the table. A value the product loads from the provider, such as an id; write the value itself. |
+| `table_id` | string | yes |  | Table. Only tables this connection can access are listed. A value the product loads from the provider, such as an id; write the value itself. |
 | `table_fields` | object | yes |  | Table Fields. An object whose fields depend on other inputs; the product shows them. |
-| `create_missing_select_options` | boolean | no | `false` | Create missing select options. When enabled, single/multi-select values that do not yet exist in the field will be added before creating the row. Existing options are preserved. |
+| `create_missing_select_options` | boolean | no | `false` | Create Missing Select Options. Adds any select option the column does not have yet. |
 
 Output fields:
 
@@ -53,8 +53,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `table_id` | string | yes |  | Table. Select the table. A value the product loads from the provider, such as an id; write the value itself. |
-| `row_id` | string | yes |  | Row. Select the row. A value the product loads from the provider, such as an id; write the value itself. |
+| `table_id` | string | yes |  | Table. Only tables this connection can access are listed. A value the product loads from the provider, such as an id; write the value itself. |
+| `row_id` | string | yes |  | Row. Type to search the rows by any cell value. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -69,13 +69,13 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `table_id` | string | yes |  | Table. Select the table. A value the product loads from the provider, such as an id; write the value itself. |
-| `page` | number | no | `1` | Page. Page number to return. Defaults to 1. |
-| `limit` | number | no | `100` | Page Size. Number of rows to return per page. Maximum 200. Defaults to 100. |
-| `search` | string | no |  | Search. Return only rows whose cell data matches this search term. |
-| `order_by` | string | no |  | Order By. Field name to sort by. Prefix with **-** for descending or **+** for ascending. Example: `-Name` sorts by Name Z→A. |
-| `filter_type` | string | no | `"AND"` | Filter Combination. How to combine multiple filters. **AND** requires all filters to match; **OR** requires any one filter to match. One of `"AND"`, `"OR"`. |
-| `filters` | array | no |  | Filters. Each entry is a JSON object with "field" (numeric ID), "type" (operator), and "value". Leave empty to return all rows. |
+| `table_id` | string | yes |  | Table. Only tables this connection can access are listed. A value the product loads from the provider, such as an id; write the value itself. |
+| `page` | number | no | `1` | Page. Which page of results to return, starting at 1. |
+| `limit` | number | no | `100` | Page Size. Rows per page, up to 200. |
+| `search` | string | no |  | Search. Returns rows with this text in any cell. |
+| `order_by` | string | no |  | Sort By. Column name to sort by. Start it with - to sort in reverse. |
+| `filter_type` | string | no | `"AND"` | Match. Whether rows must match every filter or just one. One of `"AND"`, `"OR"`. |
+| `filters` | array | no |  | Filters. One JSON filter per entry. Empty returns all rows. |
 
 Output fields:
 
@@ -93,9 +93,9 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `table_id` | string | yes |  | Table. Select the table. A value the product loads from the provider, such as an id; write the value itself. |
-| `field_name` | string | yes |  | Field. Select the field to search by. A value the product loads from the provider, such as an id; write the value itself. |
-| `field_value` | string | yes |  | Field Value. The value to search for (exact match). |
+| `table_id` | string | yes |  | Table. Only tables this connection can access are listed. A value the product loads from the provider, such as an id; write the value itself. |
+| `field_name` | string | yes |  | Field. The column to look in. A value the product loads from the provider, such as an id; write the value itself. |
+| `field_value` | string | yes |  | Field Value. Returns the first row whose value equals this exactly. |
 
 Output fields:
 
@@ -112,10 +112,10 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `table_id` | string | yes |  | Table. Select the table. A value the product loads from the provider, such as an id; write the value itself. |
-| `row_id` | string | yes |  | Row. Select the row. A value the product loads from the provider, such as an id; write the value itself. |
+| `table_id` | string | yes |  | Table. Only tables this connection can access are listed. A value the product loads from the provider, such as an id; write the value itself. |
+| `row_id` | string | yes |  | Row. Type to search the rows by any cell value. A value the product loads from the provider, such as an id; write the value itself. |
 | `table_fields` | object | yes |  | Table Fields. An object whose fields depend on other inputs; the product shows them. |
-| `create_missing_select_options` | boolean | no | `false` | Create missing select options. When enabled, single/multi-select values that do not yet exist in the field will be added before updating the row. Existing options are preserved. |
+| `create_missing_select_options` | boolean | no | `false` | Create Missing Select Options. Adds any select option the column does not have yet. |
 
 Output fields:
 
@@ -130,11 +130,11 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `table_id` | string | yes |  | Table. Select the table. A value the product loads from the provider, such as an id; write the value itself. |
-| `match_field` | string | yes |  | Match Field. Select the field to search for an existing row. A value the product loads from the provider, such as an id; write the value itself. |
-| `match_value` | string | yes |  | Match Value. The value to search for (exact match). If a row with this value is found it will be updated; otherwise a new row is created. |
+| `table_id` | string | yes |  | Table. Only tables this connection can access are listed. A value the product loads from the provider, such as an id; write the value itself. |
+| `match_field` | string | yes |  | Match Field. The column that identifies the row, such as an email. A value the product loads from the provider, such as an id; write the value itself. |
+| `match_value` | string | yes |  | Match Value. The exact value to look for in the match field. |
 | `table_fields` | object | yes |  | Table Fields. An object whose fields depend on other inputs; the product shows them. |
-| `create_missing_select_options` | boolean | no | `false` | Create missing select options. When enabled, single/multi-select values that do not yet exist in the field will be added before creating or updating the row. Existing options are preserved. |
+| `create_missing_select_options` | boolean | no | `false` | Create Missing Select Options. Adds any select option the column does not have yet. |
 
 Output fields:
 
@@ -152,8 +152,8 @@ Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `table_id` | string | yes |  | Table. Select the table. A value the product loads from the provider, such as an id; write the value itself. |
-| `row_id` | string | yes |  | Row. Select the row. A value the product loads from the provider, such as an id; write the value itself. |
+| `table_id` | string | yes |  | Table. Only tables this connection can access are listed. A value the product loads from the provider, such as an id; write the value itself. |
+| `row_id` | string | yes |  | Row. Type to search the rows by any cell value. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -167,8 +167,8 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `table_id` | string | yes |  | Table. Select the table. A value the product loads from the provider, such as an id; write the value itself. |
-| `row_id` | string | yes |  | Row. Select the row. A value the product loads from the provider, such as an id; write the value itself. |
+| `table_id` | string | yes |  | Table. Only tables this connection can access are listed. A value the product loads from the provider, such as an id; write the value itself. |
+| `row_id` | string | yes |  | Row. Type to search the rows by any cell value. A value the product loads from the provider, such as an id; write the value itself. |
 | `table_fields` | object | yes |  | Table Fields. An object whose fields depend on other inputs; the product shows them. |
 
 Output fields:
@@ -184,8 +184,8 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `table_id` | string | yes |  | Table. Select the table. A value the product loads from the provider, such as an id; write the value itself. |
-| `rows` | JSON | yes | `[{"Name":"Row 1"},{"Name":"Row 2"}]` | Rows. A JSON array of objects. Each object represents a row with field names as keys. |
+| `table_id` | string | yes |  | Table. Only tables this connection can access are listed. A value the product loads from the provider, such as an id; write the value itself. |
+| `rows` | JSON | yes | `[{"Name":"Row 1"},{"Name":"Row 2"}]` | Rows. A JSON list of rows, up to 200, keyed by column name. |
 
 Output fields:
 
@@ -203,8 +203,8 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `table_id` | string | yes |  | Table. Select the table. A value the product loads from the provider, such as an id; write the value itself. |
-| `rows` | JSON | yes | `[{"id":1,"Name":"Updated Row 1"}]` | Rows. A JSON array of objects. Each object must include an "id" field and the fields to update. |
+| `table_id` | string | yes |  | Table. Only tables this connection can access are listed. A value the product loads from the provider, such as an id; write the value itself. |
+| `rows` | JSON | yes | `[{"id":1,"Name":"Updated Row 1"}]` | Rows. A JSON list of up to 200 rows, each with its id and the new values. |
 
 Output fields:
 
@@ -222,8 +222,8 @@ Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `table_id` | string | yes |  | Table. Select the table. A value the product loads from the provider, such as an id; write the value itself. |
-| `row_ids` | array | yes |  | Row IDs. Numeric IDs of the rows to delete. You can get row IDs from the List Rows or Find Row actions. |
+| `table_id` | string | yes |  | Table. Only tables this connection can access are listed. A value the product loads from the provider, such as an id; write the value itself. |
+| `row_ids` | array | yes |  | Row IDs. Up to 200 row IDs, for example from List Rows or Find Row. |
 
 Output fields:
 
@@ -237,10 +237,10 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `table_id` | string | yes |  | Table. Select the table. A value the product loads from the provider, such as an id; write the value itself. |
-| `view_id` | string | yes |  | View. Select the grid view to aggregate. A value the product loads from the provider, such as an id; write the value itself. |
-| `field_id` | string | yes |  | Field. Select the field to aggregate. A value the product loads from the provider, such as an id; write the value itself. |
-| `aggregation_type` | string | yes |  | Aggregation Type. The calculation to run over the field. **Sum, Average, Min, Max, Median, Std Dev, and Variance** only work with number fields. One of `"sum"`, `"average"`, `"min"`, `"max"`, `"not_empty_count"`, `"empty_count"`, `"unique_count"`, `"median"`, `"std_dev"`, `"variance"`. |
+| `table_id` | string | yes |  | Table. Only tables this connection can access are listed. A value the product loads from the provider, such as an id; write the value itself. |
+| `view_id` | string | yes |  | View. The grid view to use. Its filters apply to the result. A value the product loads from the provider, such as an id; write the value itself. |
+| `field_id` | string | yes |  | Field. The column to calculate over. A value the product loads from the provider, such as an id; write the value itself. |
+| `aggregation_type` | string | yes |  | Calculation. Sum, average, median, deviation and variance need a number column. One of `"sum"`, `"average"`, `"min"`, `"max"`, `"not_empty_count"`, `"empty_count"`, `"unique_count"`, `"median"`, `"std_dev"`, `"variance"`. |
 
 Output fields:
 
@@ -254,7 +254,7 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes |  | File URL. The public URL of the file to upload to Baserow. |
+| `url` | string | yes |  | File URL. A public link Baserow can download the file from. |
 
 Output fields:
 

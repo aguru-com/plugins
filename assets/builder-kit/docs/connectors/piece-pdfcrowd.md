@@ -133,6 +133,16 @@ Kind: read, not safe to repeat.
 | `page_background` | file | no |  | Page Background. Apply the first page of a background PDF to every page of the output PDF. Use this to add letterheads, branded templates, or decorative backgrounds that appear behind your content. Backgrounds appear beneath content, while watermarks layer on top. Perfect for adding company letterheads to reports o… Files are not supported; an action that needs one fails. |
 | `multipage_background` | file | no |  | Multipage Background. Apply each page of a background PDF to the corresponding page of the output PDF. Use this for page-specific backgrounds where each page needs a different template - for example, different letterheads for front and back pages. If the background has fewer pages than the output, the last background pa… Files are not supported; an action that needs one fails. |
 
+Output fields:
+
+- `file`: File (url)
+- `filename`: File Name
+- `jobId`: Job ID
+- `pageCount`: Page Count (number)
+- `outputSize`: Output Size (filesize)
+- `consumedCredits`: Consumed Credits (number)
+- `remainingCredits`: Remaining Credits (number)
+
 ### `html_to_pdf`
 
 **Convert HTML to PDF.** Render a raw HTML string into a PDF file via the Pdfcrowd API, returning the generated document. Choose this when you already have HTML markup (e.g. a generated invoice or report) rather than a live page URL (use Convert URL to PDF for a URL). Supports extensive layout, header/footer, watermark, and security options, plus template data injection. Not idempotent: each call performs a fresh conversion that produces a new file and consumes account credits. Needs authentication.
@@ -247,6 +257,208 @@ Kind: read, not safe to repeat.
 | `multipage_watermark` | file | no |  | Multipage Watermark. Apply each page of a watermark PDF to the corresponding page of the output PDF. Use this for page-specific watermarks where different pages need different overlays - for example, different approval stamps per department. If the watermark has fewer pages than the output, the last watermark page is r… Files are not supported; an action that needs one fails. |
 | `page_background` | file | no |  | Page Background. Apply the first page of a background PDF to every page of the output PDF. Use this to add letterheads, branded templates, or decorative backgrounds that appear behind your content. Backgrounds appear beneath content, while watermarks layer on top. Perfect for adding company letterheads to reports o… Files are not supported; an action that needs one fails. |
 | `multipage_background` | file | no |  | Multipage Background. Apply each page of a background PDF to the corresponding page of the output PDF. Use this for page-specific backgrounds where each page needs a different template - for example, different letterheads for front and back pages. If the background has fewer pages than the output, the last background pa… Files are not supported; an action that needs one fails. |
+
+Output fields:
+
+- `file`: File (url)
+- `filename`: File Name
+- `jobId`: Job ID
+- `pageCount`: Page Count (number)
+- `outputSize`: Output Size (filesize)
+- `consumedCredits`: Consumed Credits (number)
+- `remainingCredits`: Remaining Credits (number)
+
+### `convert_to_pdf_ai`
+
+**Convert to PDF.** Converts either a public web page (URL) or an HTML string into a PDF file with Pdfcrowd. Give exactly one of URL or HTML. Optional page size, orientation, one margin applied to all sides, and header/footer HTML (use <span class="pdfcrowd-page-number"></span> and <span class="pdfcrowd-page-count"></span> for page numbers). Returns the PDF as a file reference plus page count and remaining credits. Each call is a fresh conversion that creates a new file and consumes Pdfcrowd credits. Needs authentication.
+
+Kind: read, not safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `url` | string | no |  | URL. http(s) address of the page to convert. Leave empty when giving HTML. |
+| `html` | string | no |  | HTML. HTML markup to convert. Leave empty when giving a URL. |
+| `page_size` | string | no |  | Page Size. Defaults to A4. One of `"A3"`, `"A4"`, `"A5"`, `"Letter"`. |
+| `orientation` | string | no |  | Orientation. Defaults to portrait. One of `"portrait"`, `"landscape"`. |
+| `margin` | string | no |  | Margin. Margin on all four sides with a unit, e.g. 10mm. Defaults to 0.4in. |
+| `header_html` | string | no |  | Header HTML. HTML shown at the top of every page. |
+| `footer_html` | string | no |  | Footer HTML. HTML shown at the bottom of every page. |
+| `filename` | string | no |  | File Name. Name of the PDF file. Defaults to document.pdf. |
+
+Output fields:
+
+- `file`: File (url)
+- `filename`: File Name
+- `jobId`: Job ID
+- `pageCount`: Page Count (number)
+- `outputSize`: Output Size (filesize)
+- `consumedCredits`: Consumed Credits (number)
+- `remainingCredits`: Remaining Credits (number)
+
+### `convert_to_image`
+
+**Convert to Image.** Renders either a public web page (URL) or an HTML string to an image (PNG, JPG or WebP) with Pdfcrowd, e.g. for previews, thumbnails or social cards. Give exactly one of URL or HTML. Width defaults to 1024 px; without a height the whole page is captured. Returns the image as a file reference. Each call is a fresh conversion that creates a new file and consumes Pdfcrowd credits. Needs authentication.
+
+Kind: read, not safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `url` | string | no |  | URL. http(s) address of the page to capture. Leave empty when giving HTML. |
+| `html` | string | no |  | HTML. HTML markup to render. Leave empty when giving a URL. |
+| `output_format` | string | yes | `"png"` | Image Format. One of `"png"`, `"jpg"`, `"webp"`. |
+| `screenshot_width` | number | no |  | Width (px). Image width in pixels, 96 to 65000. Defaults to 1024. |
+| `screenshot_height` | number | no |  | Height (px). Image height in pixels. Leave empty to capture the full page height. |
+| `filename` | string | no |  | File Name. Name of the image file. Defaults to screenshot. |
+
+Output fields:
+
+- `file`: File (url)
+- `filename`: File Name
+- `jobId`: Job ID
+- `pageCount`: Page Count (number)
+- `outputSize`: Output Size (filesize)
+- `consumedCredits`: Consumed Credits (number)
+- `remainingCredits`: Remaining Credits (number)
+
+### `merge_pdfs`
+
+**Merge PDFs.** Joins two or more PDF files into a single PDF with Pdfcrowd, keeping the order in which they are listed. Each item must be a PDF file (a file reference from an earlier step or a public URL to the file). Returns the merged PDF as a file reference plus the page count. Each call creates a new file and consumes Pdfcrowd credits. Needs authentication.
+
+Kind: read, not safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `pdfs` | array | yes |  | PDF Files. The PDFs to merge, in order. At least two. Each item: { `file` }. |
+| `filename` | string | no |  | File Name. Name of the merged PDF. Defaults to merged.pdf. |
+
+Output fields:
+
+- `file`: File (url)
+- `filename`: File Name
+- `jobId`: Job ID
+- `pageCount`: Page Count (number)
+- `outputSize`: Output Size (filesize)
+- `consumedCredits`: Consumed Credits (number)
+- `remainingCredits`: Remaining Credits (number)
+
+### `edit_pdf_pages`
+
+**Extract or Remove PDF Pages.** Builds a new PDF from one PDF file with Pdfcrowd: mode "extract" keeps only the listed pages, mode "delete" keeps every page except the listed ones. Pages are a comma-separated list of numbers or ranges, e.g. "1,3-5" or "2-" (page 2 to the end). The original file is not changed. Returns the new PDF as a file reference plus its page count. Each call consumes Pdfcrowd credits. Needs authentication.
+
+Kind: read, not safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `pdf` | file | yes |  | PDF File. Files are not supported; an action that needs one fails. |
+| `mode` | string | yes | `"extract"` | Mode. One of `"extract"`, `"delete"`. |
+| `pages` | string | yes |  | Pages. Comma-separated pages or ranges, e.g. 1,3-5 or 2- (to the end). |
+| `filename` | string | no |  | File Name. Name of the new PDF. Defaults to pages.pdf. |
+
+Output fields:
+
+- `file`: File (url)
+- `filename`: File Name
+- `jobId`: Job ID
+- `pageCount`: Page Count (number)
+- `outputSize`: Output Size (filesize)
+- `consumedCredits`: Consumed Credits (number)
+- `remainingCredits`: Remaining Credits (number)
+
+### `pdf_to_image`
+
+**Convert PDF to Image.** Renders the pages of a PDF file to images (PNG, JPG or WebP) with Pdfcrowd. Optionally limit to some pages ("1", "2-4", "1,3") and set the resolution in DPI (default 144; 72-96 for screen, 300 for print). If one page is rendered the output is a single image file; if several pages are rendered the output is a ZIP file with one image per page (the file name ends in .zip). Returns a file reference plus the page count. Each call consumes Pdfcrowd credits. Needs authentication.
+
+Kind: read, not safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `pdf` | file | yes |  | PDF File. Files are not supported; an action that needs one fails. |
+| `output_format` | string | yes | `"png"` | Image Format. One of `"png"`, `"jpg"`, `"webp"`. |
+| `pages` | string | no |  | Pages. Pages to render, e.g. 1 or 2-4 or 1,3. Leave empty for all pages. |
+| `dpi` | number | no |  | Resolution (DPI). Defaults to 144. Use 72-96 for screen, 300 for print. |
+| `filename` | string | no |  | File Name. Name without extension (.zip when several pages). Defaults to page. |
+
+Output fields:
+
+- `file`: File (url)
+- `filename`: File Name
+- `jobId`: Job ID
+- `pageCount`: Page Count (number)
+- `outputSize`: Output Size (filesize)
+- `consumedCredits`: Consumed Credits (number)
+- `remainingCredits`: Remaining Credits (number)
+
+### `pdf_to_text`
+
+**Extract Text from PDF.** Extracts the text of a PDF file with Pdfcrowd and returns it directly in the text field (plus a .txt file reference). Optionally limit to some pages ("1", "2-4", "1,3"), ignore the visual layout to get text in reading order, and remove end-of-line hyphenation. Works on PDFs that contain text; scanned images give no text. Each call consumes Pdfcrowd credits. Needs authentication.
+
+Kind: read, not safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `pdf` | file | yes |  | PDF File. Files are not supported; an action that needs one fails. |
+| `pages` | string | no |  | Pages. Pages to extract, e.g. 1 or 2-4 or 1,3. Leave empty for all pages. |
+| `no_layout` | boolean | no |  | Ignore Layout. Return text in reading order instead of keeping the page layout. |
+| `remove_hyphenation` | boolean | no |  | Remove Hyphenation. Join words split by a hyphen at the end of a line. |
+| `filename` | string | no |  | File Name. Name of the text file. Defaults to document.txt. |
+
+Output fields:
+
+- `text`: Text
+- `file`: File (url)
+- `filename`: File Name
+- `jobId`: Job ID
+- `pageCount`: Page Count (number)
+- `outputSize`: Output Size (filesize)
+- `consumedCredits`: Consumed Credits (number)
+- `remainingCredits`: Remaining Credits (number)
+
+### `pdf_to_html`
+
+**Convert PDF to HTML.** Converts a PDF file to one self-contained HTML file with Pdfcrowd (images, CSS and fonts embedded), keeping the visual layout. Optionally limit to some pages ("1", "2-4", "1,3"). Returns the HTML as a file reference plus the page count; to get plain text instead, use Extract Text from PDF. Each call consumes Pdfcrowd credits. Needs authentication.
+
+Kind: read, not safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `pdf` | file | yes |  | PDF File. Files are not supported; an action that needs one fails. |
+| `pages` | string | no |  | Pages. Pages to convert, e.g. 1 or 2-4 or 1,3. Leave empty for all pages. |
+| `filename` | string | no |  | File Name. Name of the HTML file. Defaults to document.html. |
+
+Output fields:
+
+- `file`: File (url)
+- `filename`: File Name
+- `jobId`: Job ID
+- `pageCount`: Page Count (number)
+- `outputSize`: Output Size (filesize)
+- `consumedCredits`: Consumed Credits (number)
+- `remainingCredits`: Remaining Credits (number)
+
+### `image_to_pdf`
+
+**Convert Image to PDF.** Converts one image file into a PDF with Pdfcrowd. Optional page size (A3, A4, A5, Letter; Pdfcrowd default when empty), orientation, one margin for all sides (e.g. 10mm), and fit mode: "fit" scales the image to the page keeping proportions, "stretch" fills the page ignoring proportions, "default" keeps the original size. Returns the PDF as a file reference. Each call consumes Pdfcrowd credits. Needs authentication.
+
+Kind: read, not safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `image` | file | yes |  | Image File. Files are not supported; an action that needs one fails. |
+| `page_size` | string | no |  | Page Size. Leave empty for the Pdfcrowd default. One of `"A3"`, `"A4"`, `"A5"`, `"Letter"`. |
+| `orientation` | string | no |  | Orientation. One of `"portrait"`, `"landscape"`. |
+| `fit` | string | no |  | Fit. One of `"default"`, `"fit"`, `"stretch"`. |
+| `margin` | string | no |  | Margin. Margin on all four sides with a unit, e.g. 10mm or 0.5in. |
+| `filename` | string | no |  | File Name. Name of the PDF. Defaults to image.pdf. |
+
+Output fields:
+
+- `file`: File (url)
+- `filename`: File Name
+- `jobId`: Job ID
+- `pageCount`: Page Count (number)
+- `outputSize`: Output Size (filesize)
+- `consumedCredits`: Consumed Credits (number)
+- `remainingCredits`: Remaining Credits (number)
 
 ### `custom_api_call`
 

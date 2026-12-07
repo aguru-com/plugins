@@ -31,15 +31,15 @@ Kind: search, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `formId` | string | yes |  | Form. A value the product loads from the provider, such as an id; write the value itself. |
-| `limit` | number | no |  | Limit. Max number of submissions to retrieve (1-150). |
-| `afterDate` | ISO date-time string | no |  | After Date. Filter submissions after this date (YYYY-MM-DDTHH:mm:ss.sssZ). |
-| `beforeDate` | ISO date-time string | no |  | Before Date. Filter submissions before this date (YYYY-MM-DDTHH:mm:ss.sssZ). |
-| `offset` | number | no |  | Offset. Starting position for fetching submissions. |
-| `status` | string | no |  | Status. By default, only finished submissions are returned. Select "In Progress" to get unfinished submissions instead. One of `"in_progress"`. |
-| `includeEditLink` | boolean | no |  | Include Edit Link. Include a link to edit the submission. |
-| `includePreview` | boolean | no |  | Include Preview. Include preview responses. |
-| `sort` | string | no |  | Sort. Sort order. One of `"asc"`, `"desc"`. |
-| `search` | string | no |  | Search. Filter for submissions containing this text. |
+| `search` | string | no |  | Search. Only responses containing this text. |
+| `afterDate` | ISO date-time string | no |  | Submitted After. |
+| `beforeDate` | ISO date-time string | no |  | Submitted Before. |
+| `status` | string | no |  | Status. Empty: finished only. In Progress needs a Fillout Business plan. One of `"in_progress"`. |
+| `includePreview` | boolean | no |  | Include Preview Responses. Also return test responses from preview mode. |
+| `sort` | string | no |  | Sort Order. Empty: oldest first. One of `"asc"`, `"desc"`. |
+| `limit` | number | no |  | Limit. Responses to return, 1 to 150. Empty: 50. |
+| `offset` | number | no |  | Offset. Responses to skip, for paging. |
+| `includeEditLink` | boolean | no |  | Include Edit Link. Adds a link where the answers can be edited. |
 
 Output fields:
 
@@ -75,8 +75,8 @@ Kind: read, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `formId` | string | yes |  | Form. A value the product loads from the provider, such as an id; write the value itself. |
-| `submissionId` | string | yes |  | Submission. Select from the 50 most recent submissions for the chosen form. A value the product loads from the provider, such as an id; write the value itself. |
-| `includeEditLink` | boolean | no |  | Include Edit Link. Include a link to edit the submission. |
+| `submissionId` | string | yes |  | Response. One of the 50 most recent responses to the form. A value the product loads from the provider, such as an id; write the value itself. |
+| `includeEditLink` | boolean | no |  | Include Edit Link. Adds a link where the answers can be edited. |
 
 Output fields:
 
@@ -109,7 +109,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `title` | string | yes |  | Form Title. The (partial or full) title of the form to search for. |
+| `title` | string | yes |  | Form Title. Part of the title is enough. Case does not matter. |
 
 Output fields:
 

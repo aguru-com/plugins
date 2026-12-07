@@ -1,6 +1,6 @@
 # Approval (Legacy)
 
-Build approval process in your workflows
+Pause a flow until someone approves or disapproves
 
 ```yaml
 type: activepiece
