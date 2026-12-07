@@ -1641,7 +1641,7 @@ Kind: write.
 | `url` | object | yes |  | . An object whose fields depend on other inputs; the product shows them. |
 | `method` | string | yes | `"GET"` | Method. One of `"GET"`, `"POST"`, `"PATCH"`, `"PUT"`, `"DELETE"`, `"HEAD"`. |
 | `headers` | object | no |  | Headers. Authorization headers are injected automatically from your connection. |
-| `queryParams` | object | no |  | Query Parameters. Appended to the URL as ?key=value. |
+| `queryParams` | object | no |  | Query Parameters. Sent as ?key=value. Most YouTube calls need part, like part=snippet. |
 | `body_type` | string | no | `"none"` | Body Type. A value the product loads from the provider, such as an id; write the value itself. |
 | `body` | object | no |  | Body. An object whose fields depend on other inputs; the product shows them. |
 | `response_is_binary` | boolean | no | `false` | Response is Binary. Enable for files like PDFs, images, etc. |

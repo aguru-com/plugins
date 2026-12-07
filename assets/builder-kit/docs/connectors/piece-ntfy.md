@@ -1,6 +1,6 @@
 # ntfy
 
-Notification management made easy
+Send and manage push notifications on ntfy.
 
 ```yaml
 type: activepiece
@@ -14,18 +14,15 @@ Categories: COMMUNICATION. See [the connector list](README.md) for how authentic
 
 ### `CUSTOM_AUTH`: Connection
 
-> To obtain a token:
->
-> 1. Log in to your Ntfy instance.
-> 2. Click on Account
-> 3. Go under, on Access tokens and click on the button icon to copy your Token or CREATE ACCESS TOKEN if you do not have
-> 4. Please pay attention to the expiration time when copying/creating a Token.
-> 4. Copy your access token & and paste them into the fields below.
+> 1. Log in to your ntfy server (https://ntfy.sh or your own).
+> 2. Open **Account** → **Access tokens**.
+> 3. Create a token, or copy an existing one; note when it expires.
+> 4. Paste the server address and the token below. Public topics on servers without login need no token.
 
 | Field | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `base_url` | string | yes |  | Server URL. Ntfy Instance URL. |
-| `access_token` | string | no |  | Access Token. Ntfy Access Token. |
+| `base_url` | string | yes |  | Server URL. Your ntfy server address, e.g. https://ntfy.sh. |
+| `access_token` | string | no |  | Access Token. Leave empty for public topics on servers without login. |
 
 ## Actions
 
@@ -37,23 +34,23 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `topic` | string | yes |  | Topic. The topic/channel to send the notification to, e.g. test1. |
-| `title` | string | no |  | Title. The title of the notification. |
-| `message` | string | yes |  | Message. The message to send. |
-| `priority` | string | no |  | Priority. The priority of the notification (1-5). 1 is lowest priority. |
-| `tags` | array | no |  | Tags. The tags for the notification. |
-| `icon` | string | no |  | Icon. The absolute URL to your icon, e.g. https://example.com/communityIcon_xnt6chtnr2j21.png. |
-| `actions` | string | no |  | Actions. Add Action buttons to notifications, see https://docs.ntfy.sh/publish/#action-buttons. |
-| `click` | string | no |  | Click. You can define which URL to open when a notification is clicked, see https://docs.ntfy.sh/publish/#click-action. |
-| `delay` | string | no |  | Delay. Let ntfy send messages at a later date, e.g. 'tomorrow, 10am', see https://docs.ntfy.sh/publish/#scheduled-delivery. |
-| `attach` | string | no |  | Attachment URL. Public URL of a file to attach, e.g. https://example.com/report.pdf. ntfy does not download it; the apps link to it. |
-| `filename` | string | no |  | Attachment File Name. Name shown for the attachment, e.g. report.pdf. Only used together with an attachment. |
-| `markdown` | boolean | no | `false` | Markdown. Render the message as Markdown (supported in the web app and on Android). |
-| `email` | string | no |  | Email To. Also send the notification to this email address, e.g. jane@example.com. ntfy.sh allows 5 emails a day without an account; with an access token, ntfy.sh only sends to addresses verified in the account settings. |
-| `call` | string | no |  | Phone Call To. Also read the message out in a phone call to this number, e.g. +12223334444, or "yes" for your first verified number. Needs a paid ntfy.sh plan (or a self-hosted server with Twilio) and a verified number. |
-| `sequence_id` | string | no |  | Sequence ID. Your own ID for this notification, e.g. backup-job-42, so later steps can update, clear or delete it. Letters, digits, "-" and "_". Needs ntfy server v2.16.0+. |
-| `cache` | string | no |  | Server Cache. Leave empty to let the server cache the message (default), so it can be fetched later. "Do not cache" delivers it only to clients connected right now. One of `"no"`. |
-| `firebase` | string | no |  | Firebase. Leave empty to also push through Firebase (default, needed for instant delivery on Google Play Android apps). "Do not forward" skips Firebase. One of `"no"`. |
+| `topic` | string | yes |  | Topic. Pick a hard-to-guess name; anyone can read a public topic. |
+| `title` | string | no |  | Title. Shown above the message. Defaults to the topic URL. |
+| `message` | string | yes |  | Message. The notification body. |
+| `markdown` | boolean | no | `false` | Markdown. Render the message as Markdown (web app and Android). |
+| `priority` | string | no |  | Priority. From 1 (min) to 5 (max). Empty: default (3). |
+| `icon` | string | no |  | Icon URL. JPEG or PNG image shown as the notification icon. |
+| `tags` | array | no |  | Tags. Tags that match an emoji short code, e.g. warning, show as that emoji. |
+| `click` | string | no |  | Click URL. Link opened when the notification is tapped. |
+| `actions` | string | no |  | Action Buttons. Up to 3 buttons (view, http, broadcast, copy) as a JSON array, e.g. [{"action":"view","label":"Open","url":"https://example.com"}]. See docs.ntfy.sh/publish/#action-buttons. |
+| `attach` | string | no |  | Attachment URL. Public file URL. The apps link to it; ntfy does not download it. |
+| `filename` | string | no |  | File Name. Name shown for the attachment. |
+| `delay` | string | no |  | Delay. Send later: a duration, a Unix timestamp or 'tomorrow, 10am'. 10 s to 3 days on ntfy.sh. |
+| `email` | string | no |  | Email To. Also send it by email. ntfy.sh: 5 a day without an account; with a token, verified addresses only. |
+| `call` | string | no |  | Phone Call To. Also read the message out in a call; "yes" calls your first verified number. Needs a paid ntfy.sh plan. |
+| `sequence_id` | string | no |  | Sequence ID. Own ID for later update, clear or delete steps. Needs ntfy v2.16+. |
+| `cache` | string | no |  | Server Cache. Empty: cached so it can be fetched later. "Do not cache" reaches only clients online now. One of `"no"`. |
+| `firebase` | string | no |  | Firebase. Empty: also push through Firebase, needed for instant Google Play Android delivery. One of `"no"`. |
 
 Output fields:
 
@@ -88,15 +85,15 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `topic` | string | yes |  | Topic. The topic name, e.g. backups_home. 1-64 characters: letters, digits, "-" and "_". Anyone who knows a public topic name can read it, so pick a hard-to-guess name. |
-| `file` | file | yes |  | File. The file to attach, e.g. the output of a previous step. Files are not supported; an action that needs one fails. |
-| `filename` | string | no |  | File Name. Name shown for the file, e.g. report.pdf. Defaults to the file's own name. |
-| `message` | string | no |  | Message. Notification body, up to 4,096 bytes. Leave empty and ntfy shows "You received a file: <file name>". |
-| `title` | string | no |  | Title. Optional notification title, e.g. "Backup finished". Defaults to the topic URL in the apps. |
-| `priority` | string | no |  | Priority. How urgently the phone should alert. Leave empty for the default (3). One of `1`, `2`, `3`, `4`, `5`. |
-| `tags` | array | no |  | Tags. Tags shown with the notification. Tags that match an emoji short code (e.g. warning, white_check_mark, rotating_light) are shown as that emoji. |
-| `click` | string | no |  | Click URL. Web page or app link opened when the notification is tapped, e.g. https://example.com/orders/42. |
-| `delay` | string | no |  | Delay. Schedule delivery for later: a duration (30m, 2h, 1 day), a Unix timestamp or natural language like 'tomorrow, 10am'. Between 10 seconds and 3 days on default servers. |
+| `topic` | string | yes |  | Topic. Pick a hard-to-guess name; anyone can read a public topic. |
+| `file` | file | yes |  | File. Up to 2 MB on ntfy.sh, 15 MB on self-hosted servers by default. Files are not supported; an action that needs one fails. |
+| `filename` | string | no |  | File Name. Name shown for the file. Defaults to the file's own name. |
+| `message` | string | no |  | Message. Empty: ntfy shows "You received a file: <file name>". |
+| `title` | string | no |  | Title. Shown above the message. Defaults to the topic URL. |
+| `priority` | string | no |  | Priority. How urgently phones alert. Empty: default (3). One of `1`, `2`, `3`, `4`, `5`. |
+| `tags` | array | no |  | Tags. Tags that match an emoji short code, e.g. warning, show as that emoji. |
+| `click` | string | no |  | Click URL. Link opened when the notification is tapped. |
+| `delay` | string | no |  | Delay. Send later: a duration, a Unix timestamp or 'tomorrow, 10am'. 10 s to 3 days on ntfy.sh. |
 
 Output fields:
 
@@ -125,19 +122,19 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `topic` | string | yes |  | Topic. The topic name, e.g. backups_home. 1-64 characters: letters, digits, "-" and "_". Anyone who knows a public topic name can read it, so pick a hard-to-guess name. |
-| `sequence_id` | string | yes |  | Sequence ID. The notification to replace: the Message ID returned when it was sent, or the Sequence ID you gave it, e.g. backup-job-42. |
-| `message` | string | yes |  | Message. The new notification body, up to 4,096 bytes, e.g. "Download 50% done". |
-| `title` | string | no |  | Title. Optional notification title, e.g. "Backup finished". Defaults to the topic URL in the apps. |
-| `priority` | string | no |  | Priority. How urgently the phone should alert. Leave empty for the default (3). One of `1`, `2`, `3`, `4`, `5`. |
-| `tags` | array | no |  | Tags. Tags shown with the notification. Tags that match an emoji short code (e.g. warning, white_check_mark, rotating_light) are shown as that emoji. |
-| `click` | string | no |  | Click URL. Web page or app link opened when the notification is tapped, e.g. https://example.com/orders/42. |
-| `icon` | string | no |  | Icon URL. URL of a JPEG or PNG image used as the notification icon, e.g. https://example.com/icon.png. |
-| `attach` | string | no |  | Attachment URL. Public URL of a file to attach, e.g. https://example.com/report.pdf. ntfy does not download it; the apps link to it. |
-| `filename` | string | no |  | Attachment File Name. Name shown for the attachment, e.g. report.pdf. Only used together with an attachment. |
-| `markdown` | boolean | no | `false` | Markdown. Render the message as Markdown (supported in the web app and on Android). |
-| `actions` | JSON | no |  | Action Buttons. Up to 3 buttons as a JSON array, e.g. [{"action":"view","label":"Open","url":"https://example.com"}]. Types: view, http, broadcast, copy. See https://docs.ntfy.sh/publish/#action-buttons. |
-| `delay` | string | no |  | Delay. Schedule delivery for later: a duration (30m, 2h, 1 day), a Unix timestamp or natural language like 'tomorrow, 10am'. Between 10 seconds and 3 days on default servers. |
+| `topic` | string | yes |  | Topic. The topic the notification was sent to. |
+| `sequence_id` | string | yes |  | Sequence ID. Message ID or your own Sequence ID. |
+| `message` | string | yes |  | Message. The new notification body. |
+| `title` | string | no |  | Title. Shown above the message. Defaults to the topic URL. |
+| `markdown` | boolean | no | `false` | Markdown. Render the message as Markdown (web app and Android). |
+| `priority` | string | no |  | Priority. How urgently phones alert. Empty: default (3). One of `1`, `2`, `3`, `4`, `5`. |
+| `icon` | string | no |  | Icon URL. JPEG or PNG image shown as the notification icon. |
+| `tags` | array | no |  | Tags. Tags that match an emoji short code, e.g. warning, show as that emoji. |
+| `click` | string | no |  | Click URL. Link opened when the notification is tapped. |
+| `actions` | JSON | no |  | Action Buttons. Up to 3 buttons (view, http, broadcast, copy) as a JSON array, e.g. [{"action":"view","label":"Open","url":"https://example.com"}]. See docs.ntfy.sh/publish/#action-buttons. |
+| `attach` | string | no |  | Attachment URL. Public file URL. The apps link to it; ntfy does not download it. |
+| `filename` | string | no |  | File Name. Name shown for the attachment. |
+| `delay` | string | no |  | Delay. Send later: a duration, a Unix timestamp or 'tomorrow, 10am'. 10 s to 3 days on ntfy.sh. |
 
 Output fields:
 
@@ -172,8 +169,8 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `topic` | string | yes |  | Topic. The topic name, e.g. backups_home. 1-64 characters: letters, digits, "-" and "_". Anyone who knows a public topic name can read it, so pick a hard-to-guess name. |
-| `sequence_id` | string | yes |  | Sequence ID. The notification to clear: the Message ID returned when it was sent, or the Sequence ID you gave it, e.g. backup-job-42. |
+| `topic` | string | yes |  | Topic. The topic the notification was sent to. |
+| `sequence_id` | string | yes |  | Sequence ID. Message ID or your own Sequence ID. |
 
 Output fields:
 
@@ -192,8 +189,8 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `topic` | string | yes |  | Topic. The topic name, e.g. backups_home. 1-64 characters: letters, digits, "-" and "_". Anyone who knows a public topic name can read it, so pick a hard-to-guess name. |
-| `sequence_id` | string | yes |  | Sequence ID. The notification to delete or cancel: the Message ID returned when it was sent, or the Sequence ID you gave it, e.g. reminder-42. |
+| `topic` | string | yes |  | Topic. The topic the notification was sent to. |
+| `sequence_id` | string | yes |  | Sequence ID. Message ID or your own Sequence ID. |
 
 Output fields:
 
@@ -212,14 +209,14 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `topics` | string | yes |  | Topics. One topic, or several separated by commas, e.g. alerts,backups_home. Letters, digits, "-" and "_" only. |
-| `since` | string | no | `"12h"` | Since. How far back to read: a duration (2h), a Unix timestamp, a message ID (messages after it), "latest" or "all". Defaults to 12h. |
-| `priority` | array | no |  | Priority Filter. Only return messages with any of these priorities. Leave empty for all. One of `1`, `2`, `3`, `4`, `5`. |
-| `tags` | array | no |  | Tags Filter. Only return messages that have all of these tags, e.g. backup. |
-| `title` | string | no |  | Title Filter. Only return messages whose title is exactly this text. |
-| `message` | string | no |  | Message Filter. Only return messages whose body is exactly this text. |
-| `include_events` | boolean | no | `false` | Include Clear/Delete Events. Also return the message_clear and message_delete events created by Clear/Delete Notification. |
-| `limit` | number | no | `100` | Limit. Maximum number of messages to return (newest first), 1-1000. Defaults to 100. |
+| `topics` | string | yes |  | Topics. One topic, or several separated by commas. |
+| `since` | string | no | `"12h"` | Since. How far back: a duration, Unix timestamp, message ID, latest or all. |
+| `priority` | array | no |  | Priority Filter. Only messages with any of these priorities. Empty: all. One of `1`, `2`, `3`, `4`, `5`. |
+| `tags` | array | no |  | Tags Filter. Only messages that have all of these tags. |
+| `title` | string | no |  | Title Filter. Exact title to match. |
+| `message` | string | no |  | Message Filter. Exact body to match. |
+| `include_events` | boolean | no | `false` | Include Clear/Delete Events. Also return events created by Clear and Delete Notification. |
+| `limit` | number | no | `100` | Limit. Most messages to return, newest first, 1 to 1000. Empty: 100. |
 
 Output fields:
 
@@ -262,7 +259,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `topics` | string | yes |  | Topics. One topic, or several separated by commas, e.g. alerts,backups_home. Letters, digits, "-" and "_" only. |
+| `topics` | string | yes |  | Topics. One topic, or several separated by commas. |
 
 Output fields:
 
@@ -305,19 +302,19 @@ Kind: write, not safe to repeat.
 | --- | --- | --- | --- | --- |
 | `topic` | string | yes |  | Topic. The topic name, e.g. backups_home. 1-64 characters: letters, digits, "-" and "_". Anyone who knows a public topic name can read it, so pick a hard-to-guess name. |
 | `message` | string | no |  | Message. Notification body, up to 4,096 bytes, e.g. "Backup finished in 4m 12s". ntfy uses "triggered" when empty (or "You received a file: <name>" with an attachment). |
-| `title` | string | no |  | Title. Optional notification title, e.g. "Backup finished". Defaults to the topic URL in the apps. |
+| `title` | string | no |  | Title. Shown above the message. Defaults to the topic URL. |
 | `priority` | number | no |  | Priority. Whole number 1 (min) to 5 (max, urgent). Leave empty for the default 3. |
-| `tags` | array | no |  | Tags. Tags shown with the notification. Tags that match an emoji short code (e.g. warning, white_check_mark, rotating_light) are shown as that emoji. |
-| `click` | string | no |  | Click URL. Web page or app link opened when the notification is tapped, e.g. https://example.com/orders/42. |
-| `icon` | string | no |  | Icon URL. URL of a JPEG or PNG image used as the notification icon, e.g. https://example.com/icon.png. |
-| `attach` | string | no |  | Attachment URL. Public URL of a file to attach, e.g. https://example.com/report.pdf. ntfy does not download it; the apps link to it. |
-| `filename` | string | no |  | Attachment File Name. Name shown for the attachment, e.g. report.pdf. Only used together with an attachment. |
-| `markdown` | boolean | no | `false` | Markdown. Render the message as Markdown (supported in the web app and on Android). |
-| `actions` | JSON | no |  | Action Buttons. Up to 3 buttons as a JSON array, e.g. [{"action":"view","label":"Open","url":"https://example.com"}]. Types: view, http, broadcast, copy. See https://docs.ntfy.sh/publish/#action-buttons. |
-| `delay` | string | no |  | Delay. Schedule delivery for later: a duration (30m, 2h, 1 day), a Unix timestamp or natural language like 'tomorrow, 10am'. Between 10 seconds and 3 days on default servers. |
-| `email` | string | no |  | Email To. Also send the notification to this email address, e.g. jane@example.com. ntfy.sh allows 5 emails a day without an account; with an access token, ntfy.sh only sends to addresses verified in the account settings. |
-| `call` | string | no |  | Phone Call To. Also read the message out in a phone call to this number, e.g. +12223334444, or "yes" for your first verified number. Needs a paid ntfy.sh plan (or a self-hosted server with Twilio) and a verified number. |
-| `sequence_id` | string | no |  | Sequence ID. Your own ID for this notification, e.g. backup-job-42, so later steps can update, clear or delete it. Letters, digits, "-" and "_". Needs ntfy server v2.16.0+. |
+| `tags` | array | no |  | Tags. Tags that match an emoji short code, e.g. warning, show as that emoji. |
+| `click` | string | no |  | Click URL. Link opened when the notification is tapped. |
+| `icon` | string | no |  | Icon URL. JPEG or PNG image shown as the notification icon. |
+| `attach` | string | no |  | Attachment URL. Public file URL. The apps link to it; ntfy does not download it. |
+| `filename` | string | no |  | File Name. Name shown for the attachment. |
+| `markdown` | boolean | no | `false` | Markdown. Render the message as Markdown (web app and Android). |
+| `actions` | JSON | no |  | Action Buttons. Up to 3 buttons (view, http, broadcast, copy) as a JSON array, e.g. [{"action":"view","label":"Open","url":"https://example.com"}]. See docs.ntfy.sh/publish/#action-buttons. |
+| `delay` | string | no |  | Delay. Send later: a duration, a Unix timestamp or 'tomorrow, 10am'. 10 s to 3 days on ntfy.sh. |
+| `email` | string | no |  | Email To. Also send it by email. ntfy.sh: 5 a day without an account; with a token, verified addresses only. |
+| `call` | string | no |  | Phone Call To. Also read the message out in a call; "yes" calls your first verified number. Needs a paid ntfy.sh plan. |
+| `sequence_id` | string | no |  | Sequence ID. Own ID for later update, clear or delete steps. Needs ntfy v2.16+. |
 | `disable_cache` | boolean | no | `false` | Do Not Cache. Deliver only to clients connected right now; the message cannot be fetched later. Cannot be combined with Delay. |
 | `disable_firebase` | boolean | no | `false` | Do Not Forward to Firebase. Skip Firebase push (Google Play Android apps then only get it while connected). |
 

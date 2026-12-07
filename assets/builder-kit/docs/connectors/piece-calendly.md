@@ -30,7 +30,7 @@ Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `scheduledEvent` | string | yes |  | Scheduled Event. Scheduled event URI (https://api.calendly.com/scheduled_events/...) or UUID, from List Scheduled Events or a trigger. |
+| `scheduledEvent` | string | yes |  | Event. The event URI or ID, such as the event field from a Calendly trigger. |
 | `reason` | string | no |  | Reason. Shown to the invitees. Up to 10,000 characters. |
 
 Output fields:
@@ -93,14 +93,14 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `name` | string | yes |  | Name. |
-| `duration` | number | yes |  | Duration (minutes). |
-| `startDate` | string | yes |  | Start Date. First bookable date, YYYY-MM-DD. |
-| `endDate` | string | yes |  | End Date. Last bookable date, YYYY-MM-DD. |
-| `timezone` | string | no |  | Timezone. IANA timezone such as America/New_York. Defaults to the host's timezone. |
-| `host` | string | no |  | Host. User URI or UUID of the host. Leave empty for the connected user. |
-| `locationKind` | string | no |  | Location. One of `"google_conference"`, `"zoom_conference"`, `"microsoft_teams_conference"`, `"webex_conference"`, `"gotomeeting_conference"`, `"physical"`, `"inbound_call"`, `"outbound_call"`, `"custom"`, `"ask_invitee"`. |
-| `location` | string | no |  | Location Details. Address for in person, text for custom, or the phone number for inbound calls. |
+| `name` | string | yes |  | Name. Shown to invitees. Up to 55 characters. |
+| `duration` | number | yes |  | Duration. Length in minutes, up to 720. |
+| `startDate` | string | yes |  | Start Date. |
+| `endDate` | string | yes |  | End Date. |
+| `timezone` | string | no |  | Timezone. Empty: the host's timezone. |
+| `host` | string | no |  | Host. User URI or ID. Empty: the connected user. |
+| `locationKind` | string | no |  | Type. One of `"google_conference"`, `"zoom_conference"`, `"microsoft_teams_conference"`, `"webex_conference"`, `"gotomeeting_conference"`, `"physical"`, `"inbound_call"`, `"outbound_call"`, `"custom"`, `"ask_invitee"`. |
+| `location` | string | no |  | Details. In Person: address. Invitee Calls Host: phone number. Custom: text. |
 
 Output fields:
 
@@ -179,14 +179,14 @@ Output fields:
 
 ### `find_invitee_bookings`
 
-**Find Invitee by Email.** Find the Calendly meetings a person booked with the connected user, by the invitee's email: up to the 100 most recent, newest first. Returns found=false when there are none. Read-only. Needs authentication.
+**Find Events by Invitee Email.** Find the Calendly meetings a person booked with the connected user, by the invitee's email: up to the 100 most recent, newest first. Returns found=false when there are none. Read-only. Needs authentication.
 
 Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `email` | string | yes |  | Invitee Email. |
-| `status` | string | no |  | Status. One of `"active"`, `"canceled"`. |
+| `status` | string | no |  | Status. Empty: both active and canceled. One of `"active"`, `"canceled"`. |
 
 Output fields:
 
@@ -229,7 +229,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email` | string | yes |  | Email. |
+| `email` | string | yes |  | Email. Must be a member of your Calendly organization. |
 
 Output fields:
 
@@ -414,13 +414,13 @@ Output fields:
 
 ### `get_scheduled_event`
 
-**Find Event.** Get one booked Calendly meeting by URI or UUID: name, status, start and end time, event type, location (join URL for video calls), hosts, invitee counts and cancellation details when canceled. Invitees are not included; use List Event Invitees. Read-only. Needs authentication.
+**Get Event.** Get one booked Calendly meeting by URI or UUID: name, status, start and end time, event type, location (join URL for video calls), hosts, invitee counts and cancellation details when canceled. Invitees are not included; use List Event Invitees. Read-only. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `scheduledEvent` | string | yes |  | Scheduled Event. Scheduled event URI (https://api.calendly.com/scheduled_events/...) or UUID, from List Scheduled Events or a trigger. |
+| `scheduledEvent` | string | yes |  | Event. The event URI or ID, such as the event field from a Calendly trigger. |
 
 Output fields:
 

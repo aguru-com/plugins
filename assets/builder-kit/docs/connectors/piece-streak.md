@@ -40,11 +40,29 @@ Kind: write, not safe to repeat.
 | `notes` | string | no |  | Notes. Free-form notes attached to the box. |
 | `assignedToEmails` | array | no |  | Assigned To (Emails). Email addresses of Streak users to assign to this box. Leave empty for no assignees. |
 
+Output fields:
+
+- `box_key`: Box Key
+- `name`: Name
+- `pipeline_key`: Pipeline Key
+- `stage_key`: Stage Key
+- `creator_key`: Creator Key
+- `notes`: Notes
+- `follower_count`: Follower Count (number)
+- `comment_count`: Comment Count (number)
+- `task_total`: Task Total (number)
+- `file_count`: File Count (number)
+- `gmail_thread_count`: Gmail Thread Count (number)
+- `creation_timestamp`: Created At (epoch ms) (number)
+- `last_updated_timestamp`: Last Updated At (epoch ms) (number)
+- `followers`: Follower Keys
+- `fields_json`: Custom Fields (JSON)
+
 ### `update_box`
 
-**Update Box.** Update fields on an existing box identified by its box key, setting any of name, stage, notes, assignee emails, or custom fields (only provided fields change). Use when an agent needs to modify or advance an existing Streak record, such as moving a deal to a new stage. Idempotent: re-applying the same values leaves the box in the same state. Needs authentication.
+**Update Box.** Update the name, notes, stage, assignees, or custom fields on an existing box. Needs authentication.
 
-Kind: write, safe to repeat.
+Kind: write.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
@@ -52,9 +70,28 @@ Kind: write, safe to repeat.
 | `boxKey` | string | yes |  | Box. The box (record) inside the selected pipeline to operate on. A value the product loads from the provider, such as an id; write the value itself. |
 | `name` | string | no |  | New Name. Leave empty to keep the existing name. |
 | `stageKey` | string | no |  | Stage. The stage that the box should be in. Stages are the columns of a pipeline (e.g. Lead, Negotiating, Closed Won). A value the product loads from the provider, such as an id; write the value itself. |
+| `clearNotes` | boolean | no |  | Clear Notes. Remove the current notes. Ignored when Notes is filled in. |
 | `notes` | string | no |  | Notes. Replaces the existing notes. Leave empty to keep them unchanged. |
 | `assignedToEmails` | array | no |  | Assigned To (Emails). Replaces the current assignees with these emails. Leave empty to keep assignees unchanged. |
 | `fields` | object | no |  | Custom Fields. Map of custom field key to value (e.g. {"1007": "Closed", "1039": 42}). Find the field keys in Streak under Pipeline Settings → Fields. |
+
+Output fields:
+
+- `box_key`: Box Key
+- `name`: Name
+- `pipeline_key`: Pipeline Key
+- `stage_key`: Stage Key
+- `creator_key`: Creator Key
+- `notes`: Notes
+- `follower_count`: Follower Count (number)
+- `comment_count`: Comment Count (number)
+- `task_total`: Task Total (number)
+- `file_count`: File Count (number)
+- `gmail_thread_count`: Gmail Thread Count (number)
+- `creation_timestamp`: Created At (epoch ms) (number)
+- `last_updated_timestamp`: Last Updated At (epoch ms) (number)
+- `followers`: Follower Keys
+- `fields_json`: Custom Fields (JSON)
 
 ### `get_box`
 
@@ -67,6 +104,24 @@ Kind: read, safe to repeat.
 | `pipelineKey` | string | yes |  | Pipeline. The pipeline to use. Pipelines are your workflows in Streak (e.g. Sales CRM, Hiring, Project Tracker). A value the product loads from the provider, such as an id; write the value itself. |
 | `boxKey` | string | yes |  | Box. The box (record) inside the selected pipeline to operate on. A value the product loads from the provider, such as an id; write the value itself. |
 
+Output fields:
+
+- `box_key`: Box Key
+- `name`: Name
+- `pipeline_key`: Pipeline Key
+- `stage_key`: Stage Key
+- `creator_key`: Creator Key
+- `notes`: Notes
+- `follower_count`: Follower Count (number)
+- `comment_count`: Comment Count (number)
+- `task_total`: Task Total (number)
+- `file_count`: File Count (number)
+- `gmail_thread_count`: Gmail Thread Count (number)
+- `creation_timestamp`: Created At (epoch ms) (number)
+- `last_updated_timestamp`: Last Updated At (epoch ms) (number)
+- `followers`: Follower Keys
+- `fields_json`: Custom Fields (JSON)
+
 ### `find_box`
 
 **Find Boxes.** Search for boxes by a text query matched against box name, notes, emails, and text custom fields, returning the matching boxes; by default it spans all pipelines, or it can be restricted to a single pipeline. Use when an agent needs to look up a box by name or content rather than by a known box key. Read-only and idempotent; a search query is required. Needs authentication.
@@ -78,16 +133,29 @@ Kind: search, safe to repeat.
 | `query` | string | yes |  | Search Query. The text to search for. Matches against box name, notes, emails, and text custom fields. |
 | `pipelineKey` | string | no |  | Pipeline. The pipeline to use. Pipelines are your workflows in Streak (e.g. Sales CRM, Hiring, Project Tracker). A value the product loads from the provider, such as an id; write the value itself. |
 
+Output fields:
+
+- `[].box_key`: Box Key
+- `[].name`: Name
+- `[].pipeline_key`: Pipeline Key
+- `[].stage_key`: Stage Key
+- `[].last_updated_timestamp_epoch_ms`: Last Updated At (epoch ms) (number)
+
 ### `create_stage`
 
-**Create Stage.** Add a new stage (a pipeline column representing a step like "Negotiating") to the specified pipeline. Use when an agent needs to extend a pipeline's set of stages before placing boxes in them; requires the target pipeline and a stage name. Not idempotent: each call appends another stage even with the same name. Needs authentication.
+**Create Stage.** Add a new stage (a pipeline column representing a step like "Negotiating") to the specified pipeline. Use when an agent needs to extend a pipeline's set of stages before placing boxes in them; requires the target pipeline and a stage name. Not idempotent: each call attempts to add another stage. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `pipelineKey` | string | yes |  | Pipeline. The pipeline to use. Pipelines are your workflows in Streak (e.g. Sales CRM, Hiring, Project Tracker). A value the product loads from the provider, such as an id; write the value itself. |
-| `name` | string | yes |  | Stage Name. The name of the new stage. Must be unique within the pipeline (e.g. "Negotiating"). |
+| `name` | string | yes |  | Stage Name. The name of the new stage (e.g. "Negotiating"). |
+
+Output fields:
+
+- `stage_key`: Stage Key
+- `name`: Name
 
 ### `create_task`
 
@@ -103,6 +171,18 @@ Kind: write, not safe to repeat.
 | `dueDate` | ISO date-time string | no |  | Due Date. When the task is due. Leave empty for no due date. |
 | `assignedToEmails` | array | no |  | Assigned To (Emails). Email addresses of Streak users to assign this task to. Leave empty to leave unassigned. |
 
+Output fields:
+
+- `task_key`: Task Key
+- `box_key`: Box Key
+- `text`: Text
+- `status`: Status
+- `due_date_epoch_ms`: Due Date (epoch ms) (number)
+- `creator_key`: Creator Key
+- `creation_date_epoch_ms`: Created At (epoch ms) (number)
+- `last_updated_date_epoch_ms`: Last Updated At (epoch ms) (number)
+- `assigned_to_emails`: Assigned To (Emails)
+
 ### `create_comment`
 
 **Create Comment.** Post a comment with the given message text onto a specific box. Use when an agent needs to record a note or update on a Streak record's activity feed; requires the box key and message. Not idempotent: each call appends another comment. Needs authentication.
@@ -114,6 +194,14 @@ Kind: write, not safe to repeat.
 | `pipelineKey` | string | yes |  | Pipeline. The pipeline to use. Pipelines are your workflows in Streak (e.g. Sales CRM, Hiring, Project Tracker). A value the product loads from the provider, such as an id; write the value itself. |
 | `boxKey` | string | yes |  | Box. The box (record) inside the selected pipeline to operate on. A value the product loads from the provider, such as an id; write the value itself. |
 | `message` | string | yes |  | Message. The comment text to post on the box. |
+
+Output fields:
+
+- `comment_key`: Comment Key
+- `box_key`: Box Key
+- `message`: Message
+- `creator_key`: Creator Key
+- `creation_date_epoch_ms`: Created At (epoch ms) (number)
 
 ### `create_contact`
 
@@ -134,6 +222,23 @@ Kind: write, safe to repeat.
 | `linkedinHandle` | string | no |  | LinkedIn Handle. |
 | `other` | string | no |  | Notes. |
 
+Output fields:
+
+- `contact_key`: Contact Key
+- `given_name`: First Name
+- `family_name`: Last Name
+- `title`: Title
+- `email_addresses`: Email Addresses
+- `phone_numbers`: Phone Numbers
+- `addresses`: Addresses
+- `twitter_handle`: Twitter Handle
+- `facebook_handle`: Facebook Handle
+- `linkedin_handle`: LinkedIn Handle
+- `photo_url`: Photo URL (image)
+- `other`: Notes
+- `creation_date_epoch_ms`: Created At (epoch ms) (number)
+- `last_saved_timestamp_epoch_ms`: Last Saved At (epoch ms) (number)
+
 ### `create_organization`
 
 **Create or Find Organization.** Create a company/organization record in a team, or return the existing one if an organization with the same domain already exists (get-if-existing upsert keyed on domain). Use when an agent needs to ensure a company exists before associating contacts or boxes; requires the team plus at least one of name or domains. Idempotent when matched by domain: repeating returns the same organization rather than duplicating. Needs authentication.
@@ -151,6 +256,23 @@ Kind: write, safe to repeat.
 | `addresses` | array | no |  | Addresses. |
 | `description` | string | no |  | Description. |
 
+Output fields:
+
+- `organization_key`: Organization Key
+- `name`: Name
+- `domains`: Domains
+- `industry`: Industry
+- `employee_count`: Employee Count (number)
+- `phone_numbers`: Phone Numbers
+- `addresses`: Addresses
+- `twitter_handle`: Twitter Handle
+- `facebook_handle`: Facebook Handle
+- `linkedin_handle`: LinkedIn Handle
+- `logo_url`: Logo URL (image)
+- `description`: Description
+- `creation_date_epoch_ms`: Created At (epoch ms) (number)
+- `last_saved_timestamp_epoch_ms`: Last Saved At (epoch ms) (number)
+
 ### `get_current_user`
 
 **Get Current User.** Retrieve the Streak user account tied to the connected API key, including its user key, email, and display name. Use when an agent needs the current user's identity or user key (for example to set assignees or attribute actions). Takes no input; read-only and idempotent. Needs authentication.
@@ -158,6 +280,167 @@ Kind: write, safe to repeat.
 Kind: read, safe to repeat.
 
 No inputs.
+
+Output fields:
+
+- `user_key`: User Key
+- `email`: Email (email)
+- `lowercase_email`: Lowercase Email (email)
+- `display_name`: Display Name
+- `is_oauth_complete`: OAuth Complete (boolean)
+- `creation_timestamp_epoch_ms`: Created At (epoch ms) (number)
+- `last_updated_timestamp_epoch_ms`: Last Updated At (epoch ms) (number)
+- `last_seen_timestamp_epoch_ms`: Last Seen At (epoch ms) (number)
+
+### `ai_update_box`
+
+**Update Box.** Update an existing Streak box identified by box_key. Only the inputs you provide change: name, notes (set clear_notes to remove them), stage_key (from List Stages), and field_updates, a list of {field_key, value} pairs where field_key comes from List Pipeline Fields. For DROPDOWN fields pass the option key, for DATE fields an ISO date or epoch milliseconds, for CHECKBOX fields "true" or "false". Returns the box as it is after the update. Idempotent: repeating with the same values leaves the box in the same state. Needs authentication.
+
+Kind: write, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `box_key` | string | yes |  | Box Key. The key of the box to update (from Find Boxes or List Boxes). |
+| `name` | string | no |  | Name. New name for the box. Omit to keep the current name. |
+| `notes` | string | no |  | Notes. New notes for the box, replacing the current notes. Omit to keep them. |
+| `clear_notes` | boolean | no |  | Clear Notes. Set to true to remove the current notes. Ignored when Notes is given. |
+| `stage_key` | string | no |  | Stage Key. Key of the stage to move the box to (from List Stages). |
+| `field_updates` | array | no |  | Custom Field Updates. Custom field values to set on the box. Each item: { `field_key`, `value` }. |
+
+Output fields:
+
+- `box_key`: Box Key
+- `name`: Name
+- `pipeline_key`: Pipeline Key
+- `stage_key`: Stage Key
+- `creator_key`: Creator Key
+- `notes`: Notes
+- `follower_count`: Follower Count (number)
+- `comment_count`: Comment Count (number)
+- `task_total`: Task Total (number)
+- `file_count`: File Count (number)
+- `gmail_thread_count`: Gmail Thread Count (number)
+- `creation_timestamp`: Created At (epoch ms) (number)
+- `last_updated_timestamp`: Last Updated At (epoch ms) (number)
+- `followers`: Follower Keys
+- `fields_json`: Custom Fields (JSON)
+
+### `list_pipelines`
+
+**List Pipelines.** List every Streak pipeline the connected user can access, returning each pipeline_key and name with stage and field counts. Use first to find the pipeline_key needed by List Stages, List Boxes, List Pipeline Fields and Create Box. Read-only and idempotent; takes no input. Needs authentication.
+
+Kind: search, safe to repeat.
+
+No inputs.
+
+Output fields:
+
+- `[].pipeline_key`: Pipeline Key
+- `[].name`: Name
+- `[].description`: Description
+- `[].stage_count`: Stage Count (number)
+- `[].field_count`: Field Count (number)
+- `[].creation_timestamp`: Created At (epoch ms) (number)
+- `[].last_updated_timestamp`: Last Updated At (epoch ms) (number)
+
+### `list_stages`
+
+**List Stages.** List the stages (columns such as Lead or Closed Won) of one Streak pipeline, returning each stage_key and name. Use to get the stage_key for Create Box or Update Box; requires a pipeline_key from List Pipelines. Read-only and idempotent. Needs authentication.
+
+Kind: search, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `pipeline_key` | string | yes |  | Pipeline Key. The pipeline key (from List Pipelines). |
+
+Output fields:
+
+- `[].stage_key`: Stage Key
+- `[].name`: Name
+
+### `list_boxes`
+
+**List Boxes.** List boxes (CRM records) in one Streak pipeline, most recently updated first, with stage, notes, counts and custom field values. Use to browse a pipeline or collect box_keys when there is no search text; use Find Boxes to search by text. Requires a pipeline_key from List Pipelines; page through results with limit and page. Read-only and idempotent. Needs authentication.
+
+Kind: search, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `pipeline_key` | string | yes |  | Pipeline Key. The pipeline key (from List Pipelines). |
+| `limit` | number | no |  | Limit. Maximum number of boxes to return (1-200). Defaults to 50. |
+| `page` | number | no |  | Page. Zero-based page number. Defaults to 0. |
+
+Output fields:
+
+- `[].box_key`: Box Key
+- `[].name`: Name
+- `[].pipeline_key`: Pipeline Key
+- `[].stage_key`: Stage Key
+- `[].creator_key`: Creator Key
+- `[].notes`: Notes
+- `[].follower_count`: Follower Count (number)
+- `[].comment_count`: Comment Count (number)
+- `[].task_total`: Task Total (number)
+- `[].file_count`: File Count (number)
+- `[].gmail_thread_count`: Gmail Thread Count (number)
+- `[].creation_timestamp`: Created At (epoch ms) (number)
+- `[].last_updated_timestamp`: Last Updated At (epoch ms) (number)
+- `[].followers`: Follower Keys
+- `[].fields_json`: Custom Fields (JSON)
+
+### `list_teams`
+
+**List Teams.** List the Streak teams the connected user belongs to, returning each team_key and name. Use to get the team_key needed by Create or Find Contact and Create or Find Organization. Read-only and idempotent; takes no input. Needs authentication.
+
+Kind: search, safe to repeat.
+
+No inputs.
+
+Output fields:
+
+- `[].team_key`: Team Key
+- `[].name`: Name
+
+### `list_pipeline_fields`
+
+**List Pipeline Fields.** List the custom fields defined on one Streak pipeline, returning each field_key, name, type (TEXT_INPUT, NUMBER, DATE, DROPDOWN, CHECKBOX, ...) and, for DROPDOWN fields, the option keys and names. Use to find the field_key and valid values before calling Update Box with field_updates; requires a pipeline_key from List Pipelines. Read-only and idempotent. Needs authentication.
+
+Kind: search, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `pipeline_key` | string | yes |  | Pipeline Key. The pipeline key (from List Pipelines). |
+
+Output fields:
+
+- `[].field_key`: Field Key
+- `[].name`: Name
+- `[].type`: Type
+- `[].dropdown_options`: Dropdown Options
+- `[].dropdown_options[].key`: Option Key
+- `[].dropdown_options[].name`: Option Name
+
+### `list_box_tasks`
+
+**List Box Tasks.** List the tasks (to-do items) attached to one Streak box, with text, status (NOT_DONE or DONE), due date and assignees. Use to check open follow-ups on a record before creating a new task; requires a box_key from Find Boxes or List Boxes. Read-only and idempotent. Needs authentication.
+
+Kind: search, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `box_key` | string | yes |  | Box Key. The box key (from Find Boxes or List Boxes). |
+
+Output fields:
+
+- `[].task_key`: Task Key
+- `[].box_key`: Box Key
+- `[].text`: Text
+- `[].status`: Status
+- `[].due_date_epoch_ms`: Due Date (epoch ms) (number)
+- `[].creator_key`: Creator Key
+- `[].creation_date_epoch_ms`: Created At (epoch ms) (number)
+- `[].last_updated_date_epoch_ms`: Last Updated At (epoch ms) (number)
+- `[].assigned_to_emails`: Assigned To (Emails)
 
 ### `custom_api_call`
 

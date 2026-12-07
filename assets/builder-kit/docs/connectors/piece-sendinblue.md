@@ -195,8 +195,8 @@ Kind: write, safe to repeat.
 | `identifier_type` | string | no | `"email_id"` | Identifier Type. How the identifier above should be interpreted. One of `"email_id"`, `"phone_id"`, `"contact_id"`, `"ext_id"`, `"whatsapp_id"`, `"landline_number_id"`. |
 | `attributes` | object | no |  | Attributes. Pass the set of attributes and their values. Attribute names must already exist in your Brevo account and be passed in capital letters, for eg: {"FNAME":"Elly", "LNAME":"Roger"}. Only the attributes you list are changed; the rest are left as they are. |
 | `ext_id` | string | no |  | External ID. Sets a new external id for the contact. |
-| `email_blacklisted` | boolean | no |  | Email Blacklisted?. Set this field to blacklist the contact for emails (emailBlacklisted = true). Leave untouched to keep the contact's current setting. |
-| `sms_blacklisted` | boolean | no |  | SMS Blacklisted?. Set this field to blacklist the contact for SMS (smsBlacklisted = true). Leave untouched to keep the contact's current setting. |
+| `email_blacklisted` | string | no |  | Email Blacklisted?. Whether the contact is blacklisted for emails. Leave empty or pick Leave unchanged to keep the contact's current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
+| `sms_blacklisted` | string | no |  | SMS Blacklisted?. Whether the contact is blacklisted for SMS. Leave empty or pick Leave unchanged to keep the contact's current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
 | `list_ids` | array | no |  | Add to Lists. Lists to add the contact to. Values the product loads from the provider, such as ids; write an array of them. |
 | `unlink_list_ids` | array | no |  | Remove from Lists. Lists to remove the contact from. Values the product loads from the provider, such as ids; write an array of them. |
 | `blocked_sender_addresses` | array | no |  | Blocked Sender Addresses. Sender email addresses this contact must not receive transactional email from. Leave empty to change nothing. |
@@ -523,7 +523,7 @@ Kind: write, not safe to repeat.
 | `html_url` | string | no |  | HTML URL. URL Brevo fetches the HTML content from. Mutually exclusive with HTML Content. |
 | `reply_to_email` | string | no |  | Reply To. |
 | `to_field` | string | no |  | To Field. Personalization used for the display name in the To field, for example {{contact.FIRSTNAME}}. |
-| `is_active` | boolean | no |  | Active. Leave untouched to keep the template's current active state. |
+| `is_active` | string | no |  | Active. Whether the template is active. Leave empty or pick Leave unchanged to keep the template's current active state. One of `"yes"`, `"no"`, `"unchanged"`. |
 | `tag` | string | no |  | Tag. |
 | `attachment_url` | string | no |  | Attachment URL. |
 

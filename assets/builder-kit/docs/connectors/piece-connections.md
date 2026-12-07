@@ -1,6 +1,6 @@
 # Connections
 
-Read connections dynamically
+Look up a connection's credentials while the flow runs
 
 ```yaml
 type: activepiece
@@ -24,4 +24,4 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `connection_name` | string | yes |  | Connection External ID. |
+| `connection_name` | string | yes |  | Connection External ID. Hover the app icon on the Connections page to copy it. |

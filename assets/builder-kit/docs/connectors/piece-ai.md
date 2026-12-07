@@ -1,6 +1,6 @@
 # AI
 
-No description.
+Ask, summarize, classify, extract and create images with AI.
 
 ```yaml
 type: activepiece
@@ -18,34 +18,32 @@ None.
 
 ### `askAi`
 
-**Ask AI.** Sends a free-form prompt to a text model and returns its answer, optionally continuing a multi-turn thread via a Conversation Key or grounding the reply with web search. Pick it for open-ended reasoning, drafting, or judgement over flow data; prefer summarizeText to condense text, classifyText for a fixed label set, extractStructuredData for typed fields, or run_agent when the task needs tools and multiple steps. Requires a provider/model plus a prompt; not idempotent, since each call generates a fresh answer and a Conversation Key appends the exchange to stored history.
+**Ask AI.** Sends a free-form prompt to a text model and returns its answer, optionally continuing a multi-turn thread via a Conversation Key or grounding the reply with web search. Pick it for open-ended reasoning, drafting, or judgement over flow data; prefer summarizeText to condense text, classifyText for a fixed label set, extractStructuredData for typed fields, or run_agent when the task needs tools and multiple steps. Requires an AI Model (a tier or a provider/model) plus a prompt; not idempotent, since each call generates a fresh answer and a Conversation Key appends the exchange to stored history.
 
 Kind: read, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. A value the product loads from the provider, such as an id; write the value itself. |
-| `model` | string | yes |  | Model. A value the product loads from the provider, such as an id; write the value itself. |
+| `aiProviderModel` | object | yes |  | Model. A tier your admin set up, or a specific model. |
 | `prompt` | string | yes |  | Prompt. |
-| `conversationKey` | string | no |  | Conversation Key. |
-| `creativity` | number | no |  | Creativity. Controls the creativity of the AI response. A higher value will make the AI more creative and a lower value will make it more deterministic. |
-| `maxOutputTokens` | number | no | `2000` | Max Tokens. |
-| `webSearch` | boolean | no | `false` | Web Search. Whether to use web search to find information for the AI to use in its response. |
+| `conversationKey` | string | no |  | Conversation Key. Same key in this flow continues the chat. Empty starts fresh. |
+| `creativity` | number | no |  | Creativity. From 0 to 100. Lower is focused, higher is creative. |
+| `maxOutputTokens` | number | no | `2000` | Max Tokens. Longest reply allowed, in tokens. Raise it if a long reply fails or stops short. |
+| `webSearch` | boolean | no | `false` | Web Search. Let the AI search the web before it answers. |
 | `webSearchOptions` | object | no |  | Web Search Options. An object whose fields depend on other inputs; the product shows them. |
 
 ### `summarizeText`
 
-**Summarize Text.** Condenses one block of supplied text into a shorter summary using a chosen text model. Pick it when the goal is a shorter version of text you already have; use extractStructuredData for specific typed fields, classifyText for a label, or askAi for open-ended questions. Requires a provider/model, the text inline (it fetches no URLs and reads no files) and the Prompt prop, which carries a default guide instruction but is still required; not idempotent, as generation is non-deterministic, so identical text returns differently worded summaries.
+**Summarize Text.** Condenses one block of supplied text into a shorter summary using a chosen text model. Pick it when the goal is a shorter version of text you already have; use extractStructuredData for specific typed fields, classifyText for a label, or askAi for open-ended questions. Requires an AI Model (a tier or a provider/model), the text inline (it fetches no URLs and reads no files) and the Prompt prop, which carries a default guide instruction but is still required; not idempotent, as generation is non-deterministic, so identical text returns differently worded summaries.
 
 Kind: read, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. A value the product loads from the provider, such as an id; write the value itself. |
-| `model` | string | yes |  | Model. A value the product loads from the provider, such as an id; write the value itself. |
+| `aiProviderModel` | object | yes |  | Model. A tier your admin set up, or a specific model. |
 | `text` | string | yes |  | Text. |
-| `prompt` | string | yes | `"Summarize the following text in a clear and concise manner, capturing the key points and main ideas while keeping the summary brief and informative."` | Prompt. |
-| `maxOutputTokens` | number | no | `2000` | Max Tokens. |
+| `prompt` | string | yes | `"Summarize the following text in a clear and concise manner, capturing the key points and main ideas while keeping the summary brief and informative."` | Prompt. How to summarize. Edit it to change length, tone or focus. |
+| `maxOutputTokens` | number | no | `2000` | Max Tokens. Longest reply allowed, in tokens. Raise it if a long reply fails or stops short. |
 
 ### `generateImage`
 
@@ -58,7 +56,7 @@ Kind: read, not safe to repeat.
 | `provider` | string | yes |  | Provider. A value the product loads from the provider, such as an id; write the value itself. |
 | `model` | string | yes |  | Model. A value the product loads from the provider, such as an id; write the value itself. |
 | `prompt` | string | yes |  | Prompt. |
-| `inputImages` | array | no |  | Input Images. Provide images for editing, variation, or merging. Support depends on the selected model. Each item: { `file` }. |
+| `inputImages` | array | no |  | Input Images. Images to edit or combine. Not every model accepts them. Each item: { `file` }. |
 | `advancedOptions` | object | no |  | Advanced Options. An object whose fields depend on other inputs; the product shows them. |
 
 ### `classifyText`
@@ -69,10 +67,9 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. A value the product loads from the provider, such as an id; write the value itself. |
-| `model` | string | yes |  | Model. A value the product loads from the provider, such as an id; write the value itself. |
-| `text` | string | yes |  | Text to Classify. |
-| `categories` | array | yes |  | Categories. Categories to classify text into. |
+| `aiProviderModel` | object | yes |  | Model. A tier your admin set up, or a specific model. |
+| `text` | string | yes |  | Text. |
+| `categories` | array | yes |  | Categories. The AI picks exactly one of these. |
 
 ### `extractStructuredData`
 
@@ -82,14 +79,13 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. A value the product loads from the provider, such as an id; write the value itself. |
-| `model` | string | yes |  | Model. A value the product loads from the provider, such as an id; write the value itself. |
-| `text` | string | no |  | Text. Text to extract structured data from. |
-| `files` | array | no |  | Files. Each item: { `file`? }. |
-| `prompt` | string | no | `"Extract the following data from the provided data."` | Guide Prompt. Prompt to guide the AI. |
-| `mode` | string | yes | `"simple"` | Data Schema Type. For complex schema, you can use advanced mode. One of `"simple"`, `"advanced"`. |
+| `aiProviderModel` | object | yes |  | Model. A tier your admin set up, or a specific model. |
+| `text` | string | no |  | Text. Text to extract from. Fill this, Files, or both. |
+| `files` | array | no |  | Files. Images or PDFs to extract from. Each item: { `file`? }. |
+| `prompt` | string | no | `"Extract the following data from the provided data."` | Prompt. Extra guidance for the AI, like a date format to use. |
+| `mode` | string | yes | `"simple"` | Data Schema Type. One of `"simple"`, `"advanced"`. |
 | `schema` | object | yes |  | Data Definition. An object whose fields depend on other inputs; the product shows them. |
-| `maxOutputTokens` | number | no | `2000` | Max Tokens. |
+| `maxOutputTokens` | number | no | `2000` | Max Tokens. Longest reply allowed, in tokens. Raise it if a long reply fails or stops short. |
 
 ### `run_agent`
 
@@ -100,8 +96,8 @@ Kind: write, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `agentId` | string | no |  | Agent. Run a saved agent. Its instructions, tools and model come from the agent itself, so improving it improves every flow that uses it. |
-| `prompt` | string | yes |  | Prompt. Describe what you want the assistant to do. |
+| `prompt` | string | yes |  | Prompt. Describe what you want the agent to do. |
 | `aiProviderModel` | object | no |  | AI Model. Leave empty when the step runs a saved agent: the model comes from the agent. |
 | `agentTools` | array | no |  | Agent Tools. Each item: { `type`, `toolName`, `pieceMetadata`?, `externalFlowId`?, `serverUrl`?, `protocol`?, `auth`?, `sourceType`?, `sourceId`?, `sourceName`? }. |
-| `maxSteps` | number | no | `20` | Max steps. The number of iterations the agent can do. Comes from the agent when the step runs a saved one. |
+| `maxSteps` | number | no | `20` | Max Steps. Maximum number of steps before the agent stops. |
 | `structuredOutput` | array | no |  | Structured Output. Each item: { `displayName`, `description`?, `type` }. |

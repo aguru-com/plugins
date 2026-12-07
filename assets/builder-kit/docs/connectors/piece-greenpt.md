@@ -14,7 +14,7 @@ Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how
 
 ### `SECRET_TEXT`: API Key
 
-> API Key for Greenpt
+> Create a key at https://account.greenpt.ai/api/keys (needs an active subscription).
 
 ## Actions
 
@@ -26,8 +26,8 @@ Kind: read, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `model` | string | yes |  | Model. The model to use. One of `"green-l"`, `"green-l-raw"`, `"green-r"`, `"green-r-raw"`. |
-| `messages` | string | yes |  | Message. Message to send. |
+| `model` | string | yes |  | Model. One of `"green-l"`, `"green-l-raw"`, `"green-r"`, `"green-r-raw"`. |
+| `messages` | string | yes |  | Message. What you want the model to answer or write. |
 
 ### `createEmbeddings`
 
@@ -37,28 +37,28 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `input` | string | yes |  | Input Text. Input text to embed. Can be a single string or multiple texts separated by newlines. |
-| `encoding_format` | string | no | `"float"` | Encoding Format. The format to return the embeddings in. One of `"float"`, `"base64"`. |
+| `input` | string | yes |  | Text. One text per line; each line becomes its own vector. |
+| `encoding_format` | string | no | `"float"` | Encoding Format. Float returns lists of numbers; Base64 returns compact strings. One of `"float"`, `"base64"`. |
 
 ### `transcribeAudio`
 
-**Transcribe Audio.** Transcribes a pre-recorded audio file with a GreenPT speech-to-text model (green-s or green-s-pro), with optional speaker diarization, punctuation, smart formatting, filler words, numeral conversion, and sentiment, topic, or intent analysis. Requires the audio as a file input, supplied either as base64 data or as a URL the engine fetches, language is auto-detected unless a code is supplied, and only the plain transcript text is returned. Use this for speech input; use Ask GreenPT for text generation. Read-only inference and idempotent: nothing is created and the same file with the same options yields the same transcript. Needs authentication.
+**Transcribe Audio.** Transcribes a pre-recorded audio file with a GreenPT speech-to-text model (green-s or green-s-pro), with optional speaker diarization, punctuation, smart formatting, filler words, numeral conversion, and sentiment, topic, or intent analysis. Requires the audio as a file input, supplied either as base64 data or as a URL the engine fetches, language defaults to English unless a code is supplied, and only the plain transcript text is returned. Use this for speech input; use Ask GreenPT for text generation. Read-only inference and idempotent: nothing is created and the same file with the same options yields the same transcript. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `audioUrl` | file | yes |  | Audio File. Audio file to transcribe (WAV, MP3, FLAC, etc.) Files are not supported; an action that needs one fails. |
-| `model` | string | no | `"green-s"` | Model. Speech-to-text model to use. One of `"green-s"`, `"green-s-pro"`. |
-| `language` | string | no |  | Language. Language code (e.g., en, fr, de). Auto-detected if not specified. |
-| `diarize` | boolean | no | `false` | Speaker Diarization. Enable speaker diarization to identify different speakers. |
-| `punctuate` | boolean | no | `true` | Punctuate. Add punctuation and capitalization to transcript. |
-| `smart_format` | boolean | no | `false` | Smart Format. Apply formatting to transcript output for improved readability. |
-| `filler_words` | boolean | no | `false` | Include Filler Words. Include filler words like "uh" and "um" in transcript. |
-| `numerals` | boolean | no | `false` | Convert Numerals. Convert numbers from written format to numerical format. |
-| `sentiment` | boolean | no | `false` | Analyze Sentiment. Analyze sentiment throughout the transcript. |
-| `topics` | boolean | no | `false` | Detect Topics. Detect topics throughout the transcript. |
-| `intents` | boolean | no | `false` | Recognize Intents. Recognize speaker intent throughout the transcript. |
+| `audioUrl` | file | yes |  | Audio File. The recording to transcribe, such as WAV, MP3 or FLAC. Files are not supported; an action that needs one fails. |
+| `model` | string | no | `"green-s"` | Model. Pro handles mixed languages. One of `"green-s"`, `"green-s-pro"`. |
+| `language` | string | no |  | Language. Empty: English. |
+| `punctuate` | boolean | no | `true` | Add Punctuation. Add punctuation and capital letters. |
+| `smart_format` | boolean | no | `false` | Smart Format. Format dates and amounts. English and Green S only. |
+| `filler_words` | boolean | no | `false` | Include Filler Words. Keep words like "uh" and "um". |
+| `numerals` | boolean | no | `false` | Use Digits for Numbers. Write numbers as digits, such as 42 instead of forty-two. |
+| `diarize` | boolean | no | `false` | Identify Speakers. Detects who is speaking; labels are not in this step's output. |
+| `sentiment` | boolean | no | `false` | Analyze Sentiment. Runs sentiment analysis; results are not in this step's output. |
+| `topics` | boolean | no | `false` | Detect Topics. Detects topics; results are not in this step's output. |
+| `intents` | boolean | no | `false` | Recognize Intents. Recognizes intents; results are not in this step's output. |
 
 ### `custom_api_call`
 

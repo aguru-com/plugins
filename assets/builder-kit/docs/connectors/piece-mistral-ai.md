@@ -37,13 +37,13 @@ Kind: read, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `model` | string | yes |  | Model. Select a Mistral model. List is fetched live from your account. A value the product loads from the provider, such as an id; write the value itself. |
-| `prompt` | string | yes |  | Question. |
-| `temperature` | number | no | `1` | Temperature. Controls randomness: Lowering results in less random completions. As the temperature approaches zero, the model will become deterministic and repetitive. |
-| `top_p` | number | no | `1` | Top P. An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered. |
-| `max_tokens` | number | no |  | Max Tokens. |
-| `random_seed` | number | no |  | Random Seed. |
-| `timeout` | number | no | `30000` | Timeout (ms). |
+| `model` | string | yes |  | Model. The Mistral model that writes the reply. A value the product loads from the provider, such as an id; write the value itself. |
+| `prompt` | string | yes |  | Question. What you want the model to answer or do. |
+| `temperature` | number | no | `1` | Temperature. From 0 to 1.5. Lower is more focused, higher is more varied. |
+| `top_p` | number | no | `1` | Top P. From 0 to 1. Adjust this or Temperature, not both. |
+| `max_tokens` | number | no |  | Max Tokens. Longest reply in tokens, about 4 characters each. |
+| `random_seed` | number | no |  | Random Seed. Set a seed to make repeated calls return the same output. |
+| `timeout` | number | no | `30000` | Timeout. Milliseconds to wait for a response. Empty: 30 seconds. |
 
 ### `create_embeddings`
 
@@ -53,8 +53,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `input` | array | yes |  | Input. The input text for which to create an embedding. |
-| `timeout` | number | no | `30000` | Timeout (ms). |
+| `input` | array | yes |  | Texts. Each text gets its own vector from the mistral-embed model. |
+| `timeout` | number | no | `30000` | Timeout. Milliseconds to wait for a response. Empty: 30 seconds. |
 
 Output fields:
 
@@ -75,8 +75,8 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `file` | file | yes |  | File. The file to upload (max 512MB).For fine tuning purspose provide .jsonl file. Files are not supported; an action that needs one fails. |
-| `purpose` | string | yes |  | Purpose. Purpose of the file. One of `"fine-tune"`, `"batch"`, `"ocr"`. |
+| `file` | file | yes |  | File. The file to send to Mistral, up to 512 MB. Files are not supported; an action that needs one fails. |
+| `purpose` | string | yes |  | Purpose. What Mistral may use the file for. Fine-tuning needs a .jsonl file. One of `"ocr"`, `"batch"`, `"fine-tune"`. |
 
 Output fields:
 
@@ -96,12 +96,12 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `model` | string | yes | `"mistral-ocr-latest"` | Model. One of `"mistral-ocr-latest"`, `"mistral-ocr-2505"`. |
-| `documentSource` | string | yes | `"url"` | Document Source. Where the document or image to OCR comes from. One of `"url"`, `"fileId"`. |
+| `model` | string | yes | `"mistral-ocr-latest"` | Model. Latest is recommended. Version 2505 never changes. One of `"mistral-ocr-latest"`, `"mistral-ocr-2505"`. |
+| `documentSource` | string | yes | `"url"` | Document Source. Where the PDF or image to read comes from. One of `"url"`, `"fileId"`. |
 | `sourceFields` | object | yes |  | Document. An object whose fields depend on other inputs; the product shows them. |
-| `pages` | array | no |  | Pages. Optional zero-based page indices to process. Leave empty for all pages. |
-| `includeImageBase64` | boolean | no | `false` | Include Image Base64. Return embedded images encoded as base64 alongside the Markdown. |
-| `timeout` | number | no | `120000` | Timeout (ms). |
+| `pages` | array | no |  | Pages. Page numbers to read, starting at 0. Empty: every page. |
+| `includeImageBase64` | boolean | no | `false` | Include Images. Also return the images found in the document, as base64. |
+| `timeout` | number | no | `120000` | Timeout. Milliseconds to wait for a response. Empty: 2 minutes. |
 
 ### `list_models`
 

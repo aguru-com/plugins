@@ -72,3 +72,6 @@ Read `docs/sca.md` and templates 03 and 04 first.
 12. **Live runs** (the `run` skill) to your own address: verify each configured ending,
     including abandonment, and inspect the block's input and output. Expect
     the first email to wait on the Approvals page: approval is on by default.
+13. **E2e test** (the `e2e` skill, mandatory): in the sandbox, reply as the
+    stakeholder for each ending of the need, including an incomplete answer
+    that should draw a follow-up question.

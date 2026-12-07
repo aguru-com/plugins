@@ -24,8 +24,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `first_coin` | string | yes |  | First Coin Symbol. The currency to fetch the price for (e.g. 'BTC' in 'BTC/USDT') |
-| `second_coin` | string | yes |  | Second Coin Symbol. The currency to fetch the price in (e.g. 'USDT' in 'BTC/USDT') |
+| `first_coin` | string | yes |  | Base Asset. The coin you want the price of. |
+| `second_coin` | string | yes |  | Quote Asset. The currency the price is given in. |
 
 ### `binance_get_price`
 
@@ -35,7 +35,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `symbol` | string | yes |  | Symbol. The trading pair: base asset followed by quote asset, for example BTCUSDT or ETHBTC. Spaces and '/' are removed and letters are upper-cased, so 'btc/usdt' also works. Use List Trading Pairs to find a symbol. |
+| `symbol` | string | yes |  | Symbol. Base asset then quote asset. Case, spaces and '/' are ignored. |
 
 Output fields:
 
@@ -50,7 +50,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `symbols` | array | yes |  | Symbols. Trading pairs to price, for example BTCUSDT and ETHUSDT (base asset followed by quote asset). Up to 100. Spaces and '/' are removed, letters are upper-cased and duplicates are dropped. A comma-separated list in one item also works. |
+| `symbols` | array | yes |  | Symbols. Up to 100 pairs, each base asset then quote asset. Commas also work. |
 
 Output fields:
 
@@ -68,8 +68,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `symbol` | string | yes |  | Symbol. The trading pair: base asset followed by quote asset, for example BTCUSDT or ETHBTC. Spaces and '/' are removed and letters are upper-cased, so 'btc/usdt' also works. Use List Trading Pairs to find a symbol. |
-| `type` | string | no | `"FULL"` | Detail Level. Full (default) adds price change and percent, weighted average price, previous close, last quantity and best bid/ask. Mini returns only open, high, low and last price, volumes and trade count. One of `"FULL"`, `"MINI"`. |
+| `symbol` | string | yes |  | Symbol. Base asset then quote asset. Case, spaces and '/' are ignored. |
+| `type` | string | no | `"FULL"` | Detail Level. Full adds price change, average, previous close and best bid/ask. One of `"FULL"`, `"MINI"`. |
 
 Output fields:
 
@@ -103,8 +103,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `symbol` | string | yes |  | Symbol. The trading pair: base asset followed by quote asset, for example BTCUSDT or ETHBTC. Spaces and '/' are removed and letters are upper-cased, so 'btc/usdt' also works. Use List Trading Pairs to find a symbol. |
-| `window_size` | string | no | `"1h"` | Window Size. How far back the window reaches: a number and a unit, 1m to 59m (minutes), 1h to 23h (hours) or 1d to 7d (days), for example 15m, 4h or 7d. Units cannot be combined. Defaults to 1h. |
+| `symbol` | string | yes |  | Symbol. Base asset then quote asset. Case, spaces and '/' are ignored. |
+| `window_size` | string | no | `"1h"` | Window Size. Minutes (1m–59m), hours (1h–23h) or days (1d–7d) back from now. |
 
 Output fields:
 
@@ -133,7 +133,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `symbol` | string | yes |  | Symbol. The trading pair: base asset followed by quote asset, for example BTCUSDT or ETHBTC. Spaces and '/' are removed and letters are upper-cased, so 'btc/usdt' also works. Use List Trading Pairs to find a symbol. |
+| `symbol` | string | yes |  | Symbol. Base asset then quote asset. Case, spaces and '/' are ignored. |
 
 Output fields:
 
@@ -150,8 +150,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `symbol` | string | yes |  | Symbol. The trading pair: base asset followed by quote asset, for example BTCUSDT or ETHBTC. Spaces and '/' are removed and letters are upper-cased, so 'btc/usdt' also works. Use List Trading Pairs to find a symbol. |
-| `limit` | number | no | `20` | Depth. Price levels to return on each side, 1 to 5000. Defaults to 20. Binance rate-limit weight: 5 up to 100 levels, 25 up to 500, 50 up to 1000, 250 above that. |
+| `symbol` | string | yes |  | Symbol. Base asset then quote asset. Case, spaces and '/' are ignored. |
+| `limit` | number | no | `20` | Depth. Price levels on each side, up to 5000. Over 100 uses more rate limit. |
 
 Output fields:
 
@@ -172,8 +172,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `symbol` | string | yes |  | Symbol. The trading pair: base asset followed by quote asset, for example BTCUSDT or ETHBTC. Spaces and '/' are removed and letters are upper-cased, so 'btc/usdt' also works. Use List Trading Pairs to find a symbol. |
-| `limit` | number | no | `50` | Number of Trades. How many of the most recent trades to return, 1 to 1000. Defaults to 50. |
+| `symbol` | string | yes |  | Symbol. Base asset then quote asset. Case, spaces and '/' are ignored. |
+| `limit` | number | no | `50` | Number of Trades. How many of the latest trades to return, up to 1000. |
 
 Output fields:
 
@@ -196,12 +196,12 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `symbol` | string | yes |  | Symbol. The trading pair: base asset followed by quote asset, for example BTCUSDT or ETHBTC. Spaces and '/' are removed and letters are upper-cased, so 'btc/usdt' also works. Use List Trading Pairs to find a symbol. |
-| `interval` | string | yes | `"1h"` | Interval. Length of each candle. 1m is one minute and 1M is one month. One of `"1s"`, `"1m"`, `"3m"`, `"5m"`, `"15m"`, `"30m"`, `"1h"`, `"2h"`, `"4h"`, `"6h"`, `"8h"`, `"12h"`, `"1d"`, `"3d"`, `"1w"`, `"1M"`. |
-| `start_time` | ISO date-time string | no |  | Start Time. Optional. Return candles that open at or after this time (UTC), for example 2026-09-01T00:00:00Z. Leave empty to get the most recent candles. |
-| `end_time` | ISO date-time string | no |  | End Time. Optional. Return candles that open at or before this time (UTC). Must not be earlier than the start time. |
-| `time_zone` | string | no |  | Time Zone Offset. Optional. Offset from UTC used to align daily and longer candles, such as 8, -5 or 05:45 (from -12:00 to +14:00). Start and end times are always read as UTC. Defaults to UTC. |
-| `limit` | number | no | `100` | Number of Candles. How many candles to return, 1 to 1000. Defaults to 100. |
+| `symbol` | string | yes |  | Symbol. Base asset then quote asset. Case, spaces and '/' are ignored. |
+| `interval` | string | yes | `"1h"` | Interval. Length of each candle. One of `"1s"`, `"1m"`, `"3m"`, `"5m"`, `"15m"`, `"30m"`, `"1h"`, `"2h"`, `"4h"`, `"6h"`, `"8h"`, `"12h"`, `"1d"`, `"3d"`, `"1w"`, `"1M"`. |
+| `start_time` | ISO date-time string | no |  | Start Time. Candles that open at or after this time. |
+| `end_time` | ISO date-time string | no |  | End Time. Candles that open at or before this time. |
+| `time_zone` | string | no |  | Time Zone Offset. UTC offset used to align daily and longer candles. Default UTC. |
+| `limit` | number | no | `100` | Number of Candles. How many candles to return, up to 1000. |
 
 Output fields:
 
@@ -231,9 +231,9 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `quote_asset` | string | no |  | Quote Asset. Optional. Only pairs priced in this asset, for example USDT, BTC or EUR. Not case-sensitive. |
-| `base_asset` | string | no |  | Base Asset. Optional. Only pairs that trade this asset, for example BTC or ETH. Not case-sensitive. |
-| `limit` | number | no | `100` | Maximum Pairs. Most pairs to return, 1 to 1500. Defaults to 100. The output also says how many pairs matched in total. |
+| `quote_asset` | string | no |  | Quote Asset. Only pairs priced in this asset. |
+| `base_asset` | string | no |  | Base Asset. Only pairs that trade this asset. |
+| `limit` | number | no | `100` | Maximum Pairs. Most pairs to return, up to 1500. Output also gives the total count. |
 
 Output fields:
 
@@ -259,7 +259,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `symbol` | string | yes |  | Symbol. The trading pair: base asset followed by quote asset, for example BTCUSDT or ETHBTC. Spaces and '/' are removed and letters are upper-cased, so 'btc/usdt' also works. Use List Trading Pairs to find a symbol. |
+| `symbol` | string | yes |  | Symbol. Base asset then quote asset. Case, spaces and '/' are ignored. |
 
 Output fields:
 

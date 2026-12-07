@@ -58,7 +58,7 @@ Output fields:
 
 ### `update_task`
 
-**Update Task.** Updates fields (content, description, labels, priority, due date) on an existing Todoist task identified by task_id. Use to edit a task you already know the ID of; only the fields you pass are changed. Idempotent: re-sending the same values overwrites to the same end state with no extra effect. Needs authentication.
+**Update Task.** Updates fields (content, description, labels, priority, due date) on an existing Todoist task identified by task_id. Use to edit a task you already know the ID of; only the fields you pass are changed; an empty labels list keeps the current labels, set clear_labels to true to remove them all. Idempotent: re-sending the same values overwrites to the same end state with no extra effect. Needs authentication.
 
 Kind: write, safe to repeat.
 
@@ -68,6 +68,7 @@ Kind: write, safe to repeat.
 | `content` | string | no |  | Title. Markdown and links are supported. |
 | `description` | string | no |  | Description. Extra details shown under the title. Markdown is supported. |
 | `labels` | array | no |  | Labels. Replaces the task's labels with these names. |
+| `clear_labels` | boolean | no | `false` | Remove All Labels. Clears every label on the task. Labels above is ignored. |
 | `priority` | number | no |  | Priority. 1 is normal, 4 is urgent; Todoist shows 4 as P1. |
 | `due_date` | string | no |  | Due Date. YYYY-MM-DD or English words. Repeating dates work too. |
 
@@ -182,7 +183,7 @@ Output fields:
 
 ### `todoist_update_task`
 
-**Update Task.** Updates content, description, labels, priority, or due date on an existing Todoist task identified by task_id. Use to edit a task you already have the ID for (resolve a name via Find Task first); only the fields you pass are changed. This endpoint cannot change a task's project or section — use Move Task for that. Idempotent: re-sending the same values yields the same end state. Needs authentication.
+**Update Task.** Updates content, description, labels, priority, or due date on an existing Todoist task identified by task_id. Use to edit a task you already have the ID for (resolve a name via Find Task first); only the fields you pass are changed; an empty labels list keeps the current labels, set clear_labels to true to remove them all. This endpoint cannot change a task's project or section — use Move Task for that. Idempotent: re-sending the same values yields the same end state. Needs authentication.
 
 Kind: write, safe to repeat.
 
@@ -192,6 +193,7 @@ Kind: write, safe to repeat.
 | `content` | string | no |  | content. The task's content. It may contain some markdown-formatted text and hyperlinks. |
 | `description` | string | no |  | Description. A description for the task. This value may contain some markdown-formatted text and hyperlinks. |
 | `labels` | array | no |  | Labels. The task's labels (a list of names that may represent either personal or shared labels) |
+| `clear_labels` | boolean | no | `false` | Remove All Labels. Clears every label on the task. labels is then ignored. |
 | `priority` | number | no |  | Priority. Task priority from 1 (normal) to 4 (urgent) |
 | `due_date` | string | no |  | Due date. Can be either a specific date in YYYY-MM-DD format relative to user's timezone, a specific date and time in RFC3339 format, or a human defined date (e.g. 'next Monday') using local time. |
 
@@ -481,7 +483,7 @@ Kind: search, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `since` | string | yes |  | Since. Start of the due-date window, date "YYYY-MM-DD" or RFC3339 datetime (e.g. "2026-06-01"). |
-| `until` | string | yes |  | Until. End of the due-date window, date "YYYY-MM-DD" or RFC3339 datetime (e.g. "2026-06-27"). Must be within the allowed window of Since. |
+| `until` | string | yes |  | Until. Last due date to include (YYYY-MM-DD); any time part is ignored. |
 | `project_id` | string | no |  | Project ID. Optional. Limit results to this project (16-character base32 ID from List Projects). |
 | `section_id` | string | no |  | Section ID. Optional. Limit results to this section (16-character base32 ID from List Sections). |
 | `parent_id` | string | no |  | Parent Task ID. Optional. Limit results to sub-tasks of this parent task. |
@@ -525,7 +527,7 @@ Kind: write, not safe to repeat.
 | `name` | string | yes |  | Name. Name of the new project. |
 | `color` | string | no |  | Color. Color of the project icon. A Todoist color name, e.g. 'berry_red', 'blue', 'charcoal'. |
 | `parent_id` | string | no |  | Parent Project ID. ID of a parent project to nest this project under, making it a sub-project. Resolve the name to an ID via List Projects. Leave blank for a top-level project. |
-| `view_style` | string | no |  | View Style. How the project is displayed in Todoist. One of `"list"`, `"board"`. |
+| `view_style` | string | no |  | View Style. list, board, calendar or table; calendar/table need Todoist premium. One of `"list"`, `"board"`, `"calendar"`, `"table"`. |
 | `description` | string | no |  | Description. Description for the project. |
 | `is_favorite` | boolean | no |  | Is Favorite. Whether the project is marked as a favorite. |
 
@@ -556,9 +558,9 @@ Kind: write, safe to repeat.
 | `project_id` | string | yes |  | Project ID. ID of the project to update. Resolve via List Projects or Search Projects. |
 | `name` | string | no |  | Name. New name for the project. |
 | `color` | string | no |  | Color. New color of the project icon. A Todoist color name, e.g. 'berry_red', 'blue', 'charcoal'. |
-| `view_style` | string | no |  | View Style. How the project is displayed in Todoist. One of `"list"`, `"board"`. |
+| `view_style` | string | no |  | View Style. list, board, calendar or table; calendar/table need Todoist premium. One of `"list"`, `"board"`, `"calendar"`, `"table"`. |
 | `description` | string | no |  | Description. New description for the project. |
-| `is_favorite` | boolean | no |  | Is Favorite. Whether the project is marked as a favorite. |
+| `is_favorite` | string | no | `""` | Is Favorite. Mark the project as a favorite, remove it from favorites, or leave the current setting unchanged. One of `""`, `"yes"`, `"no"`. |
 
 Output fields:
 
@@ -883,7 +885,7 @@ Kind: write, safe to repeat.
 | `name` | string | no |  | Name. New label name. Between 1 and 128 characters. |
 | `color` | string | no |  | Color. The label's color, as a Todoist color name (e.g. 'berry_red', 'blue', 'charcoal'). |
 | `order` | number | no |  | Order. Number used to sort the label in the list view (lower comes first). |
-| `is_favorite` | boolean | no |  | Is Favorite. Whether the label is marked as a favorite. |
+| `is_favorite` | string | no | `""` | Is Favorite. Mark the label as a favorite, remove it from favorites, or leave the current setting unchanged. One of `""`, `"yes"`, `"no"`. |
 
 Output fields:
 
@@ -1154,7 +1156,7 @@ Output fields:
 
 ### `todoist_list_activity_log`
 
-**List Activity Log.** Retrieves the Todoist activity log — the history of events (added, updated, completed, deleted) across projects, tasks, and comments. Use for audit or reporting; narrow with object_type, event_type, a project/task scope, or a date range. Read-only and idempotent. Needs authentication.
+**List Activity Log.** Retrieves the Todoist activity log — the history of events (added, updated, completed, deleted) across projects, tasks, and comments. Use for audit or reporting; narrow with object_type, event_type, a project/task scope, or a date range. Returns at most `limit` events (one page of 50 when omitted); `has_more` is true when older events were left out, so raise `limit` or narrow the range. Read-only and idempotent. Needs authentication.
 
 Kind: search, safe to repeat.
 
@@ -1167,7 +1169,7 @@ Kind: search, safe to repeat.
 | `parent_item_id` | string | no |  | Parent Task ID. Restrict to one task and all of its comments. Resolve the ID via Find Task. |
 | `date_from` | string | no |  | Date From. Only events on or after this instant, ISO 8601 (e.g. "2026-01-01T00:00:00Z"). |
 | `date_to` | string | no |  | Date To. Only events before this instant (exclusive), ISO 8601 (e.g. "2026-02-01T00:00:00Z"). |
-| `limit` | number | no |  | Limit. Maximum number of events to return per page. |
+| `limit` | number | no |  | Limit. Max events to return in total. Blank returns one page (50). |
 
 Output fields:
 
@@ -1182,6 +1184,7 @@ Output fields:
 - `events[].initiator_id`: Initiator User ID
 - `events[].extra_data`: Extra Data
 - `count`: Count (number)
+- `has_more`: Has More (boolean)
 
 ### `custom_api_call`
 

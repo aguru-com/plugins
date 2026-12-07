@@ -82,10 +82,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `file` | file | yes |  | File. The file to upload to S3. Files are not supported; an action that needs one fails. |
-| `fileName` | string | no |  | File Name (Optional). The name to save the file as in S3 (e.g. "report-2024.csv"). If left blank, a unique name is generated automatically. |
-| `acl` | string | no |  | Access Control (ACL). Who can access this file after upload. Use "Private" for internal files, "Public Read" to make the file publicly accessible via URL. One of `"private"`, `"public-read"`, `"public-read-write"`, `"authenticated-read"`, `"aws-exec-read"`, `"bucket-owner-read"`, `"bucket-owner-full-control"`. |
-| `type` | string | no |  | Content Type. Content Type of the uploaded file, if not set the API will try to figure out the content type. |
+| `file` | file | yes |  | File. The file to upload. Files are not supported; an action that needs one fails. |
+| `fileName` | string | no |  | File Path. Empty: a generated name. The file's extension is added if missing. |
+| `acl` | string | no |  | Access Control. Who can open the file. Empty: the bucket's default. One of `"private"`, `"public-read"`, `"public-read-write"`, `"authenticated-read"`, `"aws-exec-read"`, `"bucket-owner-read"`, `"bucket-owner-full-control"`. |
+| `type` | string | no |  | Content Type. MIME type of the file. Empty: detected from its extension. |
 
 Output fields:
 
@@ -100,18 +100,18 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `key` | string | yes |  | File Path. The full path to the file within your S3 bucket (e.g. "documents/report.csv" or "myfile.txt"). This is also called the S3 "key". |
+| `key` | string | yes |  | File Path. Path of the file in the bucket, also called its key. |
 
 ### `generate-signed-url`
 
-**Generate signed URL.** Generates a time-limited pre-signed download (GET) URL for an existing object in the configured S3 bucket, letting anyone with the link fetch the file without AWS credentials until it expires. Use when you need to share read access to a stored file. Read-only and idempotent (no object is modified), though each call returns a freshly signed URL. Needs authentication.
+**Generate Signed URL.** Generates a time-limited pre-signed download (GET) URL for an existing object in the configured S3 bucket, letting anyone with the link fetch the file without AWS credentials until it expires. Use when you need to share read access to a stored file. Read-only and idempotent (no object is modified), though each call returns a freshly signed URL. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `key` | string | yes |  | File Path. The full path to the file within your S3 bucket (e.g. "documents/report.csv" or "myfile.txt"). This is also called the S3 "key". |
-| `expiresIn` | number | yes | `10` | Expires In (minutes). How long the URL should remain valid (in minutes). |
+| `key` | string | yes |  | File Path. Path of the file in the bucket, also called its key. |
+| `expiresIn` | number | yes | `10` | Expires In. Minutes until the link stops working. |
 
 ### `generate-signed-upload-url`
 
@@ -121,8 +121,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `key` | string | yes |  | File Key. The destination path and filename inside the bucket, e.g. "uploads/photo.jpg". |
-| `expiresIn` | number | yes | `10` | Expires In (minutes). How long the upload URL should remain valid (in minutes). |
+| `key` | string | yes |  | File Path. Where the uploaded file will be saved in the bucket. |
+| `expiresIn` | number | yes | `10` | Expires In. Minutes until the link stops working. |
 
 Output fields:
 
@@ -136,8 +136,8 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `fileKey` | string | yes |  | File Path. The full path to the file you want to move (e.g. "old-folder/report.csv"). |
-| `folderKey` | string | yes |  | Destination Folder. The folder path to move the file into (e.g. "archive/" or "new-folder"). The file name is kept the same. |
+| `fileKey` | string | yes |  | File Path. Path of the file to move. |
+| `folderKey` | string | yes |  | Destination Folder. Folder to move it into. The file keeps its name. |
 
 Output fields:
 
@@ -156,7 +156,7 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `key` | string | yes |  | File Path. The full path to the file within your S3 bucket (e.g. "documents/report.csv" or "myfile.txt"). This is also called the S3 "key". |
+| `key` | string | yes |  | File Path. Path of the file in the bucket, also called its key. |
 
 Output fields:
 
@@ -172,8 +172,8 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `prefix` | string | no |  | Folder Path (Optional). Filter results to a specific folder. Enter the folder path including the trailing slash (e.g. "invoices/" or "reports/2024/"). Leave empty to list all files in the bucket. |
-| `maxKeys` | number | no | `1000` | Maximum Files. Maximum number of files to return (1–1000). Defaults to 1000. Use a lower number if you only need the most recent files. |
+| `prefix` | string | no |  | Folder Path. Only list files in this folder. Empty: the whole bucket. |
+| `maxKeys` | number | no | `1000` | Maximum Files. How many files to return, up to 1,000. |
 
 Output fields:
 
@@ -193,12 +193,12 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `key` | string | yes |  | S3 File Key. The key (path) of the encrypted file in S3. |
-| `secretArn` | string | yes |  | Secret ARN. The ARN of the secret in AWS Secrets Manager containing the PGP private key. |
-| `passphraseArn` | string | no |  | Passphrase ARN. Optional ARN of the secret in AWS Secrets Manager containing the passphrase for the private key (if the key is encrypted) |
-| `secretsManagerRegion` | string | no |  | Secrets Manager Region. The AWS region where the Secrets Manager secret is stored (defaults to S3 region if not provided) |
-| `allowUnauthenticatedMessages` | boolean | no | `false` | Allow Unauthenticated Messages. Allow decryption of messages without integrity protection (no MDC). WARNING: Without MDC, a malicious actor can silently modify the ciphertext, so the decrypted output may have been tampered with. Only enable this when working with legacy files where integrity protection was never used. |
-| `allowInsecureDecryptionWithSigningKeys` | boolean | no | `false` | Allow Decryption With Signing Keys. Allow decryption using a key not marked for encryption (e.g. a signing-only key). Enable this if your PGP key was not flagged for encryption use. |
+| `key` | string | yes |  | File Path. Path of the encrypted file in the bucket. |
+| `secretArn` | string | yes |  | Secret ARN. Secrets Manager secret that holds the PGP private key. |
+| `passphraseArn` | string | no |  | Passphrase ARN. Secret that holds the key's passphrase, if the key has one. |
+| `secretsManagerRegion` | string | no |  | Secrets Manager Region. Region of the secrets. Empty: the connection's region. |
+| `allowUnauthenticatedMessages` | boolean | no | `false` | Allow Unauthenticated Messages. For old files without integrity protection. Their content may have been altered unnoticed. |
+| `allowInsecureDecryptionWithSigningKeys` | boolean | no | `false` | Allow Decryption With Signing Keys. Use a key not marked for encryption, such as a signing-only key. |
 
 ### `amazon_s3_list_files`
 

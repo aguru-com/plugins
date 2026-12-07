@@ -666,7 +666,7 @@ Kind: write, safe to repeat.
 | `file_id` | string | yes |  | File or Folder ID. The ID of the file or folder to update. Resolve it via `drive_search_files` or `drive_get_file`. |
 | `name` | string | no |  | New Name. A new name for the file or folder. Leave empty to keep the current name. |
 | `description` | string | no |  | Description. A new description for the file or folder. Leave empty to keep the current description. |
-| `starred` | boolean | no |  | Starred. Whether to mark the file or folder as starred. |
+| `starred` | string | no |  | Starred. Whether to mark the file or folder as starred. Leave empty or pick Leave unchanged to keep the current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
 
 Output fields:
 

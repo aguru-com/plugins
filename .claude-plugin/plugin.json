@@ -1,6 +1,6 @@
 {
   "name": "aguru-workflow-builder",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Build, validate, deploy and debug Aguru workflows with tested templates.",
   "author": {
     "name": "Aguru Ltd"

@@ -26,16 +26,16 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. The AI provider to use for text generation. A value the product loads from the provider, such as an id; write the value itself. |
-| `prompt` | string | yes |  | Prompt. The main prompt or question you want the AI to respond to. |
-| `system_prompt` | string | no |  | System Prompt. System message to set the behavior and context for the AI assistant (e.g., "You are a helpful coding assistant"). |
-| `model` | string | no |  | Model. Specific model to use (e.g., gpt-4o, claude-3-sonnet-latest, gemini-2.0-flash). Leave empty for provider-specific defaults. |
-| `temperature` | number | no | `0.7` | Temperature. Controls randomness (0.0-2.0). Higher values make output more creative. |
-| `max_completion_tokens` | number | no | `1000` | Max Completion Tokens. Maximum number of tokens to generate in the response. |
-| `reasoning_effort` | string | no |  | Reasoning Effort. Level of reasoning depth for the response. A value the product loads from the provider, such as an id; write the value itself. |
-| `fallback_providers` | array | no |  | Fallback Providers. Alternative providers to try if the main provider fails. Values the product loads from the provider, such as ids; write an array of them. |
-| `include_image` | boolean | no | `false` | Include Image. Include an image in your prompt (for vision-capable models). |
-| `image_url` | string | no |  | Image URL. URL of the image to include in the prompt (only used if "Include Image" is enabled). |
+| `provider` | string | yes |  | Provider. The AI service that runs this step. A value the product loads from the provider, such as an id; write the value itself. |
+| `prompt` | string | yes |  | Prompt. What you want the AI to answer or do. |
+| `system_prompt` | string | no |  | System Prompt. Sets the assistant's role, tone and rules. |
+| `model` | string | no |  | Model. Leave empty to use a default model for the provider. |
+| `temperature` | number | no | `0.7` | Temperature. From 0 to 2. Higher values give more varied replies. |
+| `max_completion_tokens` | number | no | `1000` | Maximum Tokens. Longest reply allowed, in tokens. |
+| `reasoning_effort` | string | no |  | Reasoning Effort. How long the model thinks first. Only for reasoning models. A value the product loads from the provider, such as an id; write the value itself. |
+| `fallback_providers` | array | no |  | Fallback Providers. Tried in order if the main provider fails. Values the product loads from the provider, such as ids; write an array of them. |
+| `include_image` | boolean | no | `false` | Include Image. Sends an image with the prompt. Needs a vision model. |
+| `image_url` | string | no |  | Image URL. Public link to the image. Used when Include Image is on. |
 
 ### `summarize_text`
 
@@ -45,57 +45,57 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. The AI provider to use for text summarization. A value the product loads from the provider, such as an id; write the value itself. |
-| `text` | string | yes |  | Text to Summarize. The text content you want to summarize. Can be articles, documents, or any long-form text. |
-| `output_sentences` | number | no | `3` | Number of Summary Sentences. How many sentences should the summary contain (1-20). |
-| `language` | string | no | `"auto-detect"` | Text Language. The language of the input text. Choose "Auto Detection" if unsure. A value the product loads from the provider, such as an id; write the value itself. |
-| `model` | string | no |  | Specific Model. Specific model to use (e.g., gpt-4, gpt-4o, summarize-xlarge). Leave empty for default. |
-| `fallback_providers` | array | no |  | Fallback Providers. Alternative providers to try if the main provider fails (up to 5). Values the product loads from the provider, such as ids; write an array of them. |
-| `show_original_response` | boolean | no | `false` | Include Original Response. Include the raw provider response in the output for debugging. |
+| `provider` | string | yes |  | Provider. The AI service that runs this step. A value the product loads from the provider, such as an id; write the value itself. |
+| `text` | string | yes |  | Text. The text to summarize. |
+| `output_sentences` | number | no | `3` | Number of Sentences. How long the summary is, from 1 to 20 sentences. |
+| `language` | string | no | `"auto-detect"` | Language. Language of the text. Leave on Auto Detection if unsure. A value the product loads from the provider, such as an id; write the value itself. |
+| `model` | string | no |  | Model. Leave empty to use the provider's default model. |
+| `fallback_providers` | array | no |  | Fallback Providers. Tried in order if the main provider fails. Up to 5. Values the product loads from the provider, such as ids; write an array of them. |
+| `show_original_response` | boolean | no | `false` | Include Original Response. Adds the provider's unprocessed response to the output. |
 
 ### `extract_keywords`
 
-**Extract Keywords in Text.** Extract important keywords and their relative importance from a text via Eden AI, routed to a chosen provider. Use it to surface the salient terms of a passage for tagging, indexing, or downstream analysis. Requires a provider and the text; language defaults to auto-detection. Read-only analysis with no side effect, so it is safe to repeat. Needs authentication.
+**Extract Keywords.** Extract important keywords and their relative importance from a text via Eden AI, routed to a chosen provider. Use it to surface the salient terms of a passage for tagging, indexing, or downstream analysis. Requires a provider and the text; language defaults to auto-detection. Read-only analysis with no side effect, so it is safe to repeat. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. The AI provider to use for keyword extraction. A value the product loads from the provider, such as an id; write the value itself. |
-| `text` | string | yes |  | Text to Analyze. The text to extract keywords from. |
-| `language` | string | no | `"auto-detect"` | Text Language. The language of the input text. Choose "Auto Detection" if unsure. A value the product loads from the provider, such as an id; write the value itself. |
-| `model` | string | no |  | Specific Model. Specific model to use (e.g., gpt-4o, gpt-4, grok-2-latest). Leave empty for default. |
-| `fallback_providers` | array | no |  | Fallback Providers. Alternative providers to try if the main provider fails (up to 5). Values the product loads from the provider, such as ids; write an array of them. |
-| `show_original_response` | boolean | no | `false` | Include Original Response. Include the raw provider response in the output for debugging. |
+| `provider` | string | yes |  | Provider. The AI service that runs this step. A value the product loads from the provider, such as an id; write the value itself. |
+| `text` | string | yes |  | Text. The text to extract keywords from. |
+| `language` | string | no | `"auto-detect"` | Language. Language of the text. Leave on Auto Detection if unsure. A value the product loads from the provider, such as an id; write the value itself. |
+| `model` | string | no |  | Model. Leave empty to use the provider's default model. |
+| `fallback_providers` | array | no |  | Fallback Providers. Tried in order if the main provider fails. Up to 5. Values the product loads from the provider, such as ids; write an array of them. |
+| `show_original_response` | boolean | no | `false` | Include Original Response. Adds the provider's unprocessed response to the output. |
 
 ### `detect_language`
 
-**Detect Language of Text.** Detect the language(s) of a text with confidence scores via Eden AI, routed to a chosen provider. Use it to identify the language of incoming text before branching, translating, or routing. Requires a provider and the text. Read-only analysis with no side effect, so it is safe to repeat. Needs authentication.
+**Detect Language.** Detect the language(s) of a text with confidence scores via Eden AI, routed to a chosen provider. Use it to identify the language of incoming text before branching, translating, or routing. Requires a provider and the text. Read-only analysis with no side effect, so it is safe to repeat. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. The AI provider to use for language detection. A value the product loads from the provider, such as an id; write the value itself. |
-| `text` | string | yes |  | Text to Analyze. The text to detect language for. |
-| `model` | string | no |  | Specific Model. Specific model to use (e.g., gpt-4o, grok-2-latest). Leave empty for default. |
-| `fallback_providers` | array | no |  | Fallback Providers. Alternative providers to try if the main provider fails (up to 5). Values the product loads from the provider, such as ids; write an array of them. |
-| `show_original_response` | boolean | no | `false` | Include Original Response. Include the raw provider response in the output for debugging. |
+| `provider` | string | yes |  | Provider. The AI service that runs this step. A value the product loads from the provider, such as an id; write the value itself. |
+| `text` | string | yes |  | Text. The text whose language you want to know. |
+| `model` | string | no |  | Model. Leave empty to use the provider's default model. |
+| `fallback_providers` | array | no |  | Fallback Providers. Tried in order if the main provider fails. Up to 5. Values the product loads from the provider, such as ids; write an array of them. |
+| `show_original_response` | boolean | no | `false` | Include Original Response. Adds the provider's unprocessed response to the output. |
 
 ### `extract_entities`
 
-**Extract Named Entities in Text.** Run named-entity recognition over a text via Eden AI, routed to a chosen provider, returning detected entities with their category and importance. Use it to pull out people, places, organizations, and similar named items from a passage. Requires a provider and the text; language defaults to auto-detection. Read-only analysis with no side effect, so it is safe to repeat. Needs authentication.
+**Extract Named Entities.** Run named-entity recognition over a text via Eden AI, routed to a chosen provider, returning detected entities with their category and importance. Use it to pull out people, places, organizations, and similar named items from a passage. Requires a provider and the text; language defaults to auto-detection. Read-only analysis with no side effect, so it is safe to repeat. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. The AI provider to use for named entity recognition. A value the product loads from the provider, such as an id; write the value itself. |
-| `text` | string | yes |  | Text to Analyze. The text to extract entities from. |
-| `language` | string | no | `"auto-detect"` | Text Language. The language of the input text. Choose "Auto Detection" if unsure. A value the product loads from the provider, such as an id; write the value itself. |
-| `model` | string | no |  | Specific Model. Specific model to use (e.g., gpt-4o, gemini-1.5-flash, grok-2-latest). Leave empty for default. |
-| `fallback_providers` | array | no |  | Fallback Providers. Alternative providers to try if the main provider fails (up to 5). Values the product loads from the provider, such as ids; write an array of them. |
-| `show_original_response` | boolean | no | `false` | Include Original Response. Include the raw provider response in the output for debugging. |
+| `provider` | string | yes |  | Provider. The AI service that runs this step. A value the product loads from the provider, such as an id; write the value itself. |
+| `text` | string | yes |  | Text. The text to extract entities from. |
+| `language` | string | no | `"auto-detect"` | Language. Language of the text. Leave on Auto Detection if unsure. A value the product loads from the provider, such as an id; write the value itself. |
+| `model` | string | no |  | Model. Leave empty to use the provider's default model. |
+| `fallback_providers` | array | no |  | Fallback Providers. Tried in order if the main provider fails. Up to 5. Values the product loads from the provider, such as ids; write an array of them. |
+| `show_original_response` | boolean | no | `false` | Include Original Response. Adds the provider's unprocessed response to the output. |
 
 ### `moderate_text`
 
@@ -105,27 +105,27 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. The AI provider to use for text moderation. A value the product loads from the provider, such as an id; write the value itself. |
-| `text` | string | yes |  | Text to Moderate. The text to analyze for explicit or policy-violating content. |
-| `language` | string | no | `"auto-detect"` | Text Language. The language of the input text. Choose "Auto Detection" if unsure. A value the product loads from the provider, such as an id; write the value itself. |
-| `model` | string | no |  | Specific Model. Specific model to use (e.g., text-moderation-latest, text-moderation-stable). Leave empty for default. |
-| `fallback_providers` | array | no |  | Fallback Providers. Alternative providers to try if the main provider fails (up to 5). Values the product loads from the provider, such as ids; write an array of them. |
-| `show_original_response` | boolean | no | `false` | Include Original Response. Include the raw provider response in the output for debugging. |
+| `provider` | string | yes |  | Provider. The AI service that runs this step. A value the product loads from the provider, such as an id; write the value itself. |
+| `text` | string | yes |  | Text. The text to check. |
+| `language` | string | no | `"auto-detect"` | Language. Language of the text. Leave on Auto Detection if unsure. A value the product loads from the provider, such as an id; write the value itself. |
+| `model` | string | no |  | Model. Leave empty to use the provider's default model. |
+| `fallback_providers` | array | no |  | Fallback Providers. Tried in order if the main provider fails. Up to 5. Values the product loads from the provider, such as ids; write an array of them. |
+| `show_original_response` | boolean | no | `false` | Include Original Response. Adds the provider's unprocessed response to the output. |
 
 ### `spell_check`
 
-**Spell Check.** Spell- and grammar-check a text via Eden AI, routed to a chosen provider, returning detected errors with their offsets and suggested corrections. Use it to find and propose fixes for spelling/grammar issues in a passage. Requires a provider and the text; language defaults to auto-detection. Read-only analysis with no side effect, so it is safe to repeat. Needs authentication.
+**Check Spelling.** Spell- and grammar-check a text via Eden AI, routed to a chosen provider, returning detected errors with their offsets and suggested corrections. Use it to find and propose fixes for spelling/grammar issues in a passage. Requires a provider and the text; language defaults to auto-detection. Read-only analysis with no side effect, so it is safe to repeat. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. The AI provider to use for spell checking and grammar correction. A value the product loads from the provider, such as an id; write the value itself. |
-| `text` | string | yes |  | Text to Check. The text to check for spelling or grammar errors. |
-| `language` | string | no | `"auto-detect"` | Text Language. The language of the input text. Choose "Auto Detection" if unsure. A value the product loads from the provider, such as an id; write the value itself. |
-| `model` | string | no |  | Specific Model. Specific model to use (e.g., gpt-4o, gpt-4, grok-2-latest, command). Leave empty for default. |
-| `fallback_providers` | array | no |  | Fallback Providers. Alternative providers to try if the main provider fails (up to 5). Values the product loads from the provider, such as ids; write an array of them. |
-| `show_original_response` | boolean | no | `false` | Include Original Response. Include the raw provider response in the output for debugging. |
+| `provider` | string | yes |  | Provider. The AI service that runs this step. A value the product loads from the provider, such as an id; write the value itself. |
+| `text` | string | yes |  | Text. The text to check. |
+| `language` | string | no | `"auto-detect"` | Language. Language of the text. Leave on Auto Detection if unsure. A value the product loads from the provider, such as an id; write the value itself. |
+| `model` | string | no |  | Model. Leave empty to use the provider's default model. |
+| `fallback_providers` | array | no |  | Fallback Providers. Tried in order if the main provider fails. Up to 5. Values the product loads from the provider, such as ids; write an array of them. |
+| `show_original_response` | boolean | no | `false` | Include Original Response. Adds the provider's unprocessed response to the output. |
 
 ### `translate_text`
 
@@ -135,79 +135,79 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. The AI provider to use for text translation. A value the product loads from the provider, such as an id; write the value itself. |
-| `text` | string | yes |  | Text to Translate. The text to translate. |
-| `source_language` | string | no | `"auto-detect"` | Source Language. The language of the input text. Choose "Auto Detection" to automatically detect the language. A value the product loads from the provider, such as an id; write the value itself. |
-| `target_language` | string | yes |  | Target Language. The language to translate the text into. A value the product loads from the provider, such as an id; write the value itself. |
-| `model` | string | no |  | Specific Model. Specific model to use (e.g., gpt-4o, grok-2-latest). Leave empty for default. |
-| `fallback_providers` | array | no |  | Fallback Providers. Alternative providers to try if the main provider fails (up to 5). Values the product loads from the provider, such as ids; write an array of them. |
-| `show_original_response` | boolean | no | `false` | Include Original Response. Include the raw provider response in the output for debugging. |
+| `provider` | string | yes |  | Provider. The AI service that runs this step. A value the product loads from the provider, such as an id; write the value itself. |
+| `text` | string | yes |  | Text. The text to translate. |
+| `source_language` | string | no | `"auto-detect"` | Source Language. Leave on Auto Detection to let the provider work it out. A value the product loads from the provider, such as an id; write the value itself. |
+| `target_language` | string | yes |  | Target Language. The language to translate into. A value the product loads from the provider, such as an id; write the value itself. |
+| `model` | string | no |  | Model. Leave empty to use the provider's default model. |
+| `fallback_providers` | array | no |  | Fallback Providers. Tried in order if the main provider fails. Up to 5. Values the product loads from the provider, such as ids; write an array of them. |
+| `show_original_response` | boolean | no | `false` | Include Original Response. Adds the provider's unprocessed response to the output. |
 
 ### `invoice_parser`
 
-**Invoice Parser.** Parse an uploaded financial document (PDF/image) into structured fields via Eden AI financial parser, routed to a chosen provider. The document type can be fixed to invoice or receipt or left on auto-detection. Use it to extract line items, totals, and metadata from invoices or receipts; takes an actual file upload (not a URL) and optionally a password for protected PDFs. Read-only extraction with no side effect, so it is safe to repeat. Needs authentication.
+**Parse Invoice.** Parse an uploaded financial document (PDF/image) into structured fields via Eden AI financial parser, routed to a chosen provider. The document type can be fixed to invoice or receipt or left on auto-detection. Use it to extract line items, totals, and metadata from invoices or receipts; takes an actual file upload (not a URL) and optionally a password for protected PDFs. Read-only extraction with no side effect, so it is safe to repeat. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. The AI provider to use for financial document parsing. A value the product loads from the provider, such as an id; write the value itself. |
-| `file` | file | yes |  | File. Provide the financial document file (PDF, image, etc). Files are not supported; an action that needs one fails. |
-| `document_type` | string | no | `"invoice"` | Document Type. The type of financial document to parse. A value the product loads from the provider, such as an id; write the value itself. |
-| `language` | string | no | `"auto-detect"` | Document Language. The language of the document. Choose "Auto Detection" if unsure. A value the product loads from the provider, such as an id; write the value itself. |
-| `model` | string | no |  | Specific Model. Specific model to use (e.g., gpt-4o, gpt-4o-mini, gpt-4-turbo). Leave empty for default. |
-| `file_password` | string | no |  | PDF Password. Password for protected PDF files (if applicable). |
-| `convert_to_pdf` | boolean | no | `false` | Convert to PDF. Convert DOC/DOCX files to PDF format for better compatibility. |
-| `fallback_providers` | array | no |  | Fallback Providers. Alternative providers to try if the main provider fails (up to 5). Values the product loads from the provider, such as ids; write an array of them. |
-| `show_original_response` | boolean | no | `false` | Include Original Response. Include the raw provider response in the output for debugging. |
+| `provider` | string | yes |  | Provider. The AI service that runs this step. A value the product loads from the provider, such as an id; write the value itself. |
+| `file` | file | yes |  | File. PDF or image of the invoice or receipt. Files are not supported; an action that needs one fails. |
+| `document_type` | string | no | `"invoice"` | Document Type. Auto Detection is read as Invoice. A value the product loads from the provider, such as an id; write the value itself. |
+| `language` | string | no | `"auto-detect"` | Language. Language of the document. Leave on Auto Detection if unsure. A value the product loads from the provider, such as an id; write the value itself. |
+| `model` | string | no |  | Model. Leave empty to use the provider's default model. |
+| `file_password` | string | no |  | PDF Password. Only needed for password-protected PDFs. |
+| `convert_to_pdf` | boolean | no | `false` | Convert to PDF. Converts DOC or DOCX files to PDF before reading them. |
+| `fallback_providers` | array | no |  | Fallback Providers. Tried in order if the main provider fails. Up to 5. Values the product loads from the provider, such as ids; write an array of them. |
+| `show_original_response` | boolean | no | `false` | Include Original Response. Adds the provider's unprocessed response to the output. |
 
 ### `receipt_parser`
 
-**Receipt Parser.** Extract structured fields from a document referenced by URL via Eden AI data-extraction (OCR) endpoint, routed to a chosen provider. Use it for general field extraction from receipts and similar documents; unlike the invoice parser this takes a public file URL rather than a file upload. Requires a provider and a valid file URL; optionally a password for protected PDFs. Read-only extraction with no side effect, so it is safe to repeat. Needs authentication.
+**Parse Receipt.** Extract structured fields from a document referenced by URL via Eden AI data-extraction (OCR) endpoint, routed to a chosen provider. Use it for general field extraction from receipts and similar documents; unlike the invoice parser this takes a public file URL rather than a file upload. Requires a provider and a valid file URL; optionally a password for protected PDFs. Read-only extraction with no side effect, so it is safe to repeat. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. The AI provider to use for data extraction. A value the product loads from the provider, such as an id; write the value itself. |
-| `file_url` | string | yes |  | File URL. Public URL to the document file (PDF, image, etc). |
-| `file_password` | string | no |  | PDF Password. Password for protected PDF files (if applicable). |
-| `convert_to_pdf` | boolean | no | `false` | Convert to PDF. Convert DOC/DOCX files to PDF format for better compatibility. |
-| `attributes_as_list` | boolean | no | `false` | Attributes as List. Return extracted data with each attribute as a list instead of list of objects. |
-| `fallback_providers` | array | no |  | Fallback Providers. Alternative providers to try if the main provider fails (up to 5). Values the product loads from the provider, such as ids; write an array of them. |
-| `show_original_response` | boolean | no | `false` | Include Original Response. Include the raw provider response in the output for debugging. |
+| `provider` | string | yes |  | Provider. The AI service that runs this step. A value the product loads from the provider, such as an id; write the value itself. |
+| `file_url` | string | yes |  | File URL. Public link to the receipt or document. |
+| `file_password` | string | no |  | PDF Password. Only needed for password-protected PDFs. |
+| `convert_to_pdf` | boolean | no | `false` | Convert to PDF. Converts DOC or DOCX files to PDF before reading them. |
+| `attributes_as_list` | boolean | no | `false` | Attributes as List. Returns each field as a list instead of a list of objects. |
+| `fallback_providers` | array | no |  | Fallback Providers. Tried in order if the main provider fails. Up to 5. Values the product loads from the provider, such as ids; write an array of them. |
+| `show_original_response` | boolean | no | `false` | Include Original Response. Adds the provider's unprocessed response to the output. |
 
 ### `ocr_image`
 
-**Extract Text in Image (OCR).** Run OCR on an image or document referenced by URL via Eden AI, routed to a chosen provider, returning the extracted text plus bounding-box coordinates. Use it to pull raw text out of an image or scanned file. Requires a provider and a valid file URL; language defaults to auto-detection. Read-only extraction with no side effect, so it is safe to repeat. Needs authentication.
+**Extract Text From Image.** Run OCR on an image or document referenced by URL via Eden AI, routed to a chosen provider, returning the extracted text plus bounding-box coordinates. Use it to pull raw text out of an image or scanned file. Requires a provider and a valid file URL; language defaults to auto-detection. Read-only extraction with no side effect, so it is safe to repeat. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. The AI provider to use for text extraction. A value the product loads from the provider, such as an id; write the value itself. |
-| `file_url` | string | yes |  | File URL. Public URL to the image or document file. |
-| `language` | string | no | `"auto-detect"` | Document Language. The language of the text in the image. Choose "Auto Detection" if unsure. A value the product loads from the provider, such as an id; write the value itself. |
-| `file_password` | string | no |  | PDF Password. Password for protected PDF files (if applicable). |
-| `attributes_as_list` | boolean | no | `false` | Attributes as List. Return extracted data with each attribute as a list instead of list of objects. |
-| `fallback_providers` | array | no |  | Fallback Providers. Alternative providers to try if the main provider fails (up to 5). Values the product loads from the provider, such as ids; write an array of them. |
-| `show_original_response` | boolean | no | `false` | Include Original Response. Include the raw provider response in the output for debugging. |
+| `provider` | string | yes |  | Provider. The AI service that runs this step. A value the product loads from the provider, such as an id; write the value itself. |
+| `file_url` | string | yes |  | File URL. Public link to the image or PDF. |
+| `language` | string | no | `"auto-detect"` | Language. Language of the document. Leave on Auto Detection if unsure. A value the product loads from the provider, such as an id; write the value itself. |
+| `file_password` | string | no |  | PDF Password. Only needed for password-protected PDFs. |
+| `attributes_as_list` | boolean | no | `false` | Attributes as List. Returns each field as a list instead of a list of objects. |
+| `fallback_providers` | array | no |  | Fallback Providers. Tried in order if the main provider fails. Up to 5. Values the product loads from the provider, such as ids; write an array of them. |
+| `show_original_response` | boolean | no | `false` | Include Original Response. Adds the provider's unprocessed response to the output. |
 
 ### `image_generation`
 
-**Image Generation.** Generate one or more images from a text prompt via Eden AI, routed to a chosen provider (OpenAI/DALL-E, StabilityAI, Replicate, Amazon, Leonardo, and others) at a selected resolution. Use it for text-to-image creation when you want provider/model choice behind a single call. Requires a provider, prompt, and resolution; image count defaults to 1. Generative and non-deterministic, but stateless — repeating the call creates no extra side effect. Needs authentication.
+**Generate Image.** Generate one or more images from a text prompt via Eden AI, routed to a chosen provider (OpenAI/DALL-E, StabilityAI, Replicate, Amazon, Leonardo, and others) at a selected resolution. Use it for text-to-image creation when you want provider/model choice behind a single call. Requires a provider, prompt, and resolution; image count defaults to 1. Generative and non-deterministic, but stateless — repeating the call creates no extra side effect. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. The AI provider to use for image generation. A value the product loads from the provider, such as an id; write the value itself. |
-| `text` | string | yes |  | Prompt. Description of the desired image(s). Be specific and descriptive for best results. |
-| `resolution` | string | yes | `"1024x1024"` | Resolution. The image resolution (e.g., 512x512, 1024x1024). A value the product loads from the provider, such as an id; write the value itself. |
-| `num_images` | number | no | `1` | Number of Images. Number of images to generate (1-10). |
-| `model` | string | no |  | Specific Model. Specific model to use for image generation. Leave empty for provider default. A value the product loads from the provider, such as an id; write the value itself. |
-| `fallback_providers` | array | no |  | Fallback Providers. Alternative providers to try if the main provider fails (up to 5). Values the product loads from the provider, such as ids; write an array of them. |
-| `show_original_response` | boolean | no | `false` | Include Original Response. Include the raw provider response in the output for debugging. |
+| `provider` | string | yes |  | Provider. The AI service that runs this step. A value the product loads from the provider, such as an id; write the value itself. |
+| `text` | string | yes |  | Prompt. Describe the image you want. |
+| `resolution` | string | yes | `"1024x1024"` | Resolution. Image size in pixels. Not every model supports every size. A value the product loads from the provider, such as an id; write the value itself. |
+| `num_images` | number | no | `1` | Number of Images. From 1 to 10. |
+| `model` | string | no |  | Model. Optional. Must be a model from the chosen provider. A value the product loads from the provider, such as an id; write the value itself. |
+| `fallback_providers` | array | no |  | Fallback Providers. Tried in order if the main provider fails. Up to 5. Values the product loads from the provider, such as ids; write an array of them. |
+| `show_original_response` | boolean | no | `false` | Include Original Response. Adds the provider's unprocessed response to the output. |
 
 ### `text_to_speech`
 
@@ -217,14 +217,14 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `provider` | string | yes |  | Provider. The AI provider to use for text-to-speech synthesis. A value the product loads from the provider, such as an id; write the value itself. |
-| `text` | string | yes |  | Text. The text to convert to speech. |
-| `language` | string | no |  | Language. The language and locale for the speech synthesis (defaults to en-US if not specified). A value the product loads from the provider, such as an id; write the value itself. |
-| `option` | string | no |  | Voice Gender. Choose the voice gender for speech synthesis (defaults to Female if not specified). A value the product loads from the provider, such as an id; write the value itself. |
-| `rate` | number | no | `0` | Speaking Rate. Adjust speaking rate (-100 to 100, where 0 is normal speed). |
-| `pitch` | number | no | `0` | Voice Pitch. Adjust voice pitch (-100 to 100, where 0 is normal pitch). |
-| `volume` | number | no | `0` | Audio Volume. Adjust audio volume (-100 to 100, where 0 is normal volume). |
-| `audio_format` | string | no |  | Audio Format. The audio format for the generated speech (default: MP3). A value the product loads from the provider, such as an id; write the value itself. |
-| `sampling_rate` | number | no | `0` | Sampling Rate. Audio sampling rate in Hz (0-200000, 0 for provider default). |
-| `fallback_providers` | array | no |  | Fallback Providers. Alternative providers to try if the main provider fails (up to 5). Values the product loads from the provider, such as ids; write an array of them. |
-| `show_original_response` | boolean | no | `false` | Include Original Response. Include the raw provider response in the output for debugging. |
+| `provider` | string | yes |  | Provider. The AI service that runs this step. A value the product loads from the provider, such as an id; write the value itself. |
+| `text` | string | yes |  | Text. The text to read aloud. |
+| `language` | string | no |  | Language. Language and accent of the voice. en-US if left empty. A value the product loads from the provider, such as an id; write the value itself. |
+| `option` | string | no |  | Voice Gender. Female if left empty. A value the product loads from the provider, such as an id; write the value itself. |
+| `rate` | number | no | `0` | Speaking Rate. |
+| `pitch` | number | no | `0` | Voice Pitch. |
+| `volume` | number | no | `0` | Audio Volume. |
+| `audio_format` | string | no |  | Audio Format. The provider's default if left empty. A value the product loads from the provider, such as an id; write the value itself. |
+| `sampling_rate` | number | no | `0` | Sampling Rate. In Hz. 0 uses the provider default. |
+| `fallback_providers` | array | no |  | Fallback Providers. Tried in order if the main provider fails. Up to 5. Values the product loads from the provider, such as ids; write an array of them. |
+| `show_original_response` | boolean | no | `false` | Include Original Response. Adds the provider's unprocessed response to the output. |

@@ -103,3 +103,6 @@ AGENTS.md's live-run verification rule for the workflows you author.
 10. **Finish with the `deploy` and `run` skills.** Verify each ending in a live
     run. For a staged case, also exercise one hold-and-resume path and one
     correction loop before calling the workflow ready.
+11. **Then the `e2e` skill, which is mandatory.** Write a scenario for each
+    ending in `<project>/e2e/` and run them in the sandbox, playing every
+    stakeholder. The workflow is ready only when they pass.

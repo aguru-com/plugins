@@ -14,22 +14,18 @@ Categories: COMMUNICATION. See [the connector list](README.md) for how authentic
 
 ### `CUSTOM_AUTH`: Connection
 
-> To obtain the api token:
+> To connect Pushover:
 >
-> 1. Log in to Pushover.
-> 2. Click on your Application or on Create an Application/API Token
-> 3. Copy the API Token/Key.
+> 1. Log in at [pushover.net](https://pushover.net).
+> 2. Copy **Your User Key** from the top of the page.
+> 3. Under **Your Applications**, open your app or click **Create an Application/API Token**, then copy its **API Token/Key**.
 >
-> To obtain the user key:
-> 1. Log in to Pushover
-> 2. Copy your Your User Key
->
-> Note if you want to send the message to your group, you should specify a group key instead of the user key
+> To notify a group instead, paste its group key as the User Key.
 
 | Field | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `api_token` | string | yes |  | Api Token. Pushover Api Token. |
-| `user_key` | string | yes |  | User Key. Pushover User Key. |
+| `api_token` | string | yes |  | API Token. The API Token/Key of your Pushover application. |
+| `user_key` | string | yes |  | User Key. Your user key, or a group key to notify a group. |
 
 ## Actions
 
@@ -41,16 +37,16 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `title` | string | no |  | Title. The title of the notification. |
-| `message` | string | yes |  | Message. The message to send. |
-| `html` | boolean | no |  | Enable HTML. To enable HTML parsing. |
-| `priority` | number | no |  | Priority. The priority of the notification (-2 to 2). -2 is lowest priority. If set to 2, you should also specify Retry and Expire. |
-| `retry` | number | no |  | Retry. Works only if priority is set to 2. Specifies how often (in seconds) the Pushover servers will send the same notification to the user. |
-| `expire` | number | no |  | Expire. Works only if priority is set to 2. Specifies how many seconds your notification will continue to be retried for (every retry seconds). |
-| `url` | string | no |  | URL. A supplementary URL to show with your message. |
-| `url_title` | string | no |  | URL Title. A title for the URL specified as the url input parameter, otherwise just the URL is shown. |
-| `timestamp` | string | no |  | Timestamp. a Unix timestamp of a time to display instead of when our API received it. |
-| `device` | string | no |  | Device. The name of one of your devices to send just to that device instead of all devices. |
+| `title` | string | no |  | Title. Shown above the message. Empty uses your app name. |
+| `message` | string | yes |  | Message. The notification text, up to 1024 characters. |
+| `html` | boolean | no |  | Enable HTML. Render <b>, <i>, <u> and <a href> tags in the message. |
+| `priority` | number | no |  | Priority. -2 no alert, -1 quiet, 0 normal, 1 high, 2 emergency. |
+| `retry` | number | no |  | Repeat Every. Seconds between repeats, at least 30. |
+| `expire` | number | no |  | Keep Repeating For. Seconds, up to 10800 (3 hours). |
+| `url` | string | no |  | URL. A link shown under the message. |
+| `url_title` | string | no |  | URL Title. Text shown instead of the URL. |
+| `device` | string | no |  | Device. Send only to this device instead of all. Separate several with commas. |
+| `timestamp` | string | no |  | Timestamp. Unix time in seconds to show instead of the time it was sent. |
 
 Output fields:
 

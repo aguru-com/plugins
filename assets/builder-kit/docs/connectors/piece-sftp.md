@@ -36,8 +36,8 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `fileName` | string | yes |  | File Path. |
-| `fileContent` | string | yes |  | File content. |
+| `fileName` | string | yes |  | File Path. Where to save the file. Missing folders are created. |
+| `fileContent` | string | yes |  | File Content. Text to write into the file. |
 
 Output fields:
 
@@ -54,8 +54,8 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `fileName` | string | yes |  | File Path. The path on the sftp server to store the file. e.g. `./myfolder/test.mp3`. |
-| `fileContent` | file | yes |  | File content. Files are not supported; an action that needs one fails. |
+| `fileName` | string | yes |  | File Path. Where to save the file. Missing folders are created. |
+| `fileContent` | file | yes |  | File. The file to upload, usually from an earlier step. Files are not supported; an action that needs one fails. |
 
 Output fields:
 
@@ -72,7 +72,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `filePath` | string | yes |  | File Path. |
+| `filePath` | string | yes |  | File Path. Full path of the file to download. |
 
 Output fields:
 
@@ -84,13 +84,13 @@ Output fields:
 
 ### `deleteFile`
 
-**Delete file.** Permanently deletes a single file at a given remote path on the connected FTP, FTPS or SFTP server. Use this for one file; use Delete Folder to remove a directory, optionally with all of its contents. Requires the exact remote path (e.g. ./myfolder/test.mp3) and there is no recycle bin or undo; idempotent in that it converges on the file being absent, though a repeat call on an already-missing path reports an error. Needs authentication.
+**Delete File.** Permanently deletes a single file at a given remote path on the connected FTP, FTPS or SFTP server. Use this for one file; use Delete Folder to remove a directory, optionally with all of its contents. Requires the exact remote path (e.g. ./myfolder/test.mp3) and there is no recycle bin or undo; idempotent in that it converges on the file being absent, though a repeat call on an already-missing path reports an error. Needs authentication.
 
 Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `filePath` | string | yes |  | File Path. The path of the file to delete e.g. `./myfolder/test.mp3`. |
+| `filePath` | string | yes |  | File Path. The file to delete. |
 
 Output fields:
 
@@ -107,8 +107,8 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `folderPath` | string | yes |  | Folder Path. The new folder path e.g. `./myfolder`. For FTP/FTPS, it will create nested folders if necessary. |
-| `recursive` | boolean | no | `false` | Recursive. For SFTP only: Create parent directories if they do not exist. |
+| `folderPath` | string | yes |  | Folder Path. Path of the folder to create. |
+| `recursive` | boolean | no | `false` | Create Parent Folders. SFTP only. FTP and FTPS always create missing parent folders. |
 
 Output fields:
 
@@ -125,8 +125,8 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `folderPath` | string | yes |  | Folder Path. The path of the folder to delete e.g. `./myfolder`. |
-| `recursive` | boolean | no | `false` | Recursive. Enable this option to delete the folder and all its contents, including subfolders and files. |
+| `folderPath` | string | yes |  | Folder Path. Path of the folder to delete. |
+| `recursive` | boolean | no | `false` | Delete Contents. Also delete every file and subfolder inside. This can't be undone. |
 
 Output fields:
 
@@ -143,7 +143,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `directoryPath` | string | yes |  | Directory Path. The path of the folder to list e.g. `./myfolder`. |
+| `directoryPath` | string | yes |  | Folder Path. The folder to list. Subfolders are not opened. |
 
 Output fields:
 
@@ -172,8 +172,8 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `oldPath` | string | yes |  | Old Path. The path of the file or folder to rename e.g. `./myfolder/test.mp3`. |
-| `newPath` | string | yes |  | New Path. The new path of the file or folder e.g. `./myfolder/new-name.mp3`. |
+| `oldPath` | string | yes |  | Old Path. The file or folder to rename or move. |
+| `newPath` | string | yes |  | New Path. Where it should end up, including its name. |
 
 Output fields:
 

@@ -71,3 +71,5 @@ environment; never print the key. If `pnpm exec aguru --help` reports that
    installation uses come from each field's `defaultValue` until someone sets
    them. Say which fields have no default, so the user can set them on the
    installation before a run.
+8. **After a deploy that changes what a workflow does,** run its e2e
+   scenarios in the sandbox (the `e2e` skill) before calling the change done.

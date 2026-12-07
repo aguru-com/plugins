@@ -1,4 +1,4 @@
-# Reachinbox
+# ReachInbox
 
 No description.
 
@@ -14,46 +14,50 @@ Categories: MARKETING. See [the connector list](README.md) for how authenticatio
 
 ### `SECRET_TEXT`: API Key
 
-> Enter your ReachInbox API key
+> To get your API key:
+> 1. In ReachInbox, open **Settings** → **Integrations** → **API**.
+> 2. Copy the key for this workspace.
+>
+> It looks like xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.
 
 ## Actions
 
 ### `addLeads`
 
-**Add Leads.** Adds a single lead (email plus name and optional custom variables) to a specific ReachInbox campaign. Use to enroll a new contact into an outreach sequence. Requires a campaign id; not idempotent since repeated calls append the lead again. Needs authentication.
+**Add Lead to Campaign.** Adds a single lead (email plus name and optional custom variables) to a specific ReachInbox campaign. Use to enroll a new contact into an outreach sequence. Requires a campaign id; not idempotent since repeated calls append the lead again. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `campaignId` | string | yes |  | Select Campaign. Choose a campaign from the list. A value the product loads from the provider, such as an id; write the value itself. |
-| `email` | string | yes |  | Email Address. Enter the email address for the lead. |
-| `firstName` | string | yes |  | First Name. Enter the first name for the lead. |
-| `lastName` | string | no |  | Last Name. Enter the last name for the lead. |
-| `customVariables` | array | no | `[]` | Custom Variables. Add custom variables as key-value pairs for the lead. Each item: { `key`, `value` }. |
+| `campaignId` | string | yes |  | Campaign. Your campaigns, newest first. A value the product loads from the provider, such as an id; write the value itself. |
+| `email` | string | yes |  | Email. |
+| `firstName` | string | yes |  | First Name. |
+| `lastName` | string | no |  | Last Name. |
+| `customVariables` | array | no | `[]` | Custom Variables. Extra fields to use as variables in your emails. Each item: { `key`, `value` }. |
 
 ### `addBlocklist`
 
-**Add Blocklist.** Adds email addresses, domains, and/or keywords to the ReachInbox blocklist so matching leads are excluded from outreach. Use to suppress contacts globally. At least one of emails, domains, or keywords must be provided; the call appends entries on each run. Needs authentication.
+**Add to Blocklist.** Adds email addresses, domains, and/or keywords to the ReachInbox blocklist so matching leads are excluded from outreach. Use to suppress contacts globally. At least one of emails, domains, or keywords must be provided; the call appends entries on each run. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `emails` | array | no |  | Email Addresses. Enter the email addresses to block (e.g., ["abc@gmail.com"]) |
-| `domains` | array | no |  | Domains. Enter the domains to block (e.g., ["example.com"]) |
-| `keywords` | array | no |  | Keywords. Enter keywords to block (e.g., ["spam", "blacklist"]) |
+| `emails` | array | no |  | Email Addresses. Addresses that should never be contacted. |
+| `domains` | array | no |  | Domains. Every address at these domains is blocked. |
+| `keywords` | array | no |  | Keywords. |
 
 ### `addEmail`
 
-**Add Email.** Attaches a sending email address to a specific ReachInbox campaign so that account is used for outreach. Use to assign which connected mailbox a campaign sends from. Requires both a campaign id and the email address. Needs authentication.
+**Add Sending Account to Campaign.** Attaches a sending email address to a specific ReachInbox campaign so that account is used for outreach. Use to assign which connected mailbox a campaign sends from. Requires both a campaign id and the email address. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `campaignId` | string | yes |  | Select Campaign. Choose a campaign from the list or enter the campaign ID manually. A value the product loads from the provider, such as an id; write the value itself. |
-| `email` | string | yes |  | Email. Enter the email address to add to the campaign. |
+| `campaignId` | string | yes |  | Campaign. Your campaigns, newest first. A value the product loads from the provider, such as an id; write the value itself. |
+| `email` | string | yes |  | Account Email. An email account already connected in ReachInbox. |
 
 ### `enableWarmup`
 
@@ -63,7 +67,7 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `accountId` | string | yes |  | Select Email Accounts to Enable Warmup. Choose email accounts that have warmup disabled. A value the product loads from the provider, such as an id; write the value itself. |
+| `accountId` | string | yes |  | Email Account. Only accounts with warmup turned off are listed. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `getCampaignAnalytics`
 
@@ -73,20 +77,20 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `campaignId` | string | yes |  | Select Campaign. Choose a campaign from the list or enter the campaign ID manually. A value the product loads from the provider, such as an id; write the value itself. |
-| `startDate` | string | yes |  | Start Date. Enter the start date (YYYY-MM-DD). E.g. 2023-10-11. |
-| `endDate` | string | yes |  | End Date. Enter the end date (YYYY-MM-DD). E.g. 2023-10-20. |
+| `campaignId` | string | yes |  | Campaign. Your campaigns, newest first. A value the product loads from the provider, such as an id; write the value itself. |
+| `startDate` | string | yes |  | Start Date. Format YYYY-MM-DD. |
+| `endDate` | string | yes |  | End Date. Format YYYY-MM-DD. |
 
 ### `getSummary`
 
-**Get Summary.** Retrieves account-wide outreach analytics (totals and rates for sent, opens, clicks, and replies) aggregated across all campaigns for a date range. Use for an overall performance summary rather than a single campaign. Requires start/end dates in YYYY-MM-DD format; read-only and idempotent. Needs authentication.
+**Get Analytics Summary.** Retrieves account-wide outreach analytics (totals and rates for sent, opens, clicks, and replies) aggregated across all campaigns for a date range. Use for an overall performance summary rather than a single campaign. Requires start/end dates in YYYY-MM-DD format; read-only and idempotent. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `startDate` | string | yes |  | Start Date. Enter the start date (YYYY-MM-DD). E.g. 2023-10-11. |
-| `endDate` | string | yes |  | End Date. Enter the end date (YYYY-MM-DD). E.g. 2023-12-20. |
+| `startDate` | string | yes |  | Start Date. Format YYYY-MM-DD. |
+| `endDate` | string | yes |  | End Date. Format YYYY-MM-DD. |
 
 ### `pauseCampaign`
 
@@ -96,7 +100,7 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `campaignId` | string | yes |  | Select Campaign. Choose a campaign to pause. A value the product loads from the provider, such as an id; write the value itself. |
+| `campaignId` | string | yes |  | Campaign. Your campaigns, newest first. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `pauseWarmup`
 
@@ -106,40 +110,40 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `accountId` | string | yes |  | Select Email Accounts to Pause Warmup. Choose email accounts that are currently warming up. A value the product loads from the provider, such as an id; write the value itself. |
+| `accountId` | string | yes |  | Email Account. Only accounts that are warming up are listed. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `removeEmail`
 
-**Remove Email.** Deletes a connected email account from ReachInbox, identified by its account id. Use to permanently disconnect a mailbox. Idempotent on the id: once removed, repeating the call leaves the account absent. Needs authentication.
+**Remove Email Account.** Deletes a connected email account from ReachInbox, identified by its account id. Use to permanently disconnect a mailbox. Idempotent on the id: once removed, repeating the call leaves the account absent. Needs authentication.
 
 Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `accountId` | string | yes |  | Select Email Account to Remove. Choose an email account to remove. A value the product loads from the provider, such as an id; write the value itself. |
+| `accountId` | string | yes |  | Email Account. The connected account to remove. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `setSchedule`
 
-**Set Schedule.** Sets the sending schedule for a ReachInbox campaign: active date range, daily start/end times, timezone, and which weekdays are enabled. Use to control when a campaign sends. Requires a campaign id; idempotent since it replaces the schedule with the supplied values. Needs authentication.
+**Set Campaign Schedule.** Sets the sending schedule for a ReachInbox campaign: active date range, daily start/end times, timezone, and which weekdays are enabled. Use to control when a campaign sends. Requires a campaign id; idempotent since it replaces the schedule with the supplied values. Needs authentication.
 
 Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `campaignId` | string | yes |  | Select Campaign. Choose a campaign from the list or enter the campaign ID manually. A value the product loads from the provider, such as an id; write the value itself. |
-| `scheduleName` | string | yes |  | Schedule Name. Enter the schedule name here (e.g., New schedule). |
-| `startDate` | ISO date-time string | yes |  | Start Date. Enter the start date (e.g., 2023-08-01T00:00:00.000Z). |
-| `endDate` | ISO date-time string | yes |  | End Date. Enter the end date (e.g., 2024-08-25T00:00:00.000Z). |
-| `startTime` | string | yes |  | Start Time. Enter the start time (e.g., 09:00). |
-| `endTime` | string | yes |  | End Time. Enter the end time (e.g., 12:00). |
-| `timezone` | string | yes |  | Timezone. Enter the timezone (e.g., America/Detroit). |
-| `sunday` | boolean | yes | `false` | Sunday. Choose "Yes" if you want to set a schedule for Sunday. |
-| `monday` | boolean | yes | `false` | Monday. Choose "Yes" if you want to set a schedule for Monday. |
-| `tuesday` | boolean | yes | `false` | Tuesday. Choose "Yes" if you want to set a schedule for Tuesday. |
-| `wednesday` | boolean | yes | `false` | Wednesday. Choose "Yes" if you want to set a schedule for Wednesday. |
-| `thursday` | boolean | yes | `false` | Thursday. Choose "Yes" if you want to set a schedule for Thursday. |
-| `friday` | boolean | yes | `false` | Friday. Choose "Yes" if you want to set a schedule for Friday. |
-| `saturday` | boolean | yes | `false` | Saturday. Choose "Yes" if you want to set a schedule for Saturday. |
+| `campaignId` | string | yes |  | Campaign. Your campaigns, newest first. A value the product loads from the provider, such as an id; write the value itself. |
+| `scheduleName` | string | yes |  | Schedule Name. |
+| `startDate` | ISO date-time string | yes |  | Start Date. First day the campaign can send. |
+| `endDate` | ISO date-time string | yes |  | End Date. Last day the campaign can send. |
+| `startTime` | string | yes |  | Start Time. 24-hour time, HH:mm. |
+| `endTime` | string | yes |  | End Time. 24-hour time, HH:mm. |
+| `timezone` | string | yes |  | Timezone. IANA time zone name. |
+| `sunday` | boolean | yes | `false` | Sunday. |
+| `monday` | boolean | yes | `false` | Monday. |
+| `tuesday` | boolean | yes | `false` | Tuesday. |
+| `wednesday` | boolean | yes | `false` | Wednesday. |
+| `thursday` | boolean | yes | `false` | Thursday. |
+| `friday` | boolean | yes | `false` | Friday. |
+| `saturday` | boolean | yes | `false` | Saturday. |
 
 ### `startCampaign`
 
@@ -149,7 +153,7 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `campaignId` | string | yes |  | Select Campaign. Choose a campaign from the list or enter the campaign ID manually. A value the product loads from the provider, such as an id; write the value itself. |
+| `campaignId` | string | yes |  | Campaign. Your campaigns, newest first. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `updateLead`
 
@@ -159,12 +163,12 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `campaignId` | string | yes |  | Select Campaign. Choose a campaign from the list or enter the campaign ID manually. A value the product loads from the provider, such as an id; write the value itself. |
-| `leadId` | string | yes |  | Select Lead. Choose a lead from the selected campaign. A value the product loads from the provider, such as an id; write the value itself. |
-| `email` | string | yes |  | Email. Enter the new email address for the lead. |
-| `firstName` | string | no |  | First Name. Enter the new first name for the lead. |
-| `lastName` | string | no |  | Last Name. Enter the new last name for the lead. |
-| `customVariables` | array | no | `[]` | Custom Variables. Add custom variables as key-value pairs for the lead. Each item: { `key`, `value` }. |
+| `campaignId` | string | yes |  | Campaign. Your campaigns, newest first. A value the product loads from the provider, such as an id; write the value itself. |
+| `leadId` | string | yes |  | Lead. Leads of the selected campaign, listed by email. A value the product loads from the provider, such as an id; write the value itself. |
+| `email` | string | yes |  | Email. The lead's email address after the update. |
+| `firstName` | string | no |  | First Name. |
+| `lastName` | string | no |  | Last Name. |
+| `customVariables` | array | no | `[]` | Custom Variables. Extra fields to use as variables in your emails. Each item: { `key`, `value` }. |
 
 ### `custom_api_call`
 

@@ -115,3 +115,45 @@ Kind: read, safe to repeat.
 | --- | --- | --- | --- | --- |
 | `file` | file | yes |  | PDF File or URL. Files are not supported; an action that needs one fails. |
 | `imageItems` | array | yes |  | Images to Stamp. One item per image. Each can target one page or all pages. Each item: { `imageFile`, `applyToAllPages`?, `pageNumber`?, `distanceFromLeft`, `distanceFromTop`, `scale` }. |
+
+### `inspectPdfForm`
+
+**Inspect PDF Form.** Opens a PDF and reports whether it is a fillable form and which fields it has. kind is acroform (fillable), xfa (an Adobe XFA form that cannot be filled), flat (no form fields) or encrypted (password-protected). For each field it returns the exact name to use in Fill PDF Form, its label, type, page, max length, allowed options and current value (text, true or false for a checkbox, the chosen option, or a list for a multi-select list; null when empty), plus emptyData: an object with every fillable field set to null. Call it before Fill PDF Form to learn the field names and allowed values; names are often codes like 1a, so read the label and page to tell fields apart. To check a fill, run it on a copy filled with Flatten Form off; a flattened copy has no fields left, so use Extract Text on it instead. It also reads the answers from a form someone else filled in. Read-only and idempotent.
+
+Kind: read, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `file` | file | yes |  | PDF Form. The PDF to inspect, from an earlier step or a URL. Files are not supported; an action that needs one fails. |
+
+Output fields:
+
+- `kind`: Form Kind
+- `pageCount`: Page Count (number)
+- `fields`: Fields
+- `fields[].name`: Name
+- `fields[].label`: Label
+- `fields[].type`: Type
+- `fields[].page`: Page (number)
+- `fields[].required`: Required (boolean)
+- `fields[].readOnly`: Read-Only (boolean)
+- `fields[].maxLength`: Max Length (number)
+- `fields[].multiline`: Multiline (boolean)
+- `fields[].multiSelect`: Multiple Choices (boolean)
+- `fields[].options`: Options
+- `fields[].value`: Value
+- `emptyData`: Empty Data (an object whose keys vary)
+
+### `fillPdfForm`
+
+**Fill PDF Form.** Fills the fields of a fillable (AcroForm) PDF and returns the URL of the new PDF. Pass data as one JSON object keyed by the exact field names from Inspect PDF Form: text or numbers for text fields, true or false for checkboxes, one of the listed options for radio buttons and dropdowns, and a list of options for multi-select lists. Leave a field out, or set it to null, to keep it as it is. Every value is checked before anything is written: the call fails, naming each wrong field, for an unknown name, a value longer than the max length, a value that is not one of the options, a read-only field or a non-Latin character, and nothing is cut short. Flatten (on by default) locks the values into the page; keep it on before Merge PDFs. XFA, flat and encrypted PDFs are refused. The source file is not changed and the same inputs give the same document, so idempotent.
+
+Kind: read, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `file` | file | yes |  | PDF Form. Its fields are found automatically. Use a fillable PDF from an earlier step or a URL. Files are not supported; an action that needs one fails. |
+| `fields` | object | no |  | Fields. One input per field found in the PDF, shown once the PDF Form is set. An object whose fields depend on other inputs; the product shows them. |
+| `data` | JSON | no |  | Data (JSON). All the values as one object, for example {"city": "Austin", "agree": true}. Map it from an earlier step, or let an AI agent fill it. Each input in Option 1 shows the name to use here. When a field is set in both, this value wins. |
+| `flatten` | boolean | no | `true` | Flatten Form. Lock the values into the page. Keep it on before Merge PDFs. |
+| `fileName` | string | no |  | File Name. Name of the new PDF. Leave empty to use the form's name. |

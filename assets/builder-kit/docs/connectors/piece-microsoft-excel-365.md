@@ -34,13 +34,13 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
-| `isFirstRowHeaders` | boolean | yes | `false` | Does the first row contain headers?. If the first row is headers. |
-| `values` | object | yes |  | Values. The values to insert. An object whose fields depend on other inputs; the product shows them. |
+| `isFirstRowHeaders` | boolean | yes | `false` | First Row Contains Headers. Turn on to get one field per column header. |
+| `values` | object | yes |  | Values. One value per column. An object whose fields depend on other inputs; the product shows them. |
 
 ### `append_multiple_rows`
 
@@ -50,15 +50,15 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
-| `values` | object | yes |  | Values. The values to insert. An object whose fields depend on other inputs; the product shows them. |
-| `filterColumn` | string | no |  | Filter Column. A value the product loads from the provider, such as an id; write the value itself. |
-| `filterType` | string | no |  | Filter Type. One of `"TEXT_EXACTLY_MATCHES"`, `"TEXT_DOES_NOT_EXACTLY_MATCH"`, `"TEXT_MATCHES_ANY_OF"`, `"TEXT_MATCHES_NONE_OF"`. |
-| `filterValue` | object | no |  | Filter Value. An object whose fields depend on other inputs; the product shows them. |
+| `values` | object | yes |  | Values. One row per item, one value per column. An object whose fields depend on other inputs; the product shows them. |
+| `filterColumn` | string | no |  | Column. The column the condition checks. A value the product loads from the provider, such as an id; write the value itself. |
+| `filterType` | string | no |  | Condition. One of `"TEXT_EXACTLY_MATCHES"`, `"TEXT_DOES_NOT_EXACTLY_MATCH"`, `"TEXT_MATCHES_ANY_OF"`, `"TEXT_MATCHES_NONE_OF"`. |
+| `filterValue` | object | no |  | Value. An object whose fields depend on other inputs; the product shows them. |
 
 ### `get_worksheets`
 
@@ -68,12 +68,12 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
-| `returnAll` | boolean | no | `false` | Return All. If checked, all worksheets will be returned. |
-| `limit` | number | no | `10` | Limit. Limit the number of worksheets returned. |
+| `returnAll` | boolean | no | `false` | Return All. Off returns up to the limit below. |
+| `limit` | number | no | `10` | Limit. Used when Return All is off. Empty returns all. |
 
 ### `get_worksheet_rows`
 
@@ -83,33 +83,33 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
-| `range` | string | no |  | Range. Range of the rows to retrieve (e.g., A2:B2) |
-| `headerRow` | number | no |  | Header Row. Row number of the header. |
-| `firstDataRow` | number | no |  | First Data Row. Row number of the first data row. |
-| `useFilter` | boolean | no | `false` | Use Filters ?. Enables the column wise filter. |
-| `filterList` | object | no |  | Filter. An object whose fields depend on other inputs; the product shows them. |
+| `range` | string | no |  | Range. Cells in A1 notation. Empty reads every used cell. |
+| `headerRow` | number | no |  | Header Row. Counted from the first row read. Its values become keys. |
+| `firstDataRow` | number | no |  | First Data Row. Counted from the first row read. Empty starts there. |
+| `useFilter` | boolean | no | `false` | Filter Rows. Return only rows that match every condition. |
+| `filterList` | object | no |  | Conditions. An object whose fields depend on other inputs; the product shows them. |
 
 ### `update_row`
 
-**Update Worksheet Rows.** Overwrite the cells of a specific worksheet row, identified by its row number, with the provided values starting at column A. Use to edit an existing row in place; to add a new row use the append actions, or Delete Row to remove one. Idempotent for a given row number and values — re-running writes the same cells. Values can be keyed by header when the first row holds headers. Needs authentication.
+**Update Row.** Overwrite the cells of a specific worksheet row, identified by its row number, with the provided values starting at column A, or at the first header column when the first row holds headers. Use to edit an existing row in place; to add a new row use the append actions, or Delete Row to remove one. Idempotent for a given row number and values — re-running writes the same cells. Values can be keyed by header when the first row holds headers. Needs authentication.
 
 Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
-| `row_number` | number | yes |  | Row number. The row number to update. |
-| `isFirstRowHeaders` | boolean | yes | `false` | Does the first row contain headers?. If the first row is headers. |
-| `values` | object | yes |  | Values. The values to insert. An object whose fields depend on other inputs; the product shows them. |
+| `row_number` | number | yes |  | Row Number. Row 1 is the first row of the worksheet. |
+| `isFirstRowHeaders` | boolean | yes | `false` | First Row Contains Headers. Turn on to get one field per column header. |
+| `values` | object | yes |  | Values. One value per column. An object whose fields depend on other inputs; the product shows them. |
 
 ### `clear_worksheet`
 
@@ -119,12 +119,12 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
-| `range` | string | no |  | Range. The range in A1 notation (e.g., A2:B2) to clear in the worksheet, if not provided, clear the entire worksheet. |
+| `range` | string | no |  | Range. Cells in A1 notation. Empty clears every used cell. |
 
 ### `delete_worksheet`
 
@@ -134,9 +134,9 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
 
@@ -148,10 +148,10 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
-| `limit` | number | no |  | Limit. Limits the number of workbooks returned, returns all workbooks if empty. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `limit` | number | no |  | Limit. Empty returns all workbooks. |
 
 ### `get-worksheet-columns`
 
@@ -161,9 +161,9 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
 
@@ -175,24 +175,24 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `add_worksheet`
 
-**Add a Worksheet to a Workbook.** Add a new worksheet (tab) to an existing workbook, optionally with a chosen name. Pick this to create a sheet before writing rows or tables into it. Not idempotent: each run adds another worksheet, and re-running can create duplicate or auto-named sheets. Needs authentication.
+**Add Worksheet.** Add a new worksheet (tab) to an existing workbook, optionally with a chosen name. Pick this to create a sheet before writing rows or tables into it. Not idempotent: each run adds another worksheet, and re-running can create duplicate or auto-named sheets. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
-| `worksheet_name` | string | no | `"Sheet"` | Worksheet Name. The name of the new worksheet. |
+| `worksheet_name` | string | no |  | Worksheet Name. Must be unique in the workbook. |
 
 ### `get_table_rows`
 
@@ -202,13 +202,13 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
 | `tableId` | string | yes |  | Table. A value the product loads from the provider, such as an id; write the value itself. |
-| `limit` | number | no |  | Limit. Limit the number of rows retrieved. |
+| `limit` | number | no |  | Limit. Empty returns all rows. |
 
 ### `get_table_columns`
 
@@ -218,13 +218,13 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
 | `tableId` | string | yes |  | Table. A value the product loads from the provider, such as an id; write the value itself. |
-| `limit` | number | no |  | Limit. Limit the number of columns retrieved. |
+| `limit` | number | no |  | Limit. Empty returns all columns. |
 
 ### `create_table`
 
@@ -234,14 +234,14 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
-| `selectRange` | string | yes | `"auto"` | Select Range. How to select the range for the table. One of `"auto"`, `"manual"`. |
-| `range` | string | no | `"A1:B2"` | Range. The range of cells in A1 notation (e.g., A2:B2) that will be converted to a table. |
-| `hasHeaders` | boolean | yes | `true` | Has Headers. Whether the range has column labels. |
+| `selectRange` | string | yes | `"auto"` | Range Source. One of `"auto"`, `"manual"`. |
+| `range` | string | no | `"A1:B2"` | Range. Only used when Range Source is Manual. |
+| `hasHeaders` | boolean | yes | `true` | First Row Contains Headers. |
 
 ### `delete_table`
 
@@ -251,46 +251,46 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
 | `tableId` | string | yes |  | Table. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `lookup_table_column`
 
-**Lookup Table Column.** Find rows in a defined Excel table where a named column exactly equals a given value, returning the first match by default or all matches when Return All Matches is enabled. Use to look up table records by a key; throws if the named column does not exist. Read-only and idempotent. Needs authentication.
+**Look Up Table Column.** Find rows in a defined Excel table where a named column exactly equals a given value, returning the first match by default or all matches when Return All Matches is enabled. Use to look up table records by a key; throws if the named column does not exist. Read-only and idempotent. Needs authentication.
 
 Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
 | `tableId` | string | yes |  | Table. A value the product loads from the provider, such as an id; write the value itself. |
-| `lookup_column` | string | yes |  | Lookup Column. The column name to lookup the value in. |
-| `lookup_value` | string | yes |  | Lookup Value. The value to lookup. |
-| `return_all_matches` | boolean | no | `false` | Return All Matches. If checked, all matching rows will be returned. |
+| `lookup_column` | string | yes |  | Column Name. Exact header text. |
+| `lookup_value` | string | yes |  | Value. Rows whose cell equals this are returned. |
+| `return_all_matches` | boolean | no | `false` | Return All Matches. Off returns the first match only. |
 
 ### `append_table_rows`
 
-**Append Rows to a Table.** Append a row of values to a defined Excel table (by table id), mapped to the table columns. Use for structured tables that auto-expand; for a plain worksheet without a table use Append Multiple Rows. Not idempotent — re-running adds duplicate rows. Needs authentication.
+**Append Row to Table.** Append a row of values to a defined Excel table (by table id), mapped to the table columns. Use for structured tables that auto-expand; for a plain worksheet without a table use Append Multiple Rows. Not idempotent — re-running adds duplicate rows. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
 | `tableId` | string | yes |  | Table. A value the product loads from the provider, such as an id; write the value itself. |
-| `values` | object | yes |  | Values. The values to insert. An object whose fields depend on other inputs; the product shows them. |
+| `values` | object | yes |  | Values. One value per table column. An object whose fields depend on other inputs; the product shows them. |
 
 ### `convert_to_range`
 
@@ -300,9 +300,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
 | `tableId` | string | yes |  | Table. A value the product loads from the provider, such as an id; write the value itself. |
@@ -315,26 +315,26 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
-| `name` | string | yes |  | Name. The name of the new workbook. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `name` | string | yes |  | File Name. .xlsx is added if missing. |
 
 ### `clear_column`
 
-**Clear Column by Index.** Clear an entire column in a worksheet identified by its 1-based index (1 = A, 2 = B). Choose what to remove via Clear Type: contents, formats, or both. Clears in place without shifting other cells; idempotent — re-running on an already-cleared column has no further effect. To clear a row instead use Clear Row by ID, or a specific range with Clear Worksheet. Needs authentication.
+**Clear Column.** Clear an entire column in a worksheet identified by its 1-based index (1 = A, 2 = B). Choose what to remove via Clear Type: contents, formats, or both. Clears in place without shifting other cells; idempotent — re-running on an already-cleared column has no further effect. To clear a row instead use Clear Row by ID, or a specific range with Clear Worksheet. Needs authentication.
 
 Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
-| `column_index` | number | yes |  | Column Index. The 1-based index of the column to be cleared (e.g., 1 for column A, 2 for column B). |
-| `applyTo` | string | yes | `"All"` | Clear Type. Specify what to clear from the column. One of `"All"`, `"Contents"`, `"Formats"`. |
+| `column_index` | number | yes |  | Column Number. 1 is column A, 2 is column B. |
+| `applyTo` | string | yes | `"All"` | What to Clear. One of `"All"`, `"Contents"`, `"Formats"`. |
 
 ### `clear_range`
 
@@ -344,29 +344,29 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
-| `range` | string | yes |  | Range. The range of cells to clear, in A1 notation (e.g., "A1:C5"). |
-| `applyTo` | string | yes | `"All"` | Clear Type. Specify what to clear from the range. One of `"All"`, `"Contents"`, `"Formats"`. |
+| `range` | string | yes |  | Range. Cells in A1 notation, such as A1:C10, A:C or 2:5. |
+| `applyTo` | string | yes | `"All"` | What to Clear. One of `"All"`, `"Contents"`, `"Formats"`. |
 
 ### `clear_row`
 
-**Clear Row by ID.** Clear an entire row in a worksheet by its 1-based row number. Choose what to remove via Clear Type: contents, formats, or both. Clears in place without deleting the row or shifting cells up — use Delete Row when you need the row removed and rows below shifted. Idempotent — re-running on an already-cleared row has no further effect. Needs authentication.
+**Clear Row.** Clear an entire row in a worksheet by its 1-based row number. Choose what to remove via Clear Type: contents, formats, or both. Clears in place without deleting the row or shifting cells up — use Delete Row when you need the row removed and rows below shifted. Idempotent — re-running on an already-cleared row has no further effect. Needs authentication.
 
 Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
-| `row_id` | number | yes |  | Row Number. The number of the row to be cleared (e.g., 5 for the 5th row). |
-| `applyTo` | string | yes | `"All"` | Clear Type. Specify what to clear from the row. One of `"All"`, `"Contents"`, `"Formats"`. |
+| `row_id` | number | yes |  | Row Number. Row 1 is the first row of the worksheet. |
+| `applyTo` | string | yes | `"All"` | What to Clear. One of `"All"`, `"Contents"`, `"Formats"`. |
 
 ### `delete_row`
 
@@ -376,27 +376,27 @@ Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
-| `row_id` | number | yes |  | Row Number. The number of the row to delete (e.g., 5 to delete the 5th row). Rows below will shift up. |
+| `row_id` | number | yes |  | Row Number. Row 1 is the first row of the worksheet. |
 
 ### `create_worksheet`
 
-**Create Worksheet.** Add a new worksheet (tab) to an existing workbook, optionally writing a header row and creating an Excel table from it. Use to provision a sheet for new data; to add data to an existing sheet use the append/update actions. Not idempotent — re-running creates another worksheet (Excel auto-assigns a default name like Sheet1 when none is given). Needs authentication.
+**Create Worksheet.** Add a new worksheet (tab) to an existing workbook, optionally writing a header row and creating an Excel table from it. Use to provision a sheet for new data; to add data to an existing sheet use the append/update actions. Returns the new worksheet; when headers are given, the created table is under `table`. Not idempotent — re-running creates another worksheet (Excel auto-assigns a default name like Sheet1 when none is given). Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
-| `name` | string | no |  | Worksheet Name. The name for the new worksheet. If not provided, a default name like 'Sheet1' will be assigned. |
-| `headers` | array | no |  | Headers. Optional: A list of headers to add to the first row. A table will be created from these headers. |
+| `name` | string | no |  | Worksheet Name. Empty lets Excel pick a name. |
+| `headers` | array | no |  | Headers. Written to row 1 and turned into a table. |
 
 ### `copy_worksheet`
 
@@ -406,32 +406,32 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
-| `folderId` | string | no |  | Folder. The folder containing the workbook. Leave empty to search the entire drive (up to 1000 folders are listed). A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `folderId` | string | no |  | Folder. Narrows the workbook list below. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
-| `destinationWorkbookId` | string | no |  | Destination Workbook. The workbook to copy the worksheet into. Leave empty to copy within the source workbook. A value the product loads from the provider, such as an id; write the value itself. |
-| `newWorksheetName` | string | no |  | New Worksheet Name. The name for the copied worksheet. If left empty, Excel assigns a default name. The name must: - Not be blank or exceed 31 characters. - Not contain any of: `/`, `\`, `?`, `*`, `:`, `[`, `]`. - Be unique within the destination workbook, and not be the reserved name "History". |
-| `copyMode` | string | yes | `"formulas"` | Copy Mode. Whether to copy the formulas (recalculated in the new sheet) or just the resulting values. One of `"formulas"`, `"values"`. |
+| `destinationWorkbookId` | string | no |  | Destination Workbook. Empty copies within the same workbook. A value the product loads from the provider, such as an id; write the value itself. |
+| `newWorksheetName` | string | no |  | New Worksheet Name. Empty lets Excel pick a name. |
+| `copyMode` | string | yes | `"formulas"` | Copy Mode. Formulas recalculate in the copy. Values copies results only. One of `"formulas"`, `"values"`. |
 
 ### `find_row`
 
-**Find Row.** Search a table for rows where a chosen column matches a given value, returning the matching rows. Pick this to look up rows by content rather than position (use Get Row by ID when the index is known). Applies a temporary column filter and clears it afterward; read-only with respect to data and idempotent. Needs authentication.
+**Find Row.** Search a table for rows where a chosen column matches a given value, returning the matching rows. Pick this to look up rows by content rather than position (use Get Row by ID when the index is known). Matches the whole cell value, ignoring case, and never changes the table or its filters. Read-only and idempotent. Needs authentication.
 
 Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
 | `tableId` | string | yes |  | Table. A value the product loads from the provider, such as an id; write the value itself. |
-| `lookup_column` | string | yes |  | Lookup Column. The column to search in. A value the product loads from the provider, such as an id; write the value itself. |
-| `lookup_value` | string | yes |  | Lookup Value. The value to find in the lookup column. |
+| `lookup_column` | string | yes |  | Column. A value the product loads from the provider, such as an id; write the value itself. |
+| `lookup_value` | string | yes |  | Value. Rows whose cell equals this are returned. |
 
 ### `find-workbook`
 
@@ -441,10 +441,10 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
-| `fileName` | string | yes |  | File Name. Excel File name to search for without extension. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `fileName` | string | yes |  | File Name. Exact name, with or without .xlsx. |
 
 ### `find-worksheet`
 
@@ -454,12 +454,12 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `sheetName` | string | yes |  | Worksheet Name. |
-| `exactMatch` | boolean | no | `false` | Exact Match. If true, only return worksheets that exactly match the name. If false, return worksheets that contain the name. |
+| `exactMatch` | boolean | no | `false` | Exact Match. Off also finds names that contain the text. |
 
 ### `get_range`
 
@@ -469,40 +469,40 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
-| `range` | string | yes |  | Range. The range of cells to retrieve, in A1 notation (e.g., "A1:C10"). |
+| `range` | string | yes |  | Range. Cells in A1 notation, such as A1:C10, A:C or 2:5. |
 
 ### `getRowById`
 
-**Get Row by ID.** Retrieve the full contents of a single table row by its zero-based index within the table. Pick this when you already know the row position; use Find Row instead to locate a row by a column value. Read-only and idempotent. Needs authentication.
+**Get Table Row.** Retrieve the full contents of a single table row by its zero-based index within the table. Pick this when you already know the row position; use Find Row instead to locate a row by a column value. Read-only and idempotent. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
 | `tableId` | string | yes |  | Table. A value the product loads from the provider, such as an id; write the value itself. |
-| `row_id` | number | yes |  | Row ID (Index). The zero-based index of the row to retrieve (e.g., 0 for the first row, 1 for the second). |
+| `row_id` | number | yes |  | Row Index. Position in the table. 0 is the first data row. |
 
 ### `get_worksheet`
 
-**Get Worksheet by ID.** Fetch a single worksheet by its id (or name), returning that sheet metadata such as id, name, position, and visibility. Use when you already know which sheet you want; to list all sheets use Get Worksheets, or to search by name use Find Worksheet. Read-only and idempotent. Needs authentication.
+**Get Worksheet.** Fetch a single worksheet by its id (or name), returning that sheet metadata such as id, name, position, and visibility. Use when you already know which sheet you want; to list all sheets use Get Worksheets, or to search by name use Find Worksheet. Read-only and idempotent. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
 
@@ -514,12 +514,12 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `storageSource` | string | yes | `"onedrive"` | Excel File Source. One of `"onedrive"`, `"sharepoint"`. |
-| `siteId` | string | no |  | Sharepoint Site. A value the product loads from the provider, such as an id; write the value itself. |
-| `documentId` | string | no |  | Sharepoint Document Library. A value the product loads from the provider, such as an id; write the value itself. |
+| `storageSource` | string | yes | `"onedrive"` | Location. One of `"onedrive"`, `"sharepoint"`. |
+| `siteId` | string | no |  | SharePoint Site. A value the product loads from the provider, such as an id; write the value itself. |
+| `documentId` | string | no |  | Document Library. A value the product loads from the provider, such as an id; write the value itself. |
 | `workbookId` | string | yes |  | Workbook. A value the product loads from the provider, such as an id; write the value itself. |
 | `worksheetId` | string | yes |  | Worksheet. A value the product loads from the provider, such as an id; write the value itself. |
-| `new_name` | string | yes |  | New Worksheet Name. The new name for the worksheet. The name must adhere to the following rules: - Cannot be blank. - Cannot exceed 31 characters. - Must not contain any of the following characters: `/`, `\`, `?`, `*`, `:`, `[`, `]`. - The name "History" is reserved by Excel and cannot be used. |
+| `new_name` | string | yes |  | New Worksheet Name. |
 
 ### `custom_api_call`
 

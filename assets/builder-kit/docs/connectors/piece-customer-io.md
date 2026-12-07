@@ -1,4 +1,4 @@
-# customer.io
+# Customer.io
 
 Create personalized journeys across all channels with our customer engagement platform.
 
@@ -14,30 +14,19 @@ Categories: MARKETING. See [the connector list](README.md) for how authenticatio
 
 ### `CUSTOM_AUTH`: Connection
 
-> **Site ID:**
+> Customer.io uses two kinds of keys:
 >
+> 1. **Tracking API key**: on the [Tracking API Keys](https://fly.customer.io/settings/api_credentials) tab, copy the **Site ID** and **API Key**.
+> 2. **App API key**: on the [App API Keys](https://fly.customer.io/settings/api_credentials?keyType=app) tab, create a key and copy it.
 >
-> Please log in and go to Settings, click [here](https://fly.customer.io/settings/api_credentials).
->
-> **Tracking API Key:**
->
->
-> Please log in and go to Settings, click [here](https://fly.customer.io/settings/api_credentials).
->
-> **APP API Token:**
->
->
-> Please log in and find it in Account Settings, click [here](https://fly.customer.io/settings/api_credentials?keyType=app).
->
-> <br>
-> Please note that the Track API Key and App API Key are different. You can read more about it [here](https://customer.io/docs/accounts-and-workspaces/managing-credentials/).
+> [Learn more about Customer.io credentials](https://customer.io/docs/accounts-and-workspaces/managing-credentials/).
 
 | Field | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `region` | string | yes | `"us"` | Region. One of `"us"`, `"eu"`. |
-| `track_site_id` | string | yes |  | Site ID. |
-| `track_api_key` | string | yes |  | API Key. |
-| `api_bearer_token` | string | yes |  | Bearer Token. |
+| `region` | string | yes | `"us"` | Region. Where your Customer.io workspace is hosted. One of `"us"`, `"eu"`. |
+| `track_site_id` | string | yes |  | Site ID. From your Tracking API key. |
+| `track_api_key` | string | yes |  | Tracking API Key. The API key paired with the Site ID. |
+| `api_bearer_token` | string | yes |  | App API Key. Used by the trigger and the App Custom API Call. |
 
 ## Actions
 
@@ -49,14 +38,14 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `customer_identifier` | string | yes |  | Customer identifier. The unique value representing a person. You may identify a person by id, email address, or the cio_id (when updating people), depending on your workspace settings. |
-| `event_name` | string | yes |  | Event Name. The name of the event. This is how you'll reference the event in campaigns or segments. |
-| `body_type` | string | no | `"key_value"` | parameters. Event information to be sent to Customer.io. One of `"key_value"`, `"json"`. |
-| `body` | object | no |  | Body. An object whose fields depend on other inputs; the product shows them. |
+| `customer_identifier` | string | yes |  | Customer Identifier. The person's ID, email or cio_id, depending on your workspace. |
+| `event_name` | string | yes |  | Event Name. The name you use for this event in campaigns and segments. |
+| `body_type` | string | no | `"key_value"` | Data Format. How you want to enter the event's data. One of `"key_value"`, `"json"`. |
+| `body` | object | no |  | Event Data. An object whose fields depend on other inputs; the product shows them. |
 
 ### `custom_track_api_call`
 
-**Track Custom API Call.** CustomerIO Track Custom API Call (track.customer.io) Needs authentication.
+**Track Custom API Call.** Call any Track API endpoint with your connection. Needs authentication.
 
 Kind: write.
 
@@ -75,7 +64,7 @@ Kind: write.
 
 ### `custom_app_api_call`
 
-**App Custom API Call.** CustomerIO App Custom API Call (api.customer.io) Needs authentication.
+**App Custom API Call.** Call any App API endpoint with your connection. Needs authentication.
 
 Kind: write.
 

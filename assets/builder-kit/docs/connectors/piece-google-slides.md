@@ -611,10 +611,10 @@ Kind: write, safe to repeat.
 | `match_text` | string | no |  | Match Text. Optional: only change every occurrence of this exact text (case-sensitive) inside the element. Leave empty (and Start/End Index empty) for all of its text. |
 | `start_index` | number | no |  | Start Index. Optional 0-based start of a character range (instead of Match Text). |
 | `end_index` | number | no |  | End Index. Optional 0-based end of the range, exclusive (instead of Match Text). |
-| `bold` | boolean | no |  | Bold. true or false; leave unset to keep. |
-| `italic` | boolean | no |  | Italic. true or false; leave unset to keep. |
-| `underline` | boolean | no |  | Underline. true or false; leave unset to keep. |
-| `strikethrough` | boolean | no |  | Strikethrough. true or false; leave unset to keep. |
+| `bold` | string | no |  | Bold. "yes" to turn bold on, "no" to turn it off; leave empty to keep it unchanged. One of `""`, `"yes"`, `"no"`. |
+| `italic` | string | no |  | Italic. "yes" to turn italic on, "no" to turn it off; leave empty to keep it unchanged. One of `""`, `"yes"`, `"no"`. |
+| `underline` | string | no |  | Underline. "yes" to turn underline on, "no" to turn it off; leave empty to keep it unchanged. One of `""`, `"yes"`, `"no"`. |
+| `strikethrough` | string | no |  | Strikethrough. "yes" to turn strikethrough on, "no" to turn it off; leave empty to keep it unchanged. One of `""`, `"yes"`, `"no"`. |
 | `font_family` | string | no |  | Font Family. Google Fonts family name, e.g. "Roboto" or "Montserrat". |
 | `font_size` | number | no |  | Font Size (pt). Font size in points, e.g. 24. |
 | `text_color` | string | no |  | Text Color. Hex colour, e.g. #202124. |

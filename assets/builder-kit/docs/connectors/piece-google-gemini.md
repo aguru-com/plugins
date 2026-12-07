@@ -31,7 +31,7 @@ Kind: write, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `prompt` | string | yes |  | Prompt. What you want Gemini to write or answer. |
-| `model` | string | yes | `"gemini-1.5-flash"` | Model. Gemini model that writes the response. A value the product loads from the provider, such as an id; write the value itself. |
+| `model` | string | yes | `"gemini-3.5-flash"` | Model. Gemini model that writes the response. A value the product loads from the provider, such as an id; write the value itself. |
 | `toolType` | string | no |  | Built-in Tool. Lets Gemini search Google, read links, use Maps or search a file. One of `"google-search"`, `"file-search"`, `"google-maps"`, `"url-context"`. |
 | `toolProperties` | object | no |  | Tool Settings. An object whose fields depend on other inputs; the product shows them. |
 
@@ -44,7 +44,7 @@ Kind: write, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `prompt` | string | yes |  | Prompt. Question or instruction Gemini answers from the file. |
-| `model` | string | yes | `"gemini-1.5-flash"` | Model. Gemini model that writes the response. A value the product loads from the provider, such as an id; write the value itself. |
+| `model` | string | yes | `"gemini-3.5-flash"` | Model. Gemini model that writes the response. A value the product loads from the provider, such as an id; write the value itself. |
 | `file` | file | yes |  | File. File Gemini searches to answer the prompt. Files are not supported; an action that needs one fails. |
 | `fileStoreName` | string | yes |  | File Store Name. Name for the search store this step creates on each run. |
 
@@ -58,7 +58,7 @@ Kind: read, not safe to repeat.
 | --- | --- | --- | --- | --- |
 | `prompt` | string | yes |  | Prompt. What you want to know about the image. |
 | `image` | file | yes |  | Image. The image Gemini looks at. Files are not supported; an action that needs one fails. |
-| `model` | string | yes | `"gemini-1.5-flash"` | Model. Gemini model that writes the response. A value the product loads from the provider, such as an id; write the value itself. |
+| `model` | string | yes | `"gemini-3.5-flash"` | Model. Gemini model that writes the response. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -84,7 +84,7 @@ Kind: read, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `prompt` | string | yes |  | Prompt. Your next message in the conversation. |
-| `model` | string | yes | `"gemini-1.5-flash"` | Model. Gemini model that writes the response. A value the product loads from the provider, such as an id; write the value itself. |
+| `model` | string | yes | `"gemini-3.5-flash"` | Model. Gemini model that writes the response. A value the product loads from the provider, such as an id; write the value itself. |
 | `memoryKey` | string | no |  | Memory Key. Reuse a key to continue its conversation. Empty: no memory. |
 
 Output fields:
@@ -182,7 +182,7 @@ Kind: read, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `text` | string | yes |  | Text. The text to count tokens for. |
-| `model` | string | yes | `"gemini-1.5-flash"` | Model. Each model counts tokens differently. A value the product loads from the provider, such as an id; write the value itself. |
+| `model` | string | yes | `"gemini-3.5-flash"` | Model. Each model counts tokens differently. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 

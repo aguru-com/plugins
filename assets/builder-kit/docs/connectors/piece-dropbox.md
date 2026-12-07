@@ -24,15 +24,15 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Query. The search string. Must be at least 3 characters. |
-| `path` | string | no |  | Path. The path to search in. If not specified, the search is performed from the root. |
-| `max_results` | number | no |  | Max Results. The maximum number of search results to return (up to 1000). Default is 100 if not specified. |
-| `order_by` | string | no | `"relevance"` | Order By. Specified property of the order of search results. One of `"relevance"`, `"modified_time"`. |
-| `file_status` | string | no | `"active"` | File Status. Restricts search to the given file status. One of `"active"`, `"deleted"`. |
-| `filename_only` | boolean | no | `false` | Filename Only. Restricts search to only match on filenames. |
-| `file_extensions` | string | no |  | File Extensions. Restricts search to only the extensions specified (comma-separated). |
-| `file_categories` | string | no |  | File Categories. Restricts search to only the file categories specified (comma-separated). |
-| `account_id` | string | no |  | Account ID. Restricts results to the given account id. |
+| `query` | string | yes |  | Query. Words to find in file and folder names or contents. |
+| `path` | string | no |  | Path. Folder to search in. Empty: the whole Dropbox. |
+| `max_results` | number | no |  | Max Results. Maximum matches to return, up to 1,000. Empty: 100. |
+| `order_by` | string | no | `"relevance"` | Order By. How to sort the matches. Empty: by relevance. One of `"relevance"`, `"modified_time"`. |
+| `file_status` | string | no | `"active"` | File Status. Current or deleted files. Empty: current files. One of `"active"`, `"deleted"`. |
+| `filename_only` | boolean | no | `false` | Filename Only. Match names only, not file contents. |
+| `file_extensions` | string | no |  | File Extensions. Comma-separated, without the dot. |
+| `file_categories` | string | no |  | File Categories. Comma-separated: image, document, pdf, spreadsheet, presentation, audio, video, folder, paper, others. |
+| `account_id` | string | no |  | Account ID. Team accounts: only this member's files. Starts with dbid:. |
 
 Output fields:
 
@@ -51,11 +51,11 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `path` | string | yes |  | Path. The path of the new folder e.g. /Homework/math. |
-| `text` | string | yes |  | Text. The text to write into the file. |
-| `autorename` | boolean | no |  | Autorename. If there's a conflict, have the Dropbox server try to autorename the folder to avoid the conflict. The default for this field is False. |
-| `mute` | boolean | no |  | Mute. Normally, users are made aware of any file modifications in their Dropbox account via notifications in the client software. If true, this tells the clients that this modification shouldn't result in a user notification. |
-| `strict_conflict` | boolean | no |  | Strict conflict. Be more strict about how each WriteMode detects conflict. For example, always return a conflict error when mode = WriteMode.update and the given "rev" doesn't match the existing file's "rev", even if the existing file has been deleted. |
+| `path` | string | yes |  | Path. Path of the new file, including its name. |
+| `text` | string | yes |  | Text. Saved as plain UTF-8 text. |
+| `autorename` | boolean | no |  | Auto Rename. If the name is taken, save under a new name instead of failing. |
+| `mute` | boolean | no |  | Mute Notifications. Don't notify the account's Dropbox apps about this change. |
+| `strict_conflict` | boolean | no |  | Strict Conflict. Fail even when a file with identical contents is already there. |
 
 Output fields:
 
@@ -72,17 +72,17 @@ Output fields:
 
 ### `upload_dropbox_file`
 
-**Upload file.** Uploads a file (provided as a URL or base64 file object) to the given Dropbox path in add mode. Files over 150 MB are uploaded in chunks automatically. Use to store binary or arbitrary file content; prefer the create-text-file action when the source is plain text. Not idempotent: each call uploads, so repeating it can create autorenamed duplicates rather than overwriting. Needs authentication.
+**Upload File.** Uploads a file (provided as a URL or base64 file object) to the given Dropbox path in add mode. Files over 150 MB are uploaded in chunks automatically. Use to store binary or arbitrary file content; prefer the create-text-file action when the source is plain text. Not idempotent: each call uploads, so repeating it can create autorenamed duplicates rather than overwriting. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `path` | string | yes |  | Path. The path where the file should be saved (e.g. /folder1/file.txt) |
-| `file` | file | yes |  | File. The file URL or base64 to upload. Files are not supported; an action that needs one fails. |
-| `autorename` | boolean | no | `false` | Auto Rename. If there's a conflict, as determined by mode, have the Dropbox server try to autorename the file to avoid conflict. |
-| `mute` | boolean | no |  | Mute. Normally, users are made aware of any file modifications in their Dropbox account via notifications in the client software. If true, this tells the clients that this modification shouldn't result in a user notification. |
-| `strict_conflict` | boolean | no |  | Strict conflict. Be more strict about how each WriteMode detects conflict. For example, always return a conflict error when mode = WriteMode.update and the given "rev" doesn't match the existing file's "rev", even if the existing file has been deleted. |
+| `path` | string | yes |  | Path. Path to save to, including the file name. |
+| `file` | file | yes |  | File. A file from an earlier step, or a public URL. Files are not supported; an action that needs one fails. |
+| `autorename` | boolean | no | `false` | Auto Rename. If the name is taken, save under a new name instead of failing. |
+| `mute` | boolean | no |  | Mute Notifications. Don't notify the account's Dropbox apps about this change. |
+| `strict_conflict` | boolean | no |  | Strict Conflict. Fail even when a file with identical contents is already there. |
 
 Output fields:
 
@@ -105,7 +105,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `path` | string | yes |  | Path. The path of the file (e.g. /folder1/file.txt) |
+| `path` | string | yes |  | Path. Path of the file to download. |
 
 Output fields:
 
@@ -113,13 +113,13 @@ Output fields:
 
 ### `get_dropbox_file_link`
 
-**Get temporary file link.** Returns a temporary, directly downloadable URL for the file at the given Dropbox path. Use when an agent needs a shareable or fetchable link to file contents rather than downloading the bytes into the flow. Read-only lookup; safe to repeat, though the returned URL is short-lived. Needs authentication.
+**Get Temporary File Link.** Returns a temporary, directly downloadable URL for the file at the given Dropbox path. Use when an agent needs a shareable or fetchable link to file contents rather than downloading the bytes into the flow. Read-only lookup; safe to repeat, though the returned URL is short-lived. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `path` | string | yes |  | Path. The path of the file (e.g. /folder1/file.txt) |
+| `path` | string | yes |  | Path. File to link to. The link expires after 4 hours. |
 
 Output fields:
 
@@ -138,13 +138,13 @@ Output fields:
 
 ### `delete_dropbox_file`
 
-**Delete file.** Permanently deletes the file at the given Dropbox path. Use to remove a specific file an agent has resolved the path for. Effectively idempotent on the end state once the path is gone, but a repeat call fails because the path no longer exists; treat as a destructive, non-recoverable mutation. Needs authentication.
+**Delete File.** Deletes the file at the given Dropbox path, moving it to deleted files where it can still be restored. Use to remove a specific file an agent has resolved the path for. Effectively idempotent on the end state once the path is gone, but a repeat call fails because the path no longer exists; treat as a destructive mutation. Needs authentication.
 
 Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `path` | string | yes |  | Path. The path of the file to be deleted (e.g. /folder1/file.txt) |
+| `path` | string | yes |  | Path. File to delete. Dropbox keeps it in deleted files for restore. |
 
 Output fields:
 
@@ -162,16 +162,16 @@ Output fields:
 
 ### `move_dropbox_file`
 
-**Move file.** Moves (or renames) the file at the source path to a new destination path within Dropbox; optionally autorenames on conflict. Use to relocate or rename a single file. Not idempotent: after a successful move the source no longer exists, so repeating the call fails or, with autorename, can produce a differently named copy. Needs authentication.
+**Move File.** Moves (or renames) the file at the source path to a new destination path within Dropbox; optionally autorenames on conflict. Use to relocate or rename a single file. Not idempotent: after a successful move the source no longer exists, so repeating the call fails or, with autorename, can produce a differently named copy. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `from_path` | string | yes |  | From Path. The current path of the file (e.g. /folder1/oldfile.txt) |
-| `to_path` | string | yes |  | To Path. The new path for the file (e.g. /folder2/newfile.txt) |
-| `autorename` | boolean | no | `false` | Auto Rename. If there's a conflict, have the Dropbox server try to autorename the file to avoid conflict. |
-| `allow_ownership_transfer` | boolean | no | `false` | Allow Ownership Transfer. Allows moves by owner even if it would result in an ownership transfer. |
+| `from_path` | string | yes |  | From Path. Path of the file to move. |
+| `to_path` | string | yes |  | To Path. New path, including the file name. |
+| `autorename` | boolean | no | `false` | Auto Rename. If the name is taken, save under a new name instead of failing. |
+| `allow_ownership_transfer` | boolean | no | `false` | Allow Ownership Transfer. Allow the move even if it changes who owns the file. |
 
 Output fields:
 
@@ -189,16 +189,16 @@ Output fields:
 
 ### `copy_dropbox_file`
 
-**Copy file.** Copies the file at the source path to a new destination path within Dropbox, leaving the original in place; optionally autorenames on conflict. Use to duplicate a single file. Not idempotent: each call creates a copy, so repeating it errors on conflict or, with autorename, produces additional duplicates. Needs authentication.
+**Copy File.** Copies the file at the source path to a new destination path within Dropbox, leaving the original in place; optionally autorenames on conflict. Use to duplicate a single file. Not idempotent: each call creates a copy, so repeating it errors on conflict or, with autorename, produces additional duplicates. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `from_path` | string | yes |  | From Path. The source path of the file (e.g. /folder1/sourcefile.txt) |
-| `to_path` | string | yes |  | To Path. The destination path for the copied (e.g. /folder2/destinationfile.txt) |
-| `autorename` | boolean | no | `false` | Auto Rename. If there's a conflict, have the Dropbox server try to autorename the file to avoid conflict. |
-| `allow_ownership_transfer` | boolean | no | `false` | Allow Ownership Transfer. Allows copy by owner even if it would result in an ownership transfer. |
+| `from_path` | string | yes |  | From Path. Path of the file to copy. |
+| `to_path` | string | yes |  | To Path. New path, including the file name. |
+| `autorename` | boolean | no | `false` | Auto Rename. If the name is taken, save under a new name instead of failing. |
+| `allow_ownership_transfer` | boolean | no | `false` | Allow Ownership Transfer. Has no effect on copies; Dropbox applies it to moves only. |
 
 Output fields:
 
@@ -222,8 +222,8 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `path` | string | yes |  | Path. The path of the new folder e.g. /Homework/math. |
-| `autorename` | boolean | no |  | Auto Rename. If there's a conflict, have the Dropbox server try to autorename the folder to avoid the conflict. The default for this field is False. |
+| `path` | string | yes |  | Path. Path of the folder to create, starting with /. |
+| `autorename` | boolean | no |  | Auto Rename. If the name is taken, save under a new name instead of failing. |
 
 Output fields:
 
@@ -235,13 +235,13 @@ Output fields:
 
 ### `delete_dropbox_folder`
 
-**Delete folder.** Permanently deletes the folder at the given Dropbox path along with all of its contents. Use to remove an entire directory. Effectively idempotent on the end state once the path is gone, but a repeat call fails because the path no longer exists; treat as a destructive, non-recoverable mutation. Needs authentication.
+**Delete Folder.** Deletes the folder at the given Dropbox path along with all of its contents, moving them to deleted files where they can still be restored. Use to remove an entire directory. Effectively idempotent on the end state once the path is gone, but a repeat call fails because the path no longer exists; treat as a destructive mutation. Needs authentication.
 
 Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `path` | string | yes |  | Path. The path of the folder to be deleted (e.g. /folder1) |
+| `path` | string | yes |  | Path. Folder to delete. Dropbox keeps it in deleted files for restore. |
 
 Output fields:
 
@@ -253,16 +253,16 @@ Output fields:
 
 ### `move_dropbox_folder`
 
-**Move folder.** Moves (or renames) the folder at the source path, including its contents, to a new destination path within Dropbox; optionally autorenames on conflict. Use to relocate or rename an entire directory. Not idempotent: after a successful move the source no longer exists, so repeating the call fails or, with autorename, produces a differently named folder. Needs authentication.
+**Move Folder.** Moves (or renames) the folder at the source path, including its contents, to a new destination path within Dropbox; optionally autorenames on conflict. Use to relocate or rename an entire directory. Not idempotent: after a successful move the source no longer exists, so repeating the call fails or, with autorename, produces a differently named folder. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `from_path` | string | yes |  | From Path. The current path of the folder (e.g. /folder1/sourceFolder) |
-| `to_path` | string | yes |  | To Path. The new path for the folder (e.g. /folder2/destinationFolder) |
-| `autorename` | boolean | no | `false` | Auto Rename. If there's a conflict, have the Dropbox server try to autorename the folder to avoid conflict. |
-| `allow_ownership_transfer` | boolean | no | `false` | Allow Ownership Transfer. Allows moves by owner even if it would result in an ownership transfer. |
+| `from_path` | string | yes |  | From Path. Path of the folder to move. |
+| `to_path` | string | yes |  | To Path. New path, including the folder name. |
+| `autorename` | boolean | no | `false` | Auto Rename. If the name is taken, save under a new name instead of failing. |
+| `allow_ownership_transfer` | boolean | no | `false` | Allow Ownership Transfer. Allow the move even if it changes who owns the folder. |
 
 Output fields:
 
@@ -274,16 +274,16 @@ Output fields:
 
 ### `copy_dropbox_folder`
 
-**Copy folder.** Copies the folder at the source path, including its contents, to a new destination path within Dropbox, leaving the original in place; optionally autorenames on conflict. Use to duplicate an entire directory. Not idempotent: each call creates a copy, so repeating it errors on conflict or, with autorename, produces additional duplicates. Needs authentication.
+**Copy Folder.** Copies the folder at the source path, including its contents, to a new destination path within Dropbox, leaving the original in place; optionally autorenames on conflict. Use to duplicate an entire directory. Not idempotent: each call creates a copy, so repeating it errors on conflict or, with autorename, produces additional duplicates. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `from_path` | string | yes |  | From Path. The source path of the folder (e.g. /folder1/sourceFolder) |
-| `to_path` | string | yes |  | To Path. The destination path for the copied folder (e.g. /folder2/destinationFolder) |
-| `autorename` | boolean | no | `false` | Auto Rename. If there's a conflict, have the Dropbox server try to autorename the folder to avoid conflict. |
-| `allow_ownership_transfer` | boolean | no | `false` | Allow Ownership Transfer. Allows copy by owner even if it would result in an ownership transfer. |
+| `from_path` | string | yes |  | From Path. Path of the folder to copy. |
+| `to_path` | string | yes |  | To Path. New path, including the folder name. |
+| `autorename` | boolean | no | `false` | Auto Rename. If the name is taken, save under a new name instead of failing. |
+| `allow_ownership_transfer` | boolean | no | `false` | Allow Ownership Transfer. Has no effect on copies; Dropbox applies it to moves only. |
 
 Output fields:
 
@@ -295,15 +295,15 @@ Output fields:
 
 ### `list_dropbox_folder`
 
-**List a folder.** Lists the files and subfolders within the given Dropbox folder path (use an empty string for the root), optionally recursing into all subfolders. Use to enumerate folder contents and discover item paths/IDs. Read-only; safe to repeat and returns the same listing for unchanged folders. Needs authentication.
+**List Folder.** Lists the files and subfolders within the given Dropbox folder path (use an empty string for the root), optionally recursing into all subfolders. Use to enumerate folder contents and discover item paths/IDs. Read-only; safe to repeat and returns the same listing for unchanged folders. Needs authentication.
 
 Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `path` | string | yes |  | Path. The path of the folder to be listed (e.g. /folder1). Use an empty string for the root folder. |
-| `recursive` | boolean | no | `false` | Recursive. If set to true, the list folder operation will be applied recursively to all subfolders and the response will contain contents of all subfolders. |
-| `limit` | number | no |  | Limit. The maximum number of results to return (between 1 and 2000). Default is 2000 if not specified. |
+| `path` | string | yes |  | Path. Folder to list, starting with /. Use / for the root. |
+| `recursive` | boolean | no | `false` | Include Subfolders. Also list everything inside subfolders. |
+| `limit` | number | no |  | Limit. About how many entries to return. Empty: 2,000. |
 
 Output fields:
 

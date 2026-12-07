@@ -14,7 +14,9 @@ Categories: integration. See [the connector list](README.md) for how authenticat
 
 ### `SECRET_TEXT`: API Key
 
-> Your Brave Search API Key (get it from https://brave.com/search/api/)
+> To get your API key:
+> 1. Sign in to the [Brave Search API dashboard](https://api-dashboard.search.brave.com).
+> 2. Open **API Keys** and copy your key.
 
 ## Actions
 
@@ -26,8 +28,8 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Query. The search query. |
-| `count` | number | no | `10` | Count. Number of results (1-20) |
+| `query` | string | yes |  | Query. What to search for, up to 400 characters. |
+| `count` | number | no | `10` | Number of Results. How many results to return, up to 20. Brave may return fewer. |
 
 ### `custom_api_call`
 

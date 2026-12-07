@@ -431,7 +431,7 @@ Output fields:
 
 ### `get_next_rows`
 
-**Get Next Rows.** Reads the next batch of rows from a worksheet, advancing a cursor stored under a memory key so successive calls walk through the sheet without reprocessing rows. Use to iterate a sheet in chunks across runs. Not idempotent — each non-test call moves the stored cursor forward and returns a different batch. Needs authentication.
+**Get Next Rows.** Reads the next batch of rows from a worksheet, advancing a cursor stored under a memory key so successive calls walk through the sheet without reprocessing rows. Use to iterate a sheet in chunks across runs. Not idempotent — each non-test call moves the stored cursor forward and returns a different batch. A batch made only of blank rows returns an empty list even when more rows follow, so an empty result does not mean the end of the sheet. Needs authentication.
 
 Kind: read, not safe to repeat.
 
@@ -1231,7 +1231,7 @@ Kind: write, safe to repeat.
 | `start_index` | number | yes |  | Start Index (0-based). The first column/row to update, 0-based and inclusive. Column A / row 1 is index 0. The range is half-open: [start, end). |
 | `end_index` | number | yes |  | End Index (0-based, exclusive). The index just past the last column/row to update (exclusive). To update only column A use start 0, end 1. |
 | `pixel_size` | number | no |  | Pixel Size. The fixed width (for columns) or height (for rows) in pixels. Leave empty to only change the hidden state. |
-| `hidden` | boolean | no |  | Hidden. Whether the rows/columns are hidden. Leave empty to only change the pixel size. |
+| `hidden` | string | no |  | Hidden. Whether the rows/columns are hidden. Leave empty or pick Leave unchanged to keep the current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
 
 Output fields:
 
@@ -1297,7 +1297,7 @@ Kind: write, safe to repeat.
 | `frozen_row_count` | number | no |  | Frozen Row Count. Number of rows to freeze at the top (e.g. 1 to freeze a header row). Set 0 to unfreeze. |
 | `frozen_column_count` | number | no |  | Frozen Column Count. Number of columns to freeze at the left. Set 0 to unfreeze. |
 | `tab_color` | string | no |  | Tab Color. HEX color code for the tab, e.g. #FF0000. |
-| `hidden` | boolean | no |  | Hidden. Whether the worksheet tab is hidden. |
+| `hidden` | string | no |  | Hidden. Whether the worksheet tab is hidden. Leave empty or pick Leave unchanged to keep the current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
 
 Output fields:
 

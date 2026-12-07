@@ -24,7 +24,7 @@ Categories: SALES_AND_CRM. See [the connector list](README.md) for how authentic
 
 ### `read-file`
 
-**Read file.** Downloads the binary content of a Zoho CRM file (e.g. a data backup or bulk-read result) from its full https URL and returns it as a stored file. Only URLs on the connection's own Zoho API host under /crm/ or its data centre's download host are accepted, because the token is sent with the request. The file size limit of this Activepieces deployment applies. Read-only and idempotent. Needs authentication.
+**Read File.** Downloads the binary content of a Zoho CRM file (e.g. a data backup or bulk-read result) from its full https URL and returns it as a stored file. Only URLs on the connection's own Zoho API host under /crm/ or its data centre's download host are accepted, because the token is sent with the request. The file size limit of this Activepieces deployment applies. Read-only and idempotent. Needs authentication.
 
 Kind: read, safe to repeat.
 
@@ -40,9 +40,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `module` | string | yes |  | Module. The Zoho CRM module (for example Leads, Contacts, Deals or a custom module). A value the product loads from the provider, such as an id; write the value itself. |
+| `module` | string | yes |  | Module. Leads, Contacts, Deals or any custom module. A value the product loads from the provider, such as an id; write the value itself. |
 | `fields` | object | yes |  | Fields. Standard and custom fields of the module. Read-only, formula, subform and file fields are not listed. An object whose fields depend on other inputs; the product shows them. |
-| `additional_fields` | JSON | no |  | Additional Fields (JSON). Optional raw fields by API name, for fields the form does not list (e.g. subform rows). Values set in the form above win over the same key here. |
+| `additional_fields` | JSON | no |  | Other Fields. JSON of fields the form does not list, by API name. Form values win. |
 | `triggers` | array | no |  | Automation to Run. Empty runs Zoho's default workflows; pick some to run only those. One of `"workflow"`, `"approval"`, `"blueprint"`, `"pathfinder"`, `"orchestration"`. |
 | `skip_automation` | boolean | no | `false` | Skip All Automation. Run no workflow, approval or blueprint for this record. |
 
@@ -68,12 +68,12 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `module` | string | yes |  | Module. The Zoho CRM module (for example Leads, Contacts, Deals or a custom module). A value the product loads from the provider, such as an id; write the value itself. |
-| `record_id` | string | yes |  | Record. Pick one of the 200 most recently modified records, or map a record id from an earlier step. A value the product loads from the provider, such as an id; write the value itself. |
+| `module` | string | yes |  | Module. Leads, Contacts, Deals or any custom module. A value the product loads from the provider, such as an id; write the value itself. |
+| `record_id` | string | yes |  | Record. Shows the 200 most recently modified records; map an id for others. A value the product loads from the provider, such as an id; write the value itself. |
 | `fields` | object | no |  | Fields. Only the fields you fill in are changed. Use "Clear Fields" to blank a field. An object whose fields depend on other inputs; the product shows them. |
-| `clear_fields` | array | no |  | Clear Fields. Field API names to set to empty (e.g. "Phone", "Custom_Field__c"). |
-| `additional_fields` | JSON | no |  | Additional Fields (JSON). Optional raw fields by API name, for fields the form does not list (e.g. subform rows). Values set in the form above win over the same key here. |
-| `skip_automation` | boolean | no | `false` | Skip All Automation. Run no workflow, approval or blueprint for this update. |
+| `clear_fields` | array | no |  | Clear Fields. Field API names to blank, such as Phone or Custom_Field__c. |
+| `additional_fields` | JSON | no |  | Other Fields. JSON of fields the form does not list, by API name. Form values win. |
+| `skip_automation` | boolean | no | `false` | Skip All Automation. Run no workflow, approval or blueprint for this record. |
 
 Output fields:
 
@@ -97,8 +97,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `module` | string | yes |  | Module. The Zoho CRM module (for example Leads, Contacts, Deals or a custom module). A value the product loads from the provider, such as an id; write the value itself. |
-| `record_id` | string | yes |  | Record. Pick one of the 200 most recently modified records, or map a record id from an earlier step. A value the product loads from the provider, such as an id; write the value itself. |
+| `module` | string | yes |  | Module. Leads, Contacts, Deals or any custom module. A value the product loads from the provider, such as an id; write the value itself. |
+| `record_id` | string | yes |  | Record. Shows the 200 most recently modified records; map an id for others. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -114,11 +114,11 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `module` | string | yes |  | Module. The Zoho CRM module (for example Leads, Contacts, Deals or a custom module). A value the product loads from the provider, such as an id; write the value itself. |
-| `duplicate_check_fields` | array | no |  | Duplicate Check Fields. Fields used to find an existing record. Leave empty to use Zoho's default (Email for Leads/Contacts, Account_Name for Accounts, Deal_Name for Deals, Name for custom modules). Values the product loads from the provider, such as ids; write an array of them. |
+| `module` | string | yes |  | Module. Leads, Contacts, Deals or any custom module. A value the product loads from the provider, such as an id; write the value itself. |
+| `duplicate_check_fields` | array | no |  | Duplicate Check Fields. Empty uses Zoho's default, such as Email for Leads and Contacts. Values the product loads from the provider, such as ids; write an array of them. |
 | `fields` | object | no |  | Fields. Standard and custom fields of the module. Read-only, formula, subform and file fields are not listed. An object whose fields depend on other inputs; the product shows them. |
-| `additional_fields` | JSON | no |  | Additional Fields (JSON). Optional raw fields by API name, for fields the form does not list (e.g. subform rows). Values set in the form above win over the same key here. |
-| `skip_automation` | boolean | no | `false` | Skip All Automation. |
+| `additional_fields` | JSON | no |  | Other Fields. JSON of fields the form does not list, by API name. Form values win. |
+| `skip_automation` | boolean | no | `false` | Skip All Automation. Run no workflow, approval or blueprint for this record. |
 
 Output fields:
 
@@ -144,9 +144,9 @@ Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `module` | string | yes |  | Module. The Zoho CRM module (for example Leads, Contacts, Deals or a custom module). A value the product loads from the provider, such as an id; write the value itself. |
-| `record_id` | string | yes |  | Record. Pick one of the 200 most recently modified records, or map a record id from an earlier step. A value the product loads from the provider, such as an id; write the value itself. |
-| `run_workflows` | boolean | no | `true` | Run Workflows. Run delete workflows configured in Zoho (Zoho default: on). |
+| `module` | string | yes |  | Module. Leads, Contacts, Deals or any custom module. A value the product loads from the provider, such as an id; write the value itself. |
+| `record_id` | string | yes |  | Record. Shows the 200 most recently modified records; map an id for others. A value the product loads from the provider, such as an id; write the value itself. |
+| `run_workflows` | boolean | no | `true` | Run Workflows. Run the delete workflows set up in Zoho CRM. |
 
 Output fields:
 
@@ -164,20 +164,20 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `lead_id` | string | yes |  | Lead. Pick one of the 200 most recently modified records, or map a record id from an earlier step. A value the product loads from the provider, such as an id; write the value itself. |
+| `lead_id` | string | yes |  | Lead. Shows the 200 most recently modified records; map an id for others. A value the product loads from the provider, such as an id; write the value itself. |
 | `account_id` | string | no |  | Existing Account. Link to this account; the lead's Company must match its name. A value the product loads from the provider, such as an id; write the value itself. |
 | `contact_id` | string | no |  | Existing Contact. Merge into this contact; the lead's name and email must match. A value the product loads from the provider, such as an id; write the value itself. |
-| `overwrite` | boolean | no | `false` | Overwrite Contact's Account. Move the existing contact to the given account. |
+| `overwrite` | boolean | no | `false` | Move Contact to Account. Reassign the existing contact to the account above. |
 | `assign_to` | string | no |  | Owner. Active user who owns the new records; empty keeps the lead owner. A value the product loads from the provider, such as an id; write the value itself. |
-| `notify_lead_owner` | boolean | no | `false` | Notify Lead Owner. |
-| `notify_new_entity_owner` | boolean | no | `false` | Notify New Owner. |
-| `create_deal` | boolean | no | `false` | Create a Deal. |
+| `notify_lead_owner` | boolean | no | `false` | Notify Lead Owner. Email the lead's owner about the conversion. |
+| `notify_new_entity_owner` | boolean | no | `false` | Notify New Owner. Email the owner of the new records. |
+| `create_deal` | boolean | no | `false` | Create a Deal. Also create a deal from the lead. |
 | `deal_name` | string | no |  | Deal Name. |
-| `deal_stage` | string | no |  | Deal Stage. A Stage picklist value of your org, e.g. "Qualification". |
-| `deal_closing_date` | string | no |  | Deal Closing Date. Date as yyyy-MM-dd, e.g. 2026-12-31. |
+| `deal_stage` | string | no |  | Deal Stage. A Stage value from your org. |
+| `deal_closing_date` | string | no |  | Deal Closing Date. Date as yyyy-MM-dd. |
 | `deal_amount` | number | no |  | Deal Amount. |
-| `deal_pipeline` | string | no |  | Deal Pipeline. Required when your org uses pipelines, e.g. "Standard (Standard)". |
-| `deal_extra` | JSON | no |  | Other Deal Fields (JSON). |
+| `deal_pipeline` | string | no |  | Deal Pipeline. Required when your org uses pipelines. |
+| `deal_extra` | JSON | no |  | Other Deal Fields. JSON of more deal fields, by API name. |
 
 Output fields:
 
@@ -199,8 +199,8 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `module` | string | yes |  | Module. The Zoho CRM module (for example Leads, Contacts, Deals or a custom module). A value the product loads from the provider, such as an id; write the value itself. |
-| `record_id` | string | yes |  | Record. Pick one of the 200 most recently modified records, or map a record id from an earlier step. A value the product loads from the provider, such as an id; write the value itself. |
+| `module` | string | yes |  | Module. Leads, Contacts, Deals or any custom module. A value the product loads from the provider, such as an id; write the value itself. |
+| `record_id` | string | yes |  | Record. Shows the 200 most recently modified records; map an id for others. A value the product loads from the provider, such as an id; write the value itself. |
 | `title` | string | no |  | Title. |
 | `content` | string | yes |  | Content. |
 
@@ -223,10 +223,10 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `module` | string | yes |  | Module. The Zoho CRM module (for example Leads, Contacts, Deals or a custom module). A value the product loads from the provider, such as an id; write the value itself. |
-| `record_id` | string | yes |  | Record. Pick one of the 200 most recently modified records, or map a record id from an earlier step. A value the product loads from the provider, such as an id; write the value itself. |
+| `module` | string | yes |  | Module. Leads, Contacts, Deals or any custom module. A value the product loads from the provider, such as an id; write the value itself. |
+| `record_id` | string | yes |  | Record. Shows the 200 most recently modified records; map an id for others. A value the product loads from the provider, such as an id; write the value itself. |
 | `tags` | array | no |  | Existing Tags. Tags already defined for the module. Values the product loads from the provider, such as ids; write an array of them. |
-| `new_tags` | array | no |  | New Tag Names. Tag names to create (if missing) and add. |
+| `new_tags` | array | no |  | New Tag Names. Names to add; any that do not exist yet are created. |
 
 Output fields:
 
@@ -247,10 +247,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `module` | string | yes |  | Module. The Zoho CRM module (for example Leads, Contacts, Deals or a custom module). A value the product loads from the provider, such as an id; write the value itself. |
-| `record_id` | string | yes |  | Record. Pick one of the 200 most recently modified records, or map a record id from an earlier step. A value the product loads from the provider, such as an id; write the value itself. |
+| `module` | string | yes |  | Module. Leads, Contacts, Deals or any custom module. A value the product loads from the provider, such as an id; write the value itself. |
+| `record_id` | string | yes |  | Record. Shows the 200 most recently modified records; map an id for others. A value the product loads from the provider, such as an id; write the value itself. |
 | `file` | file | yes |  | File. Files are not supported; an action that needs one fails. |
-| `file_name` | string | no |  | File Name. Optional. Overrides the file name. |
+| `file_name` | string | no |  | File Name. Empty keeps the file's own name. |
 
 Output fields:
 
@@ -1150,9 +1150,9 @@ Output fields:
 
 ### `custom_api_call`
 
-**Custom API Call.** Make a custom API call to a specific endpoint. Needs authentication.
+**Custom API Call.** Sends any request to the Zoho CRM API of the connected data centre with the connection access token, for endpoints the other actions do not cover. Returns the status, headers and body. Can change data depending on the method. Needs authentication.
 
-Kind: write.
+Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
@@ -1166,3 +1166,9 @@ Kind: write.
 | `failsafe` | boolean | no |  | Return Error as Output. On a failed request, output the error instead of failing the step. |
 | `timeout` | number | no |  | Timeout. Seconds to wait for a response. Empty: up to the flow limit (10 min). |
 | `followRedirects` | boolean | no | `false` | Follow redirects. Follow 3xx redirects instead of returning them as the response. |
+
+Output fields:
+
+- `status`: Status Code (number)
+- `headers`: Headers (an object whose keys vary)
+- `body`: Body

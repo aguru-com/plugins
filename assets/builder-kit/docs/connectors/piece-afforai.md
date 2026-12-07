@@ -14,10 +14,10 @@ Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how
 
 ### `SECRET_TEXT`: API Key
 
-> To obtain your API Key, follow these steps:
+> To get your API key:
 > 1. Log in to your Afforai account.
-> 2. Navigate to **API** section on left panel.
-> 3. On the top-right, you can find you API key.
+> 2. Open **API** in the left panel.
+> 3. Copy the API key shown at the top right.
 
 ## Actions
 
@@ -29,7 +29,7 @@ Kind: read, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `sessionID` | string | yes |  | Chatbot ID. You can find Chatbot ID by clicking settings button under **Actions** for given chatbot. |
-| `history` | array | yes |  | Chat History. Each item: { `role`, `content` }. |
-| `powerful` | boolean | yes |  | AI should search more deeply for information in the given files ?. |
-| `google` | boolean | yes |  | AI to search for information on Google?. |
+| `sessionID` | string | yes |  | Chatbot ID. Find it in Afforai under the chatbot's Actions menu > Settings. |
+| `history` | array | yes |  | Chat History. One row per message, oldest first. Each item: { `role`, `content` }. |
+| `powerful` | boolean | no | `false` | Deep File Search. Search the chatbot's files more thoroughly before answering. |
+| `google` | boolean | no | `false` | Google Search. Also look for answers on Google, not only in the chatbot's files. |

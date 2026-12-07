@@ -36,10 +36,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `templateId` | string | yes |  | Template ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `data` | JSON | yes |  | Template Data. JSON data with overrides array to populate the template. Format: {"overrides": [{"name": "object_name", "property": "value"}]}. |
-| `generationDelay` | number | no |  | Generation Delay (ms). Delay in milliseconds before PDF generation. |
-| `meta` | string | no |  | External Reference ID. Specify an external reference ID for your own reference. |
+| `templateId` | string | yes |  | Template. The template to fill in. A value the product loads from the provider, such as an id; write the value itself. |
+| `data` | JSON | yes |  | Template Data. The overrides that fill in the template, as JSON. |
+| `generationDelay` | number | no |  | Render Delay. Milliseconds to wait before rendering the image. |
+| `meta` | string | no |  | Your Reference. Your own ID for this file, to find it in List Objects. |
 
 Output fields:
 
@@ -57,24 +57,24 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `html` | string | yes |  | HTML Content. The HTML content to convert to PDF. Can include CSS styles and external resources. |
-| `css` | string | no |  | CSS Styles. Optional CSS styles to apply to the HTML content. Can include inline styles or external stylesheets. |
-| `data` | JSON | no |  | Data for Templating. Optional JSON data to use for templating the HTML content. Can include variables and dynamic content. |
-| `expiration` | number | no |  | Expiration (minutes). Expiration of the generated PDF in minutes. Use 0 to store permanently, or 1-10080 minutes (7 days) to specify expiration. |
-| `pageSize` | string | no | `"A4"` | Page Size. PDF page size format. One of `"A4"`, `"A3"`, `"A5"`, `"Letter"`, `"Legal"`, `"Tabloid"`. |
-| `orientation` | string | no | `"portrait"` | Page Orientation. PDF page orientation. One of `"portrait"`, `"landscape"`. |
-| `marginTop` | number | no |  | Margin Top (mm). Top margin in millimeters. |
-| `marginBottom` | number | no |  | Margin Bottom (mm). Bottom margin in millimeters. |
-| `marginLeft` | number | no |  | Margin Left (mm). Left margin in millimeters. |
-| `marginRight` | number | no |  | Margin Right (mm). Right margin in millimeters. |
-| `printBackground` | boolean | no | `true` | Print Background. Whether to print background graphics and colors. |
-| `headerFontSize` | string | no |  | Header Font Size. Font size for header (e.g., "9px") |
-| `displayHeaderFooter` | boolean | no | `false` | Display Header/Footer. Whether to display header and footer. |
-| `customHeader` | string | no |  | Custom Header HTML. Custom HTML content for header. |
-| `customFooter` | string | no |  | Custom Footer HTML. Custom HTML content for footer. |
-| `scale` | number | no |  | Scale. Scale factor for the PDF (0.1 to 2.0) |
-| `waitForTimeout` | number | no |  | Wait Timeout (ms). Time to wait before generating PDF (in milliseconds) |
-| `meta` | string | no |  | External Reference ID. Specify an external reference ID for your own reference. |
+| `html` | string | yes |  | HTML. The page to turn into a PDF. |
+| `css` | string | no |  | CSS. Styles applied to the HTML. |
+| `data` | JSON | no |  | Template Data. Values for the placeholders in the HTML, as JSON. |
+| `pageSize` | string | no | `"A4"` | Page Size. One of `"A4"`, `"A3"`, `"A5"`, `"Letter"`, `"Legal"`, `"Tabloid"`. |
+| `orientation` | string | no | `"portrait"` | Orientation. One of `"portrait"`, `"landscape"`. |
+| `marginTop` | number | no |  | Top Margin. In millimeters. |
+| `marginBottom` | number | no |  | Bottom Margin. In millimeters. |
+| `marginLeft` | number | no |  | Left Margin. In millimeters. |
+| `marginRight` | number | no |  | Right Margin. In millimeters. |
+| `printBackground` | boolean | no | `true` | Print Backgrounds. Include background colors and images. |
+| `displayHeaderFooter` | boolean | no | `false` | Show Header and Footer. Print the header and footer below on every page. |
+| `customHeader` | string | no |  | Header HTML. Shown at the top of every page. |
+| `customFooter` | string | no |  | Footer HTML. Shown at the bottom of every page. |
+| `headerFontSize` | string | no |  | Header Font Size. A CSS size. |
+| `scale` | number | no |  | Scale. Zoom from 0.1 to 2; 1 is actual size. |
+| `waitForTimeout` | number | no |  | Wait Before Rendering. Milliseconds to wait for the page to finish loading. |
+| `expiration` | number | no |  | Delete After. Minutes until the file is deleted, up to 10080. Empty or 0 keeps it. |
+| `meta` | string | no |  | Your Reference. Your own ID for this file, to find it in List Objects. |
 
 Output fields:
 
@@ -91,26 +91,26 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes |  | URL. The URL of the webpage to convert to PDF. |
-| `expiration` | number | no |  | Expiration (minutes). Expiration of the generated PDF in minutes. Use 0 to store permanently, or 1-10080 minutes (7 days) to specify expiration. |
-| `pageSize` | string | no | `"A4"` | Page Size. PDF page size format. One of `"A4"`, `"A3"`, `"A5"`, `"Letter"`, `"Legal"`, `"Tabloid"`. |
-| `orientation` | string | no | `"portrait"` | Page Orientation. PDF page orientation. One of `"portrait"`, `"landscape"`. |
-| `marginTop` | number | no |  | Margin Top (mm). Top margin in millimeters. |
-| `marginBottom` | number | no |  | Margin Bottom (mm). Bottom margin in millimeters. |
-| `marginLeft` | number | no |  | Margin Left (mm). Left margin in millimeters. |
-| `marginRight` | number | no |  | Margin Right (mm). Right margin in millimeters. |
-| `printBackground` | boolean | no | `true` | Print Background. Whether to print background graphics and colors. |
-| `headerFontSize` | string | no |  | Header Font Size. Font size for header (e.g., "9px") |
-| `displayHeaderFooter` | boolean | no | `false` | Display Header/Footer. Whether to display header and footer. |
-| `customHeader` | string | no |  | Custom Header HTML. Custom HTML content for header. |
-| `customFooter` | string | no |  | Custom Footer HTML. Custom HTML content for footer. |
-| `scale` | number | no |  | Scale. Scale factor for the PDF (0.1 to 2.0) |
-| `waitForTimeout` | number | no |  | Wait Timeout (ms). Time to wait for page to load before generating PDF (in milliseconds) |
-| `waitForSelector` | string | no |  | Wait for Selector. CSS selector to wait for before generating PDF (e.g., ".content-loaded") |
-| `viewportWidth` | number | no | `1920` | Viewport Width. Browser viewport width in pixels (default: 1920) |
-| `viewportHeight` | number | no | `1080` | Viewport Height. Browser viewport height in pixels (default: 1080) |
-| `fullPage` | boolean | no | `true` | Full Page. Capture the full scrollable page. |
-| `meta` | string | no |  | External Reference ID. Specify an external reference ID for your own reference. |
+| `url` | string | yes |  | URL. The web page to turn into a PDF. |
+| `waitForSelector` | string | no |  | Wait for Element. CSS selector that must appear before rendering. |
+| `waitForTimeout` | number | no |  | Wait Before Rendering. Milliseconds to wait for the page to finish loading. |
+| `pageSize` | string | no | `"A4"` | Page Size. One of `"A4"`, `"A3"`, `"A5"`, `"Letter"`, `"Legal"`, `"Tabloid"`. |
+| `orientation` | string | no | `"portrait"` | Orientation. One of `"portrait"`, `"landscape"`. |
+| `marginTop` | number | no |  | Top Margin. In millimeters. |
+| `marginBottom` | number | no |  | Bottom Margin. In millimeters. |
+| `marginLeft` | number | no |  | Left Margin. In millimeters. |
+| `marginRight` | number | no |  | Right Margin. In millimeters. |
+| `printBackground` | boolean | no | `true` | Print Backgrounds. Include background colors and images. |
+| `displayHeaderFooter` | boolean | no | `false` | Show Header and Footer. Print the header and footer below on every page. |
+| `customHeader` | string | no |  | Header HTML. Shown at the top of every page. |
+| `customFooter` | string | no |  | Footer HTML. Shown at the bottom of every page. |
+| `headerFontSize` | string | no |  | Header Font Size. A CSS size. |
+| `viewportWidth` | number | no | `1920` | Window Width. In pixels. |
+| `viewportHeight` | number | no | `1080` | Window Height. In pixels. |
+| `fullPage` | boolean | no | `true` | Full Page. Capture the whole scrollable page, not just the window. |
+| `scale` | number | no |  | Scale. Zoom from 0.1 to 2; 1 is actual size. |
+| `expiration` | number | no |  | Delete After. Minutes until the file is deleted, up to 10080. Empty or 0 keeps it. |
+| `meta` | string | no |  | Your Reference. Your own ID for this file, to find it in List Objects. |
 
 Output fields:
 
@@ -127,11 +127,11 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `templateId` | string | yes |  | Template ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `data` | JSON | yes |  | Template Data. JSON data with overrides array to populate the template. Format: {"overrides": [{"name": "object_name", "property": "value"}]}. |
-| `expiration` | number | no | `0` | Expiration (minutes). Expiration of the generated PDF in minutes. Use 0 to store permanently, or 1-10080 minutes (7 days) to specify expiration. |
-| `generationDelay` | number | no |  | Generation Delay (ms). Delay in milliseconds before PDF generation. |
-| `meta` | string | no |  | External Reference ID. Specify an external reference ID for your own reference. |
+| `templateId` | string | yes |  | Template. The template to fill in. A value the product loads from the provider, such as an id; write the value itself. |
+| `data` | JSON | yes |  | Template Data. The values that fill in the template, as JSON. |
+| `expiration` | number | no | `0` | Delete After. Minutes until the file is deleted, up to 10080. Empty or 0 keeps it. |
+| `generationDelay` | number | no |  | Render Delay. Milliseconds to wait before rendering the PDF. |
+| `meta` | string | no |  | Your Reference. Your own ID for this file, to find it in List Objects. |
 
 Output fields:
 
@@ -149,7 +149,7 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `transactionRef` | string | no |  | Transaction Reference. Select a transaction reference to filter objects. A value the product loads from the provider, such as an id; write the value itself. |
+| `transactionRef` | string | yes |  | File. The generated PDF or image to delete. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -188,13 +188,13 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no | `300` | Limit. Maximum number of objects to return (default: 300, max: 300) |
-| `offset` | number | no | `0` | Offset. Number of objects to skip for pagination (default: 0) |
-| `templateId` | string | no |  | Template ID. Filter objects by template ID (optional) |
-| `transactionRef` | string | no |  | Transaction Reference. Filter by specific transaction reference (optional) |
-| `dateFrom` | string | no |  | Date From. Start date for filtering (YYYY-MM-DD format, optional) |
-| `dateTo` | string | no |  | Date To. End date for filtering (YYYY-MM-DD format, optional) |
-| `meta` | string | no |  | Meta Filter. Filter by external reference ID (meta field) |
+| `templateId` | string | no |  | Template ID. Only files from this template. The ID is in Manage Templates. |
+| `transactionRef` | string | no |  | Transaction Reference. Only this file. Create PDF and Create Image steps return it. |
+| `meta` | string | no |  | Your Reference. Only files tagged with this reference. |
+| `dateFrom` | string | no |  | From Date. Files created on or after this day (YYYY-MM-DD). |
+| `dateTo` | string | no |  | To Date. Files created on or before this day (YYYY-MM-DD). |
+| `offset` | number | no | `0` | Skip. Number of files to skip, for paging. |
+| `limit` | number | no | `300` | Max Results. Up to 300. |
 
 Output fields:
 

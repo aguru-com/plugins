@@ -34,7 +34,7 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `portfolio` | string | no |  | Portfolio. Optional. Narrows the project list to one portfolio. Leave empty to pick from all your projects. A value the product loads from the provider, such as an id; write the value itself. |
+| `portfolio` | string | no |  | Portfolio. Optional. Narrows the Project list to one portfolio. A value the product loads from the provider, such as an id; write the value itself. |
 | `project` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
 | `status` | string | yes |  | Status. The board column the task starts in. A value the product loads from the provider, such as an id; write the value itself. |
 | `milestone` | string | no |  | Milestone. Optional. When empty, Nifty puts the task in the project default list. A value the product loads from the provider, such as an id; write the value itself. |
@@ -43,7 +43,7 @@ Kind: write, not safe to repeat.
 | `parent_task` | string | no |  | Parent Task. Optional. Pick a task to create this one as its subtask. A value the product loads from the provider, such as an id; write the value itself. |
 | `start_date` | ISO date-time string | no |  | Start Date. |
 | `due_date` | ISO date-time string | no |  | Due Date. |
-| `assignees` | array | no |  | Assignees. Optional. Members to assign to the task. Values the product loads from the provider, such as ids; write an array of them. |
+| `assignees` | array | no |  | Assignees. Values the product loads from the provider, such as ids; write an array of them. |
 
 Output fields:
 
@@ -79,7 +79,7 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `portfolio` | string | no |  | Portfolio. Optional. Narrows the project list to one portfolio. Leave empty to pick from all your projects. A value the product loads from the provider, such as an id; write the value itself. |
+| `portfolio` | string | no |  | Portfolio. Optional. Narrows the Project list to one portfolio. A value the product loads from the provider, such as an id; write the value itself. |
 | `project` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
 | `task` | string | yes |  | Task. A value the product loads from the provider, such as an id; write the value itself. |
 | `name` | string | no |  | New Name. |
@@ -127,7 +127,7 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `portfolio` | string | no |  | Portfolio. Optional. Narrows the project list to one portfolio. Leave empty to pick from all your projects. A value the product loads from the provider, such as an id; write the value itself. |
+| `portfolio` | string | no |  | Portfolio. Optional. Narrows the Project list to one portfolio. A value the product loads from the provider, such as an id; write the value itself. |
 | `project` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
 | `task` | string | yes |  | Task. A value the product loads from the provider, such as an id; write the value itself. |
 | `action` | string | yes | `"complete"` | Action. One of `"complete"`, `"reopen"`. |
@@ -166,7 +166,7 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `portfolio` | string | no |  | Portfolio. Optional. Narrows the project list to one portfolio. Leave empty to pick from all your projects. A value the product loads from the provider, such as an id; write the value itself. |
+| `portfolio` | string | no |  | Portfolio. Optional. Narrows the Project list to one portfolio. A value the product loads from the provider, such as an id; write the value itself. |
 | `project` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
 | `task` | string | yes |  | Task. A value the product loads from the provider, such as an id; write the value itself. |
 
@@ -184,7 +184,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `task_id` | string | yes |  | Task ID. The task ID, e.g. from a trigger or Find Tasks (not the short key like ANP-1). |
+| `task_id` | string | yes |  | Task ID. From a trigger or Find Tasks, not the short key like ANP-1. |
 
 Output fields:
 
@@ -220,16 +220,16 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `project_id` | string | no |  | Project ID. |
-| `status_id` | string | no |  | Status ID. |
-| `milestone_id` | string | no |  | Milestone or List ID. |
-| `assignee_id` | string | no |  | Assignee Member ID. |
+| `project_id` | string | no |  | Project ID. From Find Projects or a project trigger. |
+| `status_id` | string | no |  | Status ID. From List Statuses. |
+| `milestone_id` | string | no |  | Milestone or List ID. From List Milestones and Lists. |
+| `assignee_id` | string | no |  | Assignee Member ID. From List Members. |
 | `completion` | string | no | `"any"` | Completion. One of `"any"`, `"open"`, `"completed"`. |
 | `include_subtasks` | boolean | no | `false` | Include Subtasks. Only works together with a Project ID. |
 | `include_archived` | boolean | no | `false` | Include Archived. |
-| `due_from` | ISO date-time string | no |  | Due From. Set together with Due To. |
-| `due_to` | ISO date-time string | no |  | Due To. Set together with Due From. |
-| `limit` | number | no | `100` | Limit. 1 to 1000. Default 100. |
+| `due_from` | ISO date-time string | no |  | Due From. |
+| `due_to` | ISO date-time string | no |  | Due To. |
+| `limit` | number | no | `100` | Limit. Up to 1000 per page. Default 100. |
 | `offset` | number | no | `0` | Offset. Use next_offset from the previous page. |
 
 Output fields:
@@ -269,7 +269,7 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `task_id` | string | yes |  | Task ID. |
+| `task_id` | string | yes |  | Task ID. From a trigger or Find Tasks, not the short key like ANP-1. |
 | `member_ids` | array | yes |  | Member IDs. Member IDs from List Members. |
 
 Output fields:
@@ -309,7 +309,7 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `task_id` | string | yes |  | Task ID. |
+| `task_id` | string | yes |  | Task ID. From a trigger or Find Tasks, not the short key like ANP-1. |
 | `member_ids` | array | yes |  | Member IDs. Member IDs from List Members. |
 
 Output fields:
@@ -380,10 +380,10 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `portfolio` | string | no |  | Portfolio. Optional. Narrows the project list to one portfolio. Leave empty to pick from all your projects. A value the product loads from the provider, such as an id; write the value itself. |
+| `portfolio` | string | no |  | Portfolio. Optional. Narrows the Project list to one portfolio. A value the product loads from the provider, such as an id; write the value itself. |
 | `project` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
 | `name` | string | no |  | New Name. |
-| `description` | string | no |  | New Description. Nifty does not allow blanking a project description through the API. |
+| `description` | string | no |  | New Description. Nifty cannot clear a project description. |
 | `access_type` | string | no |  | Access Type. One of `"public"`, `"workspace"`, `"limited"`. |
 | `default_tasks_view` | string | no |  | Default Tasks View. One of `"table"`, `"kanban"`, `"swimlane"`, `"timeline"`. |
 | `archive` | string | no | `"unchanged"` | Archive. One of `"unchanged"`, `"archive"`, `"unarchive"`. |
@@ -413,7 +413,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `project_id` | string | yes |  | Project ID. |
+| `project_id` | string | yes |  | Project ID. From Find Projects or a project trigger. |
 
 Output fields:
 
@@ -441,7 +441,7 @@ Kind: search, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `name_contains` | string | no |  | Name Contains. |
-| `portfolio_id` | string | no |  | Portfolio ID. |
+| `portfolio_id` | string | no |  | Portfolio ID. From a project's Portfolio ID. Leave empty for all portfolios. |
 | `include_archived` | boolean | no | `false` | Include Archived. |
 
 Output fields:
@@ -471,13 +471,13 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `portfolio` | string | no |  | Portfolio. Optional. Narrows the project list to one portfolio. Leave empty to pick from all your projects. A value the product loads from the provider, such as an id; write the value itself. |
+| `portfolio` | string | no |  | Portfolio. Optional. Narrows the Project list to one portfolio. A value the product loads from the provider, such as an id; write the value itself. |
 | `project` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
 | `name` | string | yes |  | Name. |
 | `description` | string | no |  | Description. |
-| `start_date` | ISO date-time string | no |  | Start Date. Required for a milestone. |
-| `end_date` | ISO date-time string | no |  | End Date. Required for a milestone. |
-| `create_as_list` | boolean | no | `false` | Create as List. Turn on to create a plain task list without dates instead of a milestone. |
+| `start_date` | ISO date-time string | no |  | Start Date. |
+| `end_date` | ISO date-time string | no |  | End Date. |
+| `create_as_list` | boolean | no | `false` | Create as List. Creates a plain task list instead of a milestone. |
 
 Output fields:
 
@@ -504,7 +504,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `project_id` | string | yes |  | Project ID. |
+| `project_id` | string | yes |  | Project ID. From Find Projects or a project trigger. |
 | `include_archived` | boolean | no | `false` | Include Archived. |
 
 Output fields:
@@ -524,7 +524,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `project_id` | string | yes |  | Project ID. |
+| `project_id` | string | yes |  | Project ID. From Find Projects or a project trigger. |
 | `kind` | string | no | `"all"` | Kind. One of `"all"`, `"milestones"`, `"lists"`. |
 
 Output fields:

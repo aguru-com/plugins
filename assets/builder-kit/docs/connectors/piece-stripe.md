@@ -283,7 +283,7 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `customer` | string | yes |  | Customer. Only the fields you fill in below are changed. A value the product loads from the provider, such as an id; write the value itself. |
+| `customer` | string | yes |  | Customer. A value the product loads from the provider, such as an id; write the value itself. |
 | `email` | string | no |  | Email. |
 | `name` | string | no |  | Name. |
 | `description` | string | no |  | Description. Internal note, not shown to the customer. |

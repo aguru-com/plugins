@@ -14,7 +14,7 @@ Categories: ARTIFICIAL_INTELLIGENCE, PRODUCTIVITY. See [the connector list](READ
 
 ### `SECRET_TEXT`: API Key
 
-> Obtain your API key from [Dashboard Setting](https://dashboard.exa.ai/api-keys).
+> Get your API key from the [Exa dashboard](https://dashboard.exa.ai/api-keys).
 
 ## Actions
 
@@ -26,16 +26,16 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `urls` | array | yes |  | URLs. Array of URLs to crawl. |
-| `text` | boolean | no | `true` | Return Full Text. If true, returns full page text. If false, disables text return. |
-| `livecrawl` | string | no |  | Livecrawl Option. Deprecated by Exa: prefer Max Content Age. Ignored when Max Content Age is set. One of `"never"`, `"fallback"`, `"always"`, `"auto"`. |
-| `livecrawlTimeout` | number | no |  | Livecrawl Timeout (ms). Timeout for livecrawling in milliseconds. |
-| `subpages` | number | no |  | Number of Subpages. Number of subpages to crawl. |
-| `subpageTarget` | string | no |  | Subpage Target. Keyword(s) to find specific subpages. |
-| `highlights` | boolean | no | `false` | Include Highlights. Also return the most relevant snippets from each page (billed as an extra content type). |
-| `summaryQuery` | string | no |  | Summary Question. Ask for an AI summary of each page focused on this question, e.g. "What does this company sell?" (billed per page). |
-| `maxAgeHours` | number | no |  | Max Content Age (hours). Use cached content only if it is newer than this many hours (0 always fetches fresh, -1 always uses cache, up to 720). Replaces Livecrawl Option. |
-| `extrasLinks` | number | no |  | Links per Page. Also return up to this many links found on each page, e.g. 10. |
+| `urls` | array | yes |  | URLs. The web pages to read, one URL per item. |
+| `text` | boolean | no | `true` | Return Full Text. Turn off to get only highlights, summaries or links. |
+| `livecrawl` | string | no |  | Livecrawl. Deprecated by Exa. Ignored when Max Content Age is set. One of `"never"`, `"fallback"`, `"always"`, `"auto"`. |
+| `livecrawlTimeout` | number | no |  | Livecrawl Timeout. Milliseconds to wait for a live crawl. |
+| `subpages` | number | no |  | Number of Subpages. Also read this many linked pages from each URL. |
+| `subpageTarget` | string | no |  | Subpage Target. Keyword that picks which subpages to read. |
+| `highlights` | boolean | no | `false` | Include Highlights. Also return the most relevant snippets from each page. |
+| `summaryQuery` | string | no |  | Summary Question. Ask for an AI summary of each page, billed per page. |
+| `maxAgeHours` | number | no |  | Max Content Age. Max cache age in hours, up to 720. 0: always fresh, -1: always cached. |
+| `extrasLinks` | number | no |  | Links per Page. Also return up to this many links from each page. |
 
 Output fields:
 
@@ -67,11 +67,11 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Query. Ask a question to get summarized answers from the web. |
-| `text` | boolean | no | `false` | Include Text Content. If true, includes full text content from the search results. |
-| `model` | string | yes | `"exa"` | Model. Choose the Exa model to use for the answer. One of `"exa"`, `"exa-pro"`, `"exa-fast"`. |
-| `systemPrompt` | string | no |  | Instructions. Extra guidance for the answer, such as tone, length or preferred sources, e.g. "Answer in two sentences and prefer official sources.". |
-| `userLocation` | string | no |  | User Country. Two-letter country code to localize the search behind the answer, e.g. "US". |
+| `query` | string | yes |  | Query. The question to answer from the web. |
+| `model` | string | yes | `"exa"` | Model. Which Exa model writes the answer. One of `"exa"`, `"exa-pro"`, `"exa-fast"`. |
+| `systemPrompt` | string | no |  | Instructions. Extra guidance such as tone, length or preferred sources. |
+| `userLocation` | string | no |  | User Country. Two-letter country code to localize the search behind the answer. |
+| `text` | boolean | no | `false` | Include Full Text. Also have Exa fetch the full text of the sources it used. |
 
 ### `perform_search`
 
@@ -81,22 +81,22 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Query. Search query to find related articles and data. |
-| `type` | string | no | `"auto"` | Search Type. Type of search to perform. Auto suits most searches; Instant and Fast trade depth for speed; Deep Lite, Deep and Deep Reasoning research more and cost more ($0.012 to $0.015 per search). Keyword and Neural are legacy options that Exa no longer documents. One of `"auto"`, `"keyword"`, `"neural"`, `"instant"`, `"fast"`, `"deep-lite"`, `"deep"`, `"deep-reasoning"`. |
-| `category` | string | no |  | Category. Category of data to focus the search on. Company and People do not support published-date filters or Exclude Domains. One of `"company"`, `"research paper"`, `"news"`, `"pdf"`, `"github"`, `"tweet"`, `"personal site"`, `"linkedin profile"`, `"financial report"`, `"publication"`, `"people"`. |
-| `numResults` | number | no | `10` | Number of Results. Number of results to return (max 100). |
-| `includeDomains` | array | no |  | Include Domains. Limit results to only these domains. |
-| `excludeDomains` | array | no |  | Exclude Domains. Exclude results from these domains. |
-| `startCrawlDate` | ISO date-time string | no |  | Start Crawl Date. Deprecated: Exa now ignores this filter. Use the published date filters instead. |
-| `endCrawlDate` | ISO date-time string | no |  | End Crawl Date. Deprecated: Exa now ignores this filter. Use the published date filters instead. |
-| `startPublishedDate` | ISO date-time string | no |  | Start Published Date. Only include results published after this ISO date. |
-| `endPublishedDate` | ISO date-time string | no |  | End Published Date. Only include results published before this ISO date. |
-| `includeText` | array | no |  | Include Text. Deprecated by Exa. Strings that must be present in the text of results. |
-| `excludeText` | array | no |  | Exclude Text. Deprecated by Exa. Strings that must not be present in the text of results. |
-| `textMaxCharacters` | number | no |  | Max Text Characters. Limit the page text returned per result to this many characters, e.g. 2000. Leave empty for full text. |
+| `query` | string | yes |  | Query. What to search for, in plain words. |
+| `type` | string | no | `"auto"` | Search Type. Auto suits most searches. Deep options research more and cost more. One of `"auto"`, `"keyword"`, `"neural"`, `"instant"`, `"fast"`, `"deep-lite"`, `"deep"`, `"deep-reasoning"`. |
+| `category` | string | no |  | Category. Company and People do not support date filters or Exclude Domains. One of `"company"`, `"research paper"`, `"news"`, `"pdf"`, `"github"`, `"tweet"`, `"personal site"`, `"linkedin profile"`, `"financial report"`, `"publication"`, `"people"`. |
+| `numResults` | number | no | `10` | Number of Results. How many results to return, up to 100. |
+| `includeDomains` | array | no |  | Include Domains. Only return results from these domains. |
+| `excludeDomains` | array | no |  | Exclude Domains. Never return results from these domains. |
+| `startCrawlDate` | ISO date-time string | no |  | Start Crawl Date. Exa now ignores this filter. Use the published dates instead. |
+| `endCrawlDate` | ISO date-time string | no |  | End Crawl Date. Exa now ignores this filter. Use the published dates instead. |
+| `startPublishedDate` | ISO date-time string | no |  | Start Published Date. Only results published after this date. |
+| `endPublishedDate` | ISO date-time string | no |  | End Published Date. Only results published before this date. |
+| `includeText` | array | no |  | Include Text. Deprecated by Exa. Results must contain this phrase. |
+| `excludeText` | array | no |  | Exclude Text. Deprecated by Exa. Results must not contain this phrase. |
+| `textMaxCharacters` | number | no |  | Max Text Characters. Cut each page's text to this many characters. Empty: full text. |
 | `highlights` | boolean | no | `false` | Include Highlights. Also return the most relevant snippets from each page. |
-| `maxAgeHours` | number | no |  | Max Content Age (hours). Use cached page content only if it is newer than this many hours (0 always fetches fresh, -1 always uses cache, up to 720). Leave empty for Exa's default. |
-| `userLocation` | string | no |  | User Country. Two-letter country code to localize results, e.g. "US" or "DE". |
+| `maxAgeHours` | number | no |  | Max Content Age. Max cache age in hours, up to 720. 0: always fresh, -1: always cached. |
+| `userLocation` | string | no |  | User Country. Two-letter country code to localize results. |
 | `moderation` | boolean | no | `false` | Filter Unsafe Content. Remove unsafe content from the results. |
 
 Output fields:
@@ -119,16 +119,16 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes |  | URL. Reference URL to find semantically similar links. |
-| `numResults` | number | no |  | Number of Results. Number of results to return (max 100). |
-| `includeDomains` | array | no |  | Include Domains. List of domains to include in results. |
-| `excludeDomains` | array | no |  | Exclude Domains. List of domains to exclude from results. |
-| `startCrawlDate` | ISO date-time string | no |  | Start Crawl Date (ISO). Include links crawled after this date (ISO format). |
-| `endCrawlDate` | ISO date-time string | no |  | End Crawl Date (ISO). Include links crawled before this date (ISO format). |
-| `startPublishedDate` | ISO date-time string | no |  | Start Published Date (ISO). Only include links published after this date (ISO format). |
-| `endPublishedDate` | ISO date-time string | no |  | End Published Date (ISO). Only include links published before this date (ISO format). |
-| `includeText` | array | no |  | Include Text. Strings that must be present in the webpage text (max 1 string of up to 5 words). |
-| `excludeText` | array | no |  | Exclude Text. Strings that must not be present in the webpage text (max 1 string of up to 5 words). |
+| `url` | string | yes |  | URL. The page to find similar pages for. |
+| `numResults` | number | no |  | Number of Results. How many results to return, up to 100. |
+| `includeDomains` | array | no |  | Include Domains. Only return results from these domains. |
+| `excludeDomains` | array | no |  | Exclude Domains. Never return results from these domains. |
+| `startCrawlDate` | ISO date-time string | no |  | Start Crawl Date. Exa now ignores this filter. Use the published dates instead. |
+| `endCrawlDate` | ISO date-time string | no |  | End Crawl Date. Exa now ignores this filter. Use the published dates instead. |
+| `startPublishedDate` | ISO date-time string | no |  | Start Published Date. Only results published after this date. |
+| `endPublishedDate` | ISO date-time string | no |  | End Published Date. Only results published before this date. |
+| `includeText` | array | no |  | Include Text. Results must contain this phrase of up to 5 words. |
+| `excludeText` | array | no |  | Exclude Text. Results must not contain this phrase of up to 5 words. |
 
 Output fields:
 
@@ -148,13 +148,13 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Task. What the agent should research or build, in plain language. Example: "List 10 Series A climate-tech startups in Europe founded after 2022, with their website and lead investor.". |
-| `effort` | string | no | `"low"` | Effort. How hard the agent works, which sets the price per run. Minimal to Extra High are fixed prices. Auto and Ultra are metered by usage and can cost up to $5 and $20 per run unless you set Max Cost. Defaults to Low. One of `"minimal"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"auto"`, `"ultra"`. |
-| `systemPrompt` | string | no |  | Instructions. Extra guidance for the agent, such as preferred sources or rules like "only use official company websites". |
-| `outputSchema` | JSON | no |  | Output Schema. Optional JSON Schema for a structured result, returned in Structured Output. Example: {"type":"object","properties":{"companies":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string"},"website":{"type":"string"}}}}}}. |
-| `maxCostDollars` | number | no |  | Max Cost (USD). Spending cap for one run, between 1 and 100. Only applies when Effort is Auto or Ultra; fixed efforts already have a fixed price. |
-| `previousRunId` | string | no |  | Previous Run ID. Continue from an earlier run so the agent builds on its findings. Use the ID returned by Start Agent Run, e.g. "agent_run_01k4d9w6y3h7p2m8". |
-| `metadata` | object | no |  | Metadata. Optional key-value labels stored with the run, e.g. {"flow": "lead-research"}. |
+| `query` | string | yes |  | Task. What the agent should research or build, in plain words. |
+| `effort` | string | no | `"low"` | Effort. Sets the price per run. Auto and Ultra are metered by usage. One of `"minimal"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"auto"`, `"ultra"`. |
+| `systemPrompt` | string | no |  | Instructions. Extra rules for the agent, such as which sources to use. |
+| `outputSchema` | JSON | no |  | Output Schema. JSON Schema for a structured result, returned in Structured Output. |
+| `maxCostDollars` | number | no |  | Max Cost. Spending cap in US dollars, 1 to 100. Only for Auto and Ultra. |
+| `previousRunId` | string | no |  | Previous Run ID. Continue from an earlier run's findings. Use its Run ID. |
+| `metadata` | object | no |  | Metadata. Key-value labels stored with the run. |
 
 Output fields:
 
@@ -184,7 +184,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `runId` | string | yes |  | Run ID. The ID returned by Start Agent Run (or List Agent Runs), e.g. "agent_run_01k4d9w6y3h7p2m8". |
+| `runId` | string | yes |  | Run ID. The ID from Start Agent Run or List Agent Runs. |
 
 Output fields:
 
@@ -214,8 +214,8 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no | `20` | Limit. How many runs to return in this page, 1 to 100. Defaults to 20. |
-| `cursor` | string | no |  | Cursor. Leave empty for the first page. To get the next page, paste the Next Cursor value from the previous result. |
+| `limit` | number | no | `20` | Limit. Runs per page, 1 to 100. |
+| `cursor` | string | no |  | Cursor. Empty for the first page. For the next one, paste Next Cursor. |
 
 Output fields:
 
@@ -240,7 +240,7 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `runId` | string | yes |  | Run ID. The ID returned by Start Agent Run (or List Agent Runs), e.g. "agent_run_01k4d9w6y3h7p2m8". |
+| `runId` | string | yes |  | Run ID. The ID from Start Agent Run or List Agent Runs. |
 
 Output fields:
 

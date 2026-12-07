@@ -14,19 +14,19 @@ Categories: ARTIFICIAL_INTELLIGENCE, BUSINESS_INTELLIGENCE. See [the connector l
 
 ### `SECRET_TEXT`: API Key
 
-> Enter your Dappier API Key. You can generate one at https://platform.dappier.com/profile/api-keys.
+> Create an API key in your [Dappier dashboard](https://platform.dappier.com/profile/api-keys) and paste it here.
 
 ## Actions
 
 ### `real_time_web_search`
 
-**Real Time Data.** Runs a real-time Google-style web search via Dappier and returns AI-summarized results for a free-text query covering general topics like news, weather, travel, and deals. Choose this for broad, up-to-the-minute open-web lookups rather than a specific vertical (stocks, sports, or lifestyle). Requires a natural-language search query; read-only and safe to repeat. Needs authentication.
+**Web Search.** Runs a real-time Google-style web search via Dappier and returns AI-summarized results for a free-text query covering general topics like news, weather, travel, and deals. Choose this for broad, up-to-the-minute open-web lookups rather than a specific vertical (stocks, sports, or lifestyle). Requires a natural-language search query; read-only and safe to repeat. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Search Query. Enter your search query. |
+| `query` | string | yes |  | Search Query. A question or keywords, answered from live web results. |
 
 ### `stock_market_data_search`
 
@@ -36,7 +36,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Search Query. Enter your stock market query. |
+| `query` | string | yes |  | Search Query. A question about a company, ticker or the market. |
 
 ### `sports_news_search`
 
@@ -46,11 +46,11 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Search Query. Enter a natural language query or URL. |
-| `similarity_top_k` | number | no |  | Number of Results. Number of articles to return (default is 9) |
-| `ref` | string | no |  | Preferred Domain. Restrict results to a domain (e.g., sportsnaut.com) |
-| `num_articles_ref` | number | no |  | Guaranteed Articles from Domain. Minimum number of articles to match the preferred domain. |
-| `search_algorithm` | string | no |  | Search Algorithm. Choose how to match articles. One of `"semantic"`, `"most_recent"`, `"most_recent_semantic"`, `"trending"`. |
+| `query` | string | yes |  | Search Query. A question, keywords or an article URL. |
+| `search_algorithm` | string | no |  | Ranking. How articles are matched and ordered. One of `"semantic"`, `"most_recent"`, `"most_recent_semantic"`, `"trending"`. |
+| `similarity_top_k` | number | no |  | Number of Results. How many articles to return. Empty: 9. |
+| `ref` | string | no |  | Site Domain. Without https://. |
+| `num_articles_ref` | number | no |  | Minimum Articles. From this site. Empty: 0. |
 
 ### `lifestyle_news_search`
 
@@ -60,8 +60,8 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Search Query. Enter a natural language query or URL. |
-| `similarity_top_k` | number | no |  | Number of Results. Number of articles to return (default is 9) |
-| `ref` | string | no |  | Preferred Domain. Restrict results to a domain (e.g., familyproof.com) |
-| `num_articles_ref` | number | no |  | Guaranteed Articles from Domain. Minimum number of articles to match the preferred domain. |
-| `search_algorithm` | string | no |  | Search Algorithm. Choose how to match articles. One of `"semantic"`, `"most_recent"`, `"most_recent_semantic"`, `"trending"`. |
+| `query` | string | yes |  | Search Query. A question, keywords or an article URL. |
+| `search_algorithm` | string | no |  | Ranking. How articles are matched and ordered. One of `"semantic"`, `"most_recent"`, `"most_recent_semantic"`, `"trending"`. |
+| `similarity_top_k` | number | no |  | Number of Results. How many articles to return. Empty: 9. |
+| `ref` | string | no |  | Site Domain. Without https://. |
+| `num_articles_ref` | number | no |  | Minimum Articles. From this site. Empty: 0. |

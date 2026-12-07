@@ -12,13 +12,11 @@ Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how
 
 ## Authentication
 
-### `SECRET_TEXT`: Api Key
+### `SECRET_TEXT`: API Key
 
-> Follow these instructions to get your OpenAI API Key:
->
-> 1. Visit the following website: https://openrouter.ai/keys.
-> 2. Once on the website, click on create a key.
-> 3. Once you have created a key, copy it and use it for the Api key field on the site.
+> 1. Open [openrouter.ai/keys](https://openrouter.ai/keys) and sign in.
+> 2. Click **Create Key**, name it and copy the key.
+> 3. Paste it here. It starts with `sk-or-`.
 
 ## Actions
 
@@ -30,11 +28,11 @@ Kind: read, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `model` | string | yes | `"pygmalionai/mythalion-13b"` | Model. The model which will generate the completion. Some models are suitable for natural language tasks, others specialize in code. A value the product loads from the provider, such as an id; write the value itself. |
-| `prompt` | string | yes |  | Prompt. The prompt to send to the model. |
-| `temperature` | number | no |  | Temperature. Controls randomness: Lowering results in less random completions. As the temperature approaches zero, the model will become deterministic and repetitive. |
-| `maxTokens` | number | no |  | Maximum Tokens. The maximum number of tokens to generate. Requests can use up to 2,048 or 4,096 tokens shared between prompt and completion, don't set the value to maximum and leave some tokens for the input. The exact limit varies by model. (One token is roughly 4 characters for normal English text) |
-| `topP` | number | no |  | Top P. An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered. |
+| `model` | string | yes | `"pygmalionai/mythalion-13b"` | Model. The model that writes the reply. Type to search by name. A value the product loads from the provider, such as an id; write the value itself. |
+| `prompt` | string | yes |  | Prompt. |
+| `temperature` | number | no |  | Temperature. Randomness from 0 to 2. Lower is focused, higher is creative. |
+| `maxTokens` | number | no |  | Maximum Tokens. Longest reply allowed, in tokens. Empty lets the model decide. |
+| `topP` | number | no |  | Top P. Nucleus sampling from 0 to 1. Lower keeps only the likeliest words. |
 
 ### `list_models`
 

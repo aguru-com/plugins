@@ -14,7 +14,7 @@ Categories: ARTIFICIAL_INTELLIGENCE. See [the connector list](README.md) for how
 
 ### `SECRET_TEXT`: API Key
 
-> You can get your API key from [Jina AI](https://jina.ai).
+> Get your API key from the [Jina AI dashboard](https://jina.ai/api-dashboard).
 
 ## Actions
 
@@ -26,21 +26,21 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes |  | URL. The URL of the webpage to extract content from. |
-| `format` | string | yes | `"default"` | Output Format. Format of the extracted content - how the webpage should be returned. One of `"default"`, `"markdown"`, `"html"`, `"text"`, `"screenshot"`, `"pageshot"`. |
-| `remove_all_images` | boolean | no | `false` | Remove All Images. Remove all images from the response. |
-| `links_summary` | string | no | `"none"` | Gather Links. Create a "Buttons & Links" section at the end to help downstream LLMs or web agents navigate the page. One of `"none"`, `"true"`, `"all"`. |
-| `images_summary` | string | no | `"none"` | Gather Images. Create an "Images" section at the end, giving downstream LLMs an overview of all visuals on the page. One of `"none"`, `"true"`, `"all"`. |
-| `do_not_track` | boolean | no | `false` | Do Not Cache & Track!. When enabled, the requested URL won't be cached and tracked on our server. |
-| `iframe_extraction` | boolean | no | `false` | iframe Extraction. Processes content from all embedded iframes in the DOM tree. |
-| `shadow_dom_extraction` | boolean | no | `false` | Shadow DOM Extraction. Extracts content from all Shadow DOM roots in the document. |
-| `follow_redirect` | boolean | no | `false` | Follow Redirect. Choose whether to resolve to the final destination URL after following all redirects. Enable to follow the full redirect chain. |
-| `eu_compliance` | boolean | no | `false` | EU Compliance. All infrastructure and data processing operations reside entirely within EU jurisdiction. |
-| `json_response` | boolean | no | `false` | JSON Response. Return response in JSON format containing URL, title, content, and timestamp (if available). |
-| `timeout_seconds` | number | no | `0` | Timeout Seconds. Maximum page load wait time in seconds (0 means use default timeout, set a value if the default browser engine is too slow on simple webpages). |
-| `css_selector` | string | no |  | CSS Selector: Only. List of CSS selectors to target specific page elements (e.g., "body, .main-content, #article"). |
-| `wait_for_selector` | string | no |  | CSS Selector: Wait-For. CSS selectors to wait for before returning results (e.g., "#dynamic-content, .lazy-loaded"). |
-| `exclude_selector` | string | no |  | CSS Selector: Excluding. CSS selectors for elements to remove from the results (e.g., "header, footer, .ads, #sidebar"). |
+| `url` | string | yes |  | URL. The webpage to read. |
+| `format` | string | yes | `"default"` | Output Format. Screenshot and Pageshot return an image URL instead of text. One of `"default"`, `"markdown"`, `"html"`, `"text"`, `"screenshot"`, `"pageshot"`. |
+| `links_summary` | string | no | `"none"` | Gather Links. One of `"none"`, `"true"`, `"all"`. |
+| `images_summary` | string | no | `"none"` | Gather Images. One of `"none"`, `"true"`, `"all"`. |
+| `remove_all_images` | boolean | no | `false` | Remove All Images. Strip every image from the result. |
+| `css_selector` | string | no |  | Only Include. Keep only these elements. |
+| `wait_for_selector` | string | no |  | Wait For. Wait until these elements load before reading. |
+| `exclude_selector` | string | no |  | Remove. Drop these elements from the result. |
+| `json_response` | boolean | no | `false` | JSON Response. Return the result as JSON instead of plain text. |
+| `timeout_seconds` | number | no | `0` | Timeout. Seconds to wait for the page to load. 0: Jina's default. |
+| `follow_redirect` | boolean | no | `false` | Follow Redirects. Use the final URL after following all redirects. |
+| `iframe_extraction` | boolean | no | `false` | Include Iframe Content. Also read content inside embedded iframes. |
+| `shadow_dom_extraction` | boolean | no | `false` | Include Shadow DOM Content. Also read content inside Shadow DOM elements. |
+| `do_not_track` | boolean | no | `false` | Do Not Cache or Track. Jina won't cache or log the requested URL. |
+| `eu_compliance` | boolean | no | `false` | EU Compliance. Process the request only on EU infrastructure. |
 
 Output fields:
 
@@ -75,17 +75,17 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `query` | string | yes |  | Query. The search query to perform. |
-| `read_full_content` | boolean | no | `false` | Read Full Content of SERP. Visit every URL in the search result and return the full content using Reader. Toggle on to enable more Reader-specific options. |
-| `json_response` | boolean | no | `false` | JSON Response. The response will be in JSON format, containing the URL, title, content, and timestamp (if available). In Search mode, it returns a list of five entries, each following the described JSON structure. |
-| `fetch_favicons` | boolean | no | `false` | Fetch Favicons. This will fetch the favicon of each URL in the SERP and include them in the response as image URI, useful for UI rendering. |
-| `preferred_country` | string | no | `"Default"` | Preferred Country. The country to use for the search. It's a two-letter country code. One of `"Default"`, `"US"`, `"CA"`, `"MX"`, `"GB"`, `"DE"`, `"FR"`, `"JP"`, `"CN"`, `"IN"`, `"BR"`, `"AU"`, `"IT"`, `"ES"`, `"KR"`, `"NL"`, `"CH"`, `"SE"`, `"IE"`, `"SG"`, `"IL"`, `"SA"`, `"ZA"`, `"AE"`. |
-| `preferred_location` | string | no |  | Preferred Location. From where you want the search query to originate. It is recommended to specify location at the city level in order to simulate a real user's search. |
-| `preferred_language` | string | no | `"Default"` | Preferred Language. The language to use for the search. It's a two-letter language code. One of `"Default"`, `"en"`, `"es"`, `"fr"`, `"de"`, `"ja"`, `"zh-cn"`, `"hi"`, `"pt"`, `"it"`, `"ko"`, `"nl"`, `"ar"`, `"sv"`, `"iw"`, `"af"`. |
-| `pagination` | number | no | `1` | Pagination. The result offset. It skips the given number of results. It's used for pagination. |
-| `in_site_search` | string | no |  | In-site Search. Returns the search results only from the specified website or domain. By default it searches the entire web. |
-| `bypass_cached_content` | boolean | no | `false` | Bypass Cached Content. Our API caches URL contents for a certain amount of time. Set it to true to ignore the cached result and fetch the content from the URL directly. |
-| `eu_compliance` | boolean | no | `false` | EU Compliance. All infrastructure and data processing operations reside entirely within EU jurisdiction. |
+| `query` | string | yes |  | Query. What to search the web for. |
+| `in_site_search` | string | no |  | Only This Site. Only return results from this website. |
+| `pagination` | number | no | `1` | Page. Page of results to return. 1 is the first page. |
+| `read_full_content` | boolean | no | `false` | Read Full Content of Results. Open every result and return its full page content. Slower. |
+| `preferred_country` | string | no | `"Default"` | Country. Search as if from this country. One of `"Default"`, `"US"`, `"CA"`, `"MX"`, `"GB"`, `"DE"`, `"FR"`, `"JP"`, `"CN"`, `"IN"`, `"BR"`, `"AU"`, `"IT"`, `"ES"`, `"KR"`, `"NL"`, `"CH"`, `"SE"`, `"IE"`, `"SG"`, `"IL"`, `"SA"`, `"ZA"`, `"AE"`. |
+| `preferred_language` | string | no | `"Default"` | Language. Language of the results. One of `"Default"`, `"en"`, `"es"`, `"fr"`, `"de"`, `"ja"`, `"zh-cn"`, `"hi"`, `"pt"`, `"it"`, `"ko"`, `"nl"`, `"ar"`, `"sv"`, `"iw"`, `"af"`. |
+| `preferred_location` | string | no |  | City. Search as if from this city, for local results. |
+| `json_response` | boolean | no | `false` | JSON Response. Return the result as JSON instead of plain text. |
+| `fetch_favicons` | boolean | no | `false` | Fetch Favicons. Include each result's favicon as an image URI. |
+| `bypass_cached_content` | boolean | no | `false` | Bypass Cache. Ignore Jina's cache and fetch every page fresh. |
+| `eu_compliance` | boolean | no | `false` | EU Compliance. Process the request only on EU infrastructure. |
 
 Output fields:
 
@@ -112,16 +112,16 @@ Kind: read, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `model` | string | yes | `"jina-deepsearch-v1"` | Model. One of `"jina-deepsearch-v1"`. |
-| `prompt` | string | yes |  | Prompt. |
-| `reasoning_effort` | string | no | `"medium"` | Reasoning Effort. Constrains effort on reasoning for reasoning models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response. One of `"low"`, `"medium"`, `"high"`. |
-| `budget_tokens` | number | no | `0` | Budget Tokens. This determines the maximum number of tokens allowed for DeepSearch process. Larger budgets can improve response quality by enabling more exhaustive search for complex queries. |
-| `max_attempts` | number | no | `1` | Max Attempts. The maximum number of retries for solving a problem in DeepSearch process. A larger value allows DeepSearch to retry solving the problem by using different reasoning approaches and strategies. |
-| `no_direct_answer` | boolean | no | `false` | No Direct Answer. Forces the model to take further thinking/search steps even when the query seems trivial. Useful if you're using DeepSearch in scenarios where you're certain the query always needs DeepSearch, rather than for trivial questions. |
-| `max_returned_urls` | number | no | `1` | Max Returned URLs. The maximum number of URLs to include in the final answer/chunk. URLs are sorted by relevance and other important factors. |
-| `response_format` | JSON | no |  | Structured Output. JSON schema for structured output format. Example: { "type": "json_schema", "json_schema": { "type": "object", "properties": { "numerical_answer_only": { "type": "number" } } } }. |
-| `boost_hostnames` | string | no |  | Good Domains. A list of domains that are given a higher priority for content retrieval. Useful for domain-specific, high-quality sources that provide valuable content. |
-| `bad_hostnames` | string | no |  | Bad Domains. A list of domains to be strictly excluded from content retrieval. Typically used to filter out known spam, low-quality, or irrelevant websites. |
-| `only_hostnames` | string | no |  | Only Domains. A list of domains to be exclusively included in content retrieval. All other domains will be ignored. Useful for domain-specific searches. |
+| `prompt` | string | yes |  | Question. What you want DeepSearch to research and answer. |
+| `reasoning_effort` | string | no | `"medium"` | Reasoning Effort. Lower is faster and uses fewer tokens. One of `"low"`, `"medium"`, `"high"`. |
+| `boost_hostnames` | string | no |  | Preferred Domains. Ranked higher when picking sources. |
+| `bad_hostnames` | string | no |  | Excluded Domains. Never used as sources. |
+| `only_hostnames` | string | no |  | Only These Domains. No other domains are used. |
+| `max_returned_urls` | number | no | `1` | Max Returned URLs. Most source URLs to include in the answer. |
+| `response_format` | JSON | no |  | Structured Output. A response_format object: {"type": "json_schema", "json_schema": {…}}. Empty: plain text. |
+| `budget_tokens` | number | no | `0` | Token Budget. Most tokens DeepSearch may use. 0: Jina's default. |
+| `max_attempts` | number | no | `1` | Max Attempts. How many times DeepSearch may retry with a new approach. |
+| `no_direct_answer` | boolean | no | `false` | Always Search First. Search and reason even when the question looks simple. |
 
 ### `classify_content`
 
@@ -131,9 +131,9 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `model` | string | yes | `"jina-clip-v2"` | Model. The model to use for classification. One of `"jina-clip-v2"`, `"jina-embeddings-v3"`, `"jina-clip-v1"`. |
-| `input` | string | yes |  | Text. Text or image URL to classify. URLs will be treated as images, other strings as text. |
-| `labels` | array | yes |  | Labels. The labels to classify the content into. |
+| `model` | string | yes | `"jina-clip-v2"` | Model. Image URLs need a CLIP model. One of `"jina-clip-v2"`, `"jina-embeddings-v3"`, `"jina-clip-v1"`. |
+| `input` | string | yes |  | Text or Image URL. A URL is classified as an image, anything else as text. |
+| `labels` | array | yes |  | Labels. Categories to choose from. The best match is returned. |
 
 Output fields:
 
@@ -147,10 +147,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `model` | string | yes | `"jina-clip-v2"` | Model. The base model to use for training. One of `"jina-clip-v2"`, `"jina-embeddings-v3"`, `"jina-clip-v1"`. |
-| `access` | string | yes | `"private"` | Access Level. Visibility of the trained model. One of `"private"`, `"public"`. |
-| `num_iters` | number | no | `10` | Number of Iterations. Number of training iterations to perform. |
-| `training_data` | array | yes |  | Training Data. Each item: { `type`, `input`, `label` }. |
+| `model` | string | yes | `"jina-clip-v2"` | Model. Base model to fine-tune. One of `"jina-clip-v2"`, `"jina-embeddings-v3"`, `"jina-clip-v1"`. |
+| `access` | string | yes | `"private"` | Access Level. Who can use the trained classifier. One of `"private"`, `"public"`. |
+| `num_iters` | number | no | `10` | Training Iterations. More iterations train longer. Empty: 10. |
+| `training_data` | array | yes |  | Training Data. Labeled examples to learn from, one per row. Each item: { `type`, `input`, `label` }. |
 
 ### `jina_ai_create_embeddings`
 

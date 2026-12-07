@@ -14,7 +14,7 @@ Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authent
 
 ### `CUSTOM_AUTH`: AWS Textract (Access Key)
 
-> Authenticate with AWS using your Access Key ID and Secret Access Key. The IAM user or role must have permissions for AWS Textract (e.g., the `AmazonTextractFullAccess` managed policy).
+> Authenticate with AWS using your Access Key ID and Secret Access Key. The IAM user or role must have permissions for AWS Textract (e.g., the `AmazonTextractFullAccess` managed policy), plus `s3:GetObject` on any bucket you read documents from (and `s3:GetObject`, `s3:PutObject`, `s3:DeleteObject` and `s3:AbortMultipartUpload` on the bucket the Multi-Page action uploads files to, plus `s3:DeleteObjectVersion` if it is versioned). A lifecycle rule on `activepieces-textract-uploads/` that expires objects after 1 day (and noncurrent versions, on a versioned bucket) and aborts incomplete multipart uploads removes any upload left by a run that stopped early.
 
 | Field | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Categories: DEVELOPER_TOOLS. See [the connector list](README.md) for how authent
 > }
 > ```
 > For an AWS GovCloud (US) region, use `arn:aws-us-gov:iam::` instead of `arn:aws:iam::` in the `Federated` principal.
-> 3. Attach Textract permissions to the role (e.g. the `AmazonTextractFullAccess` policy), plus `s3:GetObject` on any bucket you read documents from, and paste the **Role ARN** below.
+> 3. Attach Textract permissions to the role (e.g. the `AmazonTextractFullAccess` policy), plus `s3:GetObject` on any bucket you read documents from (and `s3:GetObject`, `s3:PutObject`, `s3:DeleteObject` and `s3:AbortMultipartUpload` on the bucket the Multi-Page action uploads files to, plus `s3:DeleteObjectVersion` if it is versioned), and paste the **Role ARN** below. A lifecycle rule on `activepieces-textract-uploads/` that expires objects after 1 day (and noncurrent versions, on a versioned bucket) and aborts incomplete multipart uploads removes any upload left by a run that stopped early.
 
 | Field | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
@@ -112,14 +112,16 @@ Kind: read, safe to repeat.
 
 ### `analyze-document-async`
 
-**Analyze Document from S3 (Multi-Page).** Analyze a multi-page (or single-page) document stored in S3 with AWS Textract, extracting forms, tables, signatures, and layout structure, optionally answering natural-language queries. Choose it for multi-page PDFs or TIFFs that the synchronous Analyze Document action cannot handle; the document must already be in S3 (no direct upload). It starts an async Textract job and blocks while polling until results are ready (up to a 5-minute timeout), then returns all pages. Effectively idempotent: it is a read-only extraction, and supplying the optional deduplication token makes AWS return the original job result if the same token is reused within 5 minutes. Needs authentication.
+**Analyze Document from S3 (Multi-Page).** Analyze a multi-page or single-page PDF, TIFF, JPEG or PNG with AWS Textract and return its text, forms, tables, signatures and answers to optional questions: one queryResults row per question with the answer from the first page that has one, and the answer from every page, with its confidence, in its answers list. Use it for multi-page documents, which the synchronous Analyze Document action cannot handle. Set source to "file" and pass the file, or to "s3" and pass the path of an object already in the bucket. With a file, the step uploads a temporary copy to the bucket under activepieces-textract-uploads/, analyzes it, then deletes the copy; if the delete fails, the copy stays and warnings names it. It waits up to 5 minutes for the job. Safe to retry. For an S3 file, the same deduplication token with the same inputs within 7 days returns the first job; the token cannot be combined with a file upload. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `s3Bucket` | string | yes |  | S3 Bucket. The name of the S3 bucket containing your document. |
-| `s3Key` | string | yes |  | S3 File Path. The path to the file in your S3 bucket (e.g. "reports/contract.pdf"). Supports JPEG, PNG, PDF, and TIFF. Multi-page PDFs and TIFFs are fully supported. |
+| `s3Bucket` | string | yes |  | S3 Bucket. A bucket in the same AWS region as your connection. |
+| `source` | string | no | `"file"` | Document Source. Upload a file, or use a file already in the bucket. One of `"file"`, `"s3"`. |
+| `file` | file | no |  | File to Upload. Used when the source is a file. Its S3 copy is deleted after use. Files are not supported; an action that needs one fails. |
+| `s3Key` | string | no |  | S3 File Path. Used when the source is S3, e.g. "reports/contract.pdf". |
 | `featureTypes` | array | yes | `["TABLES","FORMS"]` | What to Extract. Choose what to extract. Tables: structured grid data. Forms: labelled fields and their values (e.g. "Name: John"). Signatures: signature locations. Layout: document structure like titles, headers, and sections. One of `"TABLES"`, `"FORMS"`, `"SIGNATURES"`, `"LAYOUT"`. |
 | `queries` | array | no |  | Questions to Ask (Optional). Ask plain-English questions about the document and get direct answers (e.g. "What is the invoice total?" or "What is the patient name?"). |
-| `clientRequestToken` | string | no |  | Deduplication Token (Optional). A unique string (e.g. "invoice-2024-001") to prevent accidentally running the same job twice. If you submit the same token again within 5 minutes, AWS returns the original job result instead of starting a new one. |
+| `clientRequestToken` | string | no |  | Deduplication Token (Optional). S3 files only. Same token and inputs within 7 days give the same job. |

@@ -25,14 +25,14 @@ Categories: MARKETING. See [the connector list](README.md) for how authenticatio
 
 ### `add_subscriber_to_group`
 
-**Add Subscriber to a Group.** Assign an existing MailerLite subscriber to a group, given the subscriber ID and group ID. Use this to segment a contact you already have into a list/group. The subscriber must already exist. Idempotent — re-running for a subscriber already in the group leaves membership unchanged. Needs authentication.
+**Add Subscriber to Group.** Assign an existing MailerLite subscriber to a group, given the subscriber ID and group ID. Use this to segment a contact you already have into a list/group. The subscriber must already exist. Idempotent — re-running for a subscriber already in the group leaves membership unchanged. Needs authentication.
 
 Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `subscriberId` | string | yes |  | Subscriber ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `subscriberGroupId` | string | yes |  | Group ID. A value the product loads from the provider, such as an id; write the value itself. |
+| `subscriberId` | string | yes |  | Subscriber. A value the product loads from the provider, such as an id; write the value itself. |
+| `subscriberGroupId` | string | yes |  | Group. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -57,20 +57,20 @@ Output fields:
 
 ### `add_or_update_subscriber`
 
-**Add or Update subscriber.** Upsert a MailerLite subscriber by email: creates the contact if the email is new, otherwise updates the existing record (status, custom fields, group membership, opt-in metadata). Use this to add or sync a contact when you only have their email. Idempotent — keyed on email, so repeating with the same input converges on the same subscriber state. Needs authentication.
+**Add or Update Subscriber.** Upsert a MailerLite subscriber by email: creates the contact if the email is new, otherwise updates the existing record (status, custom fields, group membership, opt-in metadata). Use this to add or sync a contact when you only have their email. Idempotent — keyed on email, so repeating with the same input converges on the same subscriber state. Needs authentication.
 
 Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email` | string | yes |  | Email. Email of the new contact. |
-| `subscriberFields` | object | yes |  | Fields. An object whose fields depend on other inputs; the product shows them. |
-| `status` | string | no | `"active"` | Status. If empty, status Active is used by default. One of `"active"`, `"unsubscribed"`, `"unconfirmed"`, `"bounced"`, `"junk"`. |
-| `subscriberGroupId` | array | no |  | Group IDs. Values the product loads from the provider, such as ids; write an array of them. |
+| `email` | string | yes |  | Email. |
+| `status` | string | no | `"active"` | Status. Applied to new and existing subscribers. One of `"active"`, `"unsubscribed"`, `"unconfirmed"`, `"bounced"`, `"junk"`. |
+| `subscriberFields` | object | yes |  | Custom Fields. An object whose fields depend on other inputs; the product shows them. |
+| `subscriberGroupId` | array | no |  | Groups. Adds the subscriber to these groups. Values the product loads from the provider, such as ids; write an array of them. |
 | `subscribed_at` | ISO date-time string | no |  | Subscribed On. |
-| `opted_in_at` | ISO date-time string | no |  | Opt-in Date. |
-| `ip_address` | string | no |  | Signup IP address. |
-| `optin_ip` | string | no |  | Opt-in IP address. |
+| `opted_in_at` | ISO date-time string | no |  | Opted In On. |
+| `ip_address` | string | no |  | Signup IP Address. |
+| `optin_ip` | string | no |  | Opt-in IP Address. |
 
 Output fields:
 
@@ -96,13 +96,13 @@ Output fields:
 
 ### `find_subscriber`
 
-**Find a Subscriber.** Look up a single MailerLite subscriber by their email address or subscriber ID. Use this to resolve a contact to their record (status, fields, groups) before updating or segmenting them. Read-only and idempotent. Needs authentication.
+**Find Subscriber.** Look up a single MailerLite subscriber by their email address or subscriber ID. Use this to resolve a contact to their record (status, fields, groups) before updating or segmenting them. Read-only and idempotent. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `searchValue` | string | yes |  | Subscriber ID or Email. |
+| `searchValue` | string | yes |  | Email or Subscriber ID. |
 
 Output fields:
 
@@ -128,14 +128,14 @@ Output fields:
 
 ### `remove_subscriber_from_group`
 
-**Remove Subscriber from a Group.** Unassign a MailerLite subscriber from a group, given the subscriber ID and group ID. Use this to remove a contact from a specific list/group without deleting the subscriber. Idempotent: removing a subscriber who is no longer in the group succeeds and leaves membership unchanged. Needs authentication.
+**Remove Subscriber from Group.** Unassign a MailerLite subscriber from a group, given the subscriber ID and group ID. Use this to remove a contact from a specific list/group without deleting the subscriber. Idempotent: removing a subscriber who is no longer in the group succeeds and leaves membership unchanged. Needs authentication.
 
 Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `subscriberId` | string | yes |  | Subscriber ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `subscriberGroupId` | string | yes |  | Group ID. A value the product loads from the provider, such as an id; write the value itself. |
+| `subscriberId` | string | yes |  | Subscriber. A value the product loads from the provider, such as an id; write the value itself. |
+| `subscriberGroupId` | string | yes |  | Group. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `list_subscribers`
 
@@ -146,8 +146,8 @@ Kind: read, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `status` | string | no |  | Status. Only return subscribers with this status. One of `"active"`, `"unsubscribed"`, `"unconfirmed"`, `"bounced"`, `"junk"`. |
-| `limit` | number | no | `25` | Limit. Subscribers to return (1-1000, default 25). |
-| `cursor` | string | no |  | Cursor. The meta.next_cursor value from the previous page. Leave empty for the first page. |
+| `limit` | number | no | `25` | Limit. How many subscribers to return per page, up to 1000. |
+| `cursor` | string | no |  | Cursor. meta.next_cursor from the previous run. Empty: first page. |
 
 Output fields:
 
@@ -188,7 +188,7 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email` | string | yes |  | Email. Email address of the subscriber to unsubscribe. |
+| `email` | string | yes |  | Email. |
 
 Output fields:
 
@@ -221,7 +221,7 @@ Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `subscriberId` | string | yes |  | Subscriber ID. A value the product loads from the provider, such as an id; write the value itself. |
+| `subscriberId` | string | yes |  | Subscriber. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -236,8 +236,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no | `100` | Limit. Groups to return per page (1-1000, default 100). |
-| `page` | number | no | `1` | Page. Page number to return, starting at 1. Use `meta.last_page` from a previous response to know when to stop. |
+| `limit` | number | no | `100` | Limit. How many groups to return per page, up to 1000. |
+| `page` | number | no | `1` | Page. Page number, starting at 1; meta.last_page in the response is last. |
 
 Output fields:
 
@@ -317,10 +317,10 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `subscriberGroupId` | string | yes |  | Group ID. A value the product loads from the provider, such as an id; write the value itself. |
-| `status` | string | no |  | Status. Only return subscribers with this status. MailerLite defaults to active. One of `"active"`, `"unsubscribed"`, `"unconfirmed"`, `"bounced"`, `"junk"`. |
-| `limit` | number | no | `25` | Limit. Subscribers to return (1-1000, default 25). |
-| `cursor` | string | no |  | Cursor. The meta.next_cursor value from the previous page. Leave empty for the first page. |
+| `subscriberGroupId` | string | yes |  | Group. A value the product loads from the provider, such as an id; write the value itself. |
+| `status` | string | no |  | Status. Only return subscribers with this status. Empty: active only. One of `"active"`, `"unsubscribed"`, `"unconfirmed"`, `"bounced"`, `"junk"`. |
+| `limit` | number | no | `25` | Limit. How many subscribers to return per page, up to 1000. |
+| `cursor` | string | no |  | Cursor. meta.next_cursor from the previous run. Empty: first page. |
 
 Output fields:
 

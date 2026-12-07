@@ -26,11 +26,11 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `prompt` | string | yes |  | Prompt. Text prompt describing the image you want to generate. |
-| `model` | string | yes |  | Model. Select an image generation model. A value the product loads from the provider, such as an id; write the value itself. |
-| `quality` | string | no | `"auto"` | Quality. Image quality (not all models support this) One of `"auto"`, `"low"`, `"medium"`, `"high"`. |
-| `size` | string | no | `"auto"` | Size. Image size (e.g., 1024x1024). Use "auto" for default size. |
-| `responseFormat` | string | no | `"url"` | Response Format. How to receive the generated image. One of `"url"`, `"b64_json"`, `"b64_ephemeral"`. |
+| `prompt` | string | yes |  | Prompt. What the image should show. |
+| `model` | string | yes |  | Model. Free models first, then fast, premium and standard ones. A value the product loads from the provider, such as an id; write the value itself. |
+| `quality` | string | no | `"auto"` | Quality. Auto uses the model's default. One of `"auto"`, `"low"`, `"medium"`, `"high"`. |
+| `size` | string | no | `"auto"` | Size. Width x height, e.g. 1024x1024, or auto. |
+| `responseFormat` | string | no | `"url"` | Response Format. The step saves the image as a file either way. One of `"url"`, `"b64_json"`, `"b64_ephemeral"`. |
 
 Output fields:
 
@@ -57,13 +57,13 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `prompt` | string | yes |  | Prompt. Text prompt describing the image transformation. |
-| `model` | string | yes |  | Model. Select an image generation model. A value the product loads from the provider, such as an id; write the value itself. |
-| `images` | array | yes |  | Input Images. Input image(s) for editing (up to 16 images) Each item: { `image` }. |
-| `masks` | array | no |  | Masks. Mask file(s) to specify areas to edit (some models require this) Each item: { `mask` }. |
-| `quality` | string | no | `"auto"` | Quality. Image quality (not all models support this) One of `"auto"`, `"low"`, `"medium"`, `"high"`. |
-| `size` | string | no | `"auto"` | Size. Image size (e.g., 1024x1024). Use "auto" for default size. |
-| `responseFormat` | string | no | `"url"` | Response Format. How to receive the generated image. One of `"url"`, `"b64_json"`, `"b64_ephemeral"`. |
+| `prompt` | string | yes |  | Prompt. What to change in the images. |
+| `model` | string | yes |  | Model. Free models first, then fast, premium and standard ones. A value the product loads from the provider, such as an id; write the value itself. |
+| `images` | array | yes |  | Input Images. Up to 16 images to edit or combine. Each item: { `image` }. |
+| `masks` | array | no |  | Masks. Images marking the areas to change. Some models need one. Each item: { `mask` }. |
+| `quality` | string | no | `"auto"` | Quality. Auto uses the model's default. One of `"auto"`, `"low"`, `"medium"`, `"high"`. |
+| `size` | string | no | `"auto"` | Size. Width x height, e.g. 1024x1024, or auto. |
+| `responseFormat` | string | no | `"url"` | Response Format. The step saves the image as a file either way. One of `"url"`, `"b64_json"`, `"b64_ephemeral"`. |
 
 Output fields:
 

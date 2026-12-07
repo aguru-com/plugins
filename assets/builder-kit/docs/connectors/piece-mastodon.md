@@ -14,22 +14,22 @@ Categories: COMMUNICATION. See [the connector list](README.md) for how authentic
 
 ### `CUSTOM_AUTH`: Connection
 
-> **Base Url**: The base url of your Mastodon instance (e.g `https://mastodon.social`)
+> **Base URL**: the address of your Mastodon server, for example `https://mastodon.social`.
 >
-> **Access Token**: To get your access token, follow the steps below:
+> **Access Token**:
 >
-> 1. Go to your **Profile** -> **Preferences** -> **Development** -> **New Application**
-> 2. Fill the Information
-> 3. Under **Scopes**, tick **read** and **write** (the form pre-selects only `profile`)
-> 4. Click on **Create Application**
-> 5. Copy access token from **Your access token**
+> 1. In Mastodon, open **Preferences** > **Development** > **New Application**.
+> 2. Enter any application name.
+> 3. Under **Scopes**, tick **read** and **write** (only `profile` is ticked by default).
+> 4. Click **Submit**, then open the application.
+> 5. Copy **Your access token** and paste it below.
 >
-> If an existing connection fails with a missing-scope error, edit the application in Mastodon, tick **read** and **write**, save (this regenerates the token) and paste the new token here.
+> If a step later fails with a missing-scope error, tick **read** and **write** on the application, save (this creates a new token) and paste the new token here.
 
 | Field | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `base_url` | string | yes | `"https://mastodon.social/"` | Base URL. The base URL of your Mastodon instance. |
-| `access_token` | string | yes |  | Access Token. The access token for your Mastodon account, check the documentation for how to get this. |
+| `base_url` | string | yes | `"https://mastodon.social/"` | Base URL. Address of your Mastodon server. |
+| `access_token` | string | yes |  | Access Token. Created under Preferences > Development; see the steps above. |
 
 ## Actions
 
@@ -41,13 +41,13 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `status` | string | yes |  | Status. The text of your status. |
-| `media` | file | no |  | Media URL or File. The media attachment for your status. Files are not supported; an action that needs one fails. |
-| `visibility` | string | no |  | Visibility. Who can see the post. Leave empty to use the default posting privacy from your Mastodon preferences. One of `"public"`, `"unlisted"`, `"private"`, `"direct"`. |
-| `spoiler_text` | string | no |  | Content Warning. Optional warning shown in place of the post text until the reader chooses to reveal it, for example "Spoilers for episode 3". |
-| `in_reply_to_id` | string | no |  | Reply To (Status ID). To post a reply, the ID of the status you are answering: map the Status ID from the New Mention trigger (Related Status > Status ID), from Get Status, or from a previous Post Status step (Status > Status ID). Leave empty for a new post. |
-| `media_ids` | array | no |  | Media IDs. IDs of media you already uploaded with the Upload Media action, one per item. Most servers allow 4 attachments in total, including the file above. Leave empty if you have none. |
-| `sensitive` | string | no |  | Mark Media as Sensitive. Hide attached media behind a sensitive-content warning. Leave empty to use your account default. One of `true`, `false`. |
+| `status` | string | yes |  | Status Text. Mentions, hashtags and links work as they do in Mastodon. |
+| `media` | file | no |  | Media. An image, video or audio file, or its URL. Files are not supported; an action that needs one fails. |
+| `visibility` | string | no |  | Visibility. Empty uses your account default. Unlisted stays off public timelines. One of `"public"`, `"unlisted"`, `"private"`, `"direct"`. |
+| `spoiler_text` | string | no |  | Content Warning. Shown in place of the text until the reader opens the status. |
+| `in_reply_to_id` | string | no |  | Reply To Status ID. ID of the status to answer. Leave empty for a new status. |
+| `media_ids` | array | no |  | Media IDs. From Upload Media, one per item. Most servers allow 4 in total. |
+| `sensitive` | string | no |  | Mark Media as Sensitive. Hide the media behind a warning. Empty uses your account default. One of `true`, `false`. |
 
 Output fields:
 
@@ -205,16 +205,16 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `status` | string | no |  | Status Text. The text of the post. Mentions (@user@domain), hashtags and links are parsed by Mastodon. Required unless Media IDs are provided. Use Get Instance Info to read the server character limit (500 by default). |
-| `visibility` | string | no |  | Visibility. Who can see the post. Leave empty to use the account default posting privacy. One of `"public"`, `"unlisted"`, `"private"`, `"direct"`. |
-| `in_reply_to_id` | string | no |  | In Reply To (Status ID). Local ID of the status to reply to, for example 109372843234737004. Obtain it from Get Status, a timeline or Search (with resolve for remote URLs). |
-| `spoiler_text` | string | no |  | Content Warning. Optional content warning shown before the post text. |
-| `sensitive` | string | no |  | Mark Media as Sensitive. Whether attached media should be hidden behind a sensitive-content warning. Leave empty for the account default. One of `true`, `false`. |
-| `language` | string | no |  | Language. ISO 639-1 two-letter language code of the post, for example en or de. |
-| `media_ids` | array | no |  | Media IDs. IDs of media returned by Upload Media, one per item (up to the server limit, 4 by default). Cannot be combined with a poll. |
-| `poll_options` | array | no |  | Poll Options. Answer choices for a poll, one per item (2 to 4 on most servers). Cannot be combined with media. |
-| `poll_expires_in` | number | no |  | Poll Duration (seconds). How long the poll stays open, in seconds. Mastodon accepts 300 (5 minutes) to 2629746 (1 month). Required with Poll Options. |
-| `poll_multiple` | string | no |  | Allow Multiple Choices. Whether voters may pick more than one option. Leave empty for single choice. One of `true`, `false`. |
+| `status` | string | no |  | Status Text. Mentions, hashtags and links work as in Mastodon. Needed unless Media IDs are set. |
+| `visibility` | string | no |  | Visibility. Empty uses your account default. Unlisted stays off public timelines. One of `"public"`, `"unlisted"`, `"private"`, `"direct"`. |
+| `in_reply_to_id` | string | no |  | Reply To Status ID. ID of the status to answer. Leave empty for a new status. |
+| `spoiler_text` | string | no |  | Content Warning. Shown in place of the text until the reader opens the status. |
+| `sensitive` | string | no |  | Mark Media as Sensitive. Hide the media behind a warning. Empty uses your account default. One of `true`, `false`. |
+| `language` | string | no |  | Language. Two-letter ISO 639-1 language code. |
+| `media_ids` | array | no |  | Media IDs. From Upload Media, one per item. Cannot be combined with a poll. |
+| `poll_options` | array | no |  | Poll Options. Answer choices, one per item; most servers allow 2 to 4. |
+| `poll_expires_in` | number | no |  | Poll Duration. Seconds the poll stays open: 300 (5 minutes) to 2629746 (1 month). |
+| `poll_multiple` | string | no |  | Allow Multiple Choices. Let voters pick more than one option. Empty means single choice. One of `true`, `false`. |
 | `idempotency_key` | string | no |  | Idempotency Key. Optional unique string (for example a UUID). Mastodon keeps it for up to 1 hour and returns the original post instead of creating a duplicate when the same key is sent again. |
 
 Output fields:
@@ -371,18 +371,18 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `scheduled_at` | ISO date-time string | yes |  | Scheduled At. When to publish, as a date-time such as 2026-10-01T09:30:00Z. Must be at least 6 minutes in the future (Mastodon requires 5, plus a minute for clock drift). |
-| `status` | string | no |  | Status Text. The text of the post. Mentions (@user@domain), hashtags and links are parsed by Mastodon. Required unless Media IDs are provided. Use Get Instance Info to read the server character limit (500 by default). |
-| `visibility` | string | no |  | Visibility. Who can see the post. Leave empty to use the account default posting privacy. One of `"public"`, `"unlisted"`, `"private"`, `"direct"`. |
-| `in_reply_to_id` | string | no |  | In Reply To (Status ID). Local ID of the status to reply to, for example 109372843234737004. Obtain it from Get Status, a timeline or Search (with resolve for remote URLs). |
-| `spoiler_text` | string | no |  | Content Warning. Optional content warning shown before the post text. |
-| `sensitive` | string | no |  | Mark Media as Sensitive. Whether attached media should be hidden behind a sensitive-content warning. Leave empty for the account default. One of `true`, `false`. |
-| `language` | string | no |  | Language. ISO 639-1 two-letter language code of the post, for example en or de. |
-| `media_ids` | array | no |  | Media IDs. IDs of media returned by Upload Media, one per item (up to the server limit, 4 by default). Cannot be combined with a poll. |
-| `poll_options` | array | no |  | Poll Options. Answer choices for a poll, one per item (2 to 4 on most servers). Cannot be combined with media. |
-| `poll_expires_in` | number | no |  | Poll Duration (seconds). How long the poll stays open, in seconds. Mastodon accepts 300 (5 minutes) to 2629746 (1 month). Required with Poll Options. |
-| `poll_multiple` | string | no |  | Allow Multiple Choices. Whether voters may pick more than one option. Leave empty for single choice. One of `true`, `false`. |
-| `idempotency_key` | string | no |  | Idempotency Key. Optional unique string (for example a UUID). Mastodon keeps it for up to 1 hour and ignores a duplicate submission with the same key. |
+| `scheduled_at` | ISO date-time string | yes |  | Scheduled At. At least 6 minutes from now; Mastodon needs 5, plus a minute for clock drift. |
+| `status` | string | no |  | Status Text. Mentions, hashtags and links work as in Mastodon. Needed unless Media IDs are set. |
+| `visibility` | string | no |  | Visibility. Empty uses your account default. Unlisted stays off public timelines. One of `"public"`, `"unlisted"`, `"private"`, `"direct"`. |
+| `in_reply_to_id` | string | no |  | Reply To Status ID. ID of the status to answer. Leave empty for a new status. |
+| `spoiler_text` | string | no |  | Content Warning. Shown in place of the text until the reader opens the status. |
+| `sensitive` | string | no |  | Mark Media as Sensitive. Hide the media behind a warning. Empty uses your account default. One of `true`, `false`. |
+| `language` | string | no |  | Language. Two-letter ISO 639-1 language code. |
+| `media_ids` | array | no |  | Media IDs. From Upload Media, one per item. Cannot be combined with a poll. |
+| `poll_options` | array | no |  | Poll Options. Answer choices, one per item; most servers allow 2 to 4. |
+| `poll_expires_in` | number | no |  | Poll Duration. Seconds the poll stays open: 300 (5 minutes) to 2629746 (1 month). |
+| `poll_multiple` | string | no |  | Allow Multiple Choices. Let voters pick more than one option. Empty means single choice. One of `true`, `false`. |
+| `idempotency_key` | string | no |  | Deduplication Key. Reuse a key on retries within an hour so the status is scheduled once. |
 
 Output fields:
 
@@ -419,7 +419,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `status_id` | string | yes |  | Status ID. ID of the status on your server, for example 109372843234737004. Map it from a trigger such as New Mention (Related Status > Status ID), from Post Status, a timeline or Search. |
+| `status_id` | string | yes |  | Status ID. ID of the status, for example from a trigger or Search. |
 
 Output fields:
 
@@ -575,15 +575,15 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `status_id` | string | yes |  | Status ID. ID of your own status to edit. Map it from a previous Post Status step (Status > Status ID), Create Status, Get Status or List Account Statuses. |
-| `status` | string | no |  | Status Text. New text of the post. Leave empty to keep the current text. |
-| `spoiler_text` | string | no |  | Content Warning. New content warning. Leave empty to keep the current one; an existing content warning cannot be removed here. |
-| `sensitive` | string | no |  | Mark Media as Sensitive. Leave empty to keep the current setting. One of `true`, `false`. |
-| `language` | string | no |  | Language. New ISO 639-1 language code, for example en. Leave empty to keep the current language. |
-| `media_ids` | array | no |  | Media IDs. Replaces the attached media with these IDs (from Upload Media or the current media_attachments). Leave empty to keep the current media; all media cannot be detached here. |
-| `poll_options` | array | no |  | Poll Options. New poll choices, one per item. Changing them resets all votes. Leave empty to keep the current poll. |
-| `poll_expires_in` | number | no |  | Poll Duration (seconds). New poll duration from now, in seconds (300 to 2629746). Leave empty to keep the current closing time. |
-| `poll_multiple` | string | no |  | Allow Multiple Choices. Changing this resets all votes. Leave empty to keep the current setting. One of `true`, `false`. |
+| `status_id` | string | yes |  | Status ID. ID of one of your own statuses, for example from Post Status. |
+| `status` | string | no |  | Status Text. New text of the status. |
+| `spoiler_text` | string | no |  | Content Warning. New content warning. An existing one cannot be removed here. |
+| `sensitive` | string | no |  | Mark Media as Sensitive. Hide the media behind a warning. One of `true`, `false`. |
+| `language` | string | no |  | Language. Two-letter ISO 639-1 language code. |
+| `media_ids` | array | no |  | Media IDs. Replaces the attached media. All media cannot be removed here. |
+| `poll_options` | array | no |  | Poll Options. New choices, one per item. Changing them resets all votes. |
+| `poll_expires_in` | number | no |  | Poll Duration. Seconds the poll stays open: 300 (5 minutes) to 2629746 (1 month). |
+| `poll_multiple` | string | no |  | Allow Multiple Choices. Changing this resets all votes. One of `true`, `false`. |
 
 Output fields:
 
@@ -739,8 +739,8 @@ Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `status_id` | string | yes |  | Status ID. ID of your own status to delete. Map it from a previous Post Status step (Status > Status ID), Create Status, Get Status or List Account Statuses. |
-| `delete_media` | boolean | no | `false` | Delete Media Immediately. Delete the attached media right away instead of keeping it for about 24 hours for reuse. Requires Mastodon 4.4 or later; older servers ignore it. |
+| `status_id` | string | yes |  | Status ID. ID of one of your own statuses, for example from Post Status. |
+| `delete_media` | boolean | no | `false` | Delete Media Now. Remove attached media now, not after about 24 hours. Mastodon 4.4+. |
 
 Output fields:
 
@@ -1198,9 +1198,9 @@ Kind: search, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `status_id` | string | yes |  | Status ID. Local ID of the status. Obtain it from a timeline, Get Status or Search. |
-| `limit` | number | no |  | Limit. Maximum number of accounts to return in this page. Defaults to 40, maximum 80. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
+| `limit` | number | no | `40` | Limit. Maximum accounts per page, up to 80. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
 
 Output fields:
 
@@ -1242,9 +1242,9 @@ Kind: search, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `status_id` | string | yes |  | Status ID. Local ID of the status. Obtain it from a timeline, Get Status or Search. |
-| `limit` | number | no |  | Limit. Maximum number of accounts to return in this page. Defaults to 40, maximum 80. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
+| `limit` | number | no | `40` | Limit. Maximum accounts per page, up to 80. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
 
 Output fields:
 
@@ -1285,7 +1285,7 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `status_id` | string | yes |  | Status ID. ID of the status to favourite, for example 109372843234737004. Map it from a trigger such as New Mention (Related Status > Status ID), a timeline, Get Status or Search (Search turns a status URL from another server into an ID). |
+| `status_id` | string | yes |  | Status ID. ID of the status, for example from a trigger, Get Status or Search. |
 
 Output fields:
 
@@ -1597,8 +1597,8 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `status_id` | string | yes |  | Status ID. ID of the status to boost, for example 109372843234737004. Map it from a trigger such as New Status with Hashtag (Status ID), a timeline, Get Status or Search (Search turns a status URL from another server into an ID). |
-| `visibility` | string | no |  | Visibility. Who sees the boost. Leave empty to use the account default posting privacy. One of `"public"`, `"unlisted"`, `"private"`. |
+| `status_id` | string | yes |  | Status ID. ID of the status, for example from a trigger, Get Status or Search. |
+| `visibility` | string | no |  | Visibility. Who sees the boost. Empty uses your account default. One of `"public"`, `"unlisted"`, `"private"`. |
 
 Output fields:
 
@@ -2846,10 +2846,10 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no |  | Limit. Maximum number of scheduled statuses to return in this page. Defaults to 20, maximum 40. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
-| `min_id` | string | no |  | Min ID (newer page). Cursor for the page immediately newer than a previous page. Pass the `prev_min_id` value from a previous page of this same action. |
+| `limit` | number | no | `20` | Limit. Maximum scheduled statuses per page, up to 40. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
+| `min_id` | string | no |  | Min ID. For the page just newer, paste prev_min_id from a previous page. |
 
 Output fields:
 
@@ -2982,8 +2982,8 @@ Kind: write, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `file` | file | yes |  | File. The image, video or audio file to upload. Files are not supported; an action that needs one fails. |
-| `description` | string | no |  | Alt Text. Describe the media for people using screen readers (alt text), for example "A cat asleep on a keyboard". |
-| `focus` | string | no |  | Focal Point. Focal point for thumbnail cropping as two comma-separated numbers from -1.0 to 1.0, for example 0.0,0.5. |
+| `description` | string | no |  | Alt Text. Describes the media for people using screen readers. |
+| `focus` | string | no |  | Focal Point. Where thumbnails centre, as x,y from -1.0 to 1.0. |
 
 Output fields:
 
@@ -3188,7 +3188,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `acct` | string | yes |  | Handle. Username for a local account (for example Gargron) or user@domain for a remote one (for example Gargron@mastodon.social). A leading @ is removed automatically. |
+| `acct` | string | yes |  | Handle. A username on your server, or user@domain for another server. |
 
 Output fields:
 
@@ -3225,7 +3225,7 @@ Kind: search, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `q` | string | yes |  | Query. Text to search for, for example a name, username or user@domain. |
-| `limit` | number | no |  | Limit. Maximum number of accounts to return in this page. Defaults to 40, maximum 80. |
+| `limit` | number | no | `40` | Limit. Maximum accounts per page, up to 80. |
 | `offset` | number | no |  | Offset. Number of results to skip, for paging. Defaults to 0. |
 | `resolve` | string | no |  | Resolve Remote Accounts. Look up unknown remote accounts via WebFinger (slower). Leave empty for the server default (no). One of `true`, `false`. |
 | `following` | string | no |  | Only Accounts I Follow. Limit results to accounts the connected account follows. Leave empty for no restriction. One of `true`, `false`. |
@@ -3272,10 +3272,10 @@ Kind: search, safe to repeat.
 | `exclude_reblogs` | boolean | no | `false` | Exclude Boosts. |
 | `pinned` | boolean | no | `false` | Only Pinned Statuses. |
 | `tagged` | string | no |  | Hashtag Filter. Only statuses using this hashtag, without the # sign, for example mastodon. |
-| `limit` | number | no |  | Limit. Maximum number of statuses to return in this page. Defaults to 20, maximum 40. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
-| `min_id` | string | no |  | Min ID (newer page). Cursor for the page immediately newer than a previous page. Pass the `prev_min_id` value from a previous page of this same action. |
+| `limit` | number | no | `20` | Limit. Maximum statuses per page, up to 40. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
+| `min_id` | string | no |  | Min ID. For the page just newer, paste prev_min_id from a previous page. |
 
 Output fields:
 
@@ -3437,10 +3437,10 @@ Kind: search, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `account_id` | string | yes |  | Account ID. Local ID of the account on this server, for example 109302436954721982. Obtain it from Lookup Account, Search Accounts, Get Account or Search (use resolve for a remote user@domain). |
-| `limit` | number | no |  | Limit. Maximum number of accounts to return in this page. Defaults to 40, maximum 80. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
-| `min_id` | string | no |  | Min ID (newer page). Cursor for the page immediately newer than a previous page. Pass the `prev_min_id` value from a previous page of this same action. |
+| `limit` | number | no | `40` | Limit. Maximum accounts per page, up to 80. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
+| `min_id` | string | no |  | Min ID. For the page just newer, paste prev_min_id from a previous page. |
 
 Output fields:
 
@@ -3482,10 +3482,10 @@ Kind: search, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `account_id` | string | yes |  | Account ID. Local ID of the account on this server, for example 109302436954721982. Obtain it from Lookup Account, Search Accounts, Get Account or Search (use resolve for a remote user@domain). |
-| `limit` | number | no |  | Limit. Maximum number of accounts to return in this page. Defaults to 40, maximum 80. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
-| `min_id` | string | no |  | Min ID (newer page). Cursor for the page immediately newer than a previous page. Pass the `prev_min_id` value from a previous page of this same action. |
+| `limit` | number | no | `40` | Limit. Maximum accounts per page, up to 80. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
+| `min_id` | string | no |  | Min ID. For the page just newer, paste prev_min_id from a previous page. |
 
 Output fields:
 
@@ -3557,10 +3557,10 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `account_id` | string | yes |  | Account ID. ID of the account to follow, for example 109302436954721982 (not the @handle). Map it from Lookup Account (Account ID), from the New Follower trigger (From Account > Account ID) to follow back, or from Search for a user@domain on another server. |
-| `reblogs` | string | no |  | Show Their Boosts. Whether their boosts appear in your home timeline. Leave empty for the default (yes). One of `true`, `false`. |
-| `notify` | string | no |  | Notify When They Post. Whether to get a notification for each of their posts. Leave empty for the default (no). One of `true`, `false`. |
-| `languages` | array | no |  | Languages. Only show their posts in these ISO 639-1 languages, one code per item (for example en). Leave empty for all languages. |
+| `account_id` | string | yes |  | Account ID. ID of the account, for example from Lookup Account or New Follower. |
+| `reblogs` | string | no |  | Show Their Boosts. Show their boosts in your home timeline. Empty means yes. One of `true`, `false`. |
+| `notify` | string | no |  | Notify When They Post. Get a notification for each of their statuses. Empty means no. One of `true`, `false`. |
+| `languages` | array | no |  | Languages. Only show their statuses in these language codes. Empty shows all. |
 
 Output fields:
 
@@ -3589,7 +3589,7 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `account_id` | string | yes |  | Account ID. ID of the account to unfollow, for example 109302436954721982 (not the @handle). Map it from Lookup Account (Account ID), Search Accounts, Get Account or Search for a user@domain on another server. |
+| `account_id` | string | yes |  | Account ID. ID of the account, for example from Lookup Account or New Follower. |
 
 Output fields:
 
@@ -3736,10 +3736,10 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no |  | Limit. Maximum number of accounts to return in this page. Defaults to 40, maximum 80. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
-| `min_id` | string | no |  | Min ID (newer page). Cursor for the page immediately newer than a previous page. Pass the `prev_min_id` value from a previous page of this same action. |
+| `limit` | number | no | `40` | Limit. Maximum accounts per page, up to 80. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
+| `min_id` | string | no |  | Min ID. For the page just newer, paste prev_min_id from a previous page. |
 
 Output fields:
 
@@ -3780,9 +3780,9 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no |  | Limit. Maximum number of accounts to return in this page. Defaults to 40, maximum 80. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
+| `limit` | number | no | `40` | Limit. Maximum accounts per page, up to 80. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
 
 Output fields:
 
@@ -3824,9 +3824,9 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no |  | Limit. Maximum number of accounts to return in this page. Defaults to 40, maximum 80. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
+| `limit` | number | no | `40` | Limit. Maximum accounts per page, up to 80. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
 
 Output fields:
 
@@ -3925,10 +3925,10 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no |  | Limit. Maximum number of statuses to return in this page. Defaults to 20, maximum 40. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
-| `min_id` | string | no |  | Min ID (newer page). Cursor for the page immediately newer than a previous page. Pass the `prev_min_id` value from a previous page of this same action. |
+| `limit` | number | no | `20` | Limit. Maximum statuses per page, up to 40. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
+| `min_id` | string | no |  | Min ID. For the page just newer, paste prev_min_id from a previous page. |
 
 Output fields:
 
@@ -4089,10 +4089,10 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no |  | Limit. Maximum number of statuses to return in this page. Defaults to 20, maximum 40. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
-| `min_id` | string | no |  | Min ID (newer page). Cursor for the page immediately newer than a previous page. Pass the `prev_min_id` value from a previous page of this same action. |
+| `limit` | number | no | `20` | Limit. Maximum statuses per page, up to 40. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
+| `min_id` | string | no |  | Min ID. For the page just newer, paste prev_min_id from a previous page. |
 
 Output fields:
 
@@ -4253,10 +4253,10 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no |  | Limit. Maximum number of statuses to return in this page. Defaults to 20, maximum 40. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
-| `min_id` | string | no |  | Min ID (newer page). Cursor for the page immediately newer than a previous page. Pass the `prev_min_id` value from a previous page of this same action. |
+| `limit` | number | no | `20` | Limit. Maximum statuses per page, up to 40. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
+| `min_id` | string | no |  | Min ID. For the page just newer, paste prev_min_id from a previous page. |
 
 Output fields:
 
@@ -4420,10 +4420,10 @@ Kind: search, safe to repeat.
 | `local` | boolean | no | `false` | Only Local Statuses. Only statuses posted on this server. |
 | `remote` | boolean | no | `false` | Only Remote Statuses. Only statuses from other servers. |
 | `only_media` | boolean | no | `false` | Only Statuses With Media. |
-| `limit` | number | no |  | Limit. Maximum number of statuses to return in this page. Defaults to 20, maximum 40. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
-| `min_id` | string | no |  | Min ID (newer page). Cursor for the page immediately newer than a previous page. Pass the `prev_min_id` value from a previous page of this same action. |
+| `limit` | number | no | `20` | Limit. Maximum statuses per page, up to 40. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
+| `min_id` | string | no |  | Min ID. For the page just newer, paste prev_min_id from a previous page. |
 
 Output fields:
 
@@ -4584,17 +4584,17 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `hashtag` | string | yes |  | Hashtag. Hashtag without the # sign, for example mastodon. A leading # is removed automatically. |
-| `any` | array | no |  | Any of These Tags. Also include statuses using any of these additional hashtags, one per item, without #. |
-| `all` | array | no |  | All of These Tags. Only statuses that also use all of these hashtags, one per item, without #. |
-| `none` | array | no |  | None of These Tags. Exclude statuses using any of these hashtags, one per item, without #. |
-| `local` | boolean | no | `false` | Only Local Statuses. Only include statuses posted by accounts on your own server. |
-| `remote` | boolean | no | `false` | Only Remote Statuses. Only include statuses posted by accounts on other servers. |
-| `only_media` | boolean | no | `false` | Only Statuses With Media. Only include statuses that have images, video or audio attached. |
-| `limit` | number | no |  | Limit. Maximum number of statuses to return in this page. Defaults to 20, maximum 40. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
-| `min_id` | string | no |  | Min ID (newer page). Cursor for the page immediately newer than a previous page. Pass the `prev_min_id` value from a previous page of this same action. |
+| `hashtag` | string | yes |  | Hashtag. Without the # sign; a leading # is removed. |
+| `any` | array | no |  | Any of These Tags. Also include statuses with any of these tags, one per item. |
+| `all` | array | no |  | All of These Tags. Only statuses that also have all of these tags, one per item. |
+| `none` | array | no |  | None of These Tags. Leave out statuses with any of these tags, one per item. |
+| `local` | boolean | no | `false` | Only Local Statuses. Only statuses from accounts on your server. |
+| `remote` | boolean | no | `false` | Only Remote Statuses. Only statuses from accounts on other servers. |
+| `only_media` | boolean | no | `false` | Only Statuses with Media. Only statuses with images, video or audio. |
+| `limit` | number | no | `20` | Limit. Maximum statuses per page, up to 40. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
+| `min_id` | string | no |  | Min ID. For the page just newer, paste prev_min_id from a previous page. |
 
 Output fields:
 
@@ -4756,10 +4756,10 @@ Kind: search, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `list_id` | string | yes |  | List ID. ID of one of your lists. Obtain it from List Lists or Create List. |
-| `limit` | number | no |  | Limit. Maximum number of statuses to return in this page. Defaults to 20, maximum 40. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
-| `min_id` | string | no |  | Min ID (newer page). Cursor for the page immediately newer than a previous page. Pass the `prev_min_id` value from a previous page of this same action. |
+| `limit` | number | no | `20` | Limit. Maximum statuses per page, up to 40. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
+| `min_id` | string | no |  | Min ID. For the page just newer, paste prev_min_id from a previous page. |
 
 Output fields:
 
@@ -4923,10 +4923,10 @@ Kind: search, safe to repeat.
 | `types` | array | no |  | Include Types. Only return these notification types. Leave empty for all types. One of `"mention"`, `"status"`, `"reblog"`, `"follow"`, `"follow_request"`, `"favourite"`, `"poll"`, `"update"`, `"quote"`, `"quoted_update"`, `"severed_relationships"`, `"moderation_warning"`, `"admin.sign_up"`, `"admin.report"`. |
 | `exclude_types` | array | no |  | Exclude Types. Leave out these notification types. One of `"mention"`, `"status"`, `"reblog"`, `"follow"`, `"follow_request"`, `"favourite"`, `"poll"`, `"update"`, `"quote"`, `"quoted_update"`, `"severed_relationships"`, `"moderation_warning"`, `"admin.sign_up"`, `"admin.report"`. |
 | `account_id` | string | no |  | From Account ID. Only notifications caused by this account (local ID from Lookup Account or Search Accounts). |
-| `limit` | number | no |  | Limit. Maximum number of notifications to return in this page. Defaults to 40, maximum 80. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
-| `min_id` | string | no |  | Min ID (newer page). Cursor for the page immediately newer than a previous page. Pass the `prev_min_id` value from a previous page of this same action. |
+| `limit` | number | no | `40` | Limit. Maximum notifications per page, up to 80. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
+| `min_id` | string | no |  | Min ID. For the page just newer, paste prev_min_id from a previous page. |
 
 Output fields:
 
@@ -5313,16 +5313,16 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `q` | string | yes |  | Query. Search text, a hashtag, a handle such as Gargron@mastodon.social, or a status or profile URL such as https://mastodon.social/@Gargron/109372843234737004. |
-| `type` | string | no |  | Result Type. Only return one kind of result. Leave empty for all three. One of `"accounts"`, `"statuses"`, `"hashtags"`. |
-| `resolve` | string | no |  | Resolve Remote Content. Fetch unknown remote accounts or URLs from their server. Leave empty to resolve automatically when the query is a URL or user@domain handle. One of `true`, `false`. |
-| `following` | string | no |  | Only Accounts I Follow. Only include accounts the connected account follows. Leave empty for no restriction. One of `true`, `false`. |
-| `account_id` | string | no |  | Statuses By Account ID. Only return statuses written by this account. Use the Account ID from Lookup Account, not the @handle. |
-| `exclude_unreviewed` | string | no |  | Exclude Unreviewed Hashtags. Leave out hashtags not yet reviewed by moderators. Leave empty for the default (no). One of `true`, `false`. |
-| `limit` | number | no |  | Limit. Maximum number of results per type to return in this page. Defaults to 20, maximum 40. |
-| `offset` | number | no |  | Offset. Number of results to skip, for paging. Only applies when Result Type is set. |
-| `max_id` | string | no |  | Max ID. Only return results with an ID lower than this. |
-| `min_id` | string | no |  | Min ID. Only return results with an ID immediately higher than this. |
+| `q` | string | yes |  | Query. Text, a #hashtag, a user@domain handle or a status URL. |
+| `type` | string | no |  | Result Type. Empty returns all three. One of `"accounts"`, `"statuses"`, `"hashtags"`. |
+| `resolve` | string | no |  | Resolve Remote Content. Fetch results from other servers. Empty: on for URLs and user@domain. One of `true`, `false`. |
+| `following` | string | no |  | Only Accounts I Follow. Limits account results to accounts you follow. One of `true`, `false`. |
+| `account_id` | string | no |  | Statuses by Account ID. Only statuses written by this account. |
+| `exclude_unreviewed` | string | no |  | Exclude Unreviewed Hashtags. Skip hashtags your server's moderators have not reviewed. One of `true`, `false`. |
+| `limit` | number | no | `20` | Limit. Maximum results of each type per page, up to 40. |
+| `offset` | number | no |  | Offset. Results to skip. Works only when Result Type is set. |
+| `max_id` | string | no |  | Max ID. Only results older than this ID. |
+| `min_id` | string | no |  | Min ID. Only results just newer than this ID. |
 
 Output fields:
 
@@ -5602,10 +5602,10 @@ Kind: search, safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `list_id` | string | yes |  | List ID. ID of one of your lists. Obtain it from List Lists or Create List. |
-| `limit` | number | no |  | Limit. Maximum number of accounts to return in this page. Defaults to 40, maximum 80. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
-| `min_id` | string | no |  | Min ID (newer page). Cursor for the page immediately newer than a previous page. Pass the `prev_min_id` value from a previous page of this same action. |
+| `limit` | number | no | `40` | Limit. Maximum accounts per page, up to 80. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
+| `min_id` | string | no |  | Min ID. For the page just newer, paste prev_min_id from a previous page. |
 
 Output fields:
 
@@ -5727,10 +5727,10 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no |  | Limit. Maximum number of conversations to return in this page. Defaults to 20, maximum 40. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
-| `min_id` | string | no |  | Min ID (newer page). Cursor for the page immediately newer than a previous page. Pass the `prev_min_id` value from a previous page of this same action. |
+| `limit` | number | no | `20` | Limit. Maximum conversations per page, up to 40. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
+| `min_id` | string | no |  | Min ID. For the page just newer, paste prev_min_id from a previous page. |
 
 Output fields:
 
@@ -6150,10 +6150,10 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no |  | Limit. Maximum number of hashtags to return in this page. Defaults to 100, maximum 200. |
-| `max_id` | string | no |  | Max ID (older page). Cursor for the next (older) page. Pass the `next_max_id` value from the previous page of this same action. Leave empty for the newest page. |
-| `since_id` | string | no |  | Since ID (newer results). Cursor for newer results. Pass the `prev_since_id` value from a previous page of this same action to page back towards newer items. |
-| `min_id` | string | no |  | Min ID (newer page). Cursor for the page immediately newer than a previous page. Pass the `prev_min_id` value from a previous page of this same action. |
+| `limit` | number | no | `100` | Limit. Maximum hashtags per page, up to 200. |
+| `max_id` | string | no |  | Max ID. For the next older page, paste next_max_id from the previous page. |
+| `since_id` | string | no |  | Since ID. For newer results, paste prev_since_id from a previous page. |
+| `min_id` | string | no |  | Min ID. For the page just newer, paste prev_min_id from a previous page. |
 
 Output fields:
 
@@ -6292,7 +6292,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no |  | Limit. Maximum number of hashtags to return in this page. Defaults to 10, maximum 20. |
+| `limit` | number | no | `10` | Limit. Maximum hashtags per page, up to 20. |
 | `offset` | number | no |  | Offset. Number of results to skip, for paging through the trend list. Defaults to 0. |
 
 Output fields:
@@ -6317,7 +6317,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no |  | Limit. Maximum number of statuses to return in this page. Defaults to 20, maximum 40. |
+| `limit` | number | no | `20` | Limit. Maximum statuses per page, up to 40. |
 | `offset` | number | no |  | Offset. Number of results to skip, for paging through the trend list. Defaults to 0. |
 
 Output fields:
@@ -6476,7 +6476,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no |  | Limit. Maximum number of links to return in this page. Defaults to 10, maximum 20. |
+| `limit` | number | no | `10` | Limit. Maximum links per page, up to 20. |
 | `offset` | number | no |  | Offset. Number of results to skip, for paging through the trend list. Defaults to 0. |
 
 Output fields:

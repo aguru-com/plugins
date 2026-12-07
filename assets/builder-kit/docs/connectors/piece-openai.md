@@ -35,10 +35,10 @@ Kind: read, not safe to repeat.
 | `prompt` | string | yes |  | Question. What you want the model to answer or do. |
 | `maxTokens` | number | yes | `2048` | Maximum Tokens. Longest reply in tokens, about 4 characters each. |
 | `memoryKey` | string | no |  | Conversation Memory ID. Runs that share this ID continue one conversation. Empty: no memory. |
-| `temperature` | number | no | `1` | Temperature. From 0 to 2. Lower is more focused, higher is more varied. |
-| `topP` | number | no | `1` | Top P. From 0 to 1. Adjust this or Temperature, not both. |
-| `frequencyPenalty` | number | no | `0` | Frequency Penalty. From -2 to 2. Higher values make the model repeat itself less. |
-| `presencePenalty` | number | no |  | Presence Penalty. From -2 to 2. Higher values push the model toward new topics. |
+| `temperature` | number | no | `1` | Temperature. From 0 to 2. Lower is more focused, higher is more varied. Not sent for retired gpt-5 models or their replacements (gpt-6.1-sol, gpt-6.1-terra, gpt-6-sol, gpt-6-luna), which only accept the default. |
+| `topP` | number | no | `1` | Top P. From 0 to 1. Adjust this or Temperature, not both. Not sent for retired gpt-5 models or their replacements (gpt-6.1-sol, gpt-6.1-terra, gpt-6-sol, gpt-6-luna), which only accept the default. |
+| `frequencyPenalty` | number | no | `0` | Frequency Penalty. From -2 to 2. Higher values make the model repeat itself less. Not sent for retired gpt-5 models or their replacements (gpt-6.1-sol, gpt-6.1-terra, gpt-6-sol, gpt-6-luna), which only accept the default. |
+| `presencePenalty` | number | no |  | Presence Penalty. From -2 to 2. Higher values push the model toward new topics. Not sent for retired gpt-5 models or their replacements (gpt-6.1-sol, gpt-6.1-terra, gpt-6-sol, gpt-6-luna), which only accept the default. |
 | `roles` | JSON | no | `[{"role":"system","content":"You are a helpful assistant."}]` | Roles. Messages sent before the question, such as a system instruction. |
 
 ### `ask_assistant`

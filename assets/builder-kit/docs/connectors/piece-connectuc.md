@@ -1,6 +1,6 @@
 # ConnectUC
 
-No description.
+Business phone system for calls, texts and contacts.
 
 ```yaml
 type: activepiece
@@ -8,7 +8,7 @@ with:
   piece: '@activepieces/piece-connectuc'
 ```
 
-Categories: integration. See [the connector list](README.md) for how authentication and limits work.
+Categories: COMMUNICATION. See [the connector list](README.md) for how authentication and limits work.
 
 ## Authentication
 
@@ -24,14 +24,14 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `domain` | string | no |  | Domain. Select domain to which this trigger applies. A value the product loads from the provider, such as an id; write the value itself. |
-| `user` | string | yes |  | User. Select the user who owns this contact. A value the product loads from the provider, such as an id; write the value itself. |
-| `first_name` | string | yes |  | First Name. The first name of the contact. |
-| `last_name` | string | yes |  | Last Name. The last name of the contact. |
-| `email` | string | no |  | Email. The email address of the contact. |
-| `phones` | array | yes |  | Phones. The phone numbers of the contact. |
-| `company` | string | no |  | Company. The company of the contact. |
-| `tags` | array | no |  | Tags. The tags of the contact. |
+| `domain` | string | no |  | Domain. Pick a domain to list its users. A value the product loads from the provider, such as an id; write the value itself. |
+| `user` | string | yes |  | User. The user whose address book gets the contact. A value the product loads from the provider, such as an id; write the value itself. |
+| `first_name` | string | yes |  | First Name. |
+| `last_name` | string | yes |  | Last Name. |
+| `email` | string | no |  | Email. |
+| `phones` | array | yes |  | Phone Numbers. Add one number per entry. |
+| `company` | string | no |  | Company. |
+| `tags` | array | no |  | Tags. Add one tag per entry. |
 
 ### `do-not-disturb`
 
@@ -41,19 +41,19 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `domain` | string | no |  | Domain. Select domain to which this trigger applies. A value the product loads from the provider, such as an id; write the value itself. |
-| `user` | string | yes |  | User. Select the user who owns this contact. A value the product loads from the provider, such as an id; write the value itself. |
-| `dnd` | boolean | yes |  | Do Not Disturb. Enable or disable Do Not Disturb status. |
+| `domain` | string | no |  | Domain. Pick a domain to list its users. A value the product loads from the provider, such as an id; write the value itself. |
+| `user` | string | yes |  | User. The user whose status changes. A value the product loads from the provider, such as an id; write the value itself. |
+| `dnd` | boolean | yes | `false` | Do Not Disturb. On turns Do Not Disturb on; off turns it off. |
 
 ### `find-cdr`
 
-**Find CDR.** Looks up a single Call Detail Record (CDR) for the authenticated user by its original call ID (origCallid). Use when an agent has a call ID and needs that call's details, such as before updating its notes. Idempotent: it is a read-only lookup that does not modify anything. Needs authentication.
+**Find Call Record.** Looks up a single Call Detail Record (CDR) for the authenticated user by its original call ID (origCallid). Use when an agent has a call ID and needs that call's details, such as before updating its notes. Idempotent: it is a read-only lookup that does not modify anything. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `origCallid` | string | yes |  | Original Call ID. The original call ID (origCallid) to search for. |
+| `origCallid` | string | yes |  | Original Call ID. The Original Call ID from a New Call Record trigger. |
 
 ### `initiate-call`
 
@@ -63,10 +63,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `domain` | string | no |  | Domain. Select domain to which this trigger applies. A value the product loads from the provider, such as an id; write the value itself. |
-| `user` | string | yes |  | User. Select the user who owns this contact. A value the product loads from the provider, such as an id; write the value itself. |
-| `device` | string | yes |  | Device. Select the device to use for the call. A value the product loads from the provider, such as an id; write the value itself. |
-| `toNumber` | string | yes |  | To Number. The destination number of the call. |
+| `domain` | string | no |  | Domain. Pick a domain to list its users. A value the product loads from the provider, such as an id; write the value itself. |
+| `user` | string | yes |  | User. The user placing the call. A value the product loads from the provider, such as an id; write the value itself. |
+| `device` | string | yes |  | Device. The user's phone or app that places the call. A value the product loads from the provider, such as an id; write the value itself. |
+| `toNumber` | string | yes |  | Number to Call. |
 
 ### `send-sms`
 
@@ -76,20 +76,20 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `recipients` | array | yes |  | SMS Destinations. The phone number to send the SMS to. |
-| `content` | string | yes |  | Message. The SMS message content. |
-| `sender` | string | yes |  | SMS Sender. Select the SMS sender number. A value the product loads from the provider, such as an id; write the value itself. |
-| `attachment_urls` | array | no |  | Media Attachments. The media attachment urls for the SMS message. |
+| `sender` | string | yes |  | From Number. Your ConnectUC number the text is sent from. A value the product loads from the provider, such as an id; write the value itself. |
+| `recipients` | array | yes |  | To. Phone numbers to text, one per entry. |
+| `content` | string | yes |  | Message. |
+| `attachment_urls` | array | no |  | Media URLs. Public links to images or files to send with the text. |
 
 ### `update-cdr`
 
-**Update CDR.** Updates the notes on an existing Call Detail Record (CDR) for the authenticated user, setting a required note plus optional disposition and reason. Use when an agent needs to annotate a known call with an outcome or comment; requires the CDR ID. Idempotent: it overwrites the same fields on the identified CDR, so repeating the call with the same input yields the same final state. Needs authentication.
+**Update Call Record.** Updates the notes on an existing Call Detail Record (CDR) for the authenticated user, setting a required note plus optional disposition and reason. Use when an agent needs to annotate a known call with an outcome or comment; requires the CDR ID. Idempotent: it overwrites the same fields on the identified CDR, so repeating the call with the same input yields the same final state. Needs authentication.
 
 Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `cdrId` | string | yes |  | CDR ID. The ID of the CDR to update. |
-| `note` | string | yes |  | Note. Note about the call. |
-| `disposition` | string | no |  | Disposition. The call disposition or outcome. |
-| `reason` | string | no |  | Reason. The reason for the call outcome. |
+| `cdrId` | string | yes |  | Call Record ID. The ID from a New Call Record trigger. |
+| `note` | string | yes |  | Note. |
+| `disposition` | string | no |  | Disposition. |
+| `reason` | string | no |  | Reason. |

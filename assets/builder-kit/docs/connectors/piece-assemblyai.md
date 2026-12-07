@@ -26,7 +26,7 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `file` | file | yes |  | Audio File. The File or URL of the audio or video file. Files are not supported; an action that needs one fails. |
+| `file` | file | yes |  | Audio File. Audio or video file to upload, then pass its URL to Transcribe. Files are not supported; an action that needs one fails. |
 
 ### `transcribe`
 
@@ -36,46 +36,46 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `audio_url` | string | yes |  | Audio URL. The URL of the audio or video file to transcribe. |
-| `language_code` | string | no |  | Language Code. The language of your audio file. Possible values are found in [Supported Languages](https://www.assemblyai.com/docs/concepts/supported-languages). The default value is 'en_us'. One of `"en"`, `"en_au"`, `"en_uk"`, `"en_us"`, `"es"`, `"fr"`, `"de"`, `"it"`, `"pt"`, `"nl"`, `"af"`, `"sq"`, `"am"`, `"ar"`, `"hy"`, `"as"`, `"az"`, `"ba"`, `"eu"`, `"be"`, `"bn"`, `"bs"`, `"br"`, `"bg"`, `"my"` and 77 more. |
-| `language_detection` | boolean | no | `false` | Language Detection. Enable [Automatic language detection](https://www.assemblyai.com/docs/models/speech-recognition#automatic-language-detection), either true or false. |
-| `language_confidence_threshold` | number | no |  | Language Confidence Threshold. The confidence threshold for the automatically detected language. An error will be returned if the language confidence is below this threshold. Defaults to 0. |
-| `speech_model` | string | no |  | Speech Model. The speech model to use for the transcription. When `null`, the "best" model is used. One of `"best"`, `"nano"`. |
-| `punctuate` | boolean | no | `true` | Punctuate. Enable Automatic Punctuation, can be true or false. |
-| `format_text` | boolean | no | `true` | Format Text. Enable Text Formatting, can be true or false. |
-| `disfluencies` | boolean | no | `false` | Disfluencies. Transcribe Filler Words, like "umm", in your media file; can be true or false. |
-| `dual_channel` | boolean | no | `false` | Dual Channel. Enable [Dual Channel](https://www.assemblyai.com/docs/models/speech-recognition#dual-channel-transcription) transcription, can be true or false. |
-| `webhook_url` | string | no |  | Webhook URL. The URL to which we send webhook requests. We sends two different types of webhook requests. One request when a transcript is completed or failed, and one request when the redacted audio is ready if redact_pii_audio is enabled. |
-| `webhook_auth_header_name` | string | no |  | Webhook Auth Header Name. The header name to be sent with the transcript completed or failed webhook requests. |
-| `webhook_auth_header_value` | string | no |  | Webhook Auth Header Value. The header value to send back with the transcript completed or failed webhook requests for added security. |
-| `auto_highlights` | boolean | no | `false` | Key Phrases. Enable Key Phrases, either true or false. |
-| `audio_start_from` | number | no |  | Audio Start From. The point in time, in milliseconds, to begin transcribing in your media file. |
-| `audio_end_at` | number | no |  | Audio End At. The point in time, in milliseconds, to stop transcribing in your media file. |
-| `word_boost` | array | no |  | Word Boost. The list of custom vocabulary to boost transcription probability for. |
-| `boost_param` | string | no |  | Word Boost Level. How much to boost specified words. One of `"low"`, `"default"`, `"high"`. |
-| `filter_profanity` | boolean | no | `false` | Filter Profanity. Filter profanity from the transcribed text, can be true or false. |
-| `redact_pii` | boolean | no | `false` | Redact PII. Redact PII from the transcribed text using the Redact PII model, can be true or false. |
-| `redact_pii_audio` | boolean | no | `false` | Redact PII Audio. Generate a copy of the original media file with spoken PII "beeped" out, can be true or false. See [PII redaction](https://www.assemblyai.com/docs/models/pii-redaction) for more details. |
-| `redact_pii_audio_quality` | string | no |  | Redact PII Audio Quality. Controls the filetype of the audio created by redact_pii_audio. Currently supports mp3 (default) and wav. See [PII redaction](https://www.assemblyai.com/docs/models/pii-redaction) for more details. One of `"mp3"`, `"wav"`. |
-| `redact_pii_policies` | array | no |  | Redact PII Policies. The list of PII Redaction policies to enable. See [PII redaction](https://www.assemblyai.com/docs/models/pii-redaction) for more details. One of `"account_number"`, `"banking_information"`, `"blood_type"`, `"credit_card_cvv"`, `"credit_card_expiration"`, `"credit_card_number"`, `"date"`, `"date_interval"`, `"date_of_birth"`, `"drivers_license"`, `"drug"`, `"duration"`, `"email_address"`, `"event"`, `"filename"`, `"gender_sexuality"`, `"healthcare_number"`, `"injury"`, `"ip_address"`, `"language"`, `"location"`, `"marital_status"`, `"medical_condition"`, `"medical_process"`, `"money_amount"` and 19 more. |
-| `redact_pii_sub` | string | no |  | Redact PII Substitution. The replacement logic for detected PII, can be "entity_type" or "hash". See [PII redaction](https://www.assemblyai.com/docs/models/pii-redaction) for more details. One of `"entity_name"`, `"hash"`. |
-| `speaker_labels` | boolean | no | `false` | Speaker Labels. Enable [Speaker diarization](https://www.assemblyai.com/docs/models/speaker-diarization), can be true or false. |
-| `speakers_expected` | number | no |  | Speakers Expected. Tells the speaker label model how many speakers it should attempt to identify, up to 10. See [Speaker diarization](https://www.assemblyai.com/docs/models/speaker-diarization) for more details. |
-| `content_safety` | boolean | no | `false` | Content Moderation. Enable [Content Moderation](https://www.assemblyai.com/docs/models/content-moderation), can be true or false. |
-| `content_safety_confidence` | number | no |  | Content Moderation Confidence. The confidence threshold for the Content Moderation model. Values must be between 25 and 100. |
-| `iab_categories` | boolean | no | `false` | Topic Detection. Enable [Topic Detection](https://www.assemblyai.com/docs/models/topic-detection), can be true or false. |
-| `custom_spelling` | JSON | no |  | Custom Spellings. Customize how words are spelled and formatted using to and from values. Use a JSON array of objects of the following format: ``` [ { "from": ["original", "spelling"], "to": "corrected" } ] ```. |
-| `sentiment_analysis` | boolean | no | `false` | Sentiment Analysis. Enable [Sentiment Analysis](https://www.assemblyai.com/docs/models/sentiment-analysis), can be true or false. |
-| `auto_chapters` | boolean | no | `false` | Auto Chapters. Enable [Auto Chapters](https://www.assemblyai.com/docs/models/auto-chapters), can be true or false. |
-| `entity_detection` | boolean | no | `false` | Entity Detection. Enable [Entity Detection](https://www.assemblyai.com/docs/models/entity-detection), can be true or false. |
-| `speech_threshold` | number | no |  | Speech Threshold. Reject audio files that contain less than this fraction of speech. Valid values are in the range [0, 1] inclusive. |
-| `summarization` | boolean | no | `false` | Enable Summarization. Enable [Summarization](https://www.assemblyai.com/docs/models/summarization), can be true or false. |
-| `summary_model` | string | no |  | Summary Model. The model to summarize the transcript. One of `"informative"`, `"conversational"`, `"catchy"`. |
-| `summary_type` | string | no |  | Summary Type. The type of summary. One of `"bullets"`, `"bullets_verbose"`, `"gist"`, `"headline"`, `"paragraph"`. |
-| `custom_topics` | boolean | no | `false` | Enable Custom Topics. Enable custom topics, either true or false. |
-| `topics` | array | no |  | Custom Topics. The list of custom topics. |
-| `wait_until_ready` | boolean | yes | `true` | Wait until transcript is ready. Wait until the transcript status is "completed" or "error" before moving on to the next step. |
-| `throw_on_error` | boolean | yes | `true` | Throw if transcript status is error. If the transcript status is "error", throw an error. |
+| `audio_url` | string | yes |  | Audio URL. Public link to the audio or video file. |
+| `language_code` | string | no |  | Language. Spoken language. Empty: US English, unless detection is on. One of `"en"`, `"en_au"`, `"en_uk"`, `"en_us"`, `"es"`, `"fr"`, `"de"`, `"it"`, `"pt"`, `"nl"`, `"af"`, `"sq"`, `"am"`, `"ar"`, `"hy"`, `"as"`, `"az"`, `"ba"`, `"eu"`, `"be"`, `"bn"`, `"bs"`, `"br"`, `"bg"`, `"my"` and 77 more. |
+| `language_detection` | boolean | no | `false` | Detect Language. Let AssemblyAI work out the spoken language. |
+| `language_confidence_threshold` | number | no |  | Minimum Confidence. With Detect Language on, fail below this confidence, from 0 to 1. |
+| `speech_model` | string | no |  | Speech Model. Empty uses Best. Nano is faster and cheaper. One of `"best"`, `"nano"`. |
+| `punctuate` | boolean | no | `true` | Punctuate. Add punctuation to the text. |
+| `format_text` | boolean | no | `true` | Format Text. Format numbers, dates and casing. |
+| `disfluencies` | boolean | no | `false` | Keep Filler Words. Keep words like "umm" and "uh" in the text. |
+| `dual_channel` | boolean | no | `false` | Dual Channel. Transcribe each audio channel separately. |
+| `webhook_url` | string | no |  | Webhook URL. AssemblyAI calls this URL when the transcript is done. |
+| `webhook_auth_header_name` | string | no |  | Webhook Header Name. Header sent with each webhook call. |
+| `webhook_auth_header_value` | string | no |  | Webhook Header Value. Value of the webhook header. |
+| `auto_highlights` | boolean | no | `false` | Key Phrases. Pick out the most important words and phrases. |
+| `audio_start_from` | number | no |  | Start At. Milliseconds into the file to start transcribing. |
+| `audio_end_at` | number | no |  | End At. Milliseconds into the file to stop transcribing. |
+| `word_boost` | array | no |  | Words to Boost. Uncommon words or names to recognize more often. |
+| `boost_param` | string | no |  | Boost Level. How strongly to favor the words to boost. One of `"low"`, `"default"`, `"high"`. |
+| `filter_profanity` | boolean | no | `false` | Filter Profanity. Replace swear words with asterisks. |
+| `redact_pii` | boolean | no | `false` | Redact Personal Data. Remove personal data from the transcript text. |
+| `redact_pii_audio` | boolean | no | `false` | Redact Audio Too. With Redact Personal Data on, also bleep it in a copy of the audio. |
+| `redact_pii_audio_quality` | string | no |  | Redacted Audio Format. File format of the bleeped audio. One of `"mp3"`, `"wav"`. |
+| `redact_pii_policies` | array | no |  | Data to Redact. Kinds of personal data to remove. One of `"account_number"`, `"banking_information"`, `"blood_type"`, `"credit_card_cvv"`, `"credit_card_expiration"`, `"credit_card_number"`, `"date"`, `"date_interval"`, `"date_of_birth"`, `"drivers_license"`, `"drug"`, `"duration"`, `"email_address"`, `"event"`, `"filename"`, `"gender_sexuality"`, `"healthcare_number"`, `"injury"`, `"ip_address"`, `"language"`, `"location"`, `"marital_status"`, `"medical_condition"`, `"medical_process"`, `"money_amount"` and 19 more. |
+| `redact_pii_sub` | string | no |  | Replace With. Show removed data as its type, such as [PERSON_NAME], or as ####. One of `"entity_name"`, `"hash"`. |
+| `speaker_labels` | boolean | no | `false` | Identify Speakers. Label who is speaking in each part of the text. |
+| `speakers_expected` | number | no |  | Number of Speakers. With Identify Speakers on, how many to expect, up to 10. |
+| `content_safety` | boolean | no | `false` | Content Moderation. Flag sensitive content such as violence or hate speech. |
+| `content_safety_confidence` | number | no |  | Minimum Confidence. With Content Moderation on, minimum confidence, 25 to 100. |
+| `iab_categories` | boolean | no | `false` | Topic Detection. Tag the transcript with standard topic categories. |
+| `custom_spelling` | JSON | no |  | Custom Spellings. Rules to change spellings, as a JSON list of from and to pairs. |
+| `sentiment_analysis` | boolean | no | `false` | Sentiment Analysis. Rate each sentence as positive, neutral or negative. |
+| `auto_chapters` | boolean | no | `false` | Auto Chapters. Split the transcript into chapters with summaries. |
+| `entity_detection` | boolean | no | `false` | Entity Detection. Find names, places, companies and other entities. |
+| `speech_threshold` | number | no |  | Minimum Speech. Reject files with less speech than this share, from 0 to 1. |
+| `summarization` | boolean | no | `false` | Summarize. Add a summary of the transcript. |
+| `summary_model` | string | no |  | Summary Style. Empty uses Informative. One of `"informative"`, `"conversational"`, `"catchy"`. |
+| `summary_type` | string | no |  | Summary Format. Empty uses Bullets. One of `"bullets"`, `"bullets_verbose"`, `"gist"`, `"headline"`, `"paragraph"`. |
+| `custom_topics` | boolean | no | `false` | Custom Topics. Tag the transcript with your own topics. |
+| `topics` | array | no |  | Topics. Topics to look for when Custom Topics is on. |
+| `wait_until_ready` | boolean | yes | `true` | Wait for Transcript. Pause the flow until the transcript is ready. |
+| `throw_on_error` | boolean | yes | `true` | Fail on Error. Fail the step if transcription fails. |
 
 ### `getTranscript`
 
@@ -85,7 +85,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Transcript ID. |
+| `id` | string | yes |  | Transcript ID. Found in the output of the Transcribe step. |
 
 ### `getTranscriptSentences`
 
@@ -95,7 +95,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Transcript ID. |
+| `id` | string | yes |  | Transcript ID. Found in the output of the Transcribe step. |
 
 ### `getTranscriptParagraphs`
 
@@ -105,7 +105,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Transcript ID. |
+| `id` | string | yes |  | Transcript ID. Found in the output of the Transcribe step. |
 
 ### `getSubtitles`
 
@@ -115,9 +115,9 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Transcript ID. |
-| `format` | string | yes | `"srt"` | Subtitles Format. One of `"srt"`, `"vtt"`. |
-| `chars_per_caption` | number | no |  | Number of Characters per Caption. The maximum number of characters per caption. |
+| `id` | string | yes |  | Transcript ID. Found in the output of the Transcribe step. |
+| `format` | string | yes | `"srt"` | Format. One of `"srt"`, `"vtt"`. |
+| `chars_per_caption` | number | no |  | Max Characters per Caption. Longest caption line in characters. |
 
 ### `getRedactedAudio`
 
@@ -127,81 +127,81 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Transcript ID. |
-| `download_file` | boolean | yes | `false` | Download file?. |
-| `download_file_name` | string | yes | `"redacted-audio.mp3"` | Download File Name. The desired file name for storing in ActivePieces. Make sure the file extension is correct. |
+| `id` | string | yes |  | Transcript ID. Found in the output of the Transcribe step. |
+| `download_file` | boolean | yes | `false` | Save Audio File. Save a copy of the bleeped audio to the flow. |
+| `download_file_name` | string | no | `"redacted-audio.mp3"` | File Name. Used when Save Audio File is on. Include the file extension. |
 
 ### `wordSearch`
 
-**Search words in transcript.** Searches an existing transcript, identified by its ID, for one or more keywords and returns where each match occurs (individual words, numbers, or short phrases of up to five tokens). Use this to locate specific terms within a completed transcript. Requires a valid transcript ID and a list of search terms; read-only and idempotent. Needs authentication.
+**Search Words in Transcript.** Searches an existing transcript, identified by its ID, for one or more keywords and returns where each match occurs (individual words, numbers, or short phrases of up to five tokens). Use this to locate specific terms within a completed transcript. Requires a valid transcript ID and a list of search terms; read-only and idempotent. Needs authentication.
 
 Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Transcript ID. |
-| `words` | array | yes |  | Words. Keywords to search for. |
+| `id` | string | yes |  | Transcript ID. Found in the output of the Transcribe step. |
+| `words` | array | yes |  | Words. Words or phrases of up to five words to look for. |
 
 ### `listTranscripts`
 
-**List transcripts.** Lists transcripts you have created, newest first, with paging support. Use this to discover transcript IDs or browse past transcription jobs when you do not already have a specific ID. Read-only and idempotent. Needs authentication.
+**List Transcripts.** Lists transcripts you have created, newest first, with paging support. Use this to discover transcript IDs or browse past transcription jobs when you do not already have a specific ID. Read-only and idempotent. Needs authentication.
 
 Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `limit` | number | no |  | Limit. Maximum amount of transcripts to retrieve. |
-| `status` | string | no |  | Status. Filter by transcript status. One of `"queued"`, `"processing"`, `"completed"`, `"error"`. |
-| `created_on` | ISO date-time string | no |  | Created On. Only get transcripts created on this date. |
-| `before_id` | string | no |  | Before ID. Get transcripts that were created before this transcript ID. |
-| `after_id` | string | no |  | After ID. Get transcripts that were created after this transcript ID. |
-| `throttled_only` | boolean | no | `false` | Throttled Only. Only get throttled transcripts, overrides the status filter. |
+| `limit` | number | no | `10` | Limit. Most transcripts to return, up to 200. |
+| `status` | string | no |  | Status. Only transcripts with this status. One of `"queued"`, `"processing"`, `"completed"`, `"error"`. |
+| `created_on` | ISO date-time string | no |  | Created On. Only transcripts created on this date. |
+| `before_id` | string | no |  | Created Before. Only transcripts created before this transcript ID. |
+| `after_id` | string | no |  | Created After. Only transcripts created after this transcript ID. |
+| `throttled_only` | boolean | no | `false` | Throttled Only. Only throttled transcripts. Ignores the status filter. |
 
 ### `deleteTranscript`
 
-**Delete transcript.** Permanently removes the data of an existing transcript, identified by its ID, and marks it deleted. Use this to purge a transcript's contents; this is a destructive mutation. Requires a valid transcript ID. Repeating the call after deletion does not restore data, but it changes server state on the first successful call, so it is not idempotent. Needs authentication.
+**Delete Transcript.** Permanently removes the data of an existing transcript, identified by its ID, and marks it deleted. Use this to purge a transcript's contents; this is a destructive mutation. Requires a valid transcript ID. Repeating the call after deletion does not restore data, but it changes server state on the first successful call, so it is not idempotent. Needs authentication.
 
 Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Transcript ID. |
+| `id` | string | yes |  | Transcript ID. Found in the output of the Transcribe step. |
 
 ### `lemurTask`
 
-**Run a Task using LeMUR.** Runs a custom LLM prompt over one or more existing transcripts using AssemblyAI LeMUR, returning the model-generated response. Use this to summarize, answer questions about, or otherwise reason over transcript content with your own prompt. Requires transcript IDs and a prompt; each call invokes the LLM and produces a new request, so it is not idempotent. Needs authentication.
+**Run a Task Using LeMUR.** Runs a custom LLM prompt over one or more existing transcripts using AssemblyAI LeMUR, returning the model-generated response. Use this to summarize, answer questions about, or otherwise reason over transcript content with your own prompt. Requires transcript IDs and a prompt; each call invokes the LLM and produces a new request, so it is not idempotent. Needs authentication.
 
 Kind: read, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `prompt` | string | yes |  | Prompt. Your text to prompt the model to produce a desired output, including any context you want to pass into the model. |
-| `transcript_ids` | array | no |  | Transcript IDs. A list of completed transcripts with text. Up to a maximum of 100 files or 100 hours, whichever is lower. Use either transcript_ids or input_text as input into LeMUR. |
-| `input_text` | string | no |  | Input Text. Custom formatted transcript data. Maximum size is the context limit of the selected model, which defaults to 100000. Use either transcript_ids or input_text as input into LeMUR. |
-| `context` | string | no |  | Context. Context to provide the model. This can be a string or a free-form JSON value. |
-| `final_model` | string | no |  | Final Model. The model that is used for the final prompt after compression is performed. One of `"anthropic/claude-3-5-sonnet"`, `"anthropic/claude-3-opus"`, `"anthropic/claude-3-haiku"`, `"anthropic/claude-3-sonnet"`, `"anthropic/claude-2-1"`, `"anthropic/claude-2"`, `"default"`, `"anthropic/claude-instant-1-2"`, `"basic"`, `"assemblyai/mistral-7b"`. |
-| `max_output_size` | number | no |  | Maximum Output Size. Max output size in tokens, up to 4000. |
-| `temperature` | number | no |  | Temperature. The temperature to use for the model. Higher values result in answers that are more creative, lower values are more conservative. Can be any value between 0.0 and 1.0 inclusive. |
+| `prompt` | string | yes |  | Prompt. What you want the model to do with the transcripts. |
+| `transcript_ids` | array | no |  | Transcript IDs. Completed transcripts to use, up to 100 files or 100 hours. |
+| `input_text` | string | no |  | Input Text. Your own text to use instead of transcripts. |
+| `context` | string | no |  | Context. Background the model should know, as text or JSON. |
+| `final_model` | string | no |  | Model. Empty uses the default model. One of `"anthropic/claude-3-5-sonnet"`, `"anthropic/claude-3-opus"`, `"anthropic/claude-3-haiku"`, `"anthropic/claude-3-sonnet"`, `"anthropic/claude-2-1"`, `"anthropic/claude-2"`, `"default"`, `"anthropic/claude-instant-1-2"`, `"basic"`, `"assemblyai/mistral-7b"`. |
+| `max_output_size` | number | no |  | Max Output Size. Longest answer in tokens, up to 4000. |
+| `temperature` | number | no |  | Temperature. From 0 to 1. Higher gives more creative answers. |
 
 ### `getLemurResponse`
 
-**Retrieve LeMUR response.** Fetches a previously generated LeMUR response by its request ID. Use this to read back the result of an earlier LeMUR task without re-running the LLM. Requires a valid LeMUR request ID; read-only and idempotent. Needs authentication.
+**Get LeMUR Response.** Fetches a previously generated LeMUR response by its request ID. Use this to read back the result of an earlier LeMUR task without re-running the LLM. Requires a valid LeMUR request ID; read-only and idempotent. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `request_id` | string | yes |  | LeMUR request ID. The ID of the LeMUR request whose data you want to delete. This would be found in the response of the original request. |
+| `request_id` | string | yes |  | LeMUR Request ID. Found in the response of Run a Task Using LeMUR. |
 
 ### `purgeLemurRequestData`
 
-**Purge LeMUR request data.** Permanently deletes the data of a previously submitted LeMUR request, identified by its request ID, including the LLM response and any context from the original request. Use this to purge LeMUR data for privacy or compliance; this is a destructive mutation. Requires a valid LeMUR request ID and is not idempotent. Needs authentication.
+**Purge LeMUR Request Data.** Permanently deletes the data of a previously submitted LeMUR request, identified by its request ID, including the LLM response and any context from the original request. Use this to purge LeMUR data for privacy or compliance; this is a destructive mutation. Requires a valid LeMUR request ID and is not idempotent. Needs authentication.
 
 Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `request_id` | string | yes |  | LeMUR request ID. The ID of the LeMUR request whose data you want to delete. This would be found in the response of the original request. |
+| `request_id` | string | yes |  | LeMUR Request ID. Found in the response of Run a Task Using LeMUR. |
 
 ### `custom_api_call`
 

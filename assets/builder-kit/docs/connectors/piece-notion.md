@@ -560,7 +560,7 @@ Output fields:
 
 ### `notion_update_block`
 
-**Update Block Text.** Replaces the text content of a single existing block by id (resolve via notion_get_block_children). Use to edit one block's text in place; to add new blocks use notion_append_to_page. Safe to retry — re-applying the same content converges. The block_type must match the actual block's type; text is split at Notion's 2000-char-per-object cap. For to_do blocks also set checked; for code blocks set language. Needs authentication.
+**Update Block Text.** Replaces the text content of a single existing block by id (resolve via notion_get_block_children). Use to edit one block's text in place; to add new blocks use notion_append_to_page. Safe to retry — re-applying the same content converges. The block_type must match the actual block's type; text is split at Notion's 2000-char-per-object cap. For to_do blocks set checked to yes/no only to change the state; omit it (or 'unchanged') to keep the current state. For code blocks set language only to change it; omit it to keep the current language. Needs authentication.
 
 Kind: write, safe to repeat.
 
@@ -569,7 +569,7 @@ Kind: write, safe to repeat.
 | `block_id` | string | yes |  | Block ID. The id of the block to update. Resolve via notion_get_block_children. |
 | `content` | string | yes |  | Content. The new plain-text content for the block. Split automatically at Notion's 2000-char-per-rich-text-object cap. |
 | `block_type` | string | no | `"paragraph"` | Block Type. The type of the block being updated — must match the block's actual type (see its type in notion_get_block_children). Defaults to paragraph. One of `"paragraph"`, `"heading_1"`, `"heading_2"`, `"heading_3"`, `"bulleted_list_item"`, `"numbered_list_item"`, `"to_do"`, `"quote"`, `"callout"`, `"code"`. |
-| `checked` | boolean | no |  | Checked. For to_do blocks only: whether the checkbox is checked. Ignored for other block types. |
+| `checked` | string | no | `"unchanged"` | Checked. To-do blocks only: tick, untick, or leave the checkbox unchanged. One of `"yes"`, `"no"`, `"unchanged"`. |
 | `language` | string | no |  | Language. For code blocks only: the programming language (e.g. javascript, python). Ignored for other block types. |
 
 Output fields:
@@ -1012,7 +1012,7 @@ Kind: write.
 | --- | --- | --- | --- | --- |
 | `url` | object | yes |  | . An object whose fields depend on other inputs; the product shows them. |
 | `method` | string | yes | `"GET"` | Method. One of `"GET"`, `"POST"`, `"PATCH"`, `"PUT"`, `"DELETE"`, `"HEAD"`. |
-| `headers` | object | no |  | Headers. Authorization headers are injected automatically from your connection. |
+| `headers` | object | no |  | Headers. Add Notion-Version, e.g. 2022-02-22. Authorization is added for you. |
 | `queryParams` | object | no |  | Query Parameters. Appended to the URL as ?key=value. |
 | `body_type` | string | no | `"none"` | Body Type. A value the product loads from the provider, such as an id; write the value itself. |
 | `body` | object | no |  | Body. An object whose fields depend on other inputs; the product shows them. |

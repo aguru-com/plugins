@@ -49,23 +49,38 @@ Output fields:
 
 ### `create_document_based_on_template`
 
-**Edit Template File.** Fills a Google Docs template in place by find-and-replacing placeholder tokens (e.g. [[KEY]] or {{KEY}}) with supplied key/value pairs and swapping placeholder images by object ID. Use when an agent has an existing template document and wants to merge data into it rather than build a doc from scratch. Requires the target document ID and the matching placeholder format; idempotent since re-running with the same values replaces no remaining placeholders and leaves the document unchanged. Needs authentication.
+**Fill Template.** Fills a Google Docs template by replacing placeholder tokens (for example {{name}} or [[name]]) with supplied values, and can swap images picked by their alt text or object ID. By default it copies the template and fills the copy, so the template stays reusable; set create_copy to false to write into the document itself. Pass the values in fields (one input per placeholder, listed once template and placeholder_format are set) or as key/value pairs in values, with key names without brackets, plus the matching placeholder_format. A swapped image loses its alt text, so with create_copy off an image can be picked by alt text only once. Returns the filled document ID and URL, how many times each placeholder was replaced, the placeholders that were not found and the ones left unfilled. Not idempotent while create_copy is on: each call creates a new document. Needs authentication.
 
-Kind: write, safe to repeat.
+Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `template` | string | yes |  | Document. Placeholders in this document are replaced in place. A value the product loads from the provider, such as an id; write the value itself. |
+| `template` | string | yes |  | Template. The Google Doc that holds your placeholders. A value the product loads from the provider, such as an id; write the value itself. |
+| `create_copy` | boolean | no | `true` | Create a New Document. Fill a copy and keep the template unchanged. |
+| `new_document_name` | string | no |  | New Document Name. Leave empty to use 'Copy of' plus the template's name. |
+| `folder` | string | no |  | Folder. Leave empty to save next to the template. A value the product loads from the provider, such as an id; write the value itself. |
 | `placeholder_format` | string | yes | `"square_brackets"` | Placeholder Format. One of `"curly_braces"`, `"square_brackets"`, `"single_curly"`, `"single_square"`. |
-| `values` | object | yes |  | Variables. Key names without brackets. Each value replaces its placeholder. |
-| `images` | array | no |  | Image Replacements. Each row swaps one image in the document for a new one. Each item: { `imageObjectId`, `url` }. |
+| `fields` | object | no |  | Values. One input per placeholder found in the template. An object whose fields depend on other inputs; the product shows them. |
+| `values` | object | no |  | Variables. Names without brackets. A value here wins over the input above. |
+| `image_fields` | object | no |  | Images in the Template. One input per image found in the template. An object whose fields depend on other inputs; the product shows them. |
+| `images` | array | no |  | Image Replacements. Swap an image by its alt text. The new image has no alt text. Each item: { `imageObjectId`, `url` }. |
+| `fail_on_missing` | boolean | no | `false` | Fail on Missing Placeholder. Stop before writing when a placeholder with a value is not found. |
 
 Output fields:
 
-- `data.documentId`: Document ID
+- `documentId`: Document ID
+- `documentName`: Document Name
+- `documentUrl`: Document Link (url)
+- `createdNewDocument`: Created a New Document (boolean)
+- `templateId`: Template ID
+- `totalReplacements`: Total Replacements (number)
+- `replacements`: Replacements
+- `replacements[].placeholder`: Placeholder
+- `replacements[].occurrences`: Times Replaced (number)
+- `placeholdersNotFound`: Placeholders Not Found
+- `unfilledPlaceholders`: Placeholders Left Unfilled
+- `imagesReplaced`: Images Replaced (number)
 - `data.writeControl.requiredRevisionId`: Revision ID
-- `status`: Status Code (number)
-- `statusText`: Status Text
 
 ### `read_document`
 
@@ -146,7 +161,7 @@ Output fields:
 
 ### `replace_all_text`
 
-**Replace All Text in Document.** Find-and-replaces every occurrence of a literal string across a whole Google Docs document. Pick this for a bare ad-hoc text edit; use Edit Template File instead for placeholder-token merges or image swaps. Idempotent for normal use (a repeat run matches nothing and leaves the same end state); the exception is overlapping find/replace literals (e.g. replacing "a" with "ab"), which can re-match on a second run. Needs authentication.
+**Replace All Text in Document.** Find-and-replaces every occurrence of a literal string across a whole Google Docs document. Pick this for a bare ad-hoc text edit; use Fill Template instead for placeholder-token merges or image swaps. Idempotent for normal use (a repeat run matches nothing and leaves the same end state); the exception is overlapping find/replace literals (e.g. replacing "a" with "ab"), which can re-match on a second run. Needs authentication.
 
 Kind: write, safe to repeat.
 
@@ -190,7 +205,7 @@ Output fields:
 
 ### `copy_document`
 
-**Copy Document.** Duplicates an existing Google Docs document into a new file with the given title. Pick this to spin a working copy off a template or snapshot a version before editing; it is distinct from Edit Template File, which merges data in place. Each call creates a new file, so it is not idempotent (retries produce duplicates). Needs authentication.
+**Copy Document.** Duplicates an existing Google Docs document into a new file with the given title. Pick this to spin a working copy off a template or snapshot a version before editing; it is distinct from Fill Template, which fills the placeholders of a template and can make its own copy. Each call creates a new file, so it is not idempotent (retries produce duplicates). Needs authentication.
 
 Kind: write, not safe to repeat.
 

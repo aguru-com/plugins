@@ -61,8 +61,8 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | number | yes |  | Inventory Item. The ID of the inventory item. |
-| `locationId` | number | yes |  | Location. The ID of the location. |
+| `id` | number | yes |  | Inventory Item ID. The variant's inventory_item_id, from Get Product Variant. |
+| `locationId` | number | yes |  | Location ID. Get it from a Get Locations step. |
 | `adjustment` | number | yes |  | Adjustment. Positive values increase inventory, negative values decrease it. |
 
 ### `cancel_order`
@@ -73,7 +73,7 @@ Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `orderId` | number | yes |  | Order. The ID of the order. |
+| `orderId` | number | yes |  | Order ID. From the order's URL in Shopify admin, not its #1001 number. |
 
 ### `close_order`
 
@@ -83,18 +83,18 @@ Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `orderId` | number | yes |  | Order. The ID of the order. |
+| `orderId` | number | yes |  | Order ID. From the order's URL in Shopify admin, not its #1001 number. |
 
 ### `create_collect`
 
-**Create Collect.** Add a product to a custom collection in Shopify by linking a product ID and collection ID (a "collect"). Use to organize a product into a manual collection; requires both IDs. Each call creates a new link, so repeating it may produce duplicate collects. Needs authentication.
+**Add Product to Collection.** Add a product to a custom collection in Shopify by linking a product ID and collection ID (a "collect"). Use to organize a product into a manual collection; requires both IDs. Each call creates a new link, so repeating it may produce duplicate collects. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | number | yes |  | Product. The ID of the product. |
-| `collectionId` | number | yes |  | Collection. The ID of the collection. |
+| `id` | number | yes |  | Product ID. The number at the end of the product's URL in Shopify admin. |
+| `collectionId` | number | yes |  | Collection ID. The number at the end of the collection's URL in Shopify admin. |
 
 ### `create_customer`
 
@@ -106,12 +106,12 @@ Kind: write, not safe to repeat.
 | --- | --- | --- | --- | --- |
 | `email` | string | no |  | Email. |
 | `verifiedEmail` | boolean | no | `true` | Verified Email. Whether the customer has verified their email. |
-| `sendEmailInvite` | boolean | no | `false` | Send Email Invite. |
+| `sendEmailInvite` | boolean | no | `false` | Send Email Invite. Email the customer an invite to create an account. |
 | `firstName` | string | no |  | First Name. |
 | `lastName` | string | no |  | Last Name. |
-| `phoneNumber` | string | no |  | Phone Number. |
-| `tags` | string | no |  | Tags. A string of comma-separated tags for filtering and search. |
-| `acceptsMarketing` | boolean | no |  | Accepts Marketing ?. |
+| `phoneNumber` | string | no |  | Phone Number. Include the country code. |
+| `tags` | string | no |  | Tags. Separate tags with commas. |
+| `acceptsMarketing` | boolean | no |  | Accepts Marketing. Subscribe the customer to email marketing. |
 
 ### `create_draft_order`
 
@@ -121,12 +121,12 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `productId` | number | no |  | Product. The ID of the product to create the order with. |
-| `variantId` | number | no |  | Product Variant. The ID of the variant to create the order with. |
-| `title` | string | no |  | Title. |
+| `variantId` | number | no |  | Variant ID. The number after /variants/ in the variant's admin URL. |
+| `productId` | number | no |  | Product ID. |
+| `title` | string | no |  | Title. Name of a custom item. |
+| `price` | string | no |  | Price. Price of a custom item. |
 | `quantity` | number | no | `1` | Quantity. |
-| `price` | string | no |  | Price. |
-| `customerId` | string | no |  | Customer. The ID of the customer to use. |
+| `customerId` | string | no |  | Customer ID. The number at the end of the customer's URL in Shopify admin. |
 
 ### `create_fulfillment_event`
 
@@ -136,10 +136,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `orderId` | number | yes |  | Order. The ID of the order. |
-| `fulfillmentId` | number | yes |  | Fulfillment. The ID of the fulfillment. |
+| `orderId` | number | yes |  | Order ID. From the order's URL in Shopify admin, not its #1001 number. |
+| `fulfillmentId` | number | yes |  | Fulfillment ID. Get it from a Get Fulfillments step. |
 | `status` | string | yes |  | Status. A value the product loads from the provider, such as an id; write the value itself. |
-| `message` | string | no |  | Message. |
+| `message` | string | no |  | Message. A short note about this status. |
 
 ### `create_order`
 
@@ -149,16 +149,16 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `productId` | number | no |  | Product. The ID of the product to create the order with. |
-| `variantId` | number | no |  | Product Variant. The ID of the variant to create the order with. |
-| `title` | string | no |  | Title. |
+| `variantId` | number | no |  | Variant ID. The number after /variants/ in the variant's admin URL. |
+| `productId` | number | no |  | Product ID. |
+| `title` | string | no |  | Title. Name of a custom item. |
+| `price` | string | no |  | Price. Price of a custom item. |
 | `quantity` | number | no | `1` | Quantity. |
-| `price` | string | no |  | Price. |
-| `customerId` | string | no |  | Customer. The ID of the customer to use. |
+| `customerId` | string | no |  | Customer ID. The number at the end of the customer's URL in Shopify admin. |
 | `email` | string | no |  | Email. |
-| `sendReceipt` | boolean | no | `false` | Send Receipt. |
-| `sendFulfillmentReceipt` | boolean | no | `false` | Send Fulfillment Receipt. |
-| `tags` | string | no |  | Tags. A string of comma-separated tags for filtering and search. |
+| `sendReceipt` | boolean | no | `false` | Send Receipt. Email the order confirmation to the customer. |
+| `sendFulfillmentReceipt` | boolean | no | `false` | Send Fulfillment Receipt. Email a shipping confirmation to the customer. |
+| `tags` | string | no |  | Tags. Separate tags with commas. |
 
 ### `create_product`
 
@@ -169,12 +169,12 @@ Kind: write, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `title` | string | yes |  | Title. |
-| `bodyHtml` | string | no |  | Description. Product description (supports HTML) |
-| `productType` | string | no |  | Product Type. A categorization for the product used for filtering and searching products. |
-| `productImage` | file | no |  | Product Image. The public URL or the base64 image to use. Files are not supported; an action that needs one fails. |
-| `status` | string | yes | `"draft"` | Status. One of `"active"`, `"draft"`, `"archived"`. |
+| `bodyHtml` | string | no |  | Description. HTML is allowed. |
+| `productType` | string | no |  | Product Type. Your own category, used to filter products. |
+| `productImage` | file | no |  | Product Image. A file, or a public URL to an image. Files are not supported; an action that needs one fails. |
+| `productStatus` | string | no |  | Status. Leave empty to use Shopify's default. One of `"active"`, `"draft"`, `"archived"`. |
 | `vendor` | string | no |  | Vendor. |
-| `tags` | string | no |  | Tags. A string of comma-separated tags for filtering and search. |
+| `tags` | string | no |  | Tags. Separate tags with commas. |
 
 ### `create_transaction`
 
@@ -184,25 +184,25 @@ Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `orderId` | number | yes |  | Order. The ID of the order to create a transaction for. |
+| `orderId` | number | yes |  | Order ID. From the order's URL in Shopify admin, not its #1001 number. |
 | `kind` | string | yes |  | Type. A value the product loads from the provider, such as an id; write the value itself. |
-| `currency` | string | no |  | Currency. |
+| `parentId` | number | no |  | Parent Transaction ID. The transaction to capture, void or refund. |
 | `amount` | string | no |  | Amount. |
-| `authorization` | string | no |  | Authorization Key. |
-| `parentId` | number | no |  | Parent ID. The ID of an associated transaction. |
-| `source` | string | no |  | Source. An optional origin of the transaction. Set to external to import a cash transaction for the associated order. |
-| `test` | boolean | no | `false` | Test. Whether the transaction is a test transaction. |
+| `currency` | string | no |  | Currency. Required for refunds and captures on multi-currency orders. |
+| `authorization` | string | no |  | Authorization Key. The authorization code for this transaction. |
+| `source` | string | no |  | Source. Set to external to record a cash payment made outside Shopify. |
+| `test` | boolean | no | `false` | Test. |
 
 ### `get_asset`
 
-**Get Asset.** Fetch a single asset (e.g. a template, snippet, or stylesheet) from a Shopify theme by asset key and theme ID. Use to read theme file contents; both the asset key and theme ID are required. Read-only and idempotent. Needs authentication.
+**Get Theme File.** Fetch a single asset (e.g. a template, snippet, or stylesheet) from a Shopify theme by asset key and theme ID. Use to read theme file contents; both the asset key and theme ID are required. Read-only and idempotent. Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `key` | string | yes |  | Asset Key. |
-| `themeId` | string | yes |  | Theme. The ID of the theme. |
+| `key` | string | yes |  | File Path. The file's path in the theme. |
+| `themeId` | string | yes |  | Theme ID. The number after /themes/ in the theme editor's URL. |
 
 ### `get_customer`
 
@@ -212,7 +212,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `customerId` | string | yes |  | Customer ID. |
+| `customerId` | string | yes |  | Customer ID. The number at the end of the customer's URL in Shopify admin. |
 
 ### `get_customers`
 
@@ -230,7 +230,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `customerId` | string | yes |  | Customer ID. |
+| `customerId` | string | yes |  | Customer ID. The number at the end of the customer's URL in Shopify admin. |
 
 ### `get_fulfillment`
 
@@ -240,8 +240,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `orderId` | number | yes |  | Order. The ID of the order. |
-| `fulfillmentId` | number | yes |  | Fulfillment. The ID of the fulfillment. |
+| `orderId` | number | yes |  | Order ID. From the order's URL in Shopify admin, not its #1001 number. |
+| `fulfillmentId` | number | yes |  | Fulfillment ID. Get it from a Get Fulfillments step. |
 
 ### `get_fulfillments`
 
@@ -251,7 +251,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `orderId` | number | yes |  | Order. The ID of the order. |
+| `orderId` | number | yes |  | Order ID. From the order's URL in Shopify admin, not its #1001 number. |
 
 ### `get_locations`
 
@@ -269,7 +269,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Product. The ID of the product. |
+| `id` | string | yes |  | Product ID. The number at the end of the product's URL in Shopify admin. |
 
 ### `get_product_variant`
 
@@ -279,7 +279,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Product Variant. The ID of the product variant. |
+| `id` | string | yes |  | Variant ID. The number after /variants/ in the variant's admin URL. |
 
 ### `get_products`
 
@@ -289,7 +289,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `title` | string | no |  | Title. |
+| `title` | string | no |  | Title. Filter by product title. Empty: all products. |
 
 ### `get_transaction`
 
@@ -299,8 +299,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `orderId` | number | yes |  | Order. The ID of the order. |
-| `transactionId` | number | yes |  | Transaction. The ID of the transaction. |
+| `orderId` | number | yes |  | Order ID. From the order's URL in Shopify admin, not its #1001 number. |
+| `transactionId` | number | yes |  | Transaction ID. Get it from a Get Order Transactions step. |
 
 ### `get_transactions`
 
@@ -310,7 +310,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `orderId` | number | yes |  | Order. The ID of the order. |
+| `orderId` | number | yes |  | Order ID. From the order's URL in Shopify admin, not its #1001 number. |
 
 ### `update_customer`
 
@@ -320,15 +320,15 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `customerId` | string | yes |  | Customer ID. |
+| `customerId` | string | yes |  | Customer ID. The number at the end of the customer's URL in Shopify admin. |
 | `email` | string | no |  | Email. |
-| `verifiedEmail` | boolean | no | `true` | Verified Email. Whether the customer has verified their email. |
-| `sendEmailInvite` | boolean | no | `false` | Send Email Invite. |
+| `verifiedEmail` | boolean | no |  | Verified Email. Mark the customer's email as verified. |
+| `sendEmailInvite` | boolean | no | `false` | Send Email Invite. Email the customer an invite to create an account. |
 | `firstName` | string | no |  | First Name. |
 | `lastName` | string | no |  | Last Name. |
-| `phoneNumber` | string | no |  | Phone Number. |
-| `tags` | string | no |  | Tags. A string of comma-separated tags for filtering and search. |
-| `acceptsMarketing` | boolean | no |  | Accepts Marketing ?. |
+| `phoneNumber` | string | no |  | Phone Number. Include the country code. |
+| `tags` | string | no |  | Tags. Replaces the current tags. Separate them with commas. |
+| `acceptsMarketing` | boolean | no |  | Accepts Marketing. Subscribe the customer to email marketing. |
 
 ### `update_order`
 
@@ -338,11 +338,11 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Order. The ID of the order. |
+| `id` | string | yes |  | Order ID. From the order's URL in Shopify admin, not its #1001 number. |
 | `email` | string | no |  | Email. |
-| `phoneNumber` | string | no |  | Phone Number. |
-| `tags` | string | no |  | Tags. A string of comma-separated tags for filtering and search. |
-| `note` | string | no |  | Note. |
+| `phoneNumber` | string | no |  | Phone Number. Include the country code. |
+| `tags` | string | no |  | Tags. Replaces the current tags. Separate them with commas. |
+| `note` | string | no |  | Note. Replaces the current note. |
 
 ### `update_product`
 
@@ -352,14 +352,14 @@ Kind: destructive, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Product. The ID of the product. |
+| `id` | string | yes |  | Product ID. The number at the end of the product's URL in Shopify admin. |
 | `title` | string | no |  | Title. |
-| `bodyHtml` | string | no |  | Description. Product description (supports HTML) |
-| `productType` | string | no |  | Product Type. A categorization for the product used for filtering and searching products. |
-| `productImage` | file | no |  | Product Image. The public URL or the base64 image to use. Files are not supported; an action that needs one fails. |
-| `status` | string | yes | `"draft"` | Status. One of `"active"`, `"draft"`, `"archived"`. |
+| `bodyHtml` | string | no |  | Description. HTML is allowed. |
+| `productType` | string | no |  | Product Type. Your own category, used to filter products. |
+| `productImage` | file | no |  | Product Image. A file, or a public URL to an image. Files are not supported; an action that needs one fails. |
+| `productStatus` | string | no |  | Status. Leave empty to keep the current status. One of `"active"`, `"draft"`, `"archived"`. |
 | `vendor` | string | no |  | Vendor. |
-| `tags` | string | no |  | Tags. A string of comma-separated tags for filtering and search. |
+| `tags` | string | no |  | Tags. Replaces the current tags. Separate them with commas. |
 
 ### `upload_product_image`
 
@@ -369,8 +369,8 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes |  | Product. The ID of the product. |
-| `image` | file | yes |  | Image. The public URL or the base64 image to use. Files are not supported; an action that needs one fails. |
+| `id` | string | yes |  | Product ID. The number at the end of the product's URL in Shopify admin. |
+| `image` | file | yes |  | Image. A file, or a public URL to an image. Files are not supported; an action that needs one fails. |
 | `position` | number | no |  | Position. 1 makes it the main image. |
 
 ### `activate_inventory_at_location`

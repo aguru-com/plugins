@@ -33,10 +33,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
 | `issueTypeId` | string | yes |  | Issue Type. A value the product loads from the provider, such as an id; write the value itself. |
 | `issueFields` | object | yes |  | Fields. An object whose fields depend on other inputs; the product shows them. |
-| `adfFields` | array | no |  | Fields in JSON Atlassian Document Format. https://developer.atlassian.com/cloud/jira/platform/apis/document/structure. Values the product loads from the provider, such as ids; write an array of them. |
+| `adfFields` | array | no |  | Fields Given as ADF JSON. Fields whose value is Atlassian Document Format JSON, not plain text. Values the product loads from the provider, such as ids; write an array of them. |
 
 Output fields:
 
@@ -141,10 +141,10 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `statusId` | string | no |  | Status. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `statusId` | string | no |  | Transition. Moves the issue to the chosen status. Empty: no change. A value the product loads from the provider, such as an id; write the value itself. |
 | `issueFields` | object | yes |  | Fields. An object whose fields depend on other inputs; the product shows them. |
-| `adfFields` | array | no |  | Fields in JSON Atlassian Document Format. https://developer.atlassian.com/cloud/jira/platform/apis/document/structure. Values the product loads from the provider, such as ids; write an array of them. |
+| `adfFields` | array | no |  | Fields Given as ADF JSON. Fields whose value is Atlassian Document Format JSON, not plain text. Values the product loads from the provider, such as ids; write an array of them. |
 
 Output fields:
 
@@ -249,7 +249,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `keyword` | string | yes |  | Keyword. |
+| `keyword` | string | yes |  | Keyword. Matches part of a name or email address. |
 
 Output fields:
 
@@ -270,11 +270,11 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `jql` | string | yes | `"type = story and created > '2023-12-13 14:00'"` | JQL. The JQL query to use in search (Tip: Use single quotes for strings/dates) |
-| `fields` | array | no |  | Fields to Return. List of exact Jira Field IDs to return (e.g., 'summary', 'customfield_10016'). Special commands: - Use *all for every field. - Use *navigable for standard fields (default). - Prefix with a minus to exclude (e.g., -description). Example: *all and -comment returns everything except comments. |
-| `mapNames` | boolean | yes | `false` | Map Field Names. Map human readable names to Fields in the output. Notes: - If there are fields with the same name, they may be overridden. |
-| `maxResults` | number | yes | `50` | Max Results. |
-| `sanitizeJql` | boolean | yes | `true` | Sanitize JQL. |
+| `jql` | string | yes | `"type = story and created > '2023-12-13 14:00'"` | JQL. Put text and dates in single quotes. |
+| `fields` | array | no |  | Fields to Return. Field IDs, e.g. summary. Use *all for every field. |
+| `mapNames` | boolean | no | `false` | Map Field Names. Key fields by their name instead of their ID. |
+| `maxResults` | number | yes | `50` | Max Results. Most issues to return, up to 5,000. |
+| `sanitizeJql` | boolean | no | `true` | Sanitize JQL. Jira swaps names you can't view for IDs before the search runs. |
 
 Output fields:
 
@@ -379,9 +379,9 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `assignee` | string | yes |  | Assignee. A value the product loads from the provider, such as an id; write the value itself. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `assignee` | string | yes |  | Assignee. The person who will own the issue. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `add_issue_attachment`
 
@@ -391,9 +391,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `attachment` | file | yes |  | Attachment. Files are not supported; an action that needs one fails. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `attachment` | file | yes |  | File. Files are not supported; an action that needs one fails. |
 
 Output fields:
 
@@ -420,7 +420,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `attachmentId` | string | yes |  | Attachment ID. |
+| `attachmentId` | string | yes |  | Attachment ID. Found in a Get Issue step's output, under fields → attachment. |
 
 Output fields:
 
@@ -448,13 +448,12 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `userId` | string | yes |  | User. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `userId` | string | yes |  | User. Gets notified about changes to the issue. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
 - `success`: Success (boolean)
-- `error`: Error
 
 ### `add_issue_comment`
 
@@ -464,10 +463,10 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
 | `comment` | string | yes |  | Comment Body. |
-| `isADF` | boolean | no | `false` | Comment is in JSON Atlassian Document Format. https://developer.atlassian.com/cloud/jira/platform/apis/document/structure. |
+| `isADF` | boolean | no | `false` | Body Is ADF JSON. Turn on if the body is Atlassian Document Format JSON. |
 
 Output fields:
 
@@ -500,11 +499,11 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `commentId` | string | yes |  | Comment ID. A value the product loads from the provider, such as an id; write the value itself. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `commentId` | string | yes |  | Comment. A value the product loads from the provider, such as an id; write the value itself. |
 | `comment` | string | yes |  | Comment Body. |
-| `isADF` | boolean | no | `false` | Comment is in JSON Atlassian Document Format. https://developer.atlassian.com/cloud/jira/platform/apis/document/structure. |
+| `isADF` | boolean | no | `false` | Body Is ADF JSON. Turn on if the body is Atlassian Document Format JSON. |
 
 Output fields:
 
@@ -554,10 +553,10 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
 | `orderBy` | string | yes | `"-created"` | Order By. One of `"-created"`, `"+created"`. |
-| `limit` | number | yes | `10` | Limit. Maximum number of results. |
+| `limit` | number | yes | `10` | Max Results. Most comments to return. |
 
 Output fields:
 
@@ -594,19 +593,19 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `commentId` | string | yes |  | Comment ID. A value the product loads from the provider, such as an id; write the value itself. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `commentId` | string | yes |  | Comment. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `markdownToJiraFormat`
 
-**Markdown to Jira format.** Convert markdown text into an Atlassian Document Format (ADF) JSON document, locally with no API call or auth needed. Use before Add/Update Issue Comment or rich-text issue fields whenever content is authored in markdown, since Jira Cloud rich text requires ADF. Pure transformation, fully idempotent.
+**Markdown to Jira Format.** Convert markdown text into an Atlassian Document Format (ADF) JSON document, locally with no API call or auth needed. Use before Add/Update Issue Comment or rich-text issue fields whenever content is authored in markdown, since Jira Cloud rich text requires ADF. Pure transformation, fully idempotent.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `markdown` | string | yes |  | Markdown text. |
+| `markdown` | string | yes |  | Markdown. |
 
 Output fields:
 
@@ -622,11 +621,11 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `expand` | array | no |  | Expand. Include additional information about the issue in the response. One of `"renderedFields"`, `"names"`, `"schema"`, `"transitions"`, `"editmeta"`, `"changelog"`. |
-| `mapNames` | boolean | yes | `false` | Map Field Names. Map human readable names to Fields, Rendered Fields, Schema and Edit Meta. Notes: - This would implicitly add "names" to the expand field - If there are fields with the same name, they may be overridden. |
-| `mapTransitions` | boolean | yes | `false` | Map Transition Names. Map human readable names to Transitions. Notes: - If there are transitions with the same name, they may be overridden - This changes the original data structure from list to map. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `expand` | array | no |  | Extra Data. More sections to include in the output. One of `"renderedFields"`, `"names"`, `"schema"`, `"transitions"`, `"editmeta"`, `"changelog"`. |
+| `mapNames` | boolean | no | `false` | Map Field Names. Key fields by their name instead of their ID. |
+| `mapTransitions` | boolean | no | `false` | Map Transition Names. Adds the issue's transitions, keyed by name. |
 
 Output fields:
 
@@ -731,9 +730,9 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `projectId` | string | yes |  | Project ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `issueId` | string | yes |  | Issue ID or Key. A value the product loads from the provider, such as an id; write the value itself. |
-| `transitionId` | string | yes |  | Transition. A value the product loads from the provider, such as an id; write the value itself. |
+| `projectId` | string | yes |  | Project. A value the product loads from the provider, such as an id; write the value itself. |
+| `issueId` | string | yes |  | Issue. A value the product loads from the provider, such as an id; write the value itself. |
+| `transitionId` | string | yes |  | Transition. Moves the issue to the chosen status. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 
@@ -1265,7 +1264,7 @@ Output fields:
 
 ### `edit_issue`
 
-**Edit Issue.** Update selected fields of an existing issue: summary, description, assignee, priority, labels, parent, due date, issue type or any field by ID. Only the fields you supply change; everything else is left alone, and labels replace the current list. Status is not a field, use Transition Issue Status for that. Idempotent: applying the same values again changes nothing. Needs authentication.
+**Edit Issue.** Update selected fields of an existing issue: summary, description, assignee, priority, labels, parent, due date, issue type or any field by ID. Only the fields you supply change; everything else is left alone. Labels replace the current list; leaving Labels out or passing an empty list keeps the current labels, set Clear Labels to remove them all. To empty other fields, list their field IDs in Fields to Clear. Status is not a field, use Transition Issue Status for that. Idempotent: applying the same values again changes nothing. Needs authentication.
 
 Kind: write, safe to repeat.
 
@@ -1276,11 +1275,13 @@ Kind: write, safe to repeat.
 | `description` | string | no |  | Description. New issue description, replacing the current one. Markdown is supported and converted to Atlassian Document Format. |
 | `assigneeAccountId` | string | no |  | Assignee Account ID. Account ID of the new assignee. Resolve it with Find Users; to unassign use Assign Issue to User. |
 | `priorityId` | string | no |  | Priority ID. The priority ID. Find it with Get Priorities. |
-| `labels` | array | no |  | Labels. Labels that replace the current labels. Pass an empty list to remove all labels. Labels cannot contain spaces. |
+| `labels` | array | no |  | Labels. Labels that replace the current labels; leave empty to keep them. Labels cannot contain spaces. |
+| `clearLabels` | boolean | no |  | Clear Labels. Set to true to remove every label from the issue. Overrides Labels. |
 | `parentKey` | string | no |  | Parent Issue Key. Key of the new parent issue or epic. |
 | `dueDate` | string | no |  | Due Date. Due date in YYYY-MM-DD format. |
 | `issueTypeId` | string | no |  | Issue Type ID. New issue type ID. Find it with Get Issue Types. |
-| `fields` | JSON | no |  | Additional Fields. JSON object of other field IDs to values in Jira REST format, e.g. {"customfield_10016": 8}. Set a field to null to clear it. Editable field IDs come from Get Issue Edit Metadata. |
+| `fields` | JSON | no |  | Additional Fields. JSON object of other field IDs to values in Jira REST format, e.g. {"customfield_10016": 8}. To empty a field, use Fields to Clear. Editable field IDs come from Get Issue Edit Metadata. |
+| `fieldsToClear` | array | no |  | Fields to Clear. Field IDs to empty, e.g. duedate, description, customfield_10016. Overrides any value given for the same field. Editable field IDs come from Get Issue Edit Metadata. |
 | `notifyUsers` | boolean | no | `true` | Notify Watchers. Send the usual update email to watchers. Turning it off needs admin rights. |
 
 Output fields:

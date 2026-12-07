@@ -24,13 +24,13 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `workspace` | string | yes |  | Workspace. Asana workspace to create the task in. A value the product loads from the provider, such as an id; write the value itself. |
-| `project` | string | yes |  | Project. Asana Project to create the task in. A value the product loads from the provider, such as an id; write the value itself. |
-| `name` | string | yes |  | Task Name. The name of the task to create. |
-| `notes` | string | yes |  | Task Description. Free-form textual information associated with the task (i.e. its description). |
-| `due_on` | string | no |  | Due Date. The date on which this task is due in any format. |
-| `tags` | array | no |  | Tags. Tags to add to the task. Values the product loads from the provider, such as ids; write an array of them. |
-| `assignee` | string | no |  | Assignee. Assignee for the task. A value the product loads from the provider, such as an id; write the value itself. |
+| `workspace` | string | yes |  | Workspace. Workspace the task is created in. A value the product loads from the provider, such as an id; write the value itself. |
+| `project` | string | yes |  | Project. Project the task is added to. Archived projects are not listed. A value the product loads from the provider, such as an id; write the value itself. |
+| `name` | string | yes |  | Name. |
+| `notes` | string | no |  | Description. Plain text shown in the task's description. |
+| `due_on` | string | no |  | Due Date. Day the task is due. For a due time too, use 2026-12-31T14:00:00Z. |
+| `tags` | array | no |  | Tags. Pick tags, or type the names of existing tags. Values the product loads from the provider, such as ids; write an array of them. |
+| `assignee` | string | no |  | Assignee. Leave empty to keep the task unassigned. A value the product loads from the provider, such as an id; write the value itself. |
 
 Output fields:
 

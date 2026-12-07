@@ -24,9 +24,9 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `csv_text` | string | yes | `""` | CSV Text. |
-| `has_headers` | boolean | yes | `false` | Does the CSV have headers?. |
-| `delimiter_type` | string | yes | `""` | Delimiter Type. Select the delimiter type for the CSV text. One of `","`, `"\t"`. |
+| `csv_text` | string | yes | `""` | CSV Text. Paste the CSV, or map text from an earlier step. |
+| `has_headers` | boolean | no | `false` | Has Header Row. On: rows become objects keyed by column name. Off: lists of values. |
+| `delimiter_type` | string | yes | `""` | Delimiter. The character that separates columns in your CSV. One of `","`, `"\t"`. |
 
 ### `convert_json_to_csv`
 
@@ -36,8 +36,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `json_array` | JSON | yes | `[{"name":"John","age":30,"address":{"street":"123 Main St","city":"Los Angeles"}},{"name":"Jane","age":25,"address":{"street":"123 Main St","city":"Los Angeles"}}]` | JSON Array. Provide a JSON array to convert to CSV format. |
-| `delimiter_type` | string | yes | `","` | Delimiter Type. Select the delimiter type for the CSV file. One of `","`, `"\t"`. |
+| `json_array` | JSON | yes | `[{"name":"John","age":30,"address":{"street":"123 Main St","city":"Los Angeles"}},{"name":"Jane","age":25,"address":{"street":"123 Main St","city":"Los Angeles"}}]` | JSON Array. A list of objects, one per row. Map it from an earlier step. |
+| `delimiter_type` | string | yes | `","` | Delimiter. The character that separates columns in the CSV output. One of `","`, `"\t"`. |
 
 ### `convert_excel_to_csv`
 
@@ -49,7 +49,7 @@ Kind: read, safe to repeat.
 | --- | --- | --- | --- | --- |
 | `file` | file | yes |  | Excel File. The Excel file (.xlsx or .xls) to convert to CSV. Files are not supported; an action that needs one fails. |
 | `sheet_name` | string | no |  | Sheet Name. Name of the sheet to convert. Leave blank to use the first sheet. |
-| `delimiter_type` | string | yes | `","` | Delimiter. Character used to separate values in the output CSV. One of `","`, `"\t"`, `";"`. |
+| `delimiter_type` | string | yes | `","` | Delimiter. The character that separates columns in the CSV output. One of `","`, `"\t"`, `";"`. |
 
 Output fields:
 

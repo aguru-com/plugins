@@ -14,7 +14,10 @@ Categories: MARKETING, COMMUNICATION. See [the connector list](README.md) for ho
 
 ### `SECRET_TEXT`: API Key
 
-> Your TimelinesAI API key.
+> To get your API key:
+> 1. Log in to TimelinesAI.
+> 2. Go to **Integrations** and open **Public API**.
+> 3. Copy the API token and paste it here.
 
 ## Actions
 
@@ -26,11 +29,11 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `chat_id` | string | yes |  | Chat. Select the chat to send the message to. A value the product loads from the provider, such as an id; write the value itself. |
-| `text` | string | yes |  | Message Text. The text content of the message to be sent. |
+| `chat_id` | string | yes |  | Chat. The chat to send the message to. A value the product loads from the provider, such as an id; write the value itself. |
+| `text` | string | yes |  | Message. WhatsApp formatting like *bold* works. |
 | `file` | file | no |  | File. Optional file to send with the message. Files are not supported; an action that needs one fails. |
-| `label` | string | no |  | Label. Optional label to categorize or tag the message. |
-| `attachment_template_id` | number | no |  | Attachment Template ID. Optional ID of the attachment template to use for the message. |
+| `label` | string | no |  | Label. Label to add to the chat. |
+| `attachment_template_id` | number | no |  | Attachment Template ID. ID of an attachment template to send with the message. |
 
 ### `sendUploadedFileToExistingChat`
 
@@ -40,8 +43,8 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `chat_id` | string | yes |  | Chat. Select the chat to send the message to. A value the product loads from the provider, such as an id; write the value itself. |
-| `file_id` | string | yes |  | Uploaded File. Select the uploaded file. A value the product loads from the provider, such as an id; write the value itself. |
+| `chat_id` | string | yes |  | Chat. The chat to send the file to. A value the product loads from the provider, such as an id; write the value itself. |
+| `file_id` | string | yes |  | Uploaded File. A file already uploaded to TimelinesAI. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `sendFileToExistingChat`
 
@@ -51,8 +54,8 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `chat_id` | string | yes |  | Chat. Select the chat to send the message to. A value the product loads from the provider, such as an id; write the value itself. |
-| `file` | file | yes |  | File. The file to be sent in the chat. Files are not supported; an action that needs one fails. |
+| `chat_id` | string | yes |  | Chat. The chat to send the file to. A value the product loads from the provider, such as an id; write the value itself. |
+| `file` | file | yes |  | File. The file to upload and send. Files are not supported; an action that needs one fails. |
 
 ### `sendMessageToNewChat`
 
@@ -62,14 +65,14 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `contactType` | string | yes | `"phone_number"` | Contact Type. Select the type of contact identifier. One of `"phone_number"`, `"jid"`. |
-| `contact` | object | yes |  | Contact. Select the contact identifier based on the chosen contact type. An object whose fields depend on other inputs; the product shows them. |
-| `whatsapp_account_id` | string | no |  | WhatsApp Account. Select the WhatsApp account. A value the product loads from the provider, such as an id; write the value itself. |
-| `text` | string | no |  | Message. The text message to be sent in the chat. |
-| `file` | file | no |  | File. The file to be sent in the chat. Files are not supported; an action that needs one fails. |
-| `label` | string | no |  | Label. An optional label to categorize the chat. |
-| `chat_name` | string | no |  | Chat Name. An optional name for the chat (useful for group chats). |
-| `attachment_template_id` | number | no |  | Attachment Template ID. Optional ID of a predefined attachment template to use when sending files. |
+| `contactType` | string | yes | `"phone_number"` | Contact Type. How to reach the contact. One of `"phone_number"`, `"jid"`. |
+| `contact` | object | yes |  | Contact. An object whose fields depend on other inputs; the product shows them. |
+| `whatsapp_account_id` | string | no |  | WhatsApp Account. Number to send from. Empty: your most recently connected one. A value the product loads from the provider, such as an id; write the value itself. |
+| `text` | string | no |  | Message. WhatsApp formatting like *bold* works. |
+| `file` | file | no |  | File. Optional file to send. Files are not supported; an action that needs one fails. |
+| `label` | string | no |  | Label. Label to add to the new chat. |
+| `chat_name` | string | no |  | Chat Name. Name for the new chat in TimelinesAI. |
+| `attachment_template_id` | number | no |  | Attachment Template ID. ID of an attachment template to send with the message. |
 
 ### `closeChat`
 
@@ -79,7 +82,7 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `chat_id` | string | yes |  | Chat. Select the chat to send the message to. A value the product loads from the provider, such as an id; write the value itself. |
+| `chat_id` | string | yes |  | Chat. The chat to close. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `findChat`
 
@@ -89,17 +92,17 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `label` | array | no |  | Labels. Filter by labels assigned to the chat. |
-| `whatsapp_account_id` | string | no |  | WhatsApp Account. Select the WhatsApp account. A value the product loads from the provider, such as an id; write the value itself. |
-| `group` | boolean | no |  | Is Group. Filter by whether the chat is a group chat. |
-| `responsible` | array | no |  | Responsible. Filter by the user responsible for the chat (email) |
-| `name` | string | no |  | Chat Name. Filter by the name of the chat. |
-| `read` | boolean | no |  | Is Read. Filter by whether the chat is marked as read. |
-| `closed` | boolean | no |  | Is Closed. Filter by whether the chat is closed. |
-| `chatgpt_autoresponse_enabled` | boolean | no |  | ChatGPT Autoresponse Enabled. Filter by whether ChatGPT autoresponse is enabled for the chat. |
-| `created_after` | ISO date-time string | no |  | Created After. Filter chats created after this date. |
-| `created_before` | ISO date-time string | no |  | Created Before. Filter chats created before this date. |
-| `page` | number | no | `1` | Page. Page number for paginated results. |
+| `label` | array | no |  | Labels. Only chats with these labels. |
+| `whatsapp_account_id` | string | no |  | WhatsApp Account. Only chats on this WhatsApp number. A value the product loads from the provider, such as an id; write the value itself. |
+| `group` | boolean | no |  | Group Chat. Only group chats. |
+| `responsible` | array | no |  | Teammate Emails. Emails of the teammates the chat is assigned to. |
+| `name` | string | no |  | Chat Name. Matches part of the chat name. |
+| `read` | boolean | no |  | Read. Only read chats. |
+| `closed` | boolean | no |  | Closed. Only closed chats. |
+| `chatgpt_autoresponse_enabled` | boolean | no |  | ChatGPT Auto-Reply. Only chats with ChatGPT auto-reply on. |
+| `created_after` | ISO date-time string | no |  | Created After. Only chats created after this date. |
+| `created_before` | ISO date-time string | no |  | Created Before. Only chats created before this date. |
+| `page` | number | no | `1` | Page. Results page to return, starting at 1. |
 
 ### `findMessage`
 
@@ -109,7 +112,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `message_uid` | string | yes |  | Message UID. The unique identifier of the message to find. |
+| `message_uid` | string | yes |  | Message UID. Found as message_uid in trigger and send-step output. |
 
 ### `findUploadedFile`
 
@@ -119,7 +122,7 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `filename` | string | no |  | Filename. The name of the uploaded file to search for. |
+| `filename` | string | no |  | Filename. Empty: returns every uploaded file. |
 
 ### `findMessageStatus`
 
@@ -129,7 +132,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `message_uid` | string | yes |  | Message UID. The unique identifier of the message to look up. |
+| `message_uid` | string | yes |  | Message UID. Found as message_uid in trigger and send-step output. |
 
 ### `findWhatsappAccount`
 
@@ -139,8 +142,8 @@ Kind: search, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | no |  | WhatsApp Account ID. The unique identifier of the WhatsApp account to search for. |
-| `phone` | string | no |  | Phone Number. The phone number associated with the WhatsApp account to search for. |
+| `id` | string | no |  | WhatsApp Account ID. Empty: any account. |
+| `phone` | string | no |  | Phone Number. International format with country code. |
 
 ### `custom_api_call`
 

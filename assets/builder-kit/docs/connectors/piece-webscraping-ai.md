@@ -1,6 +1,6 @@
 # WebScraping AI
 
-WebScraping AI is a powerful tool that allows you to scrape websites and extract data.
+Scrape web pages and pull data out of them with AI.
 
 ```yaml
 type: activepiece
@@ -14,6 +14,11 @@ Categories: DEVELOPER_TOOLS, ARTIFICIAL_INTELLIGENCE. See [the connector list](R
 
 ### `SECRET_TEXT`: API Key
 
+> To get your API key:
+> 1. Sign in at https://webscraping.ai
+> 2. Open your Dashboard
+> 3. Copy the API key and paste it here
+
 ## Actions
 
 ### `askAQuestionAboutTheWebPage`
@@ -24,21 +29,21 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `question` | string | yes |  | Question. Question or instructions to ask the LLM model about the target page. |
-| `url` | string | yes |  | URL. URL of the target page. |
-| `headers` | array | no |  | Custom Headers. Add custom HTTP headers (optional) Each item: { `name`, `value` }. |
-| `timeout` | number | no | `10000` | Timeout. Maximum page load time in milliseconds (default: 10000, max: 30000) |
-| `js` | boolean | no | `true` | Enable JavaScript. Execute JavaScript for dynamic content (recommended) |
-| `jsTimeout` | number | no | `2000` | JavaScript Timeout. Maximum JavaScript execution time in milliseconds (default: 2000) |
-| `waitFor` | string | no |  | Wait For. CSS selector to wait for dynamic content (e.g., ".content-loaded") |
-| `proxy` | string | no | `"datacenter"` | Proxy Type. Use residential proxies for sites that block datacenter IPs (more expensive) One of `"datacenter"`, `"residential"`. |
-| `country` | string | no | `"us"` | Proxy Country. Geographic location of the proxy server. One of `"us"`, `"ca"`, `"gb"`, `"de"`, `"fr"`, `"it"`, `"es"`, `"ru"`, `"jp"`, `"kr"`, `"in"`. |
-| `customProxy` | string | no |  | Custom Proxy. Your proxy URL in format: http://user:password@host:port. |
-| `jsScript` | string | no |  | JavaScript Code. Custom JavaScript to execute (e.g., document.querySelector("button").click()) |
-| `device` | string | no |  | Device Type. Emulate specific device for responsive design testing. One of `"desktop"`, `"mobile"`, `"tablet"`. |
-| `errorOn404` | boolean | no |  | Error on 404. Fail the action if the page returns a 404 error. |
-| `errorOnRedirect` | boolean | no |  | Error on Redirect. Fail the action if the page redirects to another URL. |
-| `format` | string | no | `"text"` | Response Format. Response format: Text (simple) or JSON (structured) One of `"text"`, `"json"`. |
+| `question` | string | yes |  | Question. What you want to know about the page. |
+| `url` | string | yes |  | URL. The page to load, including https://. |
+| `headers` | array | no |  | Custom Headers. Extra HTTP headers to send with the page request. Each item: { `name`, `value` }. |
+| `timeout` | number | no | `10000` | Timeout. Milliseconds to wait for the page to load, up to 30000. |
+| `js` | boolean | no | `true` | Enable JavaScript. Run the page's scripts so dynamic content loads. |
+| `jsTimeout` | number | no | `2000` | JavaScript Timeout. Milliseconds to wait for scripts after the page loads. |
+| `waitFor` | string | no |  | Wait For. CSS selector to wait for before reading the page. |
+| `proxy` | string | no | `"datacenter"` | Proxy Type. Which proxy network loads the page. One of `"datacenter"`, `"residential"`. |
+| `country` | string | no | `"us"` | Proxy Country. Country the proxy connects from. One of `"us"`, `"ca"`, `"gb"`, `"de"`, `"fr"`, `"it"`, `"es"`, `"ru"`, `"jp"`, `"kr"`, `"in"`. |
+| `customProxy` | string | no |  | Custom Proxy. Your own proxy, used instead of the built-in ones. |
+| `jsScript` | string | no |  | JavaScript Code. JavaScript to run on the page after it loads. |
+| `device` | string | no |  | Device Type. Device the page is loaded as. Empty: desktop. One of `"desktop"`, `"mobile"`, `"tablet"`. |
+| `errorOn404` | boolean | no |  | Error on 404. Fail the step when the page returns 404 Not Found. |
+| `errorOnRedirect` | boolean | no |  | Error on Redirect. Fail the step when the page redirects to another URL. |
+| `format` | string | no | `"text"` | Response Format. JSON wraps the result in an object with a result key. One of `"text"`, `"json"`. |
 
 Output fields:
 
@@ -53,21 +58,21 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes |  | URL. URL of the target page. |
-| `headers` | array | no |  | Custom Headers. Add custom HTTP headers (optional) Each item: { `name`, `value` }. |
-| `timeout` | number | no | `10000` | Timeout. Maximum page load time in milliseconds (default: 10000, max: 30000) |
-| `js` | boolean | no | `true` | Enable JavaScript. Execute JavaScript for dynamic content (recommended) |
-| `jsTimeout` | number | no | `2000` | JavaScript Timeout. Maximum JavaScript execution time in milliseconds (default: 2000) |
-| `waitFor` | string | no |  | Wait For. CSS selector to wait for dynamic content (e.g., ".content-loaded") |
-| `proxy` | string | no | `"datacenter"` | Proxy Type. Use residential proxies for sites that block datacenter IPs (more expensive) One of `"datacenter"`, `"residential"`. |
-| `country` | string | no | `"us"` | Proxy Country. Geographic location of the proxy server. One of `"us"`, `"ca"`, `"gb"`, `"de"`, `"fr"`, `"it"`, `"es"`, `"ru"`, `"jp"`, `"kr"`, `"in"`. |
-| `customProxy` | string | no |  | Custom Proxy. Your proxy URL in format: http://user:password@host:port. |
-| `jsScript` | string | no |  | JavaScript Code. Custom JavaScript to execute (e.g., document.querySelector("button").click()) |
-| `returnScriptResult` | boolean | no |  | Return JavaScript Result. Return result of the custom JavaScript code (js_script parameter) execution on the target page (false by default, page HTML will be returned). |
-| `device` | string | no |  | Device Type. Emulate specific device for responsive design testing. One of `"desktop"`, `"mobile"`, `"tablet"`. |
-| `errorOn404` | boolean | no |  | Error on 404. Fail the action if the page returns a 404 error. |
-| `errorOnRedirect` | boolean | no |  | Error on Redirect. Fail the action if the page redirects to another URL. |
-| `format` | string | no | `"text"` | Response Format. Response format: Text (simple) or JSON (structured) One of `"text"`, `"json"`. |
+| `url` | string | yes |  | URL. The page to load, including https://. |
+| `headers` | array | no |  | Custom Headers. Extra HTTP headers to send with the page request. Each item: { `name`, `value` }. |
+| `timeout` | number | no | `10000` | Timeout. Milliseconds to wait for the page to load, up to 30000. |
+| `js` | boolean | no | `true` | Enable JavaScript. Run the page's scripts so dynamic content loads. |
+| `jsTimeout` | number | no | `2000` | JavaScript Timeout. Milliseconds to wait for scripts after the page loads. |
+| `waitFor` | string | no |  | Wait For. CSS selector to wait for before reading the page. |
+| `proxy` | string | no | `"datacenter"` | Proxy Type. Which proxy network loads the page. One of `"datacenter"`, `"residential"`. |
+| `country` | string | no | `"us"` | Proxy Country. Country the proxy connects from. One of `"us"`, `"ca"`, `"gb"`, `"de"`, `"fr"`, `"it"`, `"es"`, `"ru"`, `"jp"`, `"kr"`, `"in"`. |
+| `customProxy` | string | no |  | Custom Proxy. Your own proxy, used instead of the built-in ones. |
+| `jsScript` | string | no |  | JavaScript Code. JavaScript to run on the page after it loads. |
+| `returnScriptResult` | boolean | no |  | Return JavaScript Result. Return what the JavaScript code returns instead of the page HTML. |
+| `device` | string | no |  | Device Type. Device the page is loaded as. Empty: desktop. One of `"desktop"`, `"mobile"`, `"tablet"`. |
+| `errorOn404` | boolean | no |  | Error on 404. Fail the step when the page returns 404 Not Found. |
+| `errorOnRedirect` | boolean | no |  | Error on Redirect. Fail the step when the page redirects to another URL. |
+| `format` | string | no | `"text"` | Response Format. JSON wraps the result in an object with a result key. One of `"text"`, `"json"`. |
 
 Output fields:
 
@@ -82,21 +87,21 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes |  | URL. URL of the target page. |
-| `headers` | array | no |  | Custom Headers. Add custom HTTP headers (optional) Each item: { `name`, `value` }. |
-| `timeout` | number | no | `10000` | Timeout. Maximum page load time in milliseconds (default: 10000, max: 30000) |
-| `js` | boolean | no | `true` | Enable JavaScript. Execute JavaScript for dynamic content (recommended) |
-| `jsTimeout` | number | no | `2000` | JavaScript Timeout. Maximum JavaScript execution time in milliseconds (default: 2000) |
-| `waitFor` | string | no |  | Wait For. CSS selector to wait for dynamic content (e.g., ".content-loaded") |
-| `proxy` | string | no | `"datacenter"` | Proxy Type. Use residential proxies for sites that block datacenter IPs (more expensive) One of `"datacenter"`, `"residential"`. |
-| `country` | string | no | `"us"` | Proxy Country. Geographic location of the proxy server. One of `"us"`, `"ca"`, `"gb"`, `"de"`, `"fr"`, `"it"`, `"es"`, `"ru"`, `"jp"`, `"kr"`, `"in"`. |
-| `customProxy` | string | no |  | Custom Proxy. Your proxy URL in format: http://user:password@host:port. |
-| `jsScript` | string | no |  | JavaScript Code. Custom JavaScript to execute (e.g., document.querySelector("button").click()) |
-| `textFormat` | string | no | `"plain"` | Text Format. Response format: Plain text, JSON (with title/description/content), or XML. One of `"plain"`, `"json"`, `"xml"`. |
-| `returnLinks` | boolean | no |  | Return Links. Include links in response (only works with JSON format) |
-| `device` | string | no |  | Device Type. Emulate specific device for responsive design testing. One of `"desktop"`, `"mobile"`, `"tablet"`. |
-| `errorOn404` | boolean | no |  | Error on 404. Fail the action if the page returns a 404 error. |
-| `errorOnRedirect` | boolean | no |  | Error on Redirect. Fail the action if the page redirects to another URL. |
+| `url` | string | yes |  | URL. The page to load, including https://. |
+| `headers` | array | no |  | Custom Headers. Extra HTTP headers to send with the page request. Each item: { `name`, `value` }. |
+| `timeout` | number | no | `10000` | Timeout. Milliseconds to wait for the page to load, up to 30000. |
+| `js` | boolean | no | `true` | Enable JavaScript. Run the page's scripts so dynamic content loads. |
+| `jsTimeout` | number | no | `2000` | JavaScript Timeout. Milliseconds to wait for scripts after the page loads. |
+| `waitFor` | string | no |  | Wait For. CSS selector to wait for before reading the page. |
+| `proxy` | string | no | `"datacenter"` | Proxy Type. Which proxy network loads the page. One of `"datacenter"`, `"residential"`. |
+| `country` | string | no | `"us"` | Proxy Country. Country the proxy connects from. One of `"us"`, `"ca"`, `"gb"`, `"de"`, `"fr"`, `"it"`, `"es"`, `"ru"`, `"jp"`, `"kr"`, `"in"`. |
+| `customProxy` | string | no |  | Custom Proxy. Your own proxy, used instead of the built-in ones. |
+| `jsScript` | string | no |  | JavaScript Code. JavaScript to run on the page after it loads. |
+| `textFormat` | string | no | `"plain"` | Text Format. Plain text is the easiest to pass to another step. One of `"plain"`, `"json"`, `"xml"`. |
+| `returnLinks` | boolean | no |  | Return Links. Also return the page's links. Only works with JSON. |
+| `device` | string | no |  | Device Type. Device the page is loaded as. Empty: desktop. One of `"desktop"`, `"mobile"`, `"tablet"`. |
+| `errorOn404` | boolean | no |  | Error on 404. Fail the step when the page returns 404 Not Found. |
+| `errorOnRedirect` | boolean | no |  | Error on Redirect. Fail the step when the page redirects to another URL. |
 
 Output fields:
 
@@ -108,26 +113,26 @@ Output fields:
 
 ### `extractStructuredData`
 
-**Extract structured data.** Fetches a web page (rendering JavaScript) and uses an LLM to extract a set of caller-defined fields from it, where each field is given as a name plus a natural-language description of what to pull. Choose this when you need specific structured values (e.g. price, title, author) rather than a free-text answer or the raw page. Requires the target URL and the fields map; optional proxy/country/device/header controls tune the fetch. Read-only and idempotent (a GET-style request that does not alter the target site). Needs authentication.
+**Extract Structured Data.** Fetches a web page (rendering JavaScript) and uses an LLM to extract a set of caller-defined fields from it, where each field is given as a name plus a natural-language description of what to pull. Choose this when you need specific structured values (e.g. price, title, author) rather than a free-text answer or the raw page. Requires the target URL and the fields map; optional proxy/country/device/header controls tune the fetch. Read-only and idempotent (a GET-style request that does not alter the target site). Needs authentication.
 
 Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `fields` | object | yes |  | Fields to Extract. Define fields to extract (e.g., {"title": "Product title", "price": "Product price"}) |
-| `url` | string | yes |  | URL. URL of the target page. |
-| `headers` | array | no |  | Custom Headers. Add custom HTTP headers (optional) Each item: { `name`, `value` }. |
-| `timeout` | number | no | `10000` | Timeout. Maximum page load time in milliseconds (default: 10000, max: 30000) |
-| `js` | boolean | no | `true` | Enable JavaScript. Execute JavaScript for dynamic content (recommended) |
-| `jsTimeout` | number | no | `2000` | JavaScript Timeout. Maximum JavaScript execution time in milliseconds (default: 2000) |
-| `waitFor` | string | no |  | Wait For. CSS selector to wait for dynamic content (e.g., ".content-loaded") |
-| `proxy` | string | no | `"datacenter"` | Proxy Type. Use residential proxies for sites that block datacenter IPs (more expensive) One of `"datacenter"`, `"residential"`. |
-| `country` | string | no | `"us"` | Proxy Country. Geographic location of the proxy server. One of `"us"`, `"ca"`, `"gb"`, `"de"`, `"fr"`, `"it"`, `"es"`, `"ru"`, `"jp"`, `"kr"`, `"in"`. |
-| `customProxy` | string | no |  | Custom Proxy. Your proxy URL in format: http://user:password@host:port. |
-| `jsScript` | string | no |  | JavaScript Code. Custom JavaScript to execute (e.g., document.querySelector("button").click()) |
-| `device` | string | no |  | Device Type. Emulate specific device for responsive design testing. One of `"desktop"`, `"mobile"`, `"tablet"`. |
-| `errorOn404` | boolean | no |  | Error on 404. Fail the action if the page returns a 404 error. |
-| `errorOnRedirect` | boolean | no |  | Error on Redirect. Fail the action if the page redirects to another URL. |
+| `fields` | object | yes |  | Fields to Extract. Fields the page does not contain come back empty. |
+| `url` | string | yes |  | URL. The page to load, including https://. |
+| `headers` | array | no |  | Custom Headers. Extra HTTP headers to send with the page request. Each item: { `name`, `value` }. |
+| `timeout` | number | no | `10000` | Timeout. Milliseconds to wait for the page to load, up to 30000. |
+| `js` | boolean | no | `true` | Enable JavaScript. Run the page's scripts so dynamic content loads. |
+| `jsTimeout` | number | no | `2000` | JavaScript Timeout. Milliseconds to wait for scripts after the page loads. |
+| `waitFor` | string | no |  | Wait For. CSS selector to wait for before reading the page. |
+| `proxy` | string | no | `"datacenter"` | Proxy Type. Which proxy network loads the page. One of `"datacenter"`, `"residential"`. |
+| `country` | string | no | `"us"` | Proxy Country. Country the proxy connects from. One of `"us"`, `"ca"`, `"gb"`, `"de"`, `"fr"`, `"it"`, `"es"`, `"ru"`, `"jp"`, `"kr"`, `"in"`. |
+| `customProxy` | string | no |  | Custom Proxy. Your own proxy, used instead of the built-in ones. |
+| `jsScript` | string | no |  | JavaScript Code. JavaScript to run on the page after it loads. |
+| `device` | string | no |  | Device Type. Device the page is loaded as. Empty: desktop. One of `"desktop"`, `"mobile"`, `"tablet"`. |
+| `errorOn404` | boolean | no |  | Error on 404. Fail the step when the page returns 404 Not Found. |
+| `errorOnRedirect` | boolean | no |  | Error on Redirect. Fail the step when the page redirects to another URL. |
 
 Output fields:
 

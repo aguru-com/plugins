@@ -12,20 +12,25 @@ Categories: COMMUNICATION. See [the connector list](README.md) for how authentic
 
 ## Authentication
 
-### `SECRET_TEXT`: Bot Token
+### `SECRET_TEXT`: Channel Access Token
+
+> To get your channel access token:
+> 1. Open the [LINE Developers Console](https://developers.line.biz/console/) and pick your Messaging API channel.
+> 2. Go to the **Messaging API** tab.
+> 3. Under **Channel access token (long-lived)**, click **Issue** and copy the token.
 
 ## Actions
 
 ### `push_message`
 
-**Push Message.** Sends a text message from the LINE bot directly to a single recipient identified by their LINE user ID. Use this to proactively message a user (not as a reply within a webhook session); the user ID is typically captured from an incoming message webhook payload. Not idempotent — each call delivers a new message. Needs authentication.
+**Send Message.** Sends a text message from the LINE bot directly to a single recipient identified by their LINE user ID. Use this to proactively message a user (not as a reply within a webhook session); the user ID is typically captured from an incoming message webhook payload. Not idempotent — each call delivers a new message. Needs authentication.
 
 Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `userId` | string | yes |  | User Id. The user id can be obtained from the webhook payload. |
-| `text` | string | yes |  | Text. |
+| `userId` | string | yes |  | Recipient ID. User, group or room ID. Map it from Source in the New Message trigger. |
+| `text` | string | yes |  | Text. Plain text, up to 5,000 characters. |
 
 ### `custom_api_call`
 

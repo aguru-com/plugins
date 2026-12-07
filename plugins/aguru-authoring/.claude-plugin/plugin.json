@@ -1,7 +1,7 @@
 {
   "name": "aguru-authoring",
   "displayName": "Aguru Authoring",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Create and deploy Aguru workflow projects, run workflows, and inspect results and block history. Requires an existing Aguru account and Admin membership in the connected organization, including for read-only access. Sign in through browser OAuth. Deployments replace the complete project bundle: omitted workflow definitions are removed. Combined file paths and content must fit 1 MiB. Approve deployment and execution effects separately.",
   "author": {
     "name": "Aguru Ltd"

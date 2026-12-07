@@ -29,15 +29,15 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `to` | array | yes |  | To. Emails of the recipients. |
-| `from_name` | string | yes |  | Sender Name. Sender name. |
-| `from` | string | yes |  | Sender Email (From). Sender email. |
-| `bcc` | array | no |  | BCC. List of emails in bcc. |
-| `cc` | array | no |  | CC. List of emails in cc. |
-| `reply_to` | string | no |  | Reply To. Email to receive replies on (defaults to sender) |
+| `from_name` | string | no |  | Sender Name. Name shown in the inbox instead of your address. |
+| `from` | string | yes |  | Sender Email. Must be an address on a domain you verified in Resend. |
+| `to` | array | yes |  | To. |
+| `cc` | array | no |  | Cc. |
+| `bcc` | array | no |  | Bcc. |
+| `reply_to` | string | no |  | Reply To. Replies go to this address instead of the sender. |
 | `subject` | string | yes |  | Subject. |
-| `content_type` | string | yes | `"html"` | Content Type. A value the product loads from the provider, such as an id; write the value itself. |
-| `content` | string | yes |  | Content. HTML is only allowed if you selected HTML as type. |
+| `content_type` | string | yes | `"html"` | Body Type. A value the product loads from the provider, such as an id; write the value itself. |
+| `content` | string | yes |  | Body. Write HTML markup when Body Type is HTML. |
 
 Output fields:
 
@@ -51,8 +51,8 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `emails` | array | yes |  | Emails. List of emails to send (max 100). Each email is sent independently with its own recipient, subject, and body. Each item: { `from`, `to`, `subject`, `content_type`, `content`, `reply_to`?, `cc`?, `bcc`? }. |
-| `idempotency_key` | string | no |  | Idempotency Key. Optional unique key to prevent duplicate sends. Must be unique per request, expires after 24 hours, max 256 characters. |
+| `emails` | array | yes |  | Emails. Up to 100 emails, each with its own sender, recipient and body. Each item: { `from`, `to`, `subject`, `content_type`, `content`, `reply_to`?, `cc`?, `bcc`? }. |
+| `idempotency_key` | string | no |  | Deduplication Key. A repeat batch with the same key within 24 hours is not sent again. |
 
 Output fields:
 
@@ -66,7 +66,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email_id` | string | yes |  | Email ID. The ID returned when you sent the email. |
+| `email_id` | string | yes |  | Email ID. The ID returned by Send Email or List Sent Emails. |
 
 Output fields:
 
@@ -113,7 +113,7 @@ Kind: destructive, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email_id` | string | yes |  | Email ID. The ID of the scheduled email to cancel. Use "List Sent Emails" to find it. |
+| `email_id` | string | yes |  | Email ID. The ID returned by Send Email or List Sent Emails. |
 
 Output fields:
 
@@ -127,8 +127,8 @@ Kind: write, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `email_id` | string | yes |  | Email ID. The ID of the scheduled email to reschedule. Use "List Sent Emails" to find it. |
-| `scheduled_at` | string | yes |  | New Send Time. ISO 8601 date-time for when to send the email, e.g. 2024-12-01T10:00:00Z. |
+| `email_id` | string | yes |  | Email ID. The ID returned by Send Email or List Sent Emails. |
+| `scheduled_at` | string | yes |  | New Send Time. Date and time in ISO 8601 format. |
 
 Output fields:
 
@@ -146,7 +146,7 @@ Kind: write, not safe to repeat.
 | `email` | string | yes |  | Email. |
 | `first_name` | string | no |  | First Name. |
 | `last_name` | string | no |  | Last Name. |
-| `unsubscribed` | boolean | no | `false` | Unsubscribed. If true, the contact will be unsubscribed from all broadcasts. |
+| `unsubscribed` | boolean | no | `false` | Unsubscribed. Turn on to add the contact as unsubscribed from broadcasts. |
 
 Output fields:
 
@@ -231,8 +231,8 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `name` | string | yes |  | Domain Name. The domain you want to send from, e.g. mail.yourdomain.com. |
-| `region` | string | no |  | Region. AWS region for email delivery. Defaults to US East. One of `"us-east-1"`, `"eu-west-1"`, `"ap-northeast-1"`, `"sa-east-1"`. |
+| `name` | string | yes |  | Domain Name. The domain or subdomain you will send from. |
+| `region` | string | no |  | Region. Where Resend sends from. Empty uses US East. One of `"us-east-1"`, `"eu-west-1"`, `"ap-northeast-1"`, `"sa-east-1"`. |
 
 Output fields:
 
@@ -303,7 +303,7 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `name` | string | yes |  | Audience Name. A label for this audience, e.g. "Newsletter Subscribers". |
+| `name` | string | yes |  | Audience Name. |
 
 Output fields:
 
@@ -354,13 +354,13 @@ Kind: write, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `audience_id` | string | yes |  | Audience. A value the product loads from the provider, such as an id; write the value itself. |
-| `from` | string | yes |  | From. Sender address. Must be from a verified domain. Use "Name <email@yourdomain.com>" for a friendly name. |
+| `from` | string | yes |  | From. Must be on a verified domain. Use Name <email> to show a name. |
+| `reply_to` | string | no |  | Reply To. Replies go to this address instead of the sender. |
 | `subject` | string | yes |  | Subject. |
-| `name` | string | no |  | Broadcast Name. Internal label for this broadcast. Not visible to recipients. |
-| `reply_to` | string | no |  | Reply To. Email address recipients will reply to. |
-| `preview_text` | string | no |  | Preview Text. Short summary shown in email clients below the subject line. |
-| `content_type` | string | yes |  | Content Type. One of `"html"`, `"text"`. |
-| `content` | string | yes |  | Content. Email body. Use HTML markup if Content Type is HTML. |
+| `preview_text` | string | no |  | Preview Text. Shown after the subject line in most inboxes. |
+| `content_type` | string | yes |  | Body Type. One of `"text"`, `"html"`. |
+| `content` | string | yes |  | Body. Write HTML markup when Body Type is HTML. |
+| `name` | string | no |  | Broadcast Name. Only you see this name; recipients do not. |
 
 Output fields:
 
@@ -375,7 +375,7 @@ Kind: write, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `broadcast_id` | string | yes |  | Broadcast. A value the product loads from the provider, such as an id; write the value itself. |
-| `scheduled_at` | string | no |  | Schedule For. ISO 8601 date-time to schedule the send, e.g. 2024-12-01T10:00:00Z. Leave blank to send immediately. |
+| `scheduled_at` | string | no |  | Send Time. Empty sends now. ISO 8601, or plain words like in 1 hour. |
 
 Output fields:
 

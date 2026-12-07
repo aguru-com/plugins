@@ -1,6 +1,6 @@
 # Gistly
 
-YouTube Transcripts
+The Gistly API now lives at Supadata. Use the Supadata piece instead.
 
 ```yaml
 type: activepiece

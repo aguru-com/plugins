@@ -61,7 +61,8 @@ API (or the mock), a real model and real email. Read
    on an SCA reply or a plain `wait` duration lists nothing there. So when
    it is still `running` after a minute, read the history (step 3) and look
    for a started `sca`, `wait` or `hitl` block with no output; that run is
-   parked. Stop polling once it is, and when the 10 minutes are up.
+   parked. `GET /executions/:id/stakeholder-waits` lists the SCA waits
+   directly. Stop polling once it is, and when the 10 minutes are up.
 3. Read the history (`pnpm exec aguru execution show <id>`, or `GET
    /api/executions/:id/history`). Report each block in order: its input, its
    output, how long it took, and any failure. Keep long values to their
@@ -83,14 +84,14 @@ Each entry in `activeWaitPoints` names the block and signal it waits on; an
 SCA reply or a `wait` duration shows only in the history, as an unfinished
 block. Say what it waits on and what moves it:
 
-| Waiting on         | Moves it                                                     |
-| ------------------ | ------------------------------------------------------------ |
-| An SCA draft       | An operator approves it on the Approvals page                |
-| An SCA reply       | The stakeholder replies; tell the user which inbox to answer |
-| A `hitl` form      | An operator answers, or `POST /api/executions/:id/signals`   |
-| A `wait` signal    | `POST /api/executions/:id/signals` with that signal          |
-| A `wait` duration  | Time; say when it ends                                       |
-| A held `llm` block | Fix the API key or model, then Retry on the Approvals page   |
+| Waiting on         | Moves it                                                   |
+| ------------------ | ---------------------------------------------------------- |
+| An SCA draft       | An operator approves it on the Approvals page              |
+| An SCA reply       | The stakeholder replies; in the sandbox, the `e2e` skill   |
+| A `hitl` form      | An operator answers, or `POST /api/executions/:id/signals` |
+| A `wait` signal    | `POST /api/executions/:id/signals` with that signal        |
+| A `wait` duration  | Time; say when it ends                                     |
+| A held `llm` block | Fix the API key or model, then Retry on the Approvals page |
 
 Send a signal yourself only when it is a test of the workflow's own logic and
 the user agreed. Never approve a draft or answer for a person.

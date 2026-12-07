@@ -26,9 +26,9 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `url` | string | yes |  | YouTube URL. The URL of a single YouTube video. |
-| `lang` | string | no |  | Language Preference. Preferred language of the transcript. If not available, the first available language will be returned. |
-| `text` | boolean | no | `true` | Merge Text. If true, the transcript will be merged into a single text instead of timestamped chunks. |
+| `url` | string | yes |  | YouTube URL. A single video, not a playlist or channel. |
+| `lang` | string | no |  | Language. ISO 639-1 code. Falls back to the first available language. |
+| `text` | boolean | no | `true` | Merge Text. Off returns timestamped chunks instead of one block of text. |
 
 Output fields:
 

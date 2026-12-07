@@ -24,7 +24,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `values` | array | yes |  | Values. |
+| `values` | array | yes |  | Values. The numbers to average. Text like "12.5" is read as a number. |
 
 ### `calculateSum`
 
@@ -34,7 +34,7 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `values` | array | yes |  | Values. |
+| `values` | array | yes |  | Values. The numbers to add up. Text like "12.5" is read as a number. |
 
 ### `countUniques`
 
@@ -44,8 +44,8 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `values` | array | yes |  | Values. |
-| `fields` | array | no |  | Fields. |
+| `values` | array | yes |  | Values. The entries to count. Repeated entries are counted once. |
+| `fields` | array | no |  | Fields. Entries with none of these fields are counted as one. |
 
 ### `getMinMax`
 
@@ -55,4 +55,4 @@ Kind: read, safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `values` | array | yes |  | Values. |
+| `values` | array | yes |  | Values. The numbers to compare. Text like "12.5" is read as a number. |

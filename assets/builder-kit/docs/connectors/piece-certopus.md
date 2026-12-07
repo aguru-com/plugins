@@ -26,12 +26,12 @@ Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `organisation` | string | yes |  | Organisations. A value the product loads from the provider, such as an id; write the value itself. |
+| `organisation` | string | yes |  | Organisation. A value the product loads from the provider, such as an id; write the value itself. |
 | `event` | string | yes |  | Event. A value the product loads from the provider, such as an id; write the value itself. |
-| `category` | string | yes |  | Category. A value the product loads from the provider, such as an id; write the value itself. |
-| `generate` | boolean | yes | `false` | Generate. Automatically generate the crentials. |
-| `publish` | boolean | yes | `false` | Publish. Automatically publish the crentials. |
-| `email` | string | yes |  | Recipient Email. Email address of the recipient. |
+| `category` | string | yes |  | Category. Decides which recipient fields appear below. A value the product loads from the provider, such as an id; write the value itself. |
+| `generate` | boolean | no | `false` | Generate. Produce the credential in Certopus right away. |
+| `publish` | boolean | no | `false` | Publish. Make it available to the recipient right away. |
+| `email` | string | yes |  | Recipient Email. |
 | `fields` | object | yes |  | Recipient Data. An object whose fields depend on other inputs; the product shows them. |
 
 ### `custom_api_call`

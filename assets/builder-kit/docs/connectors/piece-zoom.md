@@ -267,11 +267,11 @@ Kind: write, safe to repeat.
 | `password` | string | no |  | Passcode. New passcode: up to 10 characters, letters, numbers and @ - _ * only. |
 | `auto_recording` | string | no |  | Auto Recording. One of `"local"`, `"cloud"`, `"none"`. |
 | `audio` | string | no |  | Audio. One of `"both"`, `"telephony"`, `"voip"`, `"thirdParty"`. |
-| `host_video` | boolean | no |  | Host Video. Start video when the host joins. |
-| `participant_video` | boolean | no |  | Participant Video. Start video when participants join. |
-| `join_before_host` | boolean | no |  | Join Before Host. Let participants join before the host. |
-| `mute_upon_entry` | boolean | no |  | Mute Upon Entry. Mute participants when they join. |
-| `waiting_room` | boolean | no |  | Waiting Room. Turn the waiting room on or off. |
+| `host_video` | string | no |  | Host Video. Start video when the host joins. Leave unchanged to keep the meeting's current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
+| `participant_video` | string | no |  | Participant Video. Start video when participants join. Leave unchanged to keep the meeting's current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
+| `join_before_host` | string | no |  | Join Before Host. Let participants join before the host. Leave unchanged to keep the meeting's current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
+| `mute_upon_entry` | string | no |  | Mute Upon Entry. Mute participants when they join. Leave unchanged to keep the meeting's current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
+| `waiting_room` | string | no |  | Waiting Room. Turn the waiting room on or off. Leave unchanged to keep the meeting's current setting. One of `"yes"`, `"no"`, `"unchanged"`. |
 
 Output fields:
 

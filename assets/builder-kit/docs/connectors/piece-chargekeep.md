@@ -14,10 +14,11 @@ Categories: COMMERCE, PAYMENT_PROCESSING. See [the connector list](README.md) fo
 
 ### `CUSTOM_AUTH`: Connection
 
-> Follow these instructions to get your Chargekeep API Key:
+> To get your ChargeKeep API key:
 >
-> 1. Visit the following website: https://crm.chargekeep.com/ or the beta website: https://beta.chargekeep.com
-> 2. Once on the website, locate and click on the admin to obtain your chargekeep API Key.
+> 1. Sign in to https://crm.chargekeep.com (or https://beta.chargekeep.com) with an admin account.
+> 2. Open the admin settings and find the API keys page.
+> 3. Create a key and paste it below. Pick the Base URL of the site you signed in to.
 
 | Field | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
@@ -28,7 +29,7 @@ Categories: COMMERCE, PAYMENT_PROCESSING. See [the connector list](README.md) fo
 
 ### `addOrUpdateContact`
 
-**Add or Update Contact.** Imports a contact (Lead, Client, or Partner) into the ChargeKeep/Sperse CRM, creating it or updating an existing record. When Match Existing is enabled it upserts by matching on email and full name (or the supplied Contact ID); otherwise it always creates a new record. Use to add or sync a person; requires First Name or Last Name (or Company Name if both are empty). Repeating with the same identifying input upserts the same contact rather than duplicating. Needs authentication.
+**Add or Update Contact.** Imports a contact (Lead, Client, or Partner) into the ChargeKeep/Sperse CRM, creating it or updating an existing record. When Match Existing is enabled it upserts by matching on email and full name (or the supplied Contact ID); otherwise it always creates a new record. Use to add or sync a person; requires at least one of First Name, Last Name, Company Name or an email. Repeating with the same identifying input upserts the same contact rather than duplicating. Needs authentication.
 
 Kind: write, safe to repeat.
 
@@ -36,19 +37,19 @@ Kind: write, safe to repeat.
 | --- | --- | --- | --- | --- |
 | `importType` | string | yes | `"Lead"` | Contact Type. One of `"Lead"`, `"Client"`, `"Partner"`. |
 | `matchExisting` | string | no | `true` | Match Existing Contact. If "Yes", will try to find an existing record using Email and Full Name and update it. One of `true`, `false`. |
-| `contactId` | number | no | `0` | Contact ID. Sperse Contact ID. Will be used for looking a client. |
-| `fullName` | string | no |  | Full Name. The contact's full name. |
+| `contactId` | number | no |  | Contact ID. ChargeKeep contact ID of an existing contact to update. Leave empty to match by email and name, or to create a new contact. |
+| `fullName` | string | no |  | Full Name. The contact's full name. Used to fill First Name and Last Name when both are empty. |
 | `namePrefix` | string | no |  | Prefix. The title used to address the contact. |
-| `firstName` | string | yes |  | First Name. Required if Last Name and Company Name fields are empty. |
+| `firstName` | string | no |  | First Name. Required if Last Name, Company Name and email fields are empty. |
 | `middleName` | string | no |  | Middle Name. The contact's middle name. |
-| `lastName` | string | yes |  | Last Name. Required if First Name and Company Name fields are empty. |
+| `lastName` | string | no |  | Last Name. Required if First Name, Company Name and email fields are empty. |
 | `nickName` | string | no |  | Nick Name. The contact's nick name. |
 | `nameSuffix` | string | no |  | Suffix. Additional information about the contact e.g PhD. |
 | `gender` | string | no |  | Gender. One of `"Male"`, `"Female"`. |
 | `dob` | string | no |  | Date of Birth. Valid date format YYYY-MM-DD or MM-DD-YYYY. |
 | `bankCode` | string | no |  | Bank Code. The contact's 4-letter personality code. |
 | `ssn` | string | no |  | SSN. The contact's social security number. |
-| `companyName` | string | no |  | Company Name. Name of the contact's company (This field is mandatory if the First Name and Last Name fields are empty). |
+| `companyName` | string | no |  | Company Name. Name of the contact's company. Required if First Name, Last Name and email fields are empty. |
 | `jobTitle` | string | no |  | Job Title. The contact's job title. |
 | `industry` | string | no |  | Industry. The company's industry. |
 | `workEmail1` | string | no |  | Work Email. The contact's work email. |
@@ -80,27 +81,33 @@ Kind: write, safe to repeat.
 | `refererURL` | string | no |  | Referer URL. The webpage where the contact clicked a link that sent them to your website. |
 | `entryUrl` | string | no |  | Entry URL. The first page of visit through which the contact visited your website. |
 
+Output fields:
+
+- `contactId`: Contact ID (number)
+- `leadId`: Lead ID (number)
+- `userId`: User ID (number)
+
 ### `addOrUpdateContact(extended)`
 
 **Add or Update Contact (Extended).** Imports a contact into the ChargeKeep/Sperse CRM with the full field set (driving license, military/citizenship flags, company details, tracking/UTM data, custom fields, and up to three inline subscriptions), upserting by Contact ID, Contact XREF, or email/name match. Prefer this over the basic Add or Update Contact when you need those extra fields. Can also provision a portal user and send a welcome email when Create User / Send Welcome Email are enabled (that email is a one-time side effect); otherwise repeating with the same identifying input upserts the same contact. Needs authentication.
 
-Kind: write, safe to repeat.
+Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `matchExisting` | string | no | `true` | Match Existing Contact. If "Yes", will try to find an existing record using Email and Full Name and update it. One of `true`, `false`. |
 | `overrideLists` | string | no | `false` | Override Lists. If "Yes", will override lists of contact details in update mode instead of merging them - lists, tags, emails, phones, links, addresses, photos. One of `true`, `false`. |
 | `ignoreInvalidValues` | string | no | `true` | Ignore Invalid Values. If "Yes", will save the record even if there are some validation errors. One of `true`, `false`. |
-| `contactId` | number | no | `0` | Contact ID. Sperse Contact ID. Will be used for looking a client. |
+| `contactId` | number | no |  | Contact ID. ChargeKeep contact ID of an existing contact to update. Leave empty to match by XREF, email and name, or to create a new contact. |
 | `contactXref` | string | no |  | Contact XREF. This is string external reference that can be passed during creation and then if sent again it will update the record. |
 | `importType` | string | yes | `"Lead"` | Contact Type. One of `"Lead"`, `"Client"`, `"Partner"`. |
-| `createUser` | string | no | `true` | Create User. If "Yes" then User will be created. Personal email will be used as User Name. One of `true`, `false`. |
-| `sendWelcomeEmail` | string | no | `true` | Send Welcome Email. If "Yes" then Welcome Email will be sent to the newly created user. One of `true`, `false`. |
+| `createUser` | string | no | `false` | Create User. If "Yes" then a portal user is created for the contact, using the personal email as user name. One of `true`, `false`. |
+| `sendWelcomeEmail` | string | no | `false` | Send Welcome Email. If "Yes" then a welcome email is sent to the newly created user. Only applies when Create User is "Yes". One of `true`, `false`. |
 | `userPassword` | string | no |  | User Password. If password is not passed then it will be automatically generated. |
 | `namePrefix` | string | no |  | Prefix. The title used to address the contact. |
-| `firstName` | string | yes |  | First Name. Required if Last Name and Company Name fields are empty. |
+| `firstName` | string | no |  | First Name. Required if Last Name, Company Name and email fields are empty. |
 | `middleName` | string | no |  | Middle Name. The contact's middle name. |
-| `lastName` | string | yes |  | Last Name. Required if First Name and Company Name fields are empty. |
+| `lastName` | string | no |  | Last Name. Required if First Name, Company Name and email fields are empty. |
 | `nickName` | string | no |  | Nick Name. The contact's nick name. |
 | `nameSuffix` | string | no |  | Suffix. Additional information about the contact e.g PhD. |
 | `gender` | string | no |  | Gender. One of `"Male"`, `"Female"`. |
@@ -211,7 +218,7 @@ Kind: write, safe to repeat.
 | `siteUrl` | string | no |  | Site URL. |
 | `dateCreated` | string | no |  | Date Created. Valid date format YYYY-MM-DD HH:MM:SS. |
 | `entryUrl` | string | no |  | Entry URL. The first page of visit through which the contact visited your website. |
-| `leadStageName` | string | no |  | Lead Stage Name. The first page of visit through which the contact visited your website. |
+| `leadStageName` | string | no |  | Lead Stage Name. Name of the lead pipeline stage to put the lead in. |
 | `star` | string | no |  | Star. String Value. Supports the following items: Yellow, Blue, Green, Purple, Red. Other values will be skipped. |
 | `rating` | string | no |  | Rating. This is the static array from 1 to 10. |
 | `utmSource` | string | no |  | UTM Source. |
@@ -255,40 +262,67 @@ Kind: write, safe to repeat.
 | `sub3_endDate` | string | no |  | End Date. Valid date format YYYY-MM-DD HH:MM:SS. |
 | `sub3_amount` | number | no |  | Amount. |
 
+Output fields:
+
+- `contactId`: Contact ID (number)
+- `leadId`: Lead ID (number)
+- `userId`: User ID (number)
+
 ### `addOrUpdateSubscription`
 
-**Add or Update Subscription.** Creates or updates a product subscription for a contact in the ChargeKeep/Sperse CRM. Identifies the contact by Contact ID or External Contact ID (Contact XREF) and requires a Product Code and Payment Period Type (Monthly, Annual, or LifeTime) that already exist on the product. Use to enroll or change a contact in a subscription plan; repeating the same input updates the same subscription rather than creating a duplicate. Needs authentication.
+**Add or Update Subscription.** Creates or replaces a product subscription for one contact in the ChargeKeep/Sperse CRM. Identify the contact by contactId (number) or contactXref (your external ID); give the productCode (SKU) of an existing subscription product and a paymentPeriodType that the product offers (Monthly, Annual, LifeTime, OneTime, Custom). Does not charge a card. Running it again for the same contact and product replaces that subscription (new subscription ID, start date reset) instead of adding a second one. Returns the contact ID and the resulting subscription. Needs authentication.
 
-Kind: write, safe to repeat.
+Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `contactId` | number | no | `0` | Contact ID. |
-| `productId` | number | no |  | Product ID. |
-| `contactXref` | string | no |  | External Contact ID. ContactXref have to be specified and correct to look up the correct contact. |
-| `productCode` | string | yes |  | Product Code. Product Code (Unique product identifier). ProductCode have to be specified and correct to look up the correct product. |
-| `paymentPeriodType` | string | yes | `"Monthly"` | Payment Period Type. The chosen Period Type has to be set for the Product on Sperse side. One of `"Monthly"`, `"Annual"`, `"LifeTime"`. |
+| `contactId` | number | no |  | Contact ID. ChargeKeep contact ID. Required unless External Contact ID is set. |
+| `productId` | number | no |  | Product ID. Optional. Product Code is used to find the product. |
+| `contactXref` | string | no |  | External Contact ID. Your external reference (XREF) for the contact. Required unless Contact ID is set. |
+| `productCode` | string | yes |  | Product Code. Product Code (SKU) of an existing subscription product. |
+| `paymentPeriodType` | string | yes | `"Monthly"` | Payment Period Type. The chosen Period Type has to be set for the Product on the ChargeKeep side. One of `"Monthly"`, `"Annual"`, `"LifeTime"`, `"OneTime"`, `"Custom"`. |
 | `hasRecurringBilling` | string | no | `false` | Is it Recurring Billing. One of `true`, `false`. |
+
+Output fields:
+
+- `contactId`: Contact ID (number)
+- `productCode`: Product Code
+- `paymentPeriodType`: Payment Period
+- `subscription`: Subscription
+- `subscription.subscriptionId`: Subscription ID (number)
+- `subscription.productId`: Product ID (number)
+- `subscription.productCode`: Product Code
+- `subscription.productName`: Product
+- `subscription.paymentPeriodType`: Payment Period
+- `subscription.status`: Status
+- `subscription.statusCode`: Status Code
+- `subscription.startDate`: Start Date (datetime)
+- `subscription.endDate`: End Date (datetime)
+- `subscription.trialEndDate`: Trial End Date (datetime)
+- `subscription.fee`: Fee (number)
+- `subscription.currencyId`: Currency
+- `subscription.cancellationDate`: Cancellation Date (datetime)
+- `detailsError`: Details Error
 
 ### `createInvoice`
 
-**Create Invoice.** Imports an invoice into the ChargeKeep/Sperse CRM for a contact (identified by Contact ID or External Contact ID), with billing/shipping addresses, a single line item, and an optional transaction record. Use to record or bill an invoice; requires an Invoice No., status, currency, date, due date, a description, line quantity, and a transaction date. Because the import is keyed on the Invoice No., reusing the same number updates that invoice rather than creating a duplicate; set Historical Data to true when recording a past (non-live) transaction. Needs authentication.
+**Create Invoice.** Imports an invoice into the ChargeKeep/Sperse CRM for a contact (identified by Contact ID or External Contact ID), with billing/shipping addresses, a single line item, and an optional transaction record. Use to record or bill an invoice; requires an Invoice No., status, currency, due date, a description and a line quantity. A payment transaction is recorded only when Amount is set. Because the import is keyed on the Invoice No., reusing the same number updates that invoice rather than creating a duplicate; set Historical Data to true when recording a past (non-live) transaction. Needs authentication.
 
-Kind: write, safe to repeat.
+Kind: write, not safe to repeat.
 
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `contactId` | number | no | `0` | Contact ID. Sperse Contact ID. Will be used for looking a client. |
-| `contactXref` | string | no |  | External Contact ID. External Contact Reference (ID) . Will be used for looking a client. |
+| `contactId` | number | no |  | Contact ID. ChargeKeep contact ID. Required unless External Contact ID is set. |
+| `contactXref` | string | no |  | External Contact ID. Your external reference (XREF) for the contact. Required unless Contact ID is set. |
 | `status` | string | yes | `"Draft"` | Status. One of `"Draft"`, `"Final"`, `"Paid"`, `"Sent"`. |
-| `invoiceNo` | number | yes | `0` | Invoice No.. |
-| `date` | ISO date-time string | yes | `"2026-12-03T18:52:06.455Z"` | Date of the Invoice. should be like this: 2024-06-11T11:11:41Z. |
+| `invoiceNo` | string | yes |  | Invoice No.. Unique invoice number, e.g. INV-1001. Reusing a number updates that invoice. |
+| `date` | ISO date-time string | no |  | Date of the Invoice. Defaults to now. Format: 2024-06-11T11:11:41Z. |
 | `dueDate` | ISO date-time string | yes |  | Due Date of the Invoice. should be like this: 2024-06-11T11:11:41Z. |
-| `currencyId` | string | yes | `"USD"` | Currency Id. One of `"USD"`, `"JPY"`, `"IND"`, `"EUR"`, `"GBP"`, `"AUD"`, `"CAD"`, `"CHF"`, `"CNY"`, `"SEK"`, `"NZD"`. |
-| `grandTotal` | number | no | `0` | Grand Total. |
-| `discountTotal` | number | no | `0` | Discount Total. |
-| `shippingTotal` | number | no | `0` | Shipping Total. |
-| `taxTotal` | number | no | `0` | Tax Total. |
+| `currencyId` | string | yes | `"USD"` | Currency Id. One of `"USD"`, `"JPY"`, `"INR"`, `"EUR"`, `"GBP"`, `"AUD"`, `"CAD"`, `"CHF"`, `"CNY"`, `"SEK"`, `"NZD"`. |
+| `grandTotal` | number | no |  | Grand Total. Defaults to the line total plus shipping and tax, minus discount. |
+| `discountTotal` | number | no |  | Discount Total. |
+| `shippingTotal` | number | no |  | Shipping Total. |
+| `taxTotal` | number | no |  | Tax Total. |
 | `bCompany` | string | no |  | Billing Company. |
 | `bFirstName` | string | no |  | First Name. |
 | `bLastName` | string | no |  | Last Name. |
@@ -315,24 +349,52 @@ Kind: write, safe to repeat.
 | `sAddress2` | string | no |  | Shipping Address 2. |
 | `note` | string | no |  | Invoice Note. |
 | `invoiceDescription` | string | yes |  | Invoice Description. |
-| `quantity` | number | yes | `0` | Quantity. |
-| `rate` | number | no | `0` | Rate. |
-| `itemTotal` | number | no | `0` | Total Item Price. |
-| `commissionableAmount` | number | no | `0` | Commissionable Amount. |
+| `quantity` | number | yes | `1` | Quantity. |
+| `rate` | number | no |  | Rate. |
+| `itemTotal` | number | no |  | Total Item Price. |
+| `commissionableAmount` | number | no |  | Commissionable Amount. |
 | `unitId` | string | no | `"Unit"` | Unit Id. One of `"Unit"`, `"Day"`, `"Month"`, `"Year"`, `"Hour"`, `"Kilogram"`, `"Zone"`, `"Package"`, `"Pound"`, `"Piece"`, `"Feet"`, `"Custom"`. |
 | `productCode` | string | no |  | Product Code. Product Code. We will look up the product. |
 | `itemDescription` | string | no |  | Description. |
-| `sortOrder` | number | no | `0` | Sort Order. |
-| `transactionDate` | ISO date-time string | yes | `"2026-12-03T18:52:06.455Z"` | Transaction Date. should be like this: 2024-06-11T11:11:41Z. |
+| `sortOrder` | number | no |  | Sort Order. |
+| `transactionDate` | ISO date-time string | no |  | Transaction Date. Date of the payment. Defaults to now. Only used when Amount is set. |
 | `transactionDescription` | string | no |  | Transaction Description. |
-| `amount` | number | no | `0` | Amount. |
+| `amount` | number | no |  | Amount. Payment amount. Leave empty to create the invoice without recording a payment. |
 | `gatewayName` | string | no |  | Gateway Name. |
 | `gatewayTransactionId` | string | no |  | Gateway Transaction Id. |
-| `historicalData` | string | yes | `false` | Historical Data. Pass true if this is not actual transaction. Should be False by default. One of `true`, `false`. |
+| `historicalData` | string | no | `false` | Historical Data. Pass true if the payment is not an actual transaction (historical record). Only used when Amount is set. One of `true`, `false`. |
+
+Output fields:
+
+- `invoiceId`: Invoice ID (number)
+- `number`: Invoice No.
+- `status`: Status
+- `orderNumber`: Order Number
+- `contactName`: Contact
+- `date`: Date (datetime)
+- `dueDate`: Due Date (datetime)
+- `currencyId`: Currency
+- `grandTotal`: Grand Total (number)
+- `discountTotal`: Discount Total (number)
+- `shippingTotal`: Shipping Total (number)
+- `taxTotal`: Tax Total (number)
+- `description`: Description
+- `note`: Note
+- `lines`: Lines
+- `lines[].id`: Line ID (number)
+- `lines[].productId`: Product ID (number)
+- `lines[].productCode`: Product Code
+- `lines[].productName`: Product
+- `lines[].description`: Description
+- `lines[].quantity`: Quantity (number)
+- `lines[].rate`: Rate (number)
+- `lines[].total`: Total (number)
+- `lines[].unitId`: Unit
+- `detailsError`: Details Error
 
 ### `createProduct`
 
-**Create Product.** Imports a product (General, Event, Subscription, or Digital) into the ChargeKeep/Sperse CRM along with a subscription/pricing option. Use to add a sellable product or plan; requires a product Type, Name, and SKU (the unique product Code), with price/unit/payment-cycle fields needed depending on the type. Because the import is keyed on the SKU, reusing the same code updates that product rather than creating a duplicate. Needs authentication.
+**Create Product.** Creates or updates a product in the ChargeKeep/Sperse CRM with one price option. Requires productType (General, Event, Subscription, Digital), name and SKU (code, the upsert key). General/Event/Digital products take price and unit (one-time price). Subscription products take the subscription fee and payment cycle (Monthly, Annual, LifeTime, OneTime, Custom), plus optional signup fee, cycles, trial days and grace period. Reusing the same SKU updates that product and replaces its price option. Returns the product with its price options. Needs authentication.
 
 Kind: write, safe to repeat.
 
@@ -345,21 +407,44 @@ Kind: write, safe to repeat.
 | `descriptionHTML` | string | no |  | Description HTML. Javascript and media tags are not allowed. |
 | `logoURL` | string | no |  | Logo Url. |
 | `groupName` | string | no |  | Group Name. |
-| `price` | number | no | `0` | Price. Required for General , Digital and Event Product Type. |
-| `currencyId` | string | no | `"USD"` | Currency Id. One of `"USD"`, `"JPY"`, `"IND"`, `"EUR"`, `"GBP"`, `"AUD"`, `"CAD"`, `"CHF"`, `"CNY"`, `"SEK"`, `"NZD"`. |
-| `unit` | string | no | `"Day"` | Unit. Required for General and Digital Product Type. One of `"Day"`, `"Feet"`, `"Hour"`, `"Kilogram"`, `"Pound"`, `"Month"`, `"Package"`, `"Piece"`, `"Unit"`, `"Year"`, `"Zone"`, `"Custom"`. |
-| `frequency` | string | no | `"Monthly"` | Payment Cycle. Required for General and Digital Product Type. One of `"Monthly"`, `"Annual"`, `"LifeTime"`, `"OneTime"`, `"Custom"`. |
-| `fee` | number | no | `0` | Subscription fee. |
-| `cycles` | number | no | `0` | No of cycles. Required for all except LifeTime or OneTime plan. |
-| `signupFee` | number | no | `0` | Signup fee. Required for all except LifeTime or OneTime plan. |
-| `customPeriodType` | string | no | `"Days"` | Custom Period Type. Required for Custom or OneTime Plan. One of `"Days"`, `"Weeks"`, `"Months"`, `"Years"`. |
-| `customPeriodCount` | number | no | `0` | Custom No of Period. Required for Custom or OneTime Plan. |
-| `trialDayCount` | number | no | `0` | Custom No of Period. Required for OneTime plan. |
-| `gracePeriodDayCount` | number | no | `0` | Grace Period Count. |
+| `price` | number | no |  | Price. One-time price. Required for General, Digital and Event products. |
+| `currencyId` | string | no | `"USD"` | Currency Id. One of `"USD"`, `"JPY"`, `"INR"`, `"EUR"`, `"GBP"`, `"AUD"`, `"CAD"`, `"CHF"`, `"CNY"`, `"SEK"`, `"NZD"`. |
+| `unit` | string | no |  | Unit. Price unit for General, Digital and Event products. Defaults to Unit. One of `"Day"`, `"Feet"`, `"Hour"`, `"Kilogram"`, `"Pound"`, `"Month"`, `"Package"`, `"Piece"`, `"Unit"`, `"Year"`, `"Zone"`, `"Custom"`. |
+| `frequency` | string | no |  | Payment Cycle. Payment cycle for Subscription products. Defaults to Monthly. One of `"Monthly"`, `"Annual"`, `"LifeTime"`, `"OneTime"`, `"Custom"`. |
+| `fee` | number | no |  | Subscription fee. Fee per cycle. Required for Subscription products. |
+| `cycles` | number | no |  | No of cycles. Number of billing cycles (Subscription products). Leave empty for no limit. |
+| `signupFee` | number | no |  | Signup fee. One-time signup fee (Subscription products). |
+| `customPeriodType` | string | no |  | Custom Period Type. Period type when the Payment Cycle is Custom. One of `"Days"`, `"Weeks"`, `"Months"`, `"Years"`. |
+| `customPeriodCount` | number | no |  | Custom No of Period. Number of periods when the Payment Cycle is Custom or OneTime. |
+| `trialDayCount` | number | no |  | Trial Days. Free trial length in days (Subscription products). |
+| `gracePeriodDayCount` | number | no |  | Grace Period Count. Grace period in days after a missed payment (Subscription products). |
+
+Output fields:
+
+- `productId`: Product ID (number)
+- `code`: SKU
+- `name`: Name
+- `type`: Type
+- `description`: Description
+- `currencyId`: Currency
+- `isArchived`: Archived (boolean)
+- `priceOptions`: Price Options
+- `priceOptions[].id`: Price Option ID (number)
+- `priceOptions[].type`: Type
+- `priceOptions[].frequency`: Payment Cycle
+- `priceOptions[].unit`: Unit
+- `priceOptions[].fee`: Price (number)
+- `priceOptions[].signupFee`: Signup Fee (number)
+- `priceOptions[].cycles`: Cycles (number)
+- `priceOptions[].trialDayCount`: Trial Days (number)
+- `priceOptions[].customPeriodCount`: Custom Period Count (number)
+- `priceOptions[].customPeriodType`: Custom Period Type
+- `priceOptions[].gracePeriodDayCount`: Grace Period Days (number)
+- `detailsError`: Details Error
 
 ### `getContactDetails`
 
-**Get Contact Details.** Looks up and returns a single contact record from the ChargeKeep/Sperse CRM. Identify the contact by any of Contact ID, Contact Xref, Affiliate Code, User ID, or User Email (all optional, so pass whichever identifier you have). Use to fetch contact details before acting on them; read-only and safe to repeat. Needs authentication.
+**Get Contact Details.** Looks up and returns one contact record from the ChargeKeep/Sperse CRM: name parts, contact group, emails, phones, addresses, tags, lists, XREFs and custom fields. Pass at least one identifier: Contact ID, Contact Xref, Affiliate Code, User ID (portal user, not contact) or User Email. Use Search Contacts first when you only have a name. Read-only and safe to repeat. Needs authentication.
 
 Kind: read, safe to repeat.
 
@@ -370,3 +455,239 @@ Kind: read, safe to repeat.
 | `affiliateCode` | string | no |  | Affiliate Code. |
 | `userId` | number | no |  | User Id. Id of the logged in user (not contact id) |
 | `userEmail` | string | no |  | User Email. Email of the logged in user. |
+
+Output fields:
+
+- `id`: Contact ID (number)
+- `typeId`: Type Code
+- `fullName`: Full Name
+- `namePrefix`: Prefix
+- `firstName`: First Name
+- `middleName`: Middle Name
+- `lastName`: Last Name
+- `nameSuffix`: Suffix
+- `nickName`: Nick Name
+- `gender`: Gender
+- `dob`: Date of Birth (date)
+- `timeZone`: Time Zone
+- `userId`: User ID (number)
+- `contactDate`: Created (datetime)
+- `primaryEmail`: Primary Email (email)
+- `primaryPhone`: Primary Phone
+- `emails`: Emails
+- `emails[].id`: Email ID (number)
+- `emails[].emailAddress`: Email (email)
+- `emails[].usageTypeId`: Usage Type
+- `emails[].isActive`: Active (boolean)
+- `emails[].isConfirmed`: Confirmed (boolean)
+- `phones`: Phones
+- `phones[].id`: Phone ID (number)
+- `phones[].phoneNumber`: Phone
+- `phones[].phoneExtension`: Extension
+- `phones[].usageTypeId`: Usage Type
+- `phones[].isActive`: Active (boolean)
+- `phones[].isConfirmed`: Confirmed (boolean)
+- `addresses`: Addresses
+- `addresses[].id`: Address ID (number)
+- `addresses[].usageTypeId`: Usage Type
+- `addresses[].streetAddress`: Street
+- `addresses[].neighborhood`: Neighborhood
+- `addresses[].city`: City
+- `addresses[].stateId`: State Code
+- `addresses[].stateName`: State
+- `addresses[].zip`: Zip
+- `addresses[].countryId`: Country Code
+- `addresses[].countryName`: Country
+- `addresses[].isActive`: Active (boolean)
+- `tags`: Tags
+- `lists`: Lists
+- `contactXrefs`: XREFs
+- `contactAffiliateCodes`: Affiliate Codes
+- `affiliateContactId`: Affiliate Contact ID (number)
+- `affiliateContactFullName`: Affiliate Contact
+- `organization`: Organization
+- `customField1`: Custom Field 1
+- `customField2`: Custom Field 2
+- `customField3`: Custom Field 3
+- `customField4`: Custom Field 4
+- `customField5`: Custom Field 5
+
+### `upsert_contact`
+
+**Create or Update Contact.** Creates or updates one contact in ChargeKeep/Sperse CRM (import). contactType is Lead (default), Client or Partner. To update a known contact pass contactId or contactXref; otherwise matchExisting (default true) matches on email and name, and a new contact is created when nothing matches. Needs at least one of firstName, lastName, companyName or email. Empty fields are not sent, so they never clear existing values. Does not create a portal user or send any email. Returns contactId and leadId. Needs authentication.
+
+Kind: write, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `contactType` | string | no |  | Contact Type. Lead, Client or Partner. Defaults to Lead. |
+| `contactId` | string | no |  | Contact ID. ID of an existing contact to update. |
+| `contactXref` | string | no |  | Contact XREF. Your external ID for the contact; sending it again updates the same contact. |
+| `matchExisting` | boolean | no | `true` | Match Existing. Match an existing contact by email and name. Defaults to true. |
+| `firstName` | string | no |  | First Name. |
+| `lastName` | string | no |  | Last Name. |
+| `email` | string | no |  | Email. Personal email. |
+| `workEmail` | string | no |  | Work Email. |
+| `mobilePhone` | string | no |  | Mobile Phone. |
+| `workPhone` | string | no |  | Work Phone. |
+| `companyName` | string | no |  | Company Name. |
+| `jobTitle` | string | no |  | Job Title. |
+| `street` | string | no |  | Street. |
+| `city` | string | no |  | City. |
+| `stateId` | string | no |  | State Code. e.g. TX. |
+| `zip` | string | no |  | Zip. |
+| `countryId` | string | no |  | Country Code. ISO 3166-1 alpha-2, e.g. US. |
+| `website` | string | no |  | Website. |
+| `notes` | string | no |  | Notes. |
+| `assignedUser` | string | no |  | Assigned User. Email of the ChargeKeep user to assign. |
+| `leadSource` | string | no |  | Source Code. |
+| `affiliateCode` | string | no |  | Affiliate Code. |
+| `customFields` | JSON | no |  | Custom Fields. Object with keys customField1 to customField5. |
+
+Output fields:
+
+- `contactId`: Contact ID (number)
+- `leadId`: Lead ID (number)
+- `userId`: User ID (number)
+
+### `create_invoice`
+
+**Create or Update Invoice.** Creates or updates one invoice in ChargeKeep/Sperse CRM for a contact (contactId or contactXref). invoiceNumber is the upsert key: reusing it overwrites that invoice. status is Draft (default), Final, Sent or Paid; setting it does not email the customer. lines is a JSON array of {productCode?, description?, quantity, rate?, total?, unitId?}; total defaults to quantity x rate, unitId to Unit, and grandTotal to the line sum plus shipping and tax minus discount. A payment is recorded only when paymentAmount is given, so retrying with a payment can record it twice. Dates are ISO 8601; date defaults to now. Returns the saved invoice with its lines. Needs authentication.
+
+Kind: write, not safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `contactId` | string | no |  | Contact ID. |
+| `contactXref` | string | no |  | Contact XREF. |
+| `invoiceNumber` | string | yes |  | Invoice Number. |
+| `status` | string | no |  | Status. Draft, Final, Sent or Paid. Defaults to Draft. |
+| `currencyId` | string | no |  | Currency. ISO 4217 code. Defaults to USD. |
+| `date` | string | no |  | Invoice Date. ISO 8601. Defaults to now. |
+| `dueDate` | string | yes |  | Due Date. ISO 8601. |
+| `description` | string | yes |  | Description. |
+| `note` | string | no |  | Note. |
+| `lines` | JSON | yes |  | Lines. Array of {productCode, description, quantity, rate, total, unitId}. |
+| `grandTotal` | number | no |  | Grand Total. Defaults to the sum of line totals plus shipping and tax, minus discount. |
+| `discountTotal` | number | no |  | Discount Total. |
+| `shippingTotal` | number | no |  | Shipping Total. |
+| `taxTotal` | number | no |  | Tax Total. |
+| `paymentAmount` | number | no |  | Payment Amount. Records a payment of this amount on the invoice. |
+| `paymentDate` | string | no |  | Payment Date. ISO 8601. Defaults to now. |
+| `paymentGatewayName` | string | no |  | Payment Gateway Name. |
+| `paymentGatewayTransactionId` | string | no |  | Payment Gateway Transaction ID. |
+| `historicalPayment` | string | no |  | Historical Payment. yes when the payment is a past record, not a live transaction. Defaults to no. One of `"yes"`, `"no"`. |
+
+Output fields:
+
+- `invoiceId`: Invoice ID (number)
+- `number`: Invoice No.
+- `status`: Status
+- `orderNumber`: Order Number
+- `contactName`: Contact
+- `date`: Date (datetime)
+- `dueDate`: Due Date (datetime)
+- `currencyId`: Currency
+- `grandTotal`: Grand Total (number)
+- `discountTotal`: Discount Total (number)
+- `shippingTotal`: Shipping Total (number)
+- `taxTotal`: Tax Total (number)
+- `description`: Description
+- `note`: Note
+- `lines`: Lines
+- `lines[].id`: Line ID (number)
+- `lines[].productId`: Product ID (number)
+- `lines[].productCode`: Product Code
+- `lines[].productName`: Product
+- `lines[].description`: Description
+- `lines[].quantity`: Quantity (number)
+- `lines[].rate`: Rate (number)
+- `lines[].total`: Total (number)
+- `lines[].unitId`: Unit
+- `detailsError`: Details Error
+
+### `search_contacts`
+
+**Search Contacts.** Searches ChargeKeep/Sperse CRM contacts by a phrase (name, email or phone fragment) and returns up to limit matches (default 20, max 100) with contactId, name, email and city. Not paginated: when mayHaveMore is true, use a more specific phrase. Use Get Contact Details with the contactId for the full record. Read-only. Needs authentication.
+
+Kind: search, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `phrase` | string | yes |  | Search Phrase. |
+| `limit` | number | no |  | Limit. Default 20, max 100. |
+
+Output fields:
+
+- `items`: Contacts
+- `items[].contactId`: Contact ID (number)
+- `items[].name`: Name
+- `items[].email`: Email (email)
+- `items[].userId`: User ID (number)
+- `items[].city`: City
+- `items[].stateName`: State
+- `items[].country`: Country
+- `count`: Count (number)
+- `mayHaveMore`: May Have More (boolean)
+
+### `list_products`
+
+**Find Products.** Lists ChargeKeep/Sperse CRM products whose name or SKU matches an optional phrase, up to limit (default 20, max 100), with productId, SKU (code), type and payment options (priceOptionId, unit, price). Leave phrase empty to list products. Not paginated: when mayHaveMore is true, use a more specific phrase. Use the SKU as productCode in invoices and subscriptions. Read-only. Needs authentication.
+
+Kind: search, safe to repeat.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `phrase` | string | no |  | Search Phrase. |
+| `limit` | number | no |  | Limit. Default 20, max 100. |
+
+Output fields:
+
+- `items`: Products
+- `items[].productId`: Product ID (number)
+- `items[].code`: SKU
+- `items[].name`: Name
+- `items[].type`: Type
+- `items[].description`: Description
+- `items[].paymentOptions`: Payment Options
+- `items[].paymentOptions[].priceOptionId`: Price Option ID (number)
+- `items[].paymentOptions[].type`: Type
+- `items[].paymentOptions[].unitId`: Unit ID
+- `items[].paymentOptions[].unitName`: Unit
+- `items[].paymentOptions[].price`: Price (number)
+- `count`: Count (number)
+- `mayHaveMore`: May Have More (boolean)
+
+### `list_contact_groups`
+
+**List Contact Groups.** Lists the contact groups configured in ChargeKeep/Sperse CRM as {id, name} pairs (e.g. C Client, P Partner, V Vendor). Read-only. Needs authentication.
+
+Kind: search, safe to repeat.
+
+No inputs.
+
+Output fields:
+
+- `items`: Contact Groups
+- `items[].id`: Group Code
+- `items[].name`: Name
+- `count`: Count (number)
+
+### `custom_api_call`
+
+**Custom API Call.** Make a custom API call to a specific endpoint. Needs authentication.
+
+Kind: write.
+
+| Input | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `url` | object | yes |  | . An object whose fields depend on other inputs; the product shows them. |
+| `method` | string | yes | `"GET"` | Method. One of `"GET"`, `"POST"`, `"PATCH"`, `"PUT"`, `"DELETE"`, `"HEAD"`. |
+| `headers` | object | no |  | Headers. Authorization headers are injected automatically from your connection. |
+| `queryParams` | object | no |  | Query Parameters. Appended to the URL as ?key=value. |
+| `body_type` | string | no | `"none"` | Body Type. A value the product loads from the provider, such as an id; write the value itself. |
+| `body` | object | no |  | Body. An object whose fields depend on other inputs; the product shows them. |
+| `response_is_binary` | boolean | no | `false` | Response is Binary. Enable for files like PDFs, images, etc. |
+| `failsafe` | boolean | no |  | Return Error as Output. On a failed request, output the error instead of failing the step. |
+| `timeout` | number | no |  | Timeout. Seconds to wait for a response. Empty: up to the flow limit (10 min). |
+| `followRedirects` | boolean | no | `false` | Follow redirects. Follow 3xx redirects instead of returning them as the response. |
