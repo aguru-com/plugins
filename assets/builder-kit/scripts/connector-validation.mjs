@@ -13,7 +13,7 @@ import { literalText } from './template-span.mjs';
 
                                                                  
 
-function isRecord(value         )                                   {
+export function isRecord(value         )                                   {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 

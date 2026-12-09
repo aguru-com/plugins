@@ -1,0 +1,176 @@
+{
+  "path": "/sandbox-testing/e2e/preflight",
+  "method": "get",
+  "params": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "installationId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "workflow": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      }
+    },
+    "required": [
+      "installationId",
+      "workflow"
+    ]
+  },
+  "response": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "data": {
+        "type": "object",
+        "properties": {
+          "orgId": {
+            "type": "string"
+          },
+          "installationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "workflow": {
+            "type": "string"
+          },
+          "projectVersionSha": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "projectVersionNumber": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "definitionsDigest": {
+            "type": "string"
+          },
+          "sca": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "connector": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "sender": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "model": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "requireOutboundApproval": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "connector",
+                  "sender",
+                  "model",
+                  "requireOutboundApproval"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recipients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "workflow": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "workflow",
+                "path",
+                "address"
+              ]
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "blocked",
+                    "needs-confirmation"
+                  ]
+                },
+                "message": {
+                  "type": "string"
+                },
+                "workflow": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "message"
+              ]
+            }
+          }
+        },
+        "required": [
+          "orgId",
+          "installationId",
+          "projectId",
+          "workflow",
+          "projectVersionSha",
+          "projectVersionNumber",
+          "definitionsDigest",
+          "sca",
+          "recipients",
+          "findings"
+        ]
+      }
+    },
+    "required": [
+      "data"
+    ]
+  }
+}

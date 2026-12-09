@@ -1,6 +1,6 @@
 ---
 name: e2e
-description: Test an Aguru workflow end to end in the sandbox organization, playing every stakeholder it talks to with generated replies and documents. Required after any change to what a workflow does; use when a workflow is built or changed, or when the user asks to test it end to end.
+description: Prepare or run a repeatable end-to-end test of an Aguru workflow in the sandbox organization, including deployed workflows with no local source. Required after any change to what a workflow does; use when a workflow is built or changed, or when the user asks to test it end to end.
 ---
 
 Resolve the Aguru workspace before following this procedure. It is the folder
@@ -25,6 +25,50 @@ changes it. Whatever the run turns up mid-test is a finding to report, not
 something to patch around: never edit the YAML to make a run pass, then call
 the test passed.
 
+## Read the workflow and save its test procedure
+
+For an existing deployment, discover the project and read the complete bundle
+with Aguru Authoring's `get_project_bundle`, including all pages. Trace the
+selected entry point through its called workflows and connectors before
+choosing the test inputs and expected effects. A workflow name or summary
+alone is insufficient.
+
+Reuse the project's E2E skill if it covers the selected path. Otherwise, when
+testing a deployed workflow from a fresh workspace, create a workflow-specific
+`SKILL.md` and scenario alongside any reusable helpers. Read
+`docs/e2e.md#workflow-specific-skills` for what to derive from the bundle and
+what to confirm with the user. Save the procedure even if execution is blocked,
+and mark the missing setup explicitly.
+
+## Agree on the scenario
+
+Use the scenario the user named or an applicable fixture. If neither tells
+you what to exercise, ask which path and outcome they want to see. Offer
+options based on the deployed workflow when you can identify them.
+
+If the scenario depends on a third-party system and the setup is unclear,
+ask how to access its test environment and how to find, create or reset test
+data. Check for an available sandbox connector or a setup workflow first.
+For a renewal, ask which path to exercise and how to prepare a test event in
+the partner's sandbox. Ask for specific record IDs only if they are
+still needed after choosing how to prepare the data. Use configured
+credentials or a sign-in flow and keep secrets out of chat.
+
+Ask these planning questions even if the Aguru preflight or a missing client
+capability blocks execution. Use the answers the user already gave you.
+
+## Make partner setup repeatable
+
+When a scenario needs to prepare, reset or verify third-party data, reuse an
+existing helper or setup/verify workflow. If none fits and the user has shown
+how to access the test system, write a small reusable script alongside the
+scenario when the client has a writable workspace. An empty workspace is enough.
+Record the command and its inputs in the scenario's notes so the next run can
+reuse it. Read credentials from the configured connector or environment.
+Require an explicit test target and record scope, fail before writes if they
+cannot be verified, and make repeated setup safe for those records. See
+`docs/e2e.md#partner-data-setup-and-verify-workflows`.
+
 ## Before starting
 
 1. **Key.** Use `AGURU_API_KEY` from `.env`. If there is none, issue one with
@@ -32,31 +76,37 @@ the test passed.
    or ask the user to create one (`docs/e2e.md#the-key`). Save it to `.env`;
    never print it. The MCP connection and this key are separate credentials:
    a sandbox MCP connection proves nothing about the key.
-2. **Sandbox preflight.** With the same `AGURU_API_URL` and `AGURU_API_KEY`
-   that deploy and start will use, `GET /sandbox-testing/organization`
-   (`docs/e2e.md#sandbox-preflight`). Continue only on `isSandbox: true`;
-   anything else means stop and tell the user. Run it every time, also when
-   reusing a key, and before anything is deployed or started.
-3. **SCA ready.** Ask the user to confirm, in the sandbox's SCA settings, an
-   email connector with a sender address, a model, and outbound approval off
-   (`docs/e2e.md#sca-settings`). No special test connector is needed.
-4. **Deploy** the current folder (the `deploy` skill), so the run uses what
-   you are testing.
-5. **Scenarios.** One per ending of each use case the change touches, in
-   `<project>/e2e/`. Write any that are missing (format in `docs/e2e.md`),
-   with `.test` addresses for every stakeholder. For a staged workflow,
-   include one hold-and-resume and one correction loop.
-6. **Stakeholders start clean.** For each scenario address,
+2. **Select the definition.** Use the current deployment to test a deployed
+   workflow. For authorized local changes, first verify
+   `GET /sandbox-testing/organization` returns `data.isSandbox: true` for the
+   deploy key, then deploy the changes with the `deploy` skill.
+3. **Save the scenarios.** For workflow changes, write one scenario per ending
+   of each affected use case in `<project>/e2e/`. For a test of the current
+   deployment, save at least the selected scenario. Use `.test` addresses for
+   every stakeholder. For a staged workflow, include one hold-and-resume and
+   one correction loop. See the format in `docs/e2e.md`.
+4. **Run preflight.** Use
+   `pnpm e2e preflight <scenario.e2e.yaml> --installation <installation-uuid>`
+   with the same API URL and key that the run will use. Resolve blockers and
+   confirm runtime recipients, approvals, and the partner test account where
+   reported. Stop if readiness cannot be verified. See
+   `docs/e2e.md#sandbox-preflight`.
+5. **Review SCA and partner settings.** Use the report and the user's scenario
+   setup to finish the checks in `docs/e2e.md#sca-settings`. If approval is
+   needed, arrange an operator to review the exact draft.
+6. **Partner data.** If the scenario writes to the integration partner or
+   has a `setup` workflow, confirm with the user that the project's
+   installation points at the partner's test environment and test account,
+   and that the scenario's records are test data
+   (`docs/e2e.md#partner-data-setup-and-verify-workflows`). Confirm the scope
+   of any partner reset before doing it. Without those confirmations, do
+   not start.
+7. **Stakeholders start clean.** For each scenario address,
    `POST /sandbox-testing/stakeholders/reset` with `{ "email": ... }`, so an
    earlier test's replies cannot answer this one. A 409 names runs still
    waiting on that stakeholder: show the user and ask before cancelling any.
-7. **Partner data.** If the scenario writes to the integration partner or
-   has a `setup` workflow, ask the user to confirm that the project's
-   installation points at the partner's test environment and test account,
-   and that the scenario's records are test data
-   (`docs/e2e.md#partner-data-setup-and-verify-workflows`). Without that yes,
-   do not start. Then start the `setup` workflow, if any, and wait for it to
-   complete.
+8. **Prepare the test records.** Run the agreed setup helper or workflow, if
+   any, and wait for it to finish before starting the scenario.
 
 Say what you expect before you start: the path, each stakeholder exchange,
 and the result.
@@ -103,7 +153,7 @@ When the run ends:
 
 1. Compare status, result and the path through the blocks with `expect`,
    and check each `checks` line against the history and messages.
-2. Start the scenario's `verify` workflow, if any, and compare what it
+2. Run the scenario's verify script or `verify` workflow, if any, and compare what it
    returns with what the run should have written.
 3. Report per scenario: passed or failed, each check with its evidence
    (execution id, the block, the value), every reply and document you sent,

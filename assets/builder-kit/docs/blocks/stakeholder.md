@@ -2,7 +2,7 @@
 
 Records a stakeholder-facing business event on a case: the
 case ledger event, current case facts and recipient grants in one transaction.
-The `block:stakeholder` marker records the committed result, with the ref under `case`. Concepts, audiences, access
+The `block:case` output marker records the committed result, with the ref under `case` and `ref`. Concepts, audiences, access
 and writing guidance: the [cases guide](../cases.md).
 
 ```yaml
@@ -47,17 +47,19 @@ and writing guidance: the [cases guide](../cases.md).
 
 **`stakeholder`** is the deprecated spelling of `case`, with the ref under
 `case` instead of `ref`. It stays accepted, since a tagged version of a
-GitHub project may still hold it, and runs identically: both record the same
-marker, with the ref as `case`. A `case` block's `out` carries the ref as both
-`ref` and `case`; a `stakeholder` block's as `case` only.
+GitHub project may still hold it, and runs identically, except that a `case`
+block records `block:case` markers and a `stakeholder` block
+`block:stakeholder`. Both carry the ref in output and `out` as `ref` and
+`case`.
 
 **`to`.** Email entries are resolved to stable party ids by the block's own
-trusted activity before the marker is recorded, so the marker and `out` carry
-only ids; no `http` call is needed (the resolve endpoint is internal-only).
-Address by email at case open, then read the ids off that emit's `out` and
-thread them. Empty recipients are dropped; an emit addressing nobody records
-nothing. `role` is a role key the definition declares; support shows its
-label, the portal strips it, and the first role per party wins.
+trusted activity, so the output marker and `out` carry only ids; no `http`
+call is needed (the resolve endpoint is internal-only). Address by email at
+case open, then read the ids off that emit's `out` and thread them. Empty
+recipients are dropped; an emit left addressing nobody fails, so guard an
+optional party with `if`. `role` is a role key the definition
+declares; support shows its label, the portal strips it, and the first role
+per party wins.
 
 **`status` and `next`.** A case-opening update requires non-empty `status`.
 Later updates can omit it to add a timeline row without changing the case's
@@ -96,7 +98,7 @@ at resolve time rather than at projection.
 
 ## Output
 
-The deprecated spelling of `case`; the recorded event carries the case ref under `case` only.
+The deprecated spelling of `case`, with the same output.
 
 ## On failure
 
