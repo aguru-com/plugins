@@ -141,10 +141,10 @@ the [YAML reference](yaml.md)).
 A party is a backend record per organization and email address with an
 opaque, stable id; the same email resolves to the same party across every
 case and workflow in the organization. The block resolves emails to ids
-through a trusted engine activity, so the marker and `out` carry only ids.
-The address is still recorded once, as that activity's input, so an
-email-addressed update is not history-free; the indirection stops every later
-marker and output copying it.
+through a trusted engine activity, so the output marker and `out` carry only
+ids. The address is still recorded in the block's input marker and the
+activity's input, so an email-addressed update is not history-free; the
+indirection stops later outputs copying it.
 
 A party may carry a **role** ("Supplier", "Property manager") that names
 them on the support console. It is stripped from the portal, and the first
@@ -154,11 +154,12 @@ role seen per party on a case wins.
 
 One `case` block executing once is one update: a direct update to one
 party or a **broadcast** to several. It is appended to the case ledger and applied to the case read-model.
-A `block:stakeholder` marker records the activity result for execution inspection.
+A `block:case` marker (`block:stakeholder` for the deprecated spelling)
+records the activity result for execution inspection.
 
-An update whose every recipient resolves to nothing is a **no-op**: it
-records nothing and touches no case row. That is how an absent party (a
-supplier not yet chosen) is handled without a guard on every block.
+An update whose every recipient resolves to nothing **fails** the block and
+appends nothing. Guard an emit to a party that may be absent (a supplier not
+yet chosen) with `if`.
 
 ### Status
 
@@ -173,7 +174,7 @@ when its execution ends, so the final update should read as final.
 The support console merges three streams per case, ordered by time:
 
 - **Updates** from the case ledger across hosting executions: every
-  `block:stakeholder` marker wherever it sits (loops, branches, subflows,
+  `block:case` (or legacy `block:stakeholder`) output marker wherever it sits (loops, branches, subflows,
   `sca` callbacks). Each row shows the status label, the `message`, the
   fainter `detail`, and for support, who it was addressed to.
 - **Emails** sent and received by the hosting execution's own `email`
@@ -239,7 +240,7 @@ preserve-when-absent fact.
 ```
 
 `out` holds the recorded update with `to` normalised to `[{ id, role? }]`;
-read the resolved party ids off it. A no-op or skipped emit writes nothing.
+read the resolved party ids off it. A skipped emit writes nothing.
 Required fields (`to`, `ref`, `definition`, `message`) are checked **after**
 interpolation. `status` is optional for an existing case and required by the
 backend on its opening update. A committed result carries the effective status without reapplying it on
@@ -252,9 +253,12 @@ the viewing party's slice.
    a party per `(organization, lower-cased email)`. A blank email resolves to
    nothing; entries with an `id` skip this.
 2. Empty ids are dropped and duplicates collapse to the first.
-3. An empty list returns without recording anything.
+3. An empty list fails the block and appends nothing; guard an emit to a
+   party that may be absent with `if`.
 4. Otherwise the event, read-model and recipient grants commit together.
-   The output marker carries the committed result with ids only.
+   The output marker carries the committed result with ids only; the input
+   marker, recorded before resolution, keeps `to` as authored, emails
+   included.
 
 
 ## Opening, updating, and closing a case
@@ -500,8 +504,9 @@ straight into the console.
 
 ### Keep personal details out of the marker
 
-The party-id indirection keeps addresses out of every marker but the resolve
-activity's input. Do not undo it by putting an email address, phone number
+The party-id indirection keeps addresses out of the output marker and `out`;
+only the input marker and the resolve activity's input carry them. Do not
+undo it by putting an email address, phone number
 or document in `message` or `detail`; where a fact genuinely needs one, do it
 knowingly and say so in a comment.
 
@@ -527,8 +532,6 @@ knowingly and say so in a comment.
 - **Legacy rows have approximate times.** Updates recorded before marker
   times were captured get a time spread by history position, which can shift
   as history grows.
-- **Silent no-ops.** A typo in the path to a party id produces a case that
-  quietly never updates. Check that your run recorded the expected update.
 - **Party ids must be UUIDs at the projection boundary.** Address by email
   or by an id read off an earlier `out`, never a hand-written id.
 

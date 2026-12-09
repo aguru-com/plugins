@@ -34,21 +34,38 @@ An MCP-issued key lasts 7 days, and issuing a new one revokes the previous one.
 
 ## Sandbox preflight
 
-The MCP connection and the key in `.env` are separate credentials: an MCP
-connection to the sandbox says nothing about a key left over from a production
-deploy. Before every e2e session, and before anything is deployed or started,
-prove the key's organization with the same `AGURU_API_URL` and `AGURU_API_KEY`
-that deploy and start use:
+Use the same `AGURU_API_URL` and `AGURU_API_KEY` as the test. The MCP connection
+and the key in `.env` can belong to different organizations. Exported variables
+take precedence over `.env`, so check both when switching environments.
 
 ```sh
-curl -sS "$AGURU_API_URL/api/sandbox-testing/organization" \
-  -H "Authorization: Bearer $AGURU_API_KEY"
+pnpm e2e preflight e2e/visit-agreed.e2e.yaml --installation <installation-uuid>
 ```
 
-It writes nothing. Continue only when it returns `{ "data": { "isSandbox": true } }`.
-`false` means the key belongs to a production organization: stop, and put a
-sandbox key in `.env`. Any other answer (401, a network error) is not proof
-either; stop and fix the connection first.
+Choose the deployed installation in the key's own sandbox. The command checks
+the scenario's main, setup and verification workflows with GET requests to the
+Aguru API. It reports the organization, installation, project version and
+definition digest. Pass `--expect-revision <sha>` to check the deployed commit
+or, for an unversioned main workflow, the digest from an earlier report.
+
+The report includes the startup credential checks for the deployed definition
+registry, named message connectors and sender, effective SCA model and approval
+mode, and literal test email recipients the platform can verify, including CC
+and BCC. It treats each branch conservatively. Dynamic addresses and connectors,
+operator approvals, and partner test-account and record selection may require
+confirmation. Confirm every recipient that the actual execution will resolve,
+including addresses read from partner records or stakeholder settings. The
+report does not exercise partner APIs or validate provider credentials.
+
+By default, exit code 0 means ready and exit code 1 means blocked or awaiting
+confirmation. If the report says `needs-confirmation`, resolve each finding
+with the user. Rerun with `--acknowledge-confirmations` if you need a successful
+exit code after that review. The report still lists the confirmations, and a
+blocker always exits with code 1. Complete these checks before resetting
+stakeholders, running setup, or starting a workflow. Rerun without the flag
+after changing the deployment, its settings, or the scenario. An Aguru server
+without the preflight route returns a blocker. To check sandbox identity alone, use
+`GET /sandbox-testing/organization` and require `data.isSandbox: true`.
 
 ## SCA settings
 
@@ -108,10 +125,54 @@ only for fields that cannot vary (enums, ids, booleans); state anything a model
 words, such as a free-text slot, as a `checks` line instead. Never use real people's
 addresses, and never make a persona contradict itself.
 
+## Workflow-specific skills
+
+An empty workspace is enough. Find the deployed project, keep its ID, and
+retrieve the manifest and active definitions with Aguru Authoring's
+`get_project_bundle`. Follow its page cursors and assemble the complete bundle.
+Use the revision to identify what the test procedure was built against. Read
+the start parameters, selected branches and called workflows, integration
+reads and writes, waits, and the outputs or external state that prove the
+scenario worked.
+
+When no existing procedure covers the scenario, create a workspace skill at
+`.agents/skills/<workflow-ref>-e2e/SKILL.md` for Codex or
+`.claude/skills/<workflow-ref>-e2e/SKILL.md` for Claude Code. Put the scenario and any shared scripts
+or fixtures in the working folder and link them from the skill. Record the project and workflow refs, source revision,
+scenario inputs, test account and record selection, partner setup and
+verification commands, and expected results. Include the waits or human
+interactions the selected path actually uses. Before reusing the procedure
+against a different revision, check the selected path for changes to its
+inputs, side effects, and expected results.
+
+The bundle supplies connector declarations and references. For saved values,
+credentials, and partner test tooling, use a configured test connection or
+ask the user how to access and prepare the test records. Use the workflow
+calls and the partner's documented test API to design the reset. A write in
+the workflow is evidence of that operation, not evidence that it can be
+reversed. If the partner's reset contract is unknown, record the missing
+operation as a blocker and continue drafting the scenario without it.
+
+For example, a routing workflow's procedure should identify the actual deployed
+trigger, record the test input that reaches the selected routing branch, and
+check the resulting destination using the integration that owns that state.
+The procedure should name how to establish a clean test input on each run
+when the connected system supports it.
+
 ## Partner data: setup and verify workflows
 
+Agree on how to reach the partner's test environment and how to identify,
+create or reset the scenario's records. Reuse an existing helper if it covers
+the scenario. For a deployed project with no local source, save the scenario
+and any new helper in the working folder so later runs can repeat the setup.
+Document the invocation and input values, including the test target and record
+scope. Keep credentials in the connector or environment. Before a script
+writes, require it to verify the test target and record scope. Scope resets to
+the agreed records and make setup safe to rerun after a partial failure.
+
 When a test needs data in place at the integration partner (a job, an event
-due on a date) or must check what the run wrote there, write it as a small
+due on a date) or must check what the run wrote there using the project's
+saved connectors, use a small
 `kind: workflow` in the same project: `<project>-e2e-setup` and
 `<project>-e2e-verify`. They use the project's connectors and saved
 credentials, so no partner secret ever reaches your machine, and they are

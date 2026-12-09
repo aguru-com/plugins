@@ -25,8 +25,8 @@ Kind: write, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `name` | string | yes |  | Session Name. |
-| `startAt` | ISO date-time string | yes | `"2026-12-07T20:42:33.323Z"` | Starts At. |
-| `plannedEnd` | ISO date-time string | yes | `"2026-12-07T20:42:33.323Z"` | Ends At. |
+| `startAt` | ISO date-time string | yes | `"2026-12-09T11:50:22.111Z"` | Starts At. |
+| `plannedEnd` | ISO date-time string | yes | `"2026-12-09T11:50:22.111Z"` | Ends At. |
 | `timezone` | string | yes |  | Timezone. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `create_event`
@@ -38,8 +38,8 @@ Kind: write, not safe to repeat.
 | Input | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `name` | string | yes |  | Event Name. |
-| `startAt` | ISO date-time string | yes | `"2026-12-07T20:42:33.323Z"` | Starts At. |
-| `plannedEnd` | ISO date-time string | yes | `"2026-12-07T20:42:33.323Z"` | Ends At. |
+| `startAt` | ISO date-time string | yes | `"2026-12-09T11:50:22.110Z"` | Starts At. |
+| `plannedEnd` | ISO date-time string | yes | `"2026-12-09T11:50:22.111Z"` | Ends At. |
 | `timezone` | string | yes |  | Timezone. A value the product loads from the provider, such as an id; write the value itself. |
 
 ### `publish_event`
