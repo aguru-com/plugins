@@ -1,19 +1,17 @@
 # Maintain the marketplace
 
-This repository distributes two generated plugins under the stable `aguru-builder`
-marketplace name. **Aguru Workflow Builder** stays at the root for Claude Code and
-Codex; **Aguru Authoring** is the Claude Code MCP/OAuth package in
-`plugins/aguru-authoring`. Submit that nested folder to Anthropic's directory.
-The Codex submission package is generated into `plugins/aguru-authoring-codex`.
+This repository distributes Aguru Authoring for Claude Code and Codex.
+The Claude Code package in `plugins/aguru-authoring` uses the stable
+`aguru-builder` marketplace name. Submit that folder to Anthropic's directory.
+GitHub Releases distributes the Codex package from `plugins/aguru-authoring-codex`.
 The publisher is Aguru Ltd.
 
 ## Release source
 
-The Aguru Builder Kit generates both plugins, their skills and the marketplace
-catalogs. Its package version is the only release version. Change content in the
-source repository, bump the kit version, and rebuild; do not edit generated skills
-or manifests here. Generated docs and templates follow the same source as the
-platform and MCP resource catalog.
+The Aguru Builder Kit generates both packages, their skills, and the Claude Code
+catalog. Its package version is the release version. Make package changes in the
+source repository and bump the kit version. Maintain the repository and website
+installation guides here.
 
 After successful source `main` CI, `Sync public plugins` opens or refreshes
 `automation/builder-kit` here. It needs the source repository's dedicated
@@ -57,5 +55,5 @@ Download the current Codex package from
 [the latest release](https://github.com/aguru-com/plugins/releases/latest).
 
 For manual recovery, clone this repository on a new branch and run the source
-checkout's `sync-plugin-marketplace.ts` against the generated `aguru-plugin` tree
+checkout's `sync-plugin-marketplace.ts` against the generated `aguru-public-plugins` tree
 and this checkout. Use the same validation and PR review before merging.
