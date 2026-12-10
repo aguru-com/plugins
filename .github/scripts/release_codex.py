@@ -50,10 +50,9 @@ def package(root, output):
     manifest = json.loads((source / '.codex-plugin/plugin.json').read_text())
     version = manifest['version']
     version_parts(version)
-    for relative in ('.claude-plugin/plugin.json', '.codex-plugin/plugin.json',
-                     'plugins/aguru-authoring/.claude-plugin/plugin.json'):
-        if json.loads((root / relative).read_text())['version'] != version:
-            raise ValueError('Plugin versions disagree')
+    claude_manifest = root / 'plugins/aguru-authoring/.claude-plugin/plugin.json'
+    if json.loads(claude_manifest.read_text())['version'] != version:
+        raise ValueError('Plugin versions disagree')
     for field in ('mcpServers', 'skills'):
         if manifest[field] != {'mcpServers': './.mcp.json', 'skills': './skills/'}[field]:
             raise ValueError('Unexpected Codex entry point')

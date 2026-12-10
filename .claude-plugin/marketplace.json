@@ -1,12 +1,6 @@
 {
   "plugins": [
     {
-      "name": "aguru-workflow-builder",
-      "source": "./",
-      "description": "Build, validate, deploy and debug Aguru workflows with tested templates.",
-      "category": "Developer Tools"
-    },
-    {
       "name": "aguru-authoring",
       "source": "./plugins/aguru-authoring",
       "description": "Create and deploy Aguru workflow projects, run workflows, and inspect results and block history. Requires an existing Aguru account and Admin membership in the connected organization, including for read-only access. Sign in through browser OAuth. Deployments replace the complete project bundle: omitted workflow definitions are removed. Combined file paths and content must fit 1 MiB. Approve deployment and execution effects separately."
@@ -16,5 +10,5 @@
   "owner": {
     "name": "Aguru Ltd"
   },
-  "description": "Build, validate, deploy and debug Aguru workflows with tested templates."
+  "description": "Author and run Aguru workflows through the Aguru MCP connection."
 }

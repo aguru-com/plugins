@@ -60,8 +60,7 @@ class ReleaseTests(unittest.TestCase):
         self.root.mkdir()
         self.output = self.base / 'output'
         self.source = self.root / release.PACKAGE
-        for path in ('.claude-plugin/plugin.json', '.codex-plugin/plugin.json',
-                     'plugins/aguru-authoring/.claude-plugin/plugin.json',
+        for path in ('plugins/aguru-authoring/.claude-plugin/plugin.json',
                      str(release.PACKAGE / '.codex-plugin/plugin.json')):
             target = self.root / path
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -114,7 +113,7 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             release.package(self.root, self.output)
         extra.unlink()
-        (self.root / '.claude-plugin/plugin.json').write_text('{"version":"1.0.0"}')
+        (self.root / 'plugins/aguru-authoring/.claude-plugin/plugin.json').write_text('{"version":"1.0.0"}')
         with self.assertRaisesRegex(ValueError, 'versions disagree'):
             release.package(self.root, self.output)
         self.assertFalse(self.output.exists())
