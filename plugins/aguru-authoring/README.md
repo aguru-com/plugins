@@ -9,6 +9,19 @@ Run the plugin's setup skill to verify the connected organization, Admin role,
 permissions, project discovery and authoring entry point without making changes.
 The plugin bundles its Aguru server in `.mcp.json` alongside the skills.
 
+## Try these prompts
+
+After signing in, try any of these without changing your organization.
+
+- “List my Aguru projects with their names and refs. Which ones have a managed GitHub source?”
+- “Draft a workflow that accepts a name and returns a greeting. Validate the complete project bundle and show me the YAML. Don’t create, deploy or run anything.”
+- “What’s waiting for my approval in Aguru? Summarize pending decisions, stakeholder holds and unattached emails. Leave everything unchanged.”
+
+The last prompt uses the read-only `list_pending_approvals` tool on the
+bundled Aguru MCP server. To check whether your connection permits it, ask
+“Which organization am I connected to, and does my current grant include
+the pending approvals tool?”
+
 ## Claude Code
 
 Install from the Aguru marketplace:
