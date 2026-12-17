@@ -3,17 +3,28 @@ name: run-aguru-workflow
 description: Start, inspect or restart Aguru workflow executions through MCP, or list pending approvals for an organization, project or execution.
 ---
 
-For a pending approvals lookup, call `list_pending_approvals`. A general desk
-request covers workflow decisions, stakeholder holds (including conversations
-paused after a failure), and the unattached email preview and backlog count.
+For a pending approvals lookup, call the connected Aguru MCP server’s read-only
+`list_pending_approvals` tool. If the client cannot find it, check
+`get_connection_context` when available. Report whether `availableTools`
+includes it and whether `effectiveScopes` includes `executions:read`.
+If you cannot query the desk, say so and stop. Never report an empty desk
+from a missing tool.
+
+A general desk request covers workflow decisions, stakeholder holds (including
+conversations paused after a failure), and the unattached email preview and
+backlog count.
 Use the stakeholder ID when a hold has no name. To match the active desk, use
 the default snooze filter. To explain the badge, count decision steps, holds,
 and email preview rows. The MCP `total` counts executions.
 
 Read a held stakeholder email with `get_pending_scm_email`. After approval for
 the recipient and wording, send it as written with `approve_scm_email` and the
-returned `reviewed` object. Read unattached email with `get_unattached_email` and
+returned `reviewed` object. In a sandbox end-to-end test, the user's single
+approval for the run covers held emails to stakeholders whose `.test` address
+is dedicated to that run (see the e2e skill). Read unattached email with `get_unattached_email` and
 clear authorized messages from the backlog with `mark_unattached_email_reviewed`.
+
+A run in a sandbox organization whose stakeholders are on `.test` addresses is an end-to-end test: follow `aguru://authoring/skills/e2e/SKILL.md`. There you play every stakeholder and approver, and a wait on them is your next step, not a result to report.
 
 For a new run, identify the workflow ref with `list_workflows` and use `get_workflow_definition` when needed to understand parameters and external effects. Present the connected organization, project, workflow, installation selection, params and potential effects for approval. Reuse explicit authorization when it covers that execution; deployment approval alone does not authorize a run.
 
