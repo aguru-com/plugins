@@ -1,6 +1,6 @@
 ---
-name: setup-aguru
-description: Connect Aguru Authoring and verify the organization, permissions and authoring guidance when installing the plugin or checking its setup.
+name: connect-aguru
+description: Connect Aguru Authoring and verify the organization, permissions and authoring guidance. Use after installing the plugin, or when the Aguru tools are missing or refused.
 ---
 
 Use the Aguru server bundled with this plugin. Follow the user's chosen environment;
@@ -15,14 +15,14 @@ membership in the chosen organization are required, including for read-only tool
    Confirm these match the user's intended destination before proceeding. An Admin
    refusal needs an organization administrator; reconnecting cannot change the role.
    On another authentication failure, report its diagnostics and stop rather than
-   repeatedly reconnecting or using CLI/API-key credentials.
+   repeatedly reconnecting or using API-key credentials.
 3. Call `list_projects` and report the visible projects; an empty list is valid.
    Follow continuation cursors when needed. Read `aguru://authoring/START.md` with
    `read_authoring_resource` to load the authoring entry point. Follow its links only
    as needed for the user's task. For a paged document, retrieve all `page.text`
    fragments using `page.nextCursor` and parse the concatenated JSON.
 
-Summarize what was verified and any missing permissions or guidance. Setup creates,
-deploys and executes nothing. Offer the relevant authoring, deployment or execution
-workflow next; setup itself does not authorize those effects. Respect explicit user
+Summarize what was verified and any missing permissions or guidance. Connecting creates
+nothing on the platform, and publishes and executes nothing. Offer the relevant authoring, publish or execution
+workflow next; connecting does not authorize those effects. Respect explicit user
 instructions about scope and reuse authorization only when it covers the next task.

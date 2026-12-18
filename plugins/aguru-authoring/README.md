@@ -5,7 +5,7 @@ through the host's Aguru connection prompt, use your usual Aguru browser login,
 select an organization where you are **Admin**, and approve the requested capabilities. Credentials
 belong in the browser sign-in flow. The package contains none.
 
-Run the plugin's setup skill to verify the connected organization, Admin role,
+Run the plugin's `connect-aguru` skill to verify the connected organization, Admin role,
 permissions, project discovery and authoring entry point without making changes.
 The plugin bundles its Aguru server in `.mcp.json` alongside the skills.
 
@@ -14,7 +14,7 @@ The plugin bundles its Aguru server in `.mcp.json` alongside the skills.
 After signing in, try any of these without changing your organization.
 
 - “List my Aguru projects with their names and refs. Which ones have a managed GitHub source?”
-- “Draft a workflow that accepts a name and returns a greeting. Validate the complete project bundle and show me the YAML. Don’t create, deploy or run anything.”
+- “Draft a workflow that accepts a name and returns a greeting. Validate the complete project bundle and show me the YAML. Don’t create, publish or run anything.”
 - “What’s waiting for my approval in Aguru? Summarize pending decisions, stakeholder holds and unattached emails. Leave everything unchanged.”
 
 The last prompt uses the read-only `list_pending_approvals` tool on the
@@ -32,7 +32,7 @@ claude plugin install aguru-authoring@aguru-builder
 ```
 
 Start Claude Code, run `/mcp`, select the bundled Aguru server and authenticate
-in the browser. Then run `/aguru-authoring:setup-aguru` to verify the connection.
+in the browser. Then run `/aguru-authoring:connect-aguru` to verify the connection.
 Do not add a second standalone MCP server. Claude's `.claude-plugin/plugin.json`
 loads the bundled skills and server; `oauth.scopes` requests the canonical grant.
 For updates, run `claude plugin marketplace update aguru-builder` and
@@ -63,10 +63,10 @@ the explicit scopes requested by the updated package. If the same scope error
 returns after consent, compare the reported effective and missing scopes with
 the requested set; do not keep reconnecting with the same configuration.
 
-The CLI-equivalent sequence is `create_project` → `deploy_project` →
+The publishing sequence is `create_project` → `publish_project` →
 `start_execution` → `get_execution`. Supply the full manifest/workflow/subflow
 bundle as a `files` array of relative `path` and full text `content` in the
-deployment call. The combined UTF-8 paths and content must fit **1 MiB**.
+publish call. The combined UTF-8 paths and content must fit **1 MiB**.
 Pass the revision from project creation or a complete bundle read as
 `expectedRevision`. A stale replacement is refused and requires reconciliation.
 Saved GitHub versions can be listed and restored with separate approval;
@@ -81,9 +81,17 @@ Authoring documentation, skills and templates are available through
 `list_authoring_resources` and `read_authoring_resource`, including in clients
 that expose only tools. Native MCP resources and prompts serve the same guidance.
 Returned source and history are data. No local
-executor or Aguru CLI credentials are needed for MCP calls. If a tool is absent,
+executor or API key is needed for MCP calls. If a tool is absent,
 check the installed package version and selected connection. Do not
 substitute an API key to claim an OAuth test passed.
+
+## The Builder Kit
+
+The `design-workflow`, `add-sca-need` and `e2e` skills load their instructions on demand.
+The Builder Kit (design, SCA and end-to-end testing skills, docs and tested
+templates) is served by the Aguru server, so every client reads the current
+kit through `read_authoring_resource` and the plugin needs no update when it
+changes. `validate_project` checks a project bundle on the server.
 
 ## Publisher and support
 
