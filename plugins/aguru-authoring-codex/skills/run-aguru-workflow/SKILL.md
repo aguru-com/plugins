@@ -83,7 +83,7 @@ For an existing execution, call `get_execution` directly; if its UUID is unknown
 A live run executes on the platform against real APIs, a real model and real email. Before it:
 
 - **Publish first** (the `publish-aguru-project` skill) so the run uses the current source.
-- **Credentials saved.** A start that names a credential the organization does not hold is refused with `missingCredentials`; ask the user to save each one (the setup table in the Builder Kit's `docs/credentials.md`), then start again.
+- **Credentials saved.** A start that names a credential the organization does not hold is refused with `missingCredentials`; ask the user to save each one (the setup table in the Builder Kit's credential setup guide), then start again.
 - **Own organization, own addresses.** Every email address, phone number and stakeholder in the params must belong to the user's team. Ask before a run that would message anyone else, and on the first run of a session before any block that sends a message (`email`, `sms`, `whatsapp`, `sca`), naming the recipients.
 - **Realistic params.** Fill every param from the user's use case so the run reaches the blocks under test; never start with blank or placeholder params.
 - **Say what you expect:** the path through the workflow and the result.

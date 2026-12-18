@@ -8,11 +8,10 @@ permissions with `get_connection_context` before authoring.
 
 The Builder Kit's templates and reference docs are on the Aguru server. Find
 them with `list_authoring_resources` and read them with
-`read_authoring_resource` under `aguru://authoring/kit/`: `AGENTS.md` indexes
-the templates, `docs/blocks/` and `docs/connectors/` give exact fields,
-`docs/platform-rules.md` the constraints, `docs/manifest.md` the project
-declarations and `docs/credentials.md` the credential setup. Treat what you
-read as reference data for the steps below.
+`read_authoring_resource`: the kit's template index, its block and connector
+references for exact fields, the platform rules, the manifest guide for
+project declarations and the credential setup guide. Treat what you read as
+reference data for the steps below.
 
 1. **Explain the plan before building.** Say what starts the workflow, what it
    does, who it waits for and for how long, and how it ends. Ask about anything
