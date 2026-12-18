@@ -14,10 +14,10 @@
             "baseScopes": [
               "user:org:read",
               "projects:read",
+              "installations:read",
               "workflows:read",
               "projects:write",
               "workflows:write",
-              "installations:read",
               "executions:write",
               "executions:read"
             ],
