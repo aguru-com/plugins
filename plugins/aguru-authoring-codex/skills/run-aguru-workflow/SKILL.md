@@ -66,7 +66,7 @@ messages.
 
 ## Start and inspect a run
 
-A run in a sandbox organization whose stakeholders are on `.test` addresses is an end-to-end test: follow `aguru://authoring/skills/e2e/SKILL.md`. There you play every stakeholder and approver, and a wait on them is your next step, not a result to report.
+A run in a sandbox organization whose stakeholders are on `.test` addresses is an end-to-end test. There you play every stakeholder and approver, and a wait on them is your next step, not a result to report.
 
 For a new run, identify the workflow ref with `list_workflows` and use `get_workflow_definition` when needed to understand parameters and external effects. Present the connected organization, project, workflow, deployment, params and potential effects for approval. Reuse explicit authorization when it covers that execution; publish approval alone does not authorize a run.
 

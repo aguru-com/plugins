@@ -17,9 +17,9 @@ membership in the chosen organization are required, including for read-only tool
    On another authentication failure, report its diagnostics and stop rather than
    repeatedly reconnecting or using API-key credentials.
 3. Call `list_projects` and report the visible projects; an empty list is valid.
-   Follow continuation cursors when needed. Read `aguru://authoring/START.md` with
-   `read_authoring_resource` to load the authoring entry point. Follow its links only
-   as needed for the user's task. For a paged document, retrieve all `page.text`
+   Follow continuation cursors when needed. Check that the authoring guidance is
+   reachable: read `aguru://authoring/START.md` with `read_authoring_resource` and
+   report whether it loaded. For a paged document, retrieve all `page.text`
    fragments using `page.nextCursor` and parse the concatenated JSON.
 
 Summarize what was verified and any missing permissions or guidance. Connecting creates
