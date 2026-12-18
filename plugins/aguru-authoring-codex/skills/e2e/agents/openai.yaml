@@ -1,7 +1,0 @@
-dependencies:
-  tools:
-    - type: "mcp"
-      value: "aguru"
-      description: "Aguru workflow authoring in the connected organization."
-      transport: "streamable_http"
-      url: "https://api.aguru.com/mcp"

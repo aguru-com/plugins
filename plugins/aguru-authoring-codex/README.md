@@ -87,11 +87,10 @@ substitute an API key to claim an OAuth test passed.
 
 ## The Builder Kit
 
-The `design-workflow`, `add-sca-need` and `e2e` skills load their instructions on demand.
-The Builder Kit (design, SCA and end-to-end testing skills, docs and tested
-templates) is served by the Aguru server, so every client reads the current
-kit through `read_authoring_resource` and the plugin needs no update when it
-changes. `validate_project` checks a project bundle on the server.
+The `new-workflow` skill guides building a workflow. The Builder Kit's docs
+and tested templates are served by the Aguru server and read through
+`read_authoring_resource`. `validate_project` checks a project bundle on the
+server.
 
 ## Publisher and support
 
