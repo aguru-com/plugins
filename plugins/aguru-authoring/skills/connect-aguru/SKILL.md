@@ -1,6 +1,6 @@
 ---
 name: connect-aguru
-description: Connect Aguru Authoring and verify the organization, permissions and authoring guidance. Use after installing the plugin, or when the Aguru tools are missing or refused.
+description: Connect Aguru Authoring and verify the organization, permissions and authoring guidance. Use after adding the plugin, or when the Aguru tools are missing or refused.
 ---
 
 Use the Aguru server bundled with this plugin. Follow the user's chosen environment;
@@ -18,8 +18,8 @@ membership in the chosen organization are required, including for read-only tool
    repeatedly reconnecting or using API-key credentials.
 3. Call `list_projects` and report the visible projects; an empty list is valid.
    Follow continuation cursors when needed. Check that the authoring guidance is
-   reachable: read `aguru://authoring/START.md` with `read_authoring_resource` and
-   report whether it loaded. For a paged document, retrieve all `page.text`
+   reachable: find the authoring start page with `list_authoring_resources`, read
+   it with `read_authoring_resource` and report whether it loaded. For a paged document, retrieve all `page.text`
    fragments using `page.nextCursor` and parse the concatenated JSON.
 
 Summarize what was verified and any missing permissions or guidance. Connecting creates
